@@ -242,7 +242,7 @@ class PN_TASKS_MANAGER_Settings {
         'pn-customers-manager' => [
           'name' => 'PN Customers Manager',
           'file' => 'pn-customers-manager/pn-customers-manager.php',
-          'icon' => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 800 720"><path d="M560-240 320-480l56-56 144 144V-800h80v408l144-144 56 56zM160-80q-33 0-56.5-23.5T80-160v-120h80v120h480v-120h80v120q0 33-23.5 56.5T640-80z" fill="#0000aa"/></svg>',
+          'icon' => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 800 720"><path d="m 360,-240 v -80 H 680 V -604 Q 680,-721 598.5,-802.5 517,-884 400,-884 283,-884 201.5,-802.5 120,-721 120,-604 v 244 H 80 Q 47,-360 23.5,-383.5 0,-407 0,-440 v -80 Q 0,-541 10.5,-559.5 21,-578 40,-589 l 3,-53 q 8,-68 39.5,-126 31.5,-58 79,-101 47.5,-43 109,-67 61.5,-24 129.5,-24 68,0 129,24 61,24 109,66.5 48,42.5 79,100.5 31,58 40,126 l 3,52 q 19,9 29.5,27 10.5,18 10.5,38 v 92 q 0,20 -10.5,38 -10.5,18 -29.5,27 v 49 q 0,33 -23.5,56.5 Q 713,-240 680,-240 Z m -80,-280 q -17,0 -28.5,-11.5 Q 240,-543 240,-560 q 0,-17 11.5,-28.5 11.5,-11.5 28.5,-11.5 17,0 28.5,11.5 11.5,11.5 11.5,28.5 0,17 -11.5,28.5 Q 297,-520 280,-520 Z m 240,0 q -17,0 -28.5,-11.5 Q 480,-543 480,-560 q 0,-17 11.5,-28.5 11.5,-11.5 28.5,-11.5 17,0 28.5,11.5 11.5,11.5 11.5,28.5 0,17 -11.5,28.5 Q 537,-520 520,-520 Z m -359,-62 q -7,-106 64,-182 71,-76 177,-76 89,0 156.5,56.5 Q 626,-727 640,-639 549,-640 472.5,-688 396,-736 355,-818 339,-738 287.5,-675.5 236,-613 161,-582 Z" fill="#0000aa"/></svg>',
           'settings_page' => 'pn_customers_manager_options',
           'desc' => __('CRM with AI-powered WhatsApp and Instagram chat.', 'pn-tasks-manager'),
         ],
@@ -289,17 +289,17 @@ class PN_TASKS_MANAGER_Settings {
             <span class="pn-tasks-manager-settings-footer-version">v<?php echo esc_html(PN_TASKS_MANAGER_VERSION); ?></span>
           </div>
           <div class="pn-tasks-manager-settings-footer-right">
-            <button type="button" id="pn-tasks-manager-settings-recommended" class="pn-tasks-manager-settings-footer-icon-btn pn-cm-rp-btn" title="<?php esc_attr_e('Recommended plugins', 'pn-tasks-manager'); ?>">
+            <button type="button" id="pn-tasks-manager-settings-recommended" class="pn-tasks-manager-settings-footer-icon-btn pn-tasks-manager-rp-btn pn-tasks-manager-tooltip" title="<?php esc_attr_e('Recommended plugins', 'pn-tasks-manager'); ?>">
               <span class="material-icons-outlined">add</span>
               <?php if ($pn_rp_badge > 0) : ?>
-                <span class="pn-cm-rp-badge"><?php echo (int) $pn_rp_badge; ?></span>
+                <span class="pn-tasks-manager-rp-badge"><?php echo (int) $pn_rp_badge; ?></span>
               <?php endif; ?>
             </button>
             <input type="file" id="pn-tasks-manager-settings-import-file" class="pn-tasks-manager-settings-hidden-input" accept=".json">
-            <button type="button" id="pn-tasks-manager-settings-import" class="pn-tasks-manager-settings-footer-icon-btn" title="<?php esc_attr_e('Import settings', 'pn-tasks-manager'); ?>">
+            <button type="button" id="pn-tasks-manager-settings-import" class="pn-tasks-manager-settings-footer-icon-btn pn-tasks-manager-tooltip" title="<?php esc_attr_e('Import settings', 'pn-tasks-manager'); ?>">
               <span class="material-icons-outlined">file_upload</span>
             </button>
-            <button type="button" id="pn-tasks-manager-settings-export" class="pn-tasks-manager-settings-footer-icon-btn" title="<?php esc_attr_e('Export settings', 'pn-tasks-manager'); ?>">
+            <button type="button" id="pn-tasks-manager-settings-export" class="pn-tasks-manager-settings-footer-icon-btn pn-tasks-manager-tooltip" title="<?php esc_attr_e('Export settings', 'pn-tasks-manager'); ?>">
               <span class="material-icons-outlined">file_download</span>
             </button>
             <button type="button" id="pn-tasks-manager-settings-save" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini">
@@ -315,30 +315,30 @@ class PN_TASKS_MANAGER_Settings {
         <div class="pn-tasks-manager-popup-content" style="padding:30px;">
           <h3 style="margin:0 0 8px;"><?php esc_html_e('Recommended Plugins', 'pn-tasks-manager'); ?></h3>
           <p style="color:#787c82;margin:0 0 20px;"><?php esc_html_e('Enhance your workflow with these companion plugins.', 'pn-tasks-manager'); ?></p>
-          <div class="pn-cm-rp-list">
+          <div class="pn-tasks-manager-rp-list">
             <?php foreach ($pn_family as $pn_slug => $pn_pl) :
               $pn_is_installed = isset($pn_installed[$pn_pl['file']]);
               $pn_is_active    = $pn_is_installed && is_plugin_active($pn_pl['file']);
               $pn_is_rec       = in_array($pn_slug, $pn_recommended, true);
             ?>
-            <div class="pn-cm-rp-card" data-slug="<?php echo esc_attr($pn_slug); ?>">
-              <div class="pn-cm-rp-icon"><?php echo $pn_pl['icon']; ?></div>
-              <div class="pn-cm-rp-info">
-                <div class="pn-cm-rp-name">
+            <div class="pn-tasks-manager-rp-card" data-slug="<?php echo esc_attr($pn_slug); ?>">
+              <div class="pn-tasks-manager-rp-icon"><?php echo $pn_pl['icon']; ?></div>
+              <div class="pn-tasks-manager-rp-info">
+                <div class="pn-tasks-manager-rp-name">
                   <?php echo esc_html($pn_pl['name']); ?>
                   <?php if ($pn_is_rec) : ?>
-                    <span class="pn-cm-rp-recommended"><?php esc_html_e('Recommended', 'pn-tasks-manager'); ?></span>
+                    <span class="pn-tasks-manager-rp-recommended"><?php esc_html_e('Recommended', 'pn-tasks-manager'); ?></span>
                   <?php endif; ?>
                 </div>
-                <div class="pn-cm-rp-desc"><?php echo esc_html($pn_pl['desc']); ?></div>
+                <div class="pn-tasks-manager-rp-desc"><?php echo esc_html($pn_pl['desc']); ?></div>
               </div>
-              <div class="pn-cm-rp-action">
+              <div class="pn-tasks-manager-rp-action">
                 <?php if ($pn_is_active) : ?>
-                  <span class="pn-cm-rp-active-badge"><?php esc_html_e('Active', 'pn-tasks-manager'); ?></span>
+                  <span class="pn-tasks-manager-rp-active-badge"><?php esc_html_e('Active', 'pn-tasks-manager'); ?></span>
                 <?php elseif ($pn_is_installed) : ?>
-                  <button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-btn-transparent pn-cm-rp-activate" data-slug="<?php echo esc_attr($pn_slug); ?>"><?php esc_html_e('Activate', 'pn-tasks-manager'); ?></button>
+                  <button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-btn-transparent pn-tasks-manager-rp-activate" data-slug="<?php echo esc_attr($pn_slug); ?>"><?php esc_html_e('Activate', 'pn-tasks-manager'); ?></button>
                 <?php else : ?>
-                  <button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-btn-transparent pn-cm-rp-install" data-slug="<?php echo esc_attr($pn_slug); ?>"><?php esc_html_e('Install', 'pn-tasks-manager'); ?></button>
+                  <button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-btn-transparent pn-tasks-manager-rp-install" data-slug="<?php echo esc_attr($pn_slug); ?>"><?php esc_html_e('Install', 'pn-tasks-manager'); ?></button>
                 <?php endif; ?>
               </div>
             </div>
@@ -348,6 +348,12 @@ class PN_TASKS_MANAGER_Settings {
       </div>
 
       <?php
+      wp_enqueue_style('pn-tasks-manager-popups', PN_TASKS_MANAGER_URL . 'assets/css/pn-tasks-manager-popups.css', [], PN_TASKS_MANAGER_VERSION);
+      wp_enqueue_script('pn-tasks-manager-popups', PN_TASKS_MANAGER_URL . 'assets/js/pn-tasks-manager-popups.js', ['jquery'], PN_TASKS_MANAGER_VERSION, true);
+
+      wp_enqueue_style('pn-tasks-manager-tooltips', PN_TASKS_MANAGER_URL . 'assets/css/pn-tasks-manager-tooltips.css', [], PN_TASKS_MANAGER_VERSION);
+      wp_enqueue_script('pn-tasks-manager-tooltips', PN_TASKS_MANAGER_URL . 'assets/js/pn-tasks-manager-tooltips.js', ['jquery'], PN_TASKS_MANAGER_VERSION, true);
+
       wp_enqueue_script(
         'pn-tasks-manager-settings-footer',
         PN_TASKS_MANAGER_URL . 'assets/js/admin/pn-tasks-manager-settings-footer.js',

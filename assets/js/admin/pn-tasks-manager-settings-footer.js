@@ -74,14 +74,14 @@
 
   if (rpBtn && rpPopup) {
     rpBtn.addEventListener('click', function () {
-      if (window.pn_tasks_manager_Popups) {
-        pn_tasks_manager_Popups.open('pn-tasks-manager-recommended-plugins');
+      if (window.PN_TASKS_MANAGER_Popups) {
+        PN_TASKS_MANAGER_Popups.open('pn-tasks-manager-recommended-plugins');
       }
     });
 
     rpPopup.addEventListener('click', function (e) {
-      var installBtn  = e.target.closest('.pn-cm-rp-install');
-      var activateBtn = e.target.closest('.pn-cm-rp-activate');
+      var installBtn  = e.target.closest('.pn-tasks-manager-rp-install');
+      var activateBtn = e.target.closest('.pn-tasks-manager-rp-activate');
 
       if (installBtn)  handleRpInstall(installBtn);
       if (activateBtn) handleRpActivate(activateBtn);
@@ -90,8 +90,8 @@
 
   function handleRpInstall(btn) {
     var slug      = btn.getAttribute('data-slug');
-    var card      = btn.closest('.pn-cm-rp-card');
-    var actionDiv = card.querySelector('.pn-cm-rp-action');
+    var card      = btn.closest('.pn-tasks-manager-rp-card');
+    var actionDiv = card.querySelector('.pn-tasks-manager-rp-action');
     var i18n      = pnTasksManagerSettingsFooter.i18n;
 
     btn.disabled    = true;
@@ -114,7 +114,7 @@
           }
           return;
         }
-        actionDiv.innerHTML = '<button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-btn-transparent pn-cm-rp-activate" data-slug="' + slug + '">' + i18n.activate + '</button>';
+        actionDiv.innerHTML = '<button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-btn-transparent pn-tasks-manager-rp-activate" data-slug="' + slug + '">' + i18n.activate + '</button>';
         updateRpBadge(-1);
       })
       .catch(function () {
@@ -128,8 +128,8 @@
 
   function handleRpActivate(btn) {
     var slug      = btn.getAttribute('data-slug');
-    var card      = btn.closest('.pn-cm-rp-card');
-    var actionDiv = card.querySelector('.pn-cm-rp-action');
+    var card      = btn.closest('.pn-tasks-manager-rp-card');
+    var actionDiv = card.querySelector('.pn-tasks-manager-rp-action');
     var i18n      = pnTasksManagerSettingsFooter.i18n;
 
     btn.disabled    = true;
@@ -152,7 +152,7 @@
           }
           return;
         }
-        actionDiv.innerHTML = '<span class="pn-cm-rp-active-badge">' + i18n.active + '</span>';
+        actionDiv.innerHTML = '<span class="pn-tasks-manager-rp-active-badge">' + i18n.active + '</span>';
         var settingsUrl = (pnTasksManagerSettingsFooter.settingsPages || {})[slug];
         if (settingsUrl) {
           window.open(settingsUrl, '_blank');
@@ -168,7 +168,7 @@
   }
 
   function updateRpBadge(delta) {
-    var badge = document.querySelector('.pn-cm-rp-badge');
+    var badge = document.querySelector('.pn-tasks-manager-rp-badge');
     if (!badge) return;
     var count = parseInt(badge.textContent, 10) + delta;
     if (count <= 0) {

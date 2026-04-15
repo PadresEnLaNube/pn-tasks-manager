@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PN Tasks Manager\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-07 22:34+0000\n"
+"POT-Creation-Date: 2026-04-15 09:39+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: \n"
@@ -32,19 +32,33 @@ msgstr ""
 msgid "%s role removed from %d user(s) successfully."
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:1512
+#: includes/class-pn-tasks-manager-post-type-task.php:1565
 msgid "Access Denied"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:966
+#: includes/class-pn-tasks-manager-post-type-task.php:984
 msgid "Access denied"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:339
+#: includes/class-pn-tasks-manager-settings.php:385
+msgid "Activate"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:381
+msgid "Activating..."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:337
+#: includes/class-pn-tasks-manager-settings.php:384
+msgid "Active"
 msgstr ""
 
 #: includes/class-pn-tasks-manager-forms.php:681
 msgid "Add"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:1380
+#: includes/class-pn-tasks-manager-post-type-task.php:1433
 msgid "Add a comment about this task execution..."
 msgstr ""
 
@@ -76,13 +90,13 @@ msgstr ""
 msgid "Add images"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:408
-#: includes/class-pn-tasks-manager-post-type-task.php:409
-#: includes/class-pn-tasks-manager-post-type-task.php:984
-#: includes/class-pn-tasks-manager-post-type-task.php:1150
-#: includes/class-pn-tasks-manager-post-type-task.php:1522
-#: includes/class-pn-tasks-manager-calendar.php:450
-#: includes/class-pn-tasks-manager-calendar.php:455
+#: includes/class-pn-tasks-manager-post-type-task.php:422
+#: includes/class-pn-tasks-manager-post-type-task.php:423
+#: includes/class-pn-tasks-manager-post-type-task.php:1002
+#: includes/class-pn-tasks-manager-post-type-task.php:1203
+#: includes/class-pn-tasks-manager-post-type-task.php:1575
+#: includes/class-pn-tasks-manager-calendar.php:481
+#: includes/class-pn-tasks-manager-calendar.php:486
 msgid "Add new Task"
 msgstr ""
 
@@ -102,11 +116,11 @@ msgstr ""
 msgid "Add videos"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:254
+#: includes/class-pn-tasks-manager-post-type-task.php:268
 msgid "Alarm"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-calendar.php:703
+#: includes/class-pn-tasks-manager-calendar.php:741
 msgid "All day"
 msgstr ""
 
@@ -114,7 +128,7 @@ msgstr ""
 msgid "All Task categories"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:406
+#: includes/class-pn-tasks-manager-post-type-task.php:420
 msgid "All Tasks"
 msgstr ""
 
@@ -169,7 +183,7 @@ msgstr ""
 msgid "Assign %s Role"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:228
+#: includes/class-pn-tasks-manager-post-type-task.php:242
 msgid "Assigned to"
 msgstr ""
 
@@ -181,23 +195,23 @@ msgstr ""
 msgid "Base CPT"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:270
+#: includes/class-pn-tasks-manager-post-type-task.php:284
 msgid "Beach"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:292
+#: includes/class-pn-tasks-manager-post-type-task.php:306
 msgid "Bike"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:268
+#: includes/class-pn-tasks-manager-post-type-task.php:282
 msgid "Book"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:290
+#: includes/class-pn-tasks-manager-post-type-task.php:304
 msgid "Bus"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:271
+#: includes/class-pn-tasks-manager-post-type-task.php:285
 msgid "Cake"
 msgstr ""
 
@@ -209,7 +223,7 @@ msgstr ""
 msgid "Calendar (PN Tasks Manager)"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:256
+#: includes/class-pn-tasks-manager-post-type-task.php:270
 msgid "Calendar Today"
 msgstr ""
 
@@ -217,7 +231,7 @@ msgstr ""
 msgid "Cancel"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:264
+#: includes/class-pn-tasks-manager-post-type-task.php:278
 msgid "Car"
 msgstr ""
 
@@ -226,7 +240,7 @@ msgid "Category already exists"
 msgstr ""
 
 #: includes/class-pn-tasks-manager-ajax.php:630
-#: includes/class-pn-tasks-manager-ajax.php:776
+#: includes/class-pn-tasks-manager-ajax.php:906
 msgid "Category already exists."
 msgstr ""
 
@@ -235,19 +249,19 @@ msgid "Category created successfully"
 msgstr ""
 
 #: includes/class-pn-tasks-manager-ajax.php:643
-#: includes/class-pn-tasks-manager-ajax.php:789
+#: includes/class-pn-tasks-manager-ajax.php:919
 msgid "Category created successfully."
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:298
+#: includes/class-pn-tasks-manager-post-type-task.php:312
 msgid "Celebration"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:276
+#: includes/class-pn-tasks-manager-post-type-task.php:290
 msgid "Check Circle"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:272
+#: includes/class-pn-tasks-manager-post-type-task.php:286
 msgid "Child Care"
 msgstr ""
 
@@ -259,20 +273,20 @@ msgstr ""
 msgid "Click to view completed tasks"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-calendar.php:547
-#: includes/class-pn-tasks-manager-calendar.php:811
+#: includes/class-pn-tasks-manager-calendar.php:585
+#: includes/class-pn-tasks-manager-calendar.php:849
 msgid "Click to view day"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-calendar.php:773
+#: includes/class-pn-tasks-manager-calendar.php:811
 msgid "Click to view month"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:1379
+#: includes/class-pn-tasks-manager-post-type-task.php:1432
 msgid "Comments"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:1090
+#: includes/class-pn-tasks-manager-post-type-task.php:1143
 msgid "Complete Task"
 msgstr ""
 
@@ -292,11 +306,15 @@ msgstr ""
 msgid "Connection error: Could not connect to server"
 msgstr ""
 
+#: includes/class-pn-tasks-manager-settings.php:268
+msgid "Cookie consent and GDPR compliance."
+msgstr ""
+
 #: includes/class-pn-tasks-manager-common.php:246
 msgid "Copied"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:966
+#: includes/class-pn-tasks-manager-post-type-task.php:984
 msgid "Create account"
 msgstr ""
 
@@ -308,27 +326,31 @@ msgstr ""
 msgid "Create page"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:1530
+#: includes/class-pn-tasks-manager-post-type-task.php:1583
 msgid "Create Task"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-calendar.php:372
+#: includes/class-pn-tasks-manager-settings.php:247
+msgid "CRM with AI-powered WhatsApp and Instagram chat."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-calendar.php:392
 msgid "Day"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:207
+#: includes/class-pn-tasks-manager-post-type-task.php:221
 msgid "Days"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:250
+#: includes/class-pn-tasks-manager-post-type-task.php:264
 msgid "Default (event)"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-calendar.php:462
+#: includes/class-pn-tasks-manager-calendar.php:500
 msgid "Download ICS"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:1114
+#: includes/class-pn-tasks-manager-post-type-task.php:1167
 msgid "Duplicate Task"
 msgstr ""
 
@@ -366,10 +388,10 @@ msgstr ""
 msgid "Edit images"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:410
-#: includes/class-pn-tasks-manager-post-type-task.php:1102
-#: includes/class-pn-tasks-manager-post-type-task.php:1330
-#: includes/class-pn-tasks-manager-post-type-task.php:1497
+#: includes/class-pn-tasks-manager-post-type-task.php:424
+#: includes/class-pn-tasks-manager-post-type-task.php:1155
+#: includes/class-pn-tasks-manager-post-type-task.php:1383
+#: includes/class-pn-tasks-manager-post-type-task.php:1550
 msgid "Edit Task"
 msgstr ""
 
@@ -392,7 +414,7 @@ msgstr ""
 msgid "Edit videos"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:1548
+#: includes/class-pn-tasks-manager-post-type-task.php:1601
 msgid "Editing Task"
 msgstr ""
 
@@ -400,12 +422,24 @@ msgstr ""
 msgid "Elaboration steps"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:281
+#: includes/class-pn-tasks-manager-post-type-task.php:295
 msgid "Email"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:279
+#: includes/class-pn-tasks-manager-settings.php:254
+msgid "Email marketing and newsletter campaigns."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:317
+msgid "Enhance your workflow with these companion plugins."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-post-type-task.php:293
 msgid "Error"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:383
+msgid "Error activating plugin."
 msgstr ""
 
 #: includes/class-pn-tasks-manager-common.php:248
@@ -416,16 +450,28 @@ msgstr ""
 msgid "Error creating category. Please try again."
 msgstr ""
 
+#: includes/class-pn-tasks-manager-settings.php:379
+msgid "Error exporting settings."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:377
+msgid "Error importing settings."
+msgstr ""
+
 #: includes/class-pn-tasks-manager-common.php:264
 msgid "Error in transcription"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:1346
+#: includes/class-pn-tasks-manager-settings.php:382
+msgid "Error installing plugin."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-post-type-task.php:1399
 msgid "Error loading task content"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:1322
-#: includes/class-pn-tasks-manager-post-type-task.php:1324
+#: includes/class-pn-tasks-manager-post-type-task.php:1375
+#: includes/class-pn-tasks-manager-post-type-task.php:1377
 msgid "Error loading task fields"
 msgstr ""
 
@@ -437,48 +483,52 @@ msgstr ""
 msgid "Error: Could not access microphone"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:174
+#: includes/class-pn-tasks-manager-post-type-task.php:188
 msgid "Estimated hours"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:175
+#: includes/class-pn-tasks-manager-post-type-task.php:189
 msgid "Estimated hours (e.g., 1.5)"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:251
+#: includes/class-pn-tasks-manager-post-type-task.php:265
 msgid "Event"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:274
+#: includes/class-pn-tasks-manager-settings.php:302
+msgid "Export settings"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-post-type-task.php:288
 msgid "Favorite"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:970
+#: includes/class-pn-tasks-manager-post-type-task.php:988
 msgid "Filter..."
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:265
+#: includes/class-pn-tasks-manager-post-type-task.php:279
 msgid "Fitness"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:263
+#: includes/class-pn-tasks-manager-post-type-task.php:277
 msgid "Flight"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-calendar.php:518
-#: includes/class-pn-tasks-manager-calendar.php:786
+#: includes/class-pn-tasks-manager-calendar.php:556
+#: includes/class-pn-tasks-manager-calendar.php:824
 msgid "Fri"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-calendar.php:509
+#: includes/class-pn-tasks-manager-calendar.php:547
 msgid "Friday"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:287
+#: includes/class-pn-tasks-manager-post-type-task.php:301
 msgid "Grocery Store"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-calendar.php:388
+#: includes/class-pn-tasks-manager-calendar.php:408
 msgid "Hide tasks from others"
 msgstr ""
 
@@ -488,15 +538,15 @@ msgid ""
 "already have this role."
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:259
+#: includes/class-pn-tasks-manager-post-type-task.php:273
 msgid "Home"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:262
+#: includes/class-pn-tasks-manager-post-type-task.php:276
 msgid "Hospital"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:289
+#: includes/class-pn-tasks-manager-post-type-task.php:303
 msgid "Hotel"
 msgstr ""
 
@@ -519,7 +569,11 @@ msgid ""
 "deactivation. Please, be careful. This process cannot be undone."
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:277
+#: includes/class-pn-tasks-manager-settings.php:299
+msgid "Import settings"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-post-type-task.php:291
 msgid "Info"
 msgstr ""
 
@@ -527,12 +581,24 @@ msgstr ""
 msgid "Ingredients"
 msgstr ""
 
+#: includes/class-pn-tasks-manager-settings.php:341
+msgid "Install"
+msgstr ""
+
 #: includes/admin/class-pn-tasks-manager-admin.php:103
 msgid "Install MailPN"
 msgstr ""
 
+#: includes/class-pn-tasks-manager-settings.php:380
+msgid "Installing..."
+msgstr ""
+
 #: includes/class-pn-tasks-manager-ajax.php:40
 msgid "Invalid action."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:378
+msgid "Invalid JSON file."
 msgstr ""
 
 #: includes/class-pn-tasks-manager-ajax.php:671
@@ -556,8 +622,8 @@ msgstr ""
 msgid "Invalid server response format"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:1178
-#: includes/class-pn-tasks-manager-post-type-task.php:1408
+#: includes/class-pn-tasks-manager-post-type-task.php:1231
+#: includes/class-pn-tasks-manager-post-type-task.php:1461
 msgid "Invalid task ID"
 msgstr ""
 
@@ -578,7 +644,7 @@ msgstr ""
 msgid "Joinable Tasks (PN Tasks Manager)"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:295
+#: includes/class-pn-tasks-manager-post-type-task.php:309
 msgid "Library"
 msgstr ""
 
@@ -586,7 +652,7 @@ msgstr ""
 msgid "Loading..."
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:966
+#: includes/class-pn-tasks-manager-post-type-task.php:984
 msgid "Log in or create an account to create and manage tasks."
 msgstr ""
 
@@ -650,15 +716,15 @@ msgstr ""
 msgid "Maps to --pn-tasks-manager-color-main-grey"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:1370
+#: includes/class-pn-tasks-manager-post-type-task.php:1423
 msgid "Mark as completed"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:1067
+#: includes/class-pn-tasks-manager-post-type-task.php:1120
 msgid "Mark as done"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:1067
+#: includes/class-pn-tasks-manager-post-type-task.php:1120
 msgid "Mark as not done"
 msgstr ""
 
@@ -670,24 +736,24 @@ msgstr ""
 msgid "Missing required fields."
 msgstr ""
 
-#: includes/class-pn-tasks-manager-calendar.php:514
-#: includes/class-pn-tasks-manager-calendar.php:782
+#: includes/class-pn-tasks-manager-calendar.php:552
+#: includes/class-pn-tasks-manager-calendar.php:820
 msgid "Mon"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-calendar.php:505
+#: includes/class-pn-tasks-manager-calendar.php:543
 msgid "Monday"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:285
+#: includes/class-pn-tasks-manager-post-type-task.php:299
 msgid "Money"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-calendar.php:378
+#: includes/class-pn-tasks-manager-calendar.php:398
 msgid "Month"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:209
+#: includes/class-pn-tasks-manager-post-type-task.php:223
 msgid "Months"
 msgstr ""
 
@@ -695,15 +761,15 @@ msgstr ""
 msgid "More tasks"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:266
+#: includes/class-pn-tasks-manager-post-type-task.php:280
 msgid "Movie"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:296
+#: includes/class-pn-tasks-manager-post-type-task.php:310
 msgid "Museum"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:267
+#: includes/class-pn-tasks-manager-post-type-task.php:281
 msgid "Music"
 msgstr ""
 
@@ -712,7 +778,7 @@ msgid "New category name"
 msgstr ""
 
 #. %s: Task title
-#: includes/class-pn-tasks-manager-post-type-task.php:103
+#: includes/class-pn-tasks-manager-post-type-task.php:117
 #, php-format
 msgid "New task assigned: %s"
 msgstr ""
@@ -763,7 +829,7 @@ msgstr ""
 msgid "No tasks found"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-calendar.php:721
+#: includes/class-pn-tasks-manager-calendar.php:759
 msgid "No tasks scheduled for this day."
 msgstr ""
 
@@ -776,19 +842,19 @@ msgstr ""
 msgid "No users currently have the %s role."
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:413
+#: includes/class-pn-tasks-manager-post-type-task.php:427
 msgid "Not Task found"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:414
+#: includes/class-pn-tasks-manager-post-type-task.php:428
 msgid "Not Task found in Trash"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:280
+#: includes/class-pn-tasks-manager-post-type-task.php:294
 msgid "Notifications"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:196
+#: includes/class-pn-tasks-manager-post-type-task.php:210
 msgid "Number"
 msgstr ""
 
@@ -808,7 +874,7 @@ msgstr ""
 msgid "Number must be at most %s."
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:117
+#: includes/class-pn-tasks-manager-post-type-task.php:131
 msgid "Open calendar"
 msgstr ""
 
@@ -837,7 +903,7 @@ msgstr ""
 msgid "Page unlinked successfully."
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:405
+#: includes/class-pn-tasks-manager-post-type-task.php:419
 msgid "Parent Task"
 msgstr ""
 
@@ -853,7 +919,7 @@ msgstr ""
 msgid "Password strength checker"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:204
+#: includes/class-pn-tasks-manager-post-type-task.php:218
 msgid "Period"
 msgstr ""
 
@@ -861,15 +927,15 @@ msgstr ""
 msgid "Permission error: Security verification failed"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:273
+#: includes/class-pn-tasks-manager-post-type-task.php:287
 msgid "Pets"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:282
+#: includes/class-pn-tasks-manager-post-type-task.php:296
 msgid "Phone"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:284
+#: includes/class-pn-tasks-manager-post-type-task.php:298
 msgid "Photo"
 msgstr ""
 
@@ -913,7 +979,7 @@ msgstr ""
 msgid "Please select valid options."
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:230
+#: includes/class-pn-tasks-manager-settings.php:223
 msgid "Plugin main Banner"
 msgstr ""
 
@@ -928,8 +994,8 @@ msgstr ""
 #: includes/class-pn-tasks-manager-blocks.php:21
 #: includes/class-pn-tasks-manager-settings.php:177
 #: includes/class-pn-tasks-manager-settings.php:179
-#: includes/class-pn-tasks-manager-settings.php:209
-#: includes/class-pn-tasks-manager-settings.php:210
+#: includes/class-pn-tasks-manager-settings.php:202
+#: includes/class-pn-tasks-manager-settings.php:203
 msgid "PN Tasks Manager"
 msgstr ""
 
@@ -937,20 +1003,20 @@ msgstr ""
 msgid "PN Tasks Manager notice:"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:231
+#: includes/class-pn-tasks-manager-settings.php:224
 msgid "PN Tasks Manager Settings"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:293
+#: includes/class-pn-tasks-manager-post-type-task.php:307
 msgid "Pool"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:402
+#: includes/class-pn-tasks-manager-post-type-task.php:416
 msgctxt "Post Type general name"
 msgid "Task"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:403
+#: includes/class-pn-tasks-manager-post-type-task.php:417
 msgctxt "Post Type singular name"
 msgid "Task"
 msgstr ""
@@ -959,7 +1025,7 @@ msgstr ""
 msgid "Previous"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:1465
+#: includes/class-pn-tasks-manager-post-type-task.php:1518
 msgid "Previous comments"
 msgstr ""
 
@@ -986,6 +1052,18 @@ msgstr ""
 #: includes/class-pn-tasks-manager-forms.php:486
 #: includes/class-pn-tasks-manager-common.php:254
 msgid "Ready to record"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:330
+msgid "Recommended"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:316
+msgid "Recommended Plugins"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:292
+msgid "Recommended plugins"
 msgstr ""
 
 #: includes/class-pn-tasks-manager-common.php:257
@@ -1022,7 +1100,7 @@ msgstr ""
 msgid "Remove plugin options on deactivation"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:1126
+#: includes/class-pn-tasks-manager-post-type-task.php:1179
 msgid "Remove Task"
 msgstr ""
 
@@ -1030,17 +1108,17 @@ msgstr ""
 msgid "Removed successfully"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:195
+#: includes/class-pn-tasks-manager-post-type-task.php:209
 msgid "Repeat every"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:183
-#: includes/class-pn-tasks-manager-post-type-task.php:184
+#: includes/class-pn-tasks-manager-post-type-task.php:197
+#: includes/class-pn-tasks-manager-post-type-task.php:198
 msgid "Repeat task"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:219
-#: includes/class-pn-tasks-manager-post-type-task.php:220
+#: includes/class-pn-tasks-manager-post-type-task.php:233
+#: includes/class-pn-tasks-manager-post-type-task.php:234
 msgid "Repeat until"
 msgstr ""
 
@@ -1049,32 +1127,33 @@ msgstr ""
 msgid "Required field"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:261
+#: includes/class-pn-tasks-manager-post-type-task.php:275
 msgid "Restaurant"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:288
+#: includes/class-pn-tasks-manager-post-type-task.php:302
 msgid "Restaurant Menu"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-calendar.php:519
-#: includes/class-pn-tasks-manager-calendar.php:787
+#: includes/class-pn-tasks-manager-calendar.php:557
+#: includes/class-pn-tasks-manager-calendar.php:825
 msgid "Sat"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-calendar.php:510
+#: includes/class-pn-tasks-manager-calendar.php:548
 msgid "Saturday"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:1500
+#: includes/class-pn-tasks-manager-post-type-task.php:1553
 msgid "Save"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:196
+#: includes/class-pn-tasks-manager-settings.php:234
+#: includes/class-pn-tasks-manager-settings.php:306
 msgid "Save options"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:1558
+#: includes/class-pn-tasks-manager-post-type-task.php:1611
 msgid "Save Task"
 msgstr ""
 
@@ -1082,15 +1161,15 @@ msgstr ""
 msgid "Saved successfully"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:255
+#: includes/class-pn-tasks-manager-post-type-task.php:269
 msgid "Schedule"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:110
+#: includes/class-pn-tasks-manager-post-type-task.php:124
 msgid "Scheduled for"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:257
+#: includes/class-pn-tasks-manager-post-type-task.php:271
 msgid "School"
 msgstr ""
 
@@ -1102,8 +1181,8 @@ msgstr ""
 msgid "Search Task categories"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:412
-#: includes/class-pn-tasks-manager-post-type-task.php:979
+#: includes/class-pn-tasks-manager-post-type-task.php:426
+#: includes/class-pn-tasks-manager-post-type-task.php:997
 msgid "Search Tasks"
 msgstr ""
 
@@ -1112,40 +1191,40 @@ msgid "Security check failed for role assignment."
 msgstr ""
 
 #: includes/class-pn-tasks-manager-ajax.php:615
-#: includes/class-pn-tasks-manager-ajax.php:761
+#: includes/class-pn-tasks-manager-ajax.php:891
 msgid "Security check failed."
 msgstr ""
 
 #: includes/class-pn-tasks-manager-ajax-nopriv.php:52
 #: includes/class-pn-tasks-manager-ajax-nopriv.php:63
-#: includes/class-pn-tasks-manager-post-type-task.php:540
+#: includes/class-pn-tasks-manager-post-type-task.php:554
 #: includes/class-pn-tasks-manager-ajax.php:62
 msgid "Security check failed: Invalid nonce."
 msgstr ""
 
 #: includes/class-pn-tasks-manager-ajax-nopriv.php:43
-#: includes/class-pn-tasks-manager-post-type-task.php:531
+#: includes/class-pn-tasks-manager-post-type-task.php:545
 #: includes/class-pn-tasks-manager-ajax.php:50
 msgid "Security check failed: Nonce is required."
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:357
+#: includes/class-pn-tasks-manager-post-type-task.php:371
 msgid "Select a category"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:358
+#: includes/class-pn-tasks-manager-post-type-task.php:372
 msgid ""
 "Select a category for this task. Categories help organize and color-code "
 "tasks in the calendar."
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:248
+#: includes/class-pn-tasks-manager-post-type-task.php:262
 msgid ""
 "Select a Material Icons icon to display in the calendar view. Leave empty to "
 "use default."
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:246
+#: includes/class-pn-tasks-manager-post-type-task.php:260
 msgid "Select an icon"
 msgstr ""
 
@@ -1181,7 +1260,7 @@ msgstr ""
 msgid "Select options"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:205
+#: includes/class-pn-tasks-manager-post-type-task.php:219
 msgid "Select period"
 msgstr ""
 
@@ -1189,7 +1268,7 @@ msgstr ""
 msgid "Select Users"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:229
+#: includes/class-pn-tasks-manager-post-type-task.php:243
 msgid "Select users"
 msgstr ""
 
@@ -1205,30 +1284,34 @@ msgstr ""
 msgid "Server error: Internal server problem"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-settings.php:219
-#: includes/class-pn-tasks-manager-settings.php:220
-#: includes/class-pn-tasks-manager-settings.php:290
+#: includes/class-pn-tasks-manager-settings.php:212
+#: includes/class-pn-tasks-manager-settings.php:213
+#: includes/class-pn-tasks-manager-settings.php:435
 msgid "Settings"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:260
+#: includes/class-pn-tasks-manager-settings.php:376
+msgid "Settings imported successfully. Reloading..."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-post-type-task.php:274
 msgid "Shopping"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:286
+#: includes/class-pn-tasks-manager-post-type-task.php:300
 msgid "Shopping Bag"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:238
-#: includes/class-pn-tasks-manager-post-type-task.php:239
+#: includes/class-pn-tasks-manager-post-type-task.php:252
+#: includes/class-pn-tasks-manager-post-type-task.php:253
 msgid "Show task in public calendar"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:981
+#: includes/class-pn-tasks-manager-post-type-task.php:999
 msgid "Sort alphabetically"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:294
+#: includes/class-pn-tasks-manager-post-type-task.php:308
 msgid "Spa"
 msgstr ""
 
@@ -1236,11 +1319,11 @@ msgstr ""
 msgid "Special Character (!@#$%^&*)"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:269
+#: includes/class-pn-tasks-manager-post-type-task.php:283
 msgid "Sports"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:275
+#: includes/class-pn-tasks-manager-post-type-task.php:289
 msgid "Star"
 msgstr ""
 
@@ -1260,12 +1343,12 @@ msgstr ""
 msgid "Suggestions"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-calendar.php:520
-#: includes/class-pn-tasks-manager-calendar.php:788
+#: includes/class-pn-tasks-manager-calendar.php:558
+#: includes/class-pn-tasks-manager-calendar.php:826
 msgid "Sun"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-calendar.php:511
+#: includes/class-pn-tasks-manager-calendar.php:549
 msgid "Sunday"
 msgstr ""
 
@@ -1273,7 +1356,7 @@ msgstr ""
 msgid "System"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:252
+#: includes/class-pn-tasks-manager-post-type-task.php:266
 msgid "Task"
 msgstr ""
 
@@ -1281,12 +1364,12 @@ msgstr ""
 msgid "Task (PN Tasks Manager)"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:253
+#: includes/class-pn-tasks-manager-post-type-task.php:267
 msgid "Task Alt"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:336
-#: includes/class-pn-tasks-manager-post-type-task.php:337
+#: includes/class-pn-tasks-manager-post-type-task.php:350
+#: includes/class-pn-tasks-manager-post-type-task.php:351
 msgid "Task audio url"
 msgstr ""
 
@@ -1294,31 +1377,31 @@ msgstr ""
 msgid "Task categories"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:356
+#: includes/class-pn-tasks-manager-post-type-task.php:370
 msgid "Task category"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:306
-#: includes/class-pn-tasks-manager-post-type-task.php:307
+#: includes/class-pn-tasks-manager-post-type-task.php:320
+#: includes/class-pn-tasks-manager-post-type-task.php:321
 msgid "Task color"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:156
-#: includes/class-pn-tasks-manager-post-type-task.php:157
+#: includes/class-pn-tasks-manager-post-type-task.php:170
+#: includes/class-pn-tasks-manager-post-type-task.php:171
 msgid "Task date"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:139
-#: includes/class-pn-tasks-manager-post-type-task.php:140
-#: includes/class-pn-tasks-manager-post-type-task.php:421
+#: includes/class-pn-tasks-manager-post-type-task.php:153
+#: includes/class-pn-tasks-manager-post-type-task.php:154
+#: includes/class-pn-tasks-manager-post-type-task.php:435
 msgid "Task description"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:452
+#: includes/class-pn-tasks-manager-post-type-task.php:466
 msgid "Task details"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:245
+#: includes/class-pn-tasks-manager-post-type-task.php:259
 msgid "Task icon"
 msgstr ""
 
@@ -1328,25 +1411,22 @@ msgstr ""
 msgid "Task ID is required."
 msgstr ""
 
+#: includes/class-pn-tasks-manager-calendar.php:494
 #: includes/class-pn-tasks-manager-settings.php:27
 msgid "Task List"
-msgstr ""
-
-#: includes/class-pn-tasks-manager-calendar.php
-msgid "View task list"
 msgstr ""
 
 #: includes/class-pn-tasks-manager-blocks.php:31
 msgid "Task List (PN Tasks Manager)"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:316
-#: includes/class-pn-tasks-manager-post-type-task.php:317
+#: includes/class-pn-tasks-manager-post-type-task.php:330
+#: includes/class-pn-tasks-manager-post-type-task.php:331
 msgid "Task multimedia content"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:1184
-#: includes/class-pn-tasks-manager-post-type-task.php:1414
+#: includes/class-pn-tasks-manager-post-type-task.php:1237
+#: includes/class-pn-tasks-manager-post-type-task.php:1467
 msgid "Task not found"
 msgstr ""
 
@@ -1360,33 +1440,33 @@ msgstr ""
 msgid "Task Test"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:164
-#: includes/class-pn-tasks-manager-post-type-task.php:165
+#: includes/class-pn-tasks-manager-post-type-task.php:178
+#: includes/class-pn-tasks-manager-post-type-task.php:179
 msgid "Task time"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:130
-#: includes/class-pn-tasks-manager-post-type-task.php:131
+#: includes/class-pn-tasks-manager-post-type-task.php:144
+#: includes/class-pn-tasks-manager-post-type-task.php:145
 msgid "Task title"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:326
-#: includes/class-pn-tasks-manager-post-type-task.php:327
+#: includes/class-pn-tasks-manager-post-type-task.php:340
+#: includes/class-pn-tasks-manager-post-type-task.php:341
 msgid "Task url"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:346
-#: includes/class-pn-tasks-manager-post-type-task.php:347
+#: includes/class-pn-tasks-manager-post-type-task.php:360
+#: includes/class-pn-tasks-manager-post-type-task.php:361
 msgid "Task video url"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:404
-#: includes/class-pn-tasks-manager-post-type-task.php:420
+#: includes/class-pn-tasks-manager-post-type-task.php:418
+#: includes/class-pn-tasks-manager-post-type-task.php:434
 msgid "Tasks"
 msgstr ""
 
 #: includes/class-pn-tasks-manager-ajax.php:622
-#: includes/class-pn-tasks-manager-ajax.php:768
+#: includes/class-pn-tasks-manager-ajax.php:898
 msgid "Taxonomy and term name are required."
 msgstr ""
 
@@ -1410,7 +1490,7 @@ msgstr ""
 msgid "Text must be at most %d characters long."
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:297
+#: includes/class-pn-tasks-manager-post-type-task.php:311
 msgid "Theater"
 msgstr ""
 
@@ -1424,12 +1504,16 @@ msgid ""
 "By default they will be:"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-calendar.php:517
-#: includes/class-pn-tasks-manager-calendar.php:785
+#: includes/class-pn-tasks-manager-settings.php:375
+msgid "This will overwrite your current settings. Continue?"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-calendar.php:555
+#: includes/class-pn-tasks-manager-calendar.php:823
 msgid "Thu"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-calendar.php:508
+#: includes/class-pn-tasks-manager-calendar.php:546
 msgid "Thursday"
 msgstr ""
 
@@ -1441,7 +1525,7 @@ msgstr ""
 msgid "Total time"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:291
+#: includes/class-pn-tasks-manager-post-type-task.php:305
 msgid "Train"
 msgstr ""
 
@@ -1457,16 +1541,16 @@ msgstr ""
 msgid "Transcription completed"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-calendar.php:515
-#: includes/class-pn-tasks-manager-calendar.php:783
+#: includes/class-pn-tasks-manager-calendar.php:553
+#: includes/class-pn-tasks-manager-calendar.php:821
 msgid "Tue"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-calendar.php:506
+#: includes/class-pn-tasks-manager-calendar.php:544
 msgid "Tuesday"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:1473
+#: includes/class-pn-tasks-manager-post-type-task.php:1526
 msgid "Unknown"
 msgstr ""
 
@@ -1478,12 +1562,16 @@ msgstr ""
 msgid "Unlink"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:411
+#: includes/class-pn-tasks-manager-post-type-task.php:425
 msgid "Update Task"
 msgstr ""
 
 #: includes/class-pn-tasks-manager-taxonomies-task.php:29
 msgid "Update Task category"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:261
+msgid "User management and registration forms."
 msgstr ""
 
 #: includes/class-pn-tasks-manager-settings.php:170
@@ -1503,7 +1591,7 @@ msgstr ""
 msgid "Users with %s Role"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:283
+#: includes/class-pn-tasks-manager-post-type-task.php:297
 msgid "Video"
 msgstr ""
 
@@ -1511,34 +1599,38 @@ msgstr ""
 msgid "View"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:976
-#: includes/class-pn-tasks-manager-post-type-task.php:1165
+#: includes/class-pn-tasks-manager-post-type-task.php:994
+#: includes/class-pn-tasks-manager-post-type-task.php:1218
 msgid "View Calendar"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:407
-#: includes/class-pn-tasks-manager-post-type-task.php:1078
+#: includes/class-pn-tasks-manager-post-type-task.php:421
+#: includes/class-pn-tasks-manager-post-type-task.php:1131
 msgid "View Task"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:278
+#: includes/class-pn-tasks-manager-calendar.php:492
+msgid "View task list"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-post-type-task.php:292
 msgid "Warning"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-calendar.php:516
-#: includes/class-pn-tasks-manager-calendar.php:784
+#: includes/class-pn-tasks-manager-calendar.php:554
+#: includes/class-pn-tasks-manager-calendar.php:822
 msgid "Wed"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-calendar.php:507
+#: includes/class-pn-tasks-manager-calendar.php:545
 msgid "Wednesday"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-calendar.php:375
+#: includes/class-pn-tasks-manager-calendar.php:395
 msgid "Week"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:208
+#: includes/class-pn-tasks-manager-post-type-task.php:222
 msgid "Weeks"
 msgstr ""
 
@@ -1548,11 +1640,11 @@ msgid ""
 "recovered."
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:258
+#: includes/class-pn-tasks-manager-post-type-task.php:272
 msgid "Work"
 msgstr ""
 
-#: includes/class-pn-tasks-manager-calendar.php:381
+#: includes/class-pn-tasks-manager-calendar.php:401
 msgid "Year"
 msgstr ""
 
@@ -1562,6 +1654,12 @@ msgstr ""
 
 #: includes/class-pn-tasks-manager-shortcodes.php:146
 msgid "You are an owner"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:316
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:365
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:370
+msgid "You are not authorized to perform this action."
 msgstr ""
 
 #: includes/class-pn-tasks-manager-ajax.php:650
@@ -1582,11 +1680,11 @@ msgid "You do not have permission to manage user roles."
 msgstr ""
 
 #: includes/class-pn-tasks-manager-ajax.php:610
-#: includes/class-pn-tasks-manager-ajax.php:756
+#: includes/class-pn-tasks-manager-ajax.php:886
 msgid "You must be logged in to create a category."
 msgstr ""
 
-#: includes/class-pn-tasks-manager-post-type-task.php:1512
+#: includes/class-pn-tasks-manager-post-type-task.php:1565
 #: includes/class-pn-tasks-manager-ajax.php:445
 msgid "You must be logged in to create a new asset."
 msgstr ""
