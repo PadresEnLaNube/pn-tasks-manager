@@ -2,9 +2,8 @@
 	'use strict';
 
   $(document).ready(function() {
-    if($('.pn-tasks-manager-tooltip').length && $.fn.tooltipster) {
-      // Only initialize tooltips that haven't been initialized yet
-      $('.pn-tasks-manager-tooltip').not('.tooltipstered').tooltipster({maxWidth: 300, delayTouch:[0, 4000], customClass: 'pn-tasks-manager-tooltip'});
+    if (window.PN_TASKS_MANAGER_Tooltips) {
+      PN_TASKS_MANAGER_Tooltips.init();
     }
 
     if ($('.pn-tasks-manager-select').length && $.fn.PN_TASKS_MANAGER_Selector) {

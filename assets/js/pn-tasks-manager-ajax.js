@@ -238,23 +238,9 @@
                   try {
                     response_json = JSON.parse(response);
                   } catch (parseError) {
-                    // Destroy existing tooltips before replacing content
-                    pn_tasks_manager_popup_element.find('.pn-tasks-manager-tooltip').each(function() {
-                      if ($(this).data('tooltipster')) {
-                        $(this).tooltipster('destroy');
-                      }
-                    });
-                    
                     // If parsing fails, assume it's HTML content
                     pn_tasks_manager_popup_element.find('.pn-tasks-manager-popup-content').html(response);
-                    
-                    // Initialize tooltips on new content
-                    pn_tasks_manager_popup_element.find('.pn-tasks-manager-tooltip').not('.tooltipstered').tooltipster({
-                      maxWidth: 300,
-                      delayTouch: [0, 4000],
-                      customClass: 'pn-tasks-manager-tooltip'
-                    });
-                    
+
                     // Initialize media uploaders if function exists
                     if (typeof initMediaUpload === 'function') {
                       $('.pn-tasks-manager-image-upload-wrapper').each(function() {
@@ -281,22 +267,8 @@
 
                 // Handle successful JSON response with HTML content
                 if (response_json.html) {
-                  // Destroy existing tooltips before replacing content
-                  pn_tasks_manager_popup_element.find('.pn-tasks-manager-tooltip').each(function() {
-                    if ($(this).data('tooltipster')) {
-                      $(this).tooltipster('destroy');
-                    }
-                  });
-                  
                   pn_tasks_manager_popup_element.find('.pn-tasks-manager-popup-content').html(response_json.html);
-                  
-                  // Initialize tooltips on new content
-                  pn_tasks_manager_popup_element.find('.pn-tasks-manager-tooltip').not('.tooltipstered').tooltipster({
-                    maxWidth: 300,
-                    delayTouch: [0, 4000],
-                    customClass: 'pn-tasks-manager-tooltip'
-                  });
-                  
+
                   // Initialize media uploaders if function exists
                   if (typeof initMediaUpload === 'function') {
                     $('.pn-tasks-manager-image-upload-wrapper').each(function() {

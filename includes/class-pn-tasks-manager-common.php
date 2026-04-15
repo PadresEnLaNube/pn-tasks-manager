@@ -91,8 +91,8 @@ class PN_TASKS_MANAGER_Common {
 					wp_enqueue_style($this->plugin_name . '-trumbowyg', PN_TASKS_MANAGER_URL . 'assets/css/trumbowyg.min.css', [], $this->version, 'all');
 			}
 
-			if (!wp_style_is($this->plugin_name . '-tooltipster', 'enqueued')) {
-					wp_enqueue_style($this->plugin_name . '-tooltipster', PN_TASKS_MANAGER_URL . 'assets/css/tooltipster.min.css', [], $this->version, 'all');
+			if (!wp_style_is($this->plugin_name . '-tooltips', 'enqueued')) {
+					wp_enqueue_style($this->plugin_name . '-tooltips', PN_TASKS_MANAGER_URL . 'assets/css/pn-tasks-manager-tooltips.css', [], $this->version, 'all');
 			}
 
 			if (!wp_style_is($this->plugin_name . '-owl', 'enqueued')) {
@@ -152,8 +152,8 @@ class PN_TASKS_MANAGER_Common {
       wp_enqueue_script($this->plugin_name . '-selector', PN_TASKS_MANAGER_URL . 'assets/js/pn-tasks-manager-selector.js', ['jquery'], $this->version, false, ['in_footer' => true, 'strategy' => 'defer']);
     }
 
-    if(!wp_script_is($this->plugin_name . '-tooltipster', 'enqueued')) {
-			wp_enqueue_script($this->plugin_name . '-tooltipster', PN_TASKS_MANAGER_URL . 'assets/js/tooltipster.min.js', ['jquery'], $this->version, false, ['in_footer' => true, 'strategy' => 'defer']);
+    if(!wp_script_is($this->plugin_name . '-tooltips', 'enqueued')) {
+			wp_enqueue_script($this->plugin_name . '-tooltips', PN_TASKS_MANAGER_URL . 'assets/js/pn-tasks-manager-tooltips.js', ['jquery'], $this->version, false, ['in_footer' => true, 'strategy' => 'defer']);
     }
 
     if(!wp_script_is($this->plugin_name . '-owl', 'enqueued')) {

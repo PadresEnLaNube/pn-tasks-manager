@@ -249,23 +249,7 @@
                 
                 // Replace content with fade effect
                 calendarContent.fadeOut(100, function() {
-                  // Destroy existing tooltips before replacing content
-                  $('.pn-tasks-manager-tooltip').each(function() {
-                    if ($(this).data('tooltipster')) {
-                      $(this).tooltipster('destroy');
-                    }
-                  });
-                  
-                  $(this).html(response_json.html).fadeIn(300, function() {
-                    // Initialize tooltips after content is loaded
-                    if ($('.pn-tasks-manager-tooltip').length) {
-                      $('.pn-tasks-manager-tooltip').not('.tooltipstered').tooltipster({
-                        maxWidth: 300,
-                        delayTouch: [0, 4000],
-                        customClass: 'pn-tasks-manager-tooltip'
-                      });
-                    }
-                  });
+                  $(this).html(response_json.html).fadeIn(300);
                 });
               } else {
               }
@@ -318,23 +302,7 @@
                       
                       // Replace content with fade effect
                       calendarContent.fadeOut(100, function() {
-                        // Destroy existing tooltips before replacing content
-                        $('.pn-tasks-manager-tooltip').each(function() {
-                          if ($(this).data('tooltipster')) {
-                            $(this).tooltipster('destroy');
-                          }
-                        });
-                        
-                        $(this).html(response_json.html).fadeIn(300, function() {
-                          // Initialize tooltips after content is loaded
-                          if ($('.pn-tasks-manager-tooltip').length) {
-                            $('.pn-tasks-manager-tooltip').not('.tooltipstered').tooltipster({
-                              maxWidth: 300,
-                              delayTouch: [0, 4000],
-                              customClass: 'pn-tasks-manager-tooltip'
-                            });
-                          }
-                        });
+                        $(this).html(response_json.html).fadeIn(300);
                       });
                     } else {
                     }
@@ -425,15 +393,6 @@
       // Hide loader when page is fully loaded
       $(window).on('load', function() {
         hideLoader();
-        
-        // Initialize tooltips on page load (only if not already initialized)
-        if ($('.pn-tasks-manager-tooltip').length) {
-          $('.pn-tasks-manager-tooltip').not('.tooltipstered').tooltipster({
-            maxWidth: 300,
-            delayTouch: [0, 4000],
-            customClass: 'pn-tasks-manager-tooltip'
-          });
-        }
       });
 
       // Refresh calendar when a task is saved

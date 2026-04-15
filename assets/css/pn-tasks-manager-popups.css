@@ -14,6 +14,7 @@
 }
 .pn-tasks-manager-popup-content {
     position: relative;
+    box-sizing: border-box;
     width: 100%;
     margin: 0 auto;
     background-color: #ffffff;

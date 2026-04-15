@@ -730,10 +730,140 @@ class PN_TASKS_MANAGER_Ajax {
           ]);
           exit;
           break;
+        case 'pn_tasks_manager_settings_export':
+          if (!current_user_can('manage_options')) {
+            echo wp_json_encode(['error_key' => 'permission_denied']);
+            exit;
+          }
+
+          $settings  = new PN_TASKS_MANAGER_Settings();
+          $options   = $settings->pn_tasks_manager_get_options();
+          $export    = [];
+
+          foreach ($options as $key => $config) {
+            if (!isset($config['input']) || in_array($config['input'], ['html_multi'])) continue;
+            if (isset($config['type']) && in_array($config['type'], ['nonce', 'submit'])) continue;
+            if (isset($config['section'])) continue;
+
+            $value = get_option($key, '');
+            if ($value !== '') {
+              $export[$key] = $value;
+            }
+          }
+
+          echo wp_json_encode(['error_key' => '', 'settings' => $export]);
+          exit;
+          break;
+
+        case 'pn_tasks_manager_settings_import':
+          if (!current_user_can('manage_options')) {
+            echo wp_json_encode(['error_key' => 'permission_denied']);
+            exit;
+          }
+
+          $raw = isset($_POST['settings']) ? wp_unslash($_POST['settings']) : '';
+          $import = json_decode($raw, true);
+
+          if (!is_array($import) || empty($import)) {
+            echo wp_json_encode(['error_key' => 'invalid_data', 'error_content' => 'Invalid settings data.']);
+            exit;
+          }
+
+          $settings  = new PN_TASKS_MANAGER_Settings();
+          $options   = $settings->pn_tasks_manager_get_options();
+          $allowed   = array_keys($options);
+          $count     = 0;
+
+          foreach ($import as $key => $value) {
+            if (in_array($key, $allowed)) {
+              update_option($key, sanitize_text_field($value));
+              $count++;
+            }
+          }
+
+          echo wp_json_encode(['error_key' => '', 'count' => $count]);
+          exit;
+          break;
+
+        case 'pn_tm_install_plugin':
+          if (!current_user_can('install_plugins')) {
+            echo wp_json_encode(['error_key' => 'permission_denied']);
+            exit;
+          }
+
+          $slug = isset($_POST['slug']) ? sanitize_text_field($_POST['slug']) : '';
+          $allowed_slugs = ['pn-customers-manager', 'mailpn', 'userspn', 'pn-cookies-manager'];
+
+          if (!in_array($slug, $allowed_slugs, true)) {
+            echo wp_json_encode(['error_key' => 'invalid_slug']);
+            exit;
+          }
+
+          include_once ABSPATH . 'wp-admin/includes/plugin-install.php';
+          include_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
+          include_once ABSPATH . 'wp-admin/includes/plugin.php';
+
+          $api = plugins_api('plugin_information', [
+            'slug'   => $slug,
+            'fields' => ['sections' => false],
+          ]);
+
+          if (is_wp_error($api)) {
+            echo wp_json_encode(['error_key' => 'api_error', 'error_content' => $api->get_error_message()]);
+            exit;
+          }
+
+          $upgrader = new Plugin_Upgrader(new WP_Ajax_Upgrader_Skin());
+          $result   = $upgrader->install($api->download_link);
+
+          if (is_wp_error($result)) {
+            echo wp_json_encode(['error_key' => 'install_error', 'error_content' => $result->get_error_message()]);
+            exit;
+          }
+
+          if ($result === false) {
+            echo wp_json_encode(['error_key' => 'install_failed', 'error_content' => 'Installation failed.']);
+            exit;
+          }
+
+          echo wp_json_encode(['error_key' => '']);
+          exit;
+          break;
+
+        case 'pn_tm_activate_plugin':
+          if (!current_user_can('activate_plugins')) {
+            echo wp_json_encode(['error_key' => 'permission_denied']);
+            exit;
+          }
+
+          $slug = isset($_POST['slug']) ? sanitize_text_field($_POST['slug']) : '';
+          $plugin_files = [
+            'pn-customers-manager' => 'pn-customers-manager/pn-customers-manager.php',
+            'mailpn'               => 'mailpn/mailpn.php',
+            'userspn'              => 'userspn/userspn.php',
+            'pn-cookies-manager'   => 'pn-cookies-manager/pn-cookies-manager.php',
+          ];
+
+          if (!isset($plugin_files[$slug])) {
+            echo wp_json_encode(['error_key' => 'invalid_slug']);
+            exit;
+          }
+
+          $plugin_file = $plugin_files[$slug];
+          $result = activate_plugin($plugin_file);
+
+          if (is_wp_error($result)) {
+            echo wp_json_encode(['error_key' => 'activate_error', 'error_content' => $result->get_error_message()]);
+            exit;
+          }
+
+          echo wp_json_encode(['error_key' => '']);
+          exit;
+          break;
       }
 
       echo wp_json_encode([
-        'error_key' => 'pn_tasks_manager_save_error', 
+        'error_key' => 'pn_tasks_manager_save_error',
       ]);
 
       exit;

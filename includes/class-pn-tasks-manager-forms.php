@@ -785,7 +785,7 @@ class PN_TASKS_MANAGER_Forms {
             <div class="pn-tasks-manager-content pn-tasks-manager-pl-10 pn-tasks-manager-toggle-content pn-tasks-manager-mb-20 pn-tasks-manager-display-none-soft">
               <?php if (array_key_exists('description', $input_array) && !empty($input_array['description'])): ?>
                 <div class="pn-tasks-manager-section-info-block pn-tasks-manager-mb-20">
-                  <i class="material-icons-outlined pn-tasks-manager-section-info-icon">info_outline</i>
+                  <i class="material-icons-outlined pn-tasks-manager-section-info-icon">info</i>
                   <small><?php echo wp_kses_post($input_array['description']); ?></small>
                 </div>
               <?php endif ?>
@@ -850,7 +850,7 @@ class PN_TASKS_MANAGER_Forms {
           <div class="pn-tasks-manager-content pn-tasks-manager-pl-10 pn-tasks-manager-toggle-content pn-tasks-manager-mb-20 pn-tasks-manager-display-none-soft">
             <?php if (array_key_exists('description', $input_array) && !empty($input_array['description'])): ?>
               <div class="pn-tasks-manager-section-info-block pn-tasks-manager-mb-20">
-                <i class="material-icons-outlined pn-tasks-manager-section-info-icon">info_outline</i>
+                <i class="material-icons-outlined pn-tasks-manager-section-info-icon">info</i>
                 <small><?php echo wp_kses_post($input_array['description']); ?></small>
               </div>
             <?php endif ?>

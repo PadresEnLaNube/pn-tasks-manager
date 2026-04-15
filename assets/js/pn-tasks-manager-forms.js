@@ -167,7 +167,7 @@
       });
     }
 
-    if ($('.pn-tasks-manager-image-btn').length) {
+    {
       var image_frame;
 
       $(document).on('click', '.pn-tasks-manager-image-btn', function(e){
@@ -229,7 +229,7 @@
       });
     }
 
-    if ($('.pn-tasks-manager-audio-btn').length) {
+    {
       var audio_frame;
 
       $(document).on('click', '.pn-tasks-manager-audio-btn', function(e){
@@ -285,15 +285,13 @@
             pn_tasks_manager_audios_block.append('<div class="pn-tasks-manager-audio pn-tasks-manager-tooltip" title="' + $(this)[0].title + '"><i class="dashicons dashicons-media-audio"></i></div>');
           });
 
-          // Only initialize tooltips on newly added elements
-          pn_tasks_manager_audios_block.find('.pn-tasks-manager-tooltip').not('.tooltipstered').tooltipster({maxWidth: 300,delayTouch:[0, 4000], customClass: 'pn-tasks-manager-tooltip'});
           pn_tasks_manager_input_btn.text((pn_tasks_manager_audios_block.attr('data-pn-tasks-manager-multiple') == 'true') ? pn_tasks_manager_i18n.select_audios : pn_tasks_manager_i18n.select_audio);
           pn_tasks_manager_audios_input.val(ids);
         });
       });
     }
 
-    if ($('.pn-tasks-manager-video-btn').length) {
+    {
       var video_frame;
 
       $(document).on('click', '.pn-tasks-manager-video-btn', function(e){
@@ -349,15 +347,13 @@
             pn_tasks_manager_videos_block.append('<div class="pn-tasks-manager-video pn-tasks-manager-tooltip" title="' + $(this)[0].title + '"><i class="dashicons dashicons-media-video"></i></div>');
           });
 
-          // Only initialize tooltips on newly added elements
-          pn_tasks_manager_videos_block.find('.pn-tasks-manager-tooltip').not('.tooltipstered').tooltipster({maxWidth: 300,delayTouch:[0, 4000], customClass: 'pn-tasks-manager-tooltip'});
           pn_tasks_manager_input_btn.text((pn_tasks_manager_videos_block.attr('data-pn-tasks-manager-multiple') == 'true') ? pn_tasks_manager_i18n.select_videos : pn_tasks_manager_i18n.select_video);
           pn_tasks_manager_videos_input.val(ids);
         });
       });
     }
 
-    if ($('.pn-tasks-manager-file-btn').length) {
+    {
       var file_frame;
 
       $(document).on('click', '.pn-tasks-manager-file-btn', function(e){
@@ -550,14 +546,6 @@
                 if (response && response.html) {
                   listWrapper.html(response.html);
                   
-                  // Reinitialize tooltips
-                  if ($('.pn-tasks-manager-tooltip').length) {
-                    $('.pn-tasks-manager-tooltip').not('.tooltipstered').tooltipster({
-                      maxWidth: 300,
-                      delayTouch: [0, 4000],
-                      customClass: 'pn-tasks-manager-tooltip'
-                    });
-                  }
                 } else {
                   listWrapper.html('<div class="pn-tasks-manager-text-align-center pn-tasks-manager-p-30">' + ((typeof pn_tasks_manager_i18n !== 'undefined' && pn_tasks_manager_i18n.an_error_has_occurred) ? pn_tasks_manager_i18n.an_error_has_occurred : 'Error loading tasks') + '</div>');
                 }

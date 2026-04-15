@@ -99,13 +99,6 @@ This plugin is perfect for WordPress sites that need a robust task management sy
 == Credits ==
 This plugin stands on the shoulders of giants
 
-Tooltipster v4.2.8 - A rockin' custom tooltip jQuery plugin
-Developed by Caleb Jacob and Louis Ameline
-MIT license
-https://calebjacob.github.io/tooltipster/
-https://github.com/calebjacob/tooltipster/blob/master/dist/js/tooltipster.main.js
-https://github.com/calebjacob/tooltipster/blob/master/dist/css/tooltipster.main.css
-
 Owl Carousel v2.3.4
 Licensed under: SEE LICENSE IN https://github.com/OwlCarousel2/OwlCarousel2/blob/master/LICENSE
 Copyright 2013-2018 David Deutsch
