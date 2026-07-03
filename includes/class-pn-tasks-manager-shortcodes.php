@@ -164,6 +164,113 @@ class PN_TASKS_MANAGER_Shortcodes {
   }
 
   /**
+   * Booking interface shortcode
+   *
+   * Usage: [pn-tasks-manager-booking]
+   */
+  public function pn_tasks_manager_booking($atts) {
+    $atts = shortcode_atts(['mode' => 'default'], $atts);
+
+    // Check if booking is enabled
+    if (get_option('pn_tasks_manager_booking_enabled') !== 'on') {
+      return '<p>' . esc_html__('Appointment booking is currently disabled.', 'pn-tasks-manager') . '</p>';
+    }
+
+    // Enqueue styles and scripts
+    wp_enqueue_style(
+      'pn-tasks-manager-booking',
+      PN_TASKS_MANAGER_URL . 'assets/css/pn-tasks-manager-booking.css',
+      [],
+      PN_TASKS_MANAGER_VERSION
+    );
+
+    wp_enqueue_script(
+      'pn-tasks-manager-booking',
+      PN_TASKS_MANAGER_URL . 'assets/js/pn-tasks-manager-booking.js',
+      ['jquery'],
+      PN_TASKS_MANAGER_VERSION,
+      true
+    );
+
+    // Localize script with translations and AJAX URL
+    wp_localize_script('pn-tasks-manager-booking', 'pnTasksManagerBooking', [
+      'ajaxUrl' => admin_url('admin-ajax.php'),
+      'nonce' => wp_create_nonce('pn-tasks-manager-nonce'),
+      'locale' => get_locale(),
+      'rangeMode' => get_option('pn_tasks_manager_booking_range_mode', 'months'),
+      'rangeValue' => intval(get_option('pn_tasks_manager_booking_range_value', 3)),
+      'i18n' => [
+        'loading' => __('Loading...', 'pn-tasks-manager'),
+        'selectDate' => __('Please select a date.', 'pn-tasks-manager'),
+        'selectTime' => __('Please select a time slot.', 'pn-tasks-manager'),
+        'noSlotsAvailable' => __('No time slots available for this date.', 'pn-tasks-manager'),
+        'errorLoadingSlots' => __('Error loading time slots. Please try again.', 'pn-tasks-manager'),
+        'errorCreating' => __('Error creating appointment. Please try again.', 'pn-tasks-manager'),
+        'processing' => __('Processing...', 'pn-tasks-manager'),
+        'confirm' => __('Confirm Appointment', 'pn-tasks-manager'),
+        'existingAppointmentsTitle' => __('You have existing appointments', 'pn-tasks-manager'),
+        'existingAppointmentsMessage' => __('We found that you already have appointments scheduled with us:', 'pn-tasks-manager'),
+        'existingAppointmentsNote' => __('You already have an active appointment. Please contact us if you need to modify or cancel it.', 'pn-tasks-manager'),
+        'date' => __('Date', 'pn-tasks-manager'),
+        'time' => __('Time', 'pn-tasks-manager'),
+        'notes' => __('Notes', 'pn-tasks-manager'),
+        'editAppointment' => __('Modify Appointment', 'pn-tasks-manager'),
+        'editYourAppointment' => __('Modify Your Appointment', 'pn-tasks-manager'),
+        'editAppointmentSubtitle' => __('Update your appointment details below.', 'pn-tasks-manager'),
+        'updateBooking' => __('Update Appointment', 'pn-tasks-manager'),
+        'editModeEnabled' => __('You can now modify your appointment details.', 'pn-tasks-manager'),
+        'errorLoadingAppointment' => __('Error loading appointment details. Please try again.', 'pn-tasks-manager'),
+        'errorUpdating' => __('Error updating appointment. Please try again.', 'pn-tasks-manager'),
+        'appointmentUpdated' => __('Appointment Updated!', 'pn-tasks-manager'),
+        'appointmentUpdatedMessage' => __('Your appointment has been successfully updated. You will receive a confirmation email shortly.', 'pn-tasks-manager'),
+        'manageAppointment' => __('Manage Your Appointment', 'pn-tasks-manager'),
+        'modifyAppointment' => __('Modify Appointment', 'pn-tasks-manager'),
+        'cancelAppointment' => __('Cancel Appointment', 'pn-tasks-manager'),
+        'bookNewAppointment' => __('Book New Appointment', 'pn-tasks-manager'),
+        'cancelWarning' => __('Are you sure you want to cancel this appointment?', 'pn-tasks-manager'),
+        'cancelReason' => __('Reason for cancellation (optional)', 'pn-tasks-manager'),
+        'confirmCancel' => __('Confirm Cancellation', 'pn-tasks-manager'),
+        'back' => __('Back', 'pn-tasks-manager'),
+        'appointmentCancelled' => __('Appointment Cancelled', 'pn-tasks-manager'),
+        'appointmentCancelledMessage' => __('Your appointment has been successfully cancelled.', 'pn-tasks-manager'),
+        'errorCancellingAppointment' => __('Error cancelling appointment. Please try again.', 'pn-tasks-manager'),
+        'error' => __('Error', 'pn-tasks-manager'),
+        'name' => __('Name', 'pn-tasks-manager'),
+        'email' => __('Email', 'pn-tasks-manager'),
+        'phone' => __('Phone', 'pn-tasks-manager'),
+        'months' => [
+          __('January', 'pn-tasks-manager'),
+          __('February', 'pn-tasks-manager'),
+          __('March', 'pn-tasks-manager'),
+          __('April', 'pn-tasks-manager'),
+          __('May', 'pn-tasks-manager'),
+          __('June', 'pn-tasks-manager'),
+          __('July', 'pn-tasks-manager'),
+          __('August', 'pn-tasks-manager'),
+          __('September', 'pn-tasks-manager'),
+          __('October', 'pn-tasks-manager'),
+          __('November', 'pn-tasks-manager'),
+          __('December', 'pn-tasks-manager'),
+        ],
+        'weekdays' => [
+          __('SUN', 'pn-tasks-manager'),
+          __('MON', 'pn-tasks-manager'),
+          __('TUE', 'pn-tasks-manager'),
+          __('WED', 'pn-tasks-manager'),
+          __('THU', 'pn-tasks-manager'),
+          __('FRI', 'pn-tasks-manager'),
+          __('SAT', 'pn-tasks-manager'),
+        ],
+      ],
+    ]);
+
+    // Render template
+    ob_start();
+    include PN_TASKS_MANAGER_DIR . 'templates/booking-interface.php';
+    return ob_get_clean();
+  }
+
+  /**
    * Users ranking by completed task hours (admin-only)
    *
    * Usage: [pn-tasks-manager-users-ranking]

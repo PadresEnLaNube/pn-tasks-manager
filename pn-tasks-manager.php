@@ -12,9 +12,10 @@
  * @wordpress-plugin
  * Plugin Name:       PN Tasks Manager
  * Plugin URI:        https://padresenlanube.com/plugins/pn-tasks-manager/
- * Description:       Manage your tasks and time tracking with this plugin. Create tasks, assign them to users, and track the time spent on each task. Features include: interactive calendar views (day, week, month, year), recurring tasks with customizable periodicity, task categories for organization, public tasks that users can join, ICS calendar export, user ranking by completed hours, Gutenberg blocks integration, email notifications for task assignments, shortcodes for displaying calendars and task lists, multilingual support, and flexible role-based permissions.
- * Version:           1.0.12
+ * Description:       Manage your tasks and time tracking with this plugin. Create tasks, assign them to users, and track the time spent on each task. NEW in 1.0.14: Complete Calendly-style appointment booking system with availability management, automatic email notifications, holiday integration, and WP Cron reminders. Features include: interactive calendar views (day, week, month, year), recurring tasks with customizable periodicity, task categories for organization, public tasks that users can join, ICS calendar export, user ranking by completed hours, Gutenberg blocks integration, email notifications for task assignments, shortcodes for displaying calendars and task lists, multilingual support, and flexible role-based permissions.
+ * Version:           1.0.45
  * Requires at least: 3.0
+ * Tested up to:      7.0
  * Requires PHP:      7.2
  * Author:            Padres en la Nube
  * Author URI:        https://padresenlanube.com/
@@ -34,11 +35,12 @@ if (!defined('WPINC')) {
  * Start at version 1.0.0 and use SemVer - https://semver.org
  * Rename this for your plugin and update it as you release new versions.
  */
-define('PN_TASKS_MANAGER_VERSION', '1.0.12');
+define('PN_TASKS_MANAGER_VERSION', '1.0.45');
 define('PN_TASKS_MANAGER_DIR', plugin_dir_path(__FILE__));
 define('PN_TASKS_MANAGER_URL', plugin_dir_url(__FILE__));
 define('PN_TASKS_MANAGER_CPTS', [
 	'pn_tasks_task' => 'Task',
+	'pn_tasks_appointment' => 'Appointment',
 ]);
 
 /**
@@ -48,37 +50,37 @@ $pn_tasks_manager_role_cpt_capabilities = [];
 
 foreach (PN_TASKS_MANAGER_CPTS as $pn_tasks_manager_cpt_key => $pn_tasks_manager_cpt_value) {
 	$pn_tasks_manager_role_cpt_capabilities[$pn_tasks_manager_cpt_key] = [
-		'edit_post' 				=> 'edit_' . $pn_tasks_manager_cpt_key,
-		'edit_posts' 				=> 'edit_' . $pn_tasks_manager_cpt_key,
-		'edit_private_posts' 		=> 'edit_private_' . $pn_tasks_manager_cpt_key,
-		'edit_published_posts' 		=> 'edit_published_' . $pn_tasks_manager_cpt_key,
-		'edit_others_posts' 		=> 'edit_others_' . $pn_tasks_manager_cpt_key,
-		'publish_posts' 			=> 'publish_' . $pn_tasks_manager_cpt_key,
+		'edit_post' => 'edit_' . $pn_tasks_manager_cpt_key,
+		'edit_posts' => 'edit_' . $pn_tasks_manager_cpt_key,
+		'edit_private_posts' => 'edit_private_' . $pn_tasks_manager_cpt_key,
+		'edit_published_posts' => 'edit_published_' . $pn_tasks_manager_cpt_key,
+		'edit_others_posts' => 'edit_others_' . $pn_tasks_manager_cpt_key,
+		'publish_posts' => 'publish_' . $pn_tasks_manager_cpt_key,
 
 		// Post reading capabilities
-		'read_post' 				=> 'read_' . $pn_tasks_manager_cpt_key,
-		'read_private_posts' 		=> 'read_private_' . $pn_tasks_manager_cpt_key,
-		
+		'read_post' => 'read_' . $pn_tasks_manager_cpt_key,
+		'read_private_posts' => 'read_private_' . $pn_tasks_manager_cpt_key,
+
 		// Post deletion capabilities
-		'delete_post' 				=> 'delete_' . $pn_tasks_manager_cpt_key,
-		'delete_posts' 				=> 'delete_' . $pn_tasks_manager_cpt_key,
-		'delete_private_posts' 		=> 'delete_private_' . $pn_tasks_manager_cpt_key,
-		'delete_published_posts' 	=> 'delete_published_' . $pn_tasks_manager_cpt_key,
-		'delete_others_posts'		=> 'delete_others_' . $pn_tasks_manager_cpt_key,
+		'delete_post' => 'delete_' . $pn_tasks_manager_cpt_key,
+		'delete_posts' => 'delete_' . $pn_tasks_manager_cpt_key,
+		'delete_private_posts' => 'delete_private_' . $pn_tasks_manager_cpt_key,
+		'delete_published_posts' => 'delete_published_' . $pn_tasks_manager_cpt_key,
+		'delete_others_posts' => 'delete_others_' . $pn_tasks_manager_cpt_key,
 
 		// Media capabilities
-		'upload_files' 				=> 'upload_files',
+		'upload_files' => 'upload_files',
 
 		// Taxonomy capabilities
-		'manage_terms' 				=> 'manage_' . $pn_tasks_manager_cpt_key . '_category',
-		'edit_terms' 				=> 'edit_' . $pn_tasks_manager_cpt_key . '_category',
-		'delete_terms' 				=> 'delete_' . $pn_tasks_manager_cpt_key . '_category',
-		'assign_terms' 				=> 'assign_' . $pn_tasks_manager_cpt_key . '_category',
+		'manage_terms' => 'manage_' . $pn_tasks_manager_cpt_key . '_category',
+		'edit_terms' => 'edit_' . $pn_tasks_manager_cpt_key . '_category',
+		'delete_terms' => 'delete_' . $pn_tasks_manager_cpt_key . '_category',
+		'assign_terms' => 'assign_' . $pn_tasks_manager_cpt_key . '_category',
 
 		// Options capabilities
-		'manage_options' 			=> 'manage_' . $pn_tasks_manager_cpt_key . '_options'
+		'manage_options' => 'manage_' . $pn_tasks_manager_cpt_key . '_options'
 	];
-	
+
 	define('PN_TASKS_MANAGER_ROLE_' . strtoupper($pn_tasks_manager_cpt_key) . '_CAPABILITIES', $pn_tasks_manager_role_cpt_capabilities[$pn_tasks_manager_cpt_key]);
 }
 
@@ -221,13 +223,14 @@ define('PN_TASKS_MANAGER_KSES', $pn_tasks_manager_kses);
  * The code that runs during plugin activation.
  * This action is documented in includes/class-pn-tasks-manager-activator.php
  */
-function pn_tasks_manager_activation_hook() {
+function pn_tasks_manager_activation_hook()
+{
 	require_once plugin_dir_path(__FILE__) . 'includes/class-pn-tasks-manager-activator.php';
 	PN_TASKS_MANAGER_Activator::pn_tasks_manager_activate();
-	
+
 	// Clear any previous state
 	delete_option('pn_tasks_manager_redirecting');
-	
+
 	// Set transient only if it doesn't exist
 	if (!get_transient('pn_tasks_manager_just_activated')) {
 		set_transient('pn_tasks_manager_just_activated', true, 30);
@@ -241,7 +244,8 @@ register_activation_hook(__FILE__, 'pn_tasks_manager_activation_hook');
  * The code that runs during plugin deactivation.
  * This action is documented in includes/class-pn-tasks-manager-deactivator.php
  */
-function pn_tasks_manager_deactivation_cleanup() {
+function pn_tasks_manager_deactivation_cleanup()
+{
 	delete_option('pn_tasks_manager_redirecting');
 }
 register_deactivation_hook(__FILE__, 'pn_tasks_manager_deactivation_cleanup');
@@ -258,7 +262,8 @@ require plugin_dir_path(__FILE__) . 'includes/class-pn-tasks-manager.php';
  *
  * @since    1.0.0
  */
-function pn_tasks_manager_run() {
+function pn_tasks_manager_run()
+{
 	$plugin = new PN_TASKS_MANAGER();
 	$plugin->pn_tasks_manager_run();
 }

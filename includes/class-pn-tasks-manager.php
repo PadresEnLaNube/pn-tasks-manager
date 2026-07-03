@@ -13,7 +13,8 @@
  * @author     Padres en la Nube
  */
 
-class PN_TASKS_MANAGER {
+class PN_TASKS_MANAGER
+{
 	/**
 	 * The loader that's responsible for maintaining and registering all hooks that power the plugin.
 	 *
@@ -48,11 +49,12 @@ class PN_TASKS_MANAGER {
 	 *
 	 * @since    1.0.0
 	 */
-	public function __construct() {
+	public function __construct()
+	{
 		if (defined('PN_TASKS_MANAGER_VERSION')) {
 			$this->pn_tasks_manager_version = PN_TASKS_MANAGER_VERSION;
 		} else {
-			$this->pn_tasks_manager_version = '1.0.12';
+			$this->pn_tasks_manager_version = '1.0.45';
 		}
 
 		$this->pn_tasks_manager_plugin_name = 'pn-tasks-manager';
@@ -71,7 +73,7 @@ class PN_TASKS_MANAGER {
 		self::pn_tasks_manager_load_settings();
 		self::pn_tasks_manager_load_shortcodes();
 	}
-			
+
 	/**
 	 * Load the required dependencies for this plugin.
 	 *
@@ -101,7 +103,8 @@ class PN_TASKS_MANAGER {
 	 * @since    1.0.0
 	 * @access   private
 	 */
-	private function pn_tasks_manager_load_dependencies() {
+	private function pn_tasks_manager_load_dependencies()
+	{
 		/**
 		 * The class responsible for orchestrating the actions and filters of the core plugin.
 		 */
@@ -136,6 +139,36 @@ class PN_TASKS_MANAGER {
 		 * The class responsible for create the Task custom taxonomies.
 		 */
 		require_once PN_TASKS_MANAGER_DIR . 'includes/class-pn-tasks-manager-taxonomies-task.php';
+
+		/**
+		 * The class responsible for create the Appointment custom post type.
+		 */
+		require_once PN_TASKS_MANAGER_DIR . 'includes/class-pn-tasks-manager-post-type-appointment.php';
+
+		/**
+		 * The class responsible for appointment availability logic.
+		 */
+		require_once PN_TASKS_MANAGER_DIR . 'includes/class-pn-tasks-manager-appointment-availability.php';
+
+		/**
+		 * The class responsible for appointment management (CRUD).
+		 */
+		require_once PN_TASKS_MANAGER_DIR . 'includes/class-pn-tasks-manager-appointment-manager.php';
+
+		/**
+		 * The class responsible for email service with fallback.
+		 */
+		require_once PN_TASKS_MANAGER_DIR . 'includes/class-pn-tasks-manager-email-service.php';
+
+		/**
+		 * The class responsible for email template rendering.
+		 */
+		require_once PN_TASKS_MANAGER_DIR . 'includes/class-pn-tasks-manager-email-templates.php';
+
+		/**
+		 * The class responsible for appointment reminders via WP Cron.
+		 */
+		require_once PN_TASKS_MANAGER_DIR . 'includes/class-pn-tasks-manager-appointment-reminders.php';
 
 		/**
 		 * The class responsible for plugin templates.
@@ -223,13 +256,14 @@ class PN_TASKS_MANAGER {
 	 * @since    1.0.0
 	 * @access   private
 	 */
-	private function pn_tasks_manager_load_i18n() {
+	private function pn_tasks_manager_load_i18n()
+	{
 		$plugin_i18n = new PN_TASKS_MANAGER_i18n();
 		$this->pn_tasks_manager_loader->pn_tasks_manager_add_action('after_setup_theme', $plugin_i18n, 'pn_tasks_manager_load_plugin_textdomain');
 
 		if (class_exists('Polylang')) {
 			$this->pn_tasks_manager_loader->pn_tasks_manager_add_filter('pll_get_post_types', $plugin_i18n, 'pn_tasks_manager_pll_get_post_types', 10, 2);
-    }
+		}
 	}
 
 	/**
@@ -238,7 +272,8 @@ class PN_TASKS_MANAGER {
 	 * @since    1.0.0
 	 * @access   private
 	 */
-	private function pn_tasks_manager_define_common_hooks() {
+	private function pn_tasks_manager_define_common_hooks()
+	{
 		$plugin_common = new PN_TASKS_MANAGER_Common(self::pn_tasks_manager_get_plugin_name(), self::pn_tasks_manager_get_version());
 		$this->pn_tasks_manager_loader->pn_tasks_manager_add_action('wp_enqueue_scripts', $plugin_common, 'pn_tasks_manager_enqueue_styles');
 		$this->pn_tasks_manager_loader->pn_tasks_manager_add_action('wp_enqueue_scripts', $plugin_common, 'pn_tasks_manager_enqueue_scripts');
@@ -248,19 +283,29 @@ class PN_TASKS_MANAGER {
 
 		$plugin_post_type_task = new PN_TASKS_MANAGER_Post_Type_Task();
 		$this->pn_tasks_manager_loader->pn_tasks_manager_add_action('pn_tasks_manager_form_save', $plugin_post_type_task, 'pn_tasks_manager_task_form_save', 999, 5);
-    // Keep Gutenberg enabled while hiding public REST endpoints of the task CPT
-    $this->pn_tasks_manager_loader->pn_tasks_manager_add_filter('rest_endpoints', $plugin_post_type_task, 'pn_tasks_manager_hide_task_rest_endpoints');
-    
-    // Schedule cron job for resetting repeated tasks
-    if (!wp_next_scheduled('pn_tasks_manager_reset_repeated_tasks')) {
-      wp_schedule_event(time(), 'hourly', 'pn_tasks_manager_reset_repeated_tasks');
-    }
-    $this->pn_tasks_manager_loader->pn_tasks_manager_add_action('pn_tasks_manager_reset_repeated_tasks', $plugin_post_type_task, 'pn_tasks_manager_reset_repeated_tasks');
-    
-    // ICS download handler (available for both logged in and non-logged in users)
-    $plugin_calendar = new PN_TASKS_MANAGER_Calendar();
-    $this->pn_tasks_manager_loader->pn_tasks_manager_add_action('wp_ajax_pn_tasks_manager_download_ics', $plugin_calendar, 'pn_tasks_manager_download_ics_handler');
-    $this->pn_tasks_manager_loader->pn_tasks_manager_add_action('wp_ajax_nopriv_pn_tasks_manager_download_ics', $plugin_calendar, 'pn_tasks_manager_download_ics_handler');
+		// Keep Gutenberg enabled while hiding public REST endpoints of the task CPT
+		$this->pn_tasks_manager_loader->pn_tasks_manager_add_filter('rest_endpoints', $plugin_post_type_task, 'pn_tasks_manager_hide_task_rest_endpoints');
+
+		// Schedule cron job for resetting repeated tasks
+		if (!wp_next_scheduled('pn_tasks_manager_reset_repeated_tasks')) {
+			wp_schedule_event(time(), 'hourly', 'pn_tasks_manager_reset_repeated_tasks');
+		}
+		$this->pn_tasks_manager_loader->pn_tasks_manager_add_action('pn_tasks_manager_reset_repeated_tasks', $plugin_post_type_task, 'pn_tasks_manager_reset_repeated_tasks');
+
+		// ICS download handler (available for both logged in and non-logged in users)
+		$plugin_calendar = new PN_TASKS_MANAGER_Calendar();
+		$this->pn_tasks_manager_loader->pn_tasks_manager_add_action('wp_ajax_pn_tasks_manager_download_ics', $plugin_calendar, 'pn_tasks_manager_download_ics_handler');
+		$this->pn_tasks_manager_loader->pn_tasks_manager_add_action('wp_ajax_nopriv_pn_tasks_manager_download_ics', $plugin_calendar, 'pn_tasks_manager_download_ics_handler');
+
+		// Appointment reminder cron hooks
+		$plugin_reminders = new PN_TASKS_MANAGER_Appointment_Reminders();
+		$this->pn_tasks_manager_loader->pn_tasks_manager_add_action('pn_tasks_manager_send_appointment_reminder', $plugin_reminders, 'pn_tasks_manager_execute_reminder_24h', 10, 1);
+
+		// Schedule daily cleanup if not already scheduled
+		if (!wp_next_scheduled('pn_tasks_manager_daily_cleanup')) {
+			wp_schedule_event(time(), 'daily', 'pn_tasks_manager_daily_cleanup');
+		}
+		$this->pn_tasks_manager_loader->pn_tasks_manager_add_action('pn_tasks_manager_daily_cleanup', $plugin_reminders, 'pn_tasks_manager_cleanup_orphaned_crons');
 	}
 
 	/**
@@ -269,12 +314,13 @@ class PN_TASKS_MANAGER {
 	 * @since    1.0.0
 	 * @access   private
 	 */
-	private function pn_tasks_manager_define_admin_hooks() {
+	private function pn_tasks_manager_define_admin_hooks()
+	{
 		$plugin_admin = new PN_TASKS_MANAGER_Admin(self::pn_tasks_manager_get_plugin_name(), self::pn_tasks_manager_get_version());
 		$this->pn_tasks_manager_loader->pn_tasks_manager_add_action('admin_enqueue_scripts', $plugin_admin, 'pn_tasks_manager_enqueue_styles');
 		$this->pn_tasks_manager_loader->pn_tasks_manager_add_action('admin_enqueue_scripts', $plugin_admin, 'pn_tasks_manager_enqueue_scripts');
-    // Admin notice if MailPN is not active
-    $this->pn_tasks_manager_loader->pn_tasks_manager_add_action('admin_notices', $plugin_admin, 'pn_tasks_manager_mailpn_notice');
+		// Admin notice if MailPN is not active
+		$this->pn_tasks_manager_loader->pn_tasks_manager_add_action('admin_notices', $plugin_admin, 'pn_tasks_manager_mailpn_notice');
 	}
 
 	/**
@@ -283,7 +329,8 @@ class PN_TASKS_MANAGER {
 	 * @since    1.0.0
 	 * @access   private
 	 */
-	private function pn_tasks_manager_define_public_hooks() {
+	private function pn_tasks_manager_define_public_hooks()
+	{
 		$plugin_public = new PN_TASKS_MANAGER_Public(self::pn_tasks_manager_get_plugin_name(), self::pn_tasks_manager_get_version());
 		$this->pn_tasks_manager_loader->pn_tasks_manager_add_action('wp_enqueue_scripts', $plugin_public, 'pn_tasks_manager_enqueue_styles');
 		$this->pn_tasks_manager_loader->pn_tasks_manager_add_action('wp_enqueue_scripts', $plugin_public, 'pn_tasks_manager_enqueue_scripts');
@@ -295,6 +342,59 @@ class PN_TASKS_MANAGER {
 		$plugin_blocks = new PN_TASKS_MANAGER_Blocks();
 		$this->pn_tasks_manager_loader->pn_tasks_manager_add_action('init', $plugin_blocks, 'register_blocks');
 		$this->pn_tasks_manager_loader->pn_tasks_manager_add_action('enqueue_block_editor_assets', $plugin_blocks, 'enqueue_editor_assets');
+
+		$this->pn_tasks_manager_loader->pn_tasks_manager_add_action('wp_head', $this, 'pn_tasks_manager_maybe_noindex_pages', 1);
+	}
+
+	/**
+	 * Output noindex meta tag on task management pages unless allowed by settings.
+	 */
+	public function pn_tasks_manager_maybe_noindex_pages()
+	{
+		if (is_admin()) {
+			return;
+		}
+
+		if (get_option('pn_tasks_manager_allow_indexing') === 'on') {
+			return;
+		}
+
+		$post = get_queried_object();
+		if (!($post instanceof WP_Post)) {
+			return;
+		}
+
+		$task_shortcodes = [
+			'pn-tasks-manager-task-list',
+			'pn-tasks-manager-calendar',
+			'pn-tasks-manager-joinable-tasks',
+			'pn-tasks-manager-users-ranking',
+			'pn-tasks-manager-task',
+			'pn-tasks-manager-booking',
+		];
+
+		$task_blocks = [
+			'pn-tasks-manager/task-list',
+			'pn-tasks-manager/calendar',
+			'pn-tasks-manager/joinable-tasks',
+			'pn-tasks-manager/users-ranking',
+			'pn-tasks-manager/task',
+			'pn-tasks-manager/booking',
+		];
+
+		foreach ($task_shortcodes as $shortcode) {
+			if (has_shortcode($post->post_content, $shortcode)) {
+				echo '<meta name="robots" content="noindex, nofollow">' . "\n";
+				return;
+			}
+		}
+
+		foreach ($task_blocks as $block) {
+			if (has_block($block, $post)) {
+				echo '<meta name="robots" content="noindex, nofollow">' . "\n";
+				return;
+			}
+		}
 	}
 
 	/**
@@ -303,7 +403,8 @@ class PN_TASKS_MANAGER {
 	 * @since    1.0.0
 	 * @access   private
 	 */
-	private function pn_tasks_manager_define_custom_post_types() {
+	private function pn_tasks_manager_define_custom_post_types()
+	{
 		$plugin_post_type_task = new PN_TASKS_MANAGER_Post_Type_Task();
 		$this->pn_tasks_manager_loader->pn_tasks_manager_add_action('init', $plugin_post_type_task, 'pn_tasks_manager_task_register_post_type');
 		$this->pn_tasks_manager_loader->pn_tasks_manager_add_action('admin_init', $plugin_post_type_task, 'pn_tasks_manager_task_add_meta_box');
@@ -311,6 +412,11 @@ class PN_TASKS_MANAGER {
 		$this->pn_tasks_manager_loader->pn_tasks_manager_add_filter('single_template', $plugin_post_type_task, 'pn_tasks_manager_task_single_template', 10, 3);
 		$this->pn_tasks_manager_loader->pn_tasks_manager_add_filter('archive_template', $plugin_post_type_task, 'pn_tasks_manager_task_archive_template', 10, 3);
 		$this->pn_tasks_manager_loader->pn_tasks_manager_add_shortcode('pn-tasks-manager-task-list', $plugin_post_type_task, 'pn_tasks_manager_task_list_wrapper');
+
+		$plugin_post_type_appointment = new PN_TASKS_MANAGER_Post_Type_Appointment();
+		$this->pn_tasks_manager_loader->pn_tasks_manager_add_action('init', $plugin_post_type_appointment, 'pn_tasks_manager_appointment_register_post_type');
+		$this->pn_tasks_manager_loader->pn_tasks_manager_add_action('admin_init', $plugin_post_type_appointment, 'pn_tasks_manager_appointment_add_meta_box');
+		$this->pn_tasks_manager_loader->pn_tasks_manager_add_action('save_post_pn_tasks_appointment', $plugin_post_type_appointment, 'pn_tasks_manager_appointment_save_post', 10, 3);
 	}
 
 	/**
@@ -319,7 +425,8 @@ class PN_TASKS_MANAGER {
 	 * @since    1.0.0
 	 * @access   private
 	 */
-	private function pn_tasks_manager_define_taxonomies() {
+	private function pn_tasks_manager_define_taxonomies()
+	{
 		$plugin_taxonomies_task = new PN_TASKS_MANAGER_Taxonomies_Task();
 		$this->pn_tasks_manager_loader->pn_tasks_manager_add_action('init', $plugin_taxonomies_task, 'pn_tasks_manager_register_taxonomies');
 	}
@@ -330,7 +437,8 @@ class PN_TASKS_MANAGER {
 	 * @since    1.0.0
 	 * @access   private
 	 */
-	private function pn_tasks_manager_load_data() {
+	private function pn_tasks_manager_load_data()
+	{
 		$plugin_data = new PN_TASKS_MANAGER_Data();
 
 		if (is_admin()) {
@@ -349,7 +457,8 @@ class PN_TASKS_MANAGER {
 	 * @since    1.0.0
 	 * @access   private
 	 */
-	private function pn_tasks_manager_load_templates() {
+	private function pn_tasks_manager_load_templates()
+	{
 		if (!defined('DOING_AJAX')) {
 			$plugin_templates = new PN_TASKS_MANAGER_Templates();
 			$this->pn_tasks_manager_loader->pn_tasks_manager_add_action('wp_footer', $plugin_templates, 'load_plugin_templates');
@@ -363,9 +472,10 @@ class PN_TASKS_MANAGER {
 	 * @since    1.0.0
 	 * @access   private
 	 */
-	private function pn_tasks_manager_load_settings() {
+	private function pn_tasks_manager_load_settings()
+	{
 		$plugin_settings = new PN_TASKS_MANAGER_Settings();
-		$this->pn_tasks_manager_loader->pn_tasks_manager_add_action('admin_menu', $plugin_settings, 'pn_tasks_manager_admin_menu');
+		$this->pn_tasks_manager_loader->pn_tasks_manager_add_action('admin_menu', $plugin_settings, 'pn_tasks_manager_admin_menu', 9);
 		$this->pn_tasks_manager_loader->pn_tasks_manager_add_action('activated_plugin', $plugin_settings, 'pn_tasks_manager_activated_plugin');
 		$this->pn_tasks_manager_loader->pn_tasks_manager_add_action('admin_init', $plugin_settings, 'pn_tasks_manager_check_activation');
 		$this->pn_tasks_manager_loader->pn_tasks_manager_add_filter('plugin_action_links_pn-tasks-manager/pn-tasks-manager.php', $plugin_settings, 'pn_tasks_manager_plugin_action_links');
@@ -377,7 +487,8 @@ class PN_TASKS_MANAGER {
 	 * @since    1.0.0
 	 * @access   private
 	 */
-	private function pn_tasks_manager_load_ajax() {
+	private function pn_tasks_manager_load_ajax()
+	{
 		$plugin_ajax = new PN_TASKS_MANAGER_Ajax();
 		$this->pn_tasks_manager_loader->pn_tasks_manager_add_action('wp_ajax_pn_tasks_manager_ajax', $plugin_ajax, 'pn_tasks_manager_ajax_server');
 		$this->pn_tasks_manager_loader->pn_tasks_manager_add_action('wp_ajax_pn_tasks_manager_create_taxonomy_term', $plugin_ajax, 'pn_tasks_manager_create_taxonomy_term_ajax');
@@ -389,7 +500,8 @@ class PN_TASKS_MANAGER {
 	 * @since    1.0.0
 	 * @access   private
 	 */
-	private function pn_tasks_manager_load_ajax_nopriv() {
+	private function pn_tasks_manager_load_ajax_nopriv()
+	{
 		$plugin_ajax_nopriv = new PN_TASKS_MANAGER_Ajax_Nopriv();
 		$this->pn_tasks_manager_loader->pn_tasks_manager_add_action('wp_ajax_pn_tasks_manager_ajax_nopriv', $plugin_ajax_nopriv, 'pn_tasks_manager_ajax_nopriv_server');
 		$this->pn_tasks_manager_loader->pn_tasks_manager_add_action('wp_ajax_nopriv_pn_tasks_manager_ajax_nopriv', $plugin_ajax_nopriv, 'pn_tasks_manager_ajax_nopriv_server');
@@ -401,7 +513,8 @@ class PN_TASKS_MANAGER {
 	 * @since    1.0.0
 	 * @access   private
 	 */
-	private function pn_tasks_manager_load_shortcodes() {
+	private function pn_tasks_manager_load_shortcodes()
+	{
 		$plugin_shortcodes = new PN_TASKS_MANAGER_Shortcodes();
 		$this->pn_tasks_manager_loader->pn_tasks_manager_add_shortcode('pn-tasks-manager-task', $plugin_shortcodes, 'pn_tasks_manager_task');
 		$this->pn_tasks_manager_loader->pn_tasks_manager_add_shortcode('pn-tasks-manager-test', $plugin_shortcodes, 'pn_tasks_manager_test');
@@ -409,6 +522,7 @@ class PN_TASKS_MANAGER {
 		$this->pn_tasks_manager_loader->pn_tasks_manager_add_shortcode('pn-tasks-manager-calendar', $plugin_shortcodes, 'pn_tasks_manager_calendar');
 		$this->pn_tasks_manager_loader->pn_tasks_manager_add_shortcode('pn-tasks-manager-joinable-tasks', $plugin_shortcodes, 'pn_tasks_manager_joinable_tasks');
 		$this->pn_tasks_manager_loader->pn_tasks_manager_add_shortcode('pn-tasks-manager-users-ranking', $plugin_shortcodes, 'pn_tasks_manager_users_ranking');
+		$this->pn_tasks_manager_loader->pn_tasks_manager_add_shortcode('pn-tasks-manager-booking', $plugin_shortcodes, 'pn_tasks_manager_booking');
 	}
 
 	/**
@@ -416,7 +530,8 @@ class PN_TASKS_MANAGER {
 	 *
 	 * @since    1.0.0
 	 */
-	public function pn_tasks_manager_run() {
+	public function pn_tasks_manager_run()
+	{
 		$this->pn_tasks_manager_loader->pn_tasks_manager_run();
 	}
 
@@ -426,7 +541,8 @@ class PN_TASKS_MANAGER {
 	 * @since     1.0.0
 	 * @return    string    The name of the plugin.
 	 */
-	public function pn_tasks_manager_get_plugin_name() {
+	public function pn_tasks_manager_get_plugin_name()
+	{
 		return $this->pn_tasks_manager_plugin_name;
 	}
 
@@ -436,7 +552,8 @@ class PN_TASKS_MANAGER {
 	 * @since     1.0.0
 	 * @return    PN_TASKS_MANAGER_Loader    Orchestrates the hooks of the plugin.
 	 */
-	public function pn_tasks_manager_get_loader() {
+	public function pn_tasks_manager_get_loader()
+	{
 		return $this->pn_tasks_manager_loader;
 	}
 
@@ -446,7 +563,8 @@ class PN_TASKS_MANAGER {
 	 * @since     1.0.0
 	 * @return    string    The version number of the plugin.
 	 */
-	public function pn_tasks_manager_get_version() {
+	public function pn_tasks_manager_get_version()
+	{
 		return $this->pn_tasks_manager_version;
 	}
 }

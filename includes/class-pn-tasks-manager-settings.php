@@ -13,11 +13,225 @@
 class PN_TASKS_MANAGER_Settings {
   public function pn_tasks_manager_get_options() {
     $pn_tasks_manager_options = [];
-    // Plugin Pages section (first)
+
+    // Appointment Scheduling section
+    $pn_tasks_manager_options['pn_tasks_manager_booking_section_start'] = [
+      'id' => 'pn_tasks_manager_booking_section_start',
+      'section' => 'start',
+      'label' => __('Appointment Scheduling', 'pn-tasks-manager'),
+      'description' => __('Configure appointment booking settings, availability hours, and holidays.', 'pn-tasks-manager'),
+    ];
+
+    $pn_tasks_manager_options['pn_tasks_manager_booking_enabled'] = [
+      'id' => 'pn_tasks_manager_booking_enabled',
+      'class' => 'pn-tasks-manager-input pn-tasks-manager-width-100-percent',
+      'input' => 'input',
+      'type' => 'checkbox',
+      'label' => __('Enable appointment booking', 'pn-tasks-manager'),
+      'description' => __('Master switch to enable or disable the appointment booking system.', 'pn-tasks-manager'),
+    ];
+
+    $pn_tasks_manager_options['pn_tasks_manager_booking_duration'] = [
+      'id' => 'pn_tasks_manager_booking_duration',
+      'class' => 'pn-tasks-manager-input pn-tasks-manager-width-100-percent',
+      'input' => 'input',
+      'type' => 'number',
+      'min' => 15,
+      'max' => 480,
+      'value' => '60',
+      'label' => __('Default appointment duration (minutes)', 'pn-tasks-manager'),
+      'placeholder' => '60',
+      'description' => __('Default duration for appointments in minutes (e.g., 30, 60, 90).', 'pn-tasks-manager'),
+    ];
+
+    $pn_tasks_manager_options['pn_tasks_manager_booking_breaks_enabled'] = [
+      'id' => 'pn_tasks_manager_booking_breaks_enabled',
+      'class' => 'pn-tasks-manager-input pn-tasks-manager-width-100-percent',
+      'input' => 'input',
+      'type' => 'checkbox',
+      'label' => __('Enable breaks between appointments', 'pn-tasks-manager'),
+      'description' => __('Add a break period between consecutive appointments to allow preparation time.', 'pn-tasks-manager'),
+    ];
+
+    $pn_tasks_manager_options['pn_tasks_manager_booking_break_duration'] = [
+      'id' => 'pn_tasks_manager_booking_break_duration',
+      'class' => 'pn-tasks-manager-input pn-tasks-manager-width-100-percent',
+      'input' => 'input',
+      'type' => 'number',
+      'min' => 5,
+      'max' => 60,
+      'value' => '15',
+      'label' => __('Break duration (minutes)', 'pn-tasks-manager'),
+      'placeholder' => '15',
+      'description' => __('Number of minutes to leave between appointments (e.g., 10, 15, 30).', 'pn-tasks-manager'),
+    ];
+
+    $pn_tasks_manager_options['pn_tasks_manager_booking_range_mode'] = [
+      'id' => 'pn_tasks_manager_booking_range_mode',
+      'class' => 'pn-tasks-manager-input pn-tasks-manager-width-100-percent',
+      'input' => 'select',
+      'value' => 'months',
+      'options' => [
+        'days' => __('Days ahead', 'pn-tasks-manager'),
+        'months' => __('Complete months', 'pn-tasks-manager'),
+      ],
+      'label' => __('Calendar display mode', 'pn-tasks-manager'),
+      'description' => __('Choose how to display the booking calendar: by specific days ahead or by complete months.', 'pn-tasks-manager'),
+    ];
+
+    $pn_tasks_manager_options['pn_tasks_manager_booking_range_value'] = [
+      'id' => 'pn_tasks_manager_booking_range_value',
+      'class' => 'pn-tasks-manager-input pn-tasks-manager-width-100-percent',
+      'input' => 'input',
+      'type' => 'number',
+      'min' => 1,
+      'max' => 365,
+      'value' => '3',
+      'label' => __('Number of days/months to show', 'pn-tasks-manager'),
+      'placeholder' => '3',
+      'description' => __('If "Days ahead": enter days (1-365). If "Complete months": enter months (1-12). The calendar will show complete months starting from the current month.', 'pn-tasks-manager'),
+    ];
+
+    $pn_tasks_manager_options['pn_tasks_manager_booking_timeslots'] = [
+      'id' => 'pn_tasks_manager_booking_timeslots',
+      'class' => 'pn-tasks-manager-input pn-tasks-manager-width-100-percent',
+      'input' => 'custom_availability_schedule',
+      'label' => __('Available time slots', 'pn-tasks-manager'),
+      'value' => json_encode([
+        'monday' => ['enabled' => true, 'time_slots' => [['start' => '09:00', 'end' => '17:00']]],
+        'tuesday' => ['enabled' => true, 'time_slots' => [['start' => '09:00', 'end' => '17:00']]],
+        'wednesday' => ['enabled' => true, 'time_slots' => [['start' => '09:00', 'end' => '17:00']]],
+        'thursday' => ['enabled' => true, 'time_slots' => [['start' => '09:00', 'end' => '17:00']]],
+        'friday' => ['enabled' => true, 'time_slots' => [['start' => '09:00', 'end' => '17:00']]],
+        'saturday' => ['enabled' => false, 'time_slots' => []],
+        'sunday' => ['enabled' => false, 'time_slots' => []],
+      ], JSON_PRETTY_PRINT),
+      'description' => __('Configure available days and time slots for appointment scheduling. You can add multiple time slots per day (e.g., morning 9:00-13:00 and afternoon 15:00-19:00).', 'pn-tasks-manager'),
+    ];
+
+    $pn_tasks_manager_options['pn_tasks_manager_booking_holidays'] = [
+      'id' => 'pn_tasks_manager_booking_holidays',
+      'class' => 'pn-tasks-manager-input pn-tasks-manager-width-100-percent',
+      'input' => 'custom_holidays_manager',
+      'label' => __('Holidays', 'pn-tasks-manager'),
+      'value' => '{}',
+      'description' => __('Define holidays when no appointments are available. You can add holidays manually or import them automatically from the API using the country selector and import button.', 'pn-tasks-manager'),
+    ];
+
+    $pn_tasks_manager_options['pn_tasks_manager_booking_holiday_country'] = [
+      'id' => 'pn_tasks_manager_booking_holiday_country',
+      'class' => 'pn-tasks-manager-select pn-tasks-manager-width-100-percent',
+      'input' => 'select',
+      'label' => __('Country for holiday import', 'pn-tasks-manager'),
+      'value' => 'US',
+      'description' => __('Select country to import public holidays from Nager.Date API.', 'pn-tasks-manager'),
+      'options' => [
+        'ES' => __('Spain', 'pn-tasks-manager'),
+        'MX' => __('Mexico', 'pn-tasks-manager'),
+        'AR' => __('Argentina', 'pn-tasks-manager'),
+        'CO' => __('Colombia', 'pn-tasks-manager'),
+        'PE' => __('Peru', 'pn-tasks-manager'),
+        'US' => __('United States', 'pn-tasks-manager'),
+        'GB' => __('United Kingdom', 'pn-tasks-manager'),
+        'FR' => __('France', 'pn-tasks-manager'),
+        'DE' => __('Germany', 'pn-tasks-manager'),
+        'IT' => __('Italy', 'pn-tasks-manager'),
+      ],
+    ];
+
+    $pn_tasks_manager_options['pn_tasks_manager_booking_reminder_hours'] = [
+      'id' => 'pn_tasks_manager_booking_reminder_hours',
+      'class' => 'pn-tasks-manager-input pn-tasks-manager-width-100-percent',
+      'input' => 'input',
+      'type' => 'number',
+      'min' => 1,
+      'max' => 168,
+      'value' => '24',
+      'label' => __('Reminder hours before appointment', 'pn-tasks-manager'),
+      'placeholder' => '24',
+      'description' => __('Send reminder email this many hours before the appointment (default: 24).', 'pn-tasks-manager'),
+    ];
+
+    // Email Notifications subsection (within Appointment Scheduling)
+    $pn_tasks_manager_options['pn_tasks_manager_email_section_start'] = [
+      'id' => 'pn_tasks_manager_email_section_start',
+      'section' => 'start',
+      'label' => __('Email Notifications', 'pn-tasks-manager'),
+      'description' => __('Configure email notifications for appointments. Emails are sent via MailPN if active, otherwise via wp_mail().', 'pn-tasks-manager'),
+    ];
+
+    $pn_tasks_manager_options['pn_tasks_manager_emails_enabled'] = [
+      'id' => 'pn_tasks_manager_emails_enabled',
+      'class' => 'pn-tasks-manager-input pn-tasks-manager-width-100-percent',
+      'input' => 'input',
+      'type' => 'checkbox',
+      'value' => 'on',
+      'label' => __('Enable email notifications', 'pn-tasks-manager'),
+      'description' => __('Master switch for all appointment email notifications.', 'pn-tasks-manager'),
+    ];
+
+    $pn_tasks_manager_options['pn_tasks_manager_email_appointment_request_enabled'] = [
+      'id' => 'pn_tasks_manager_email_appointment_request_enabled',
+      'class' => 'pn-tasks-manager-input pn-tasks-manager-width-100-percent',
+      'input' => 'input',
+      'type' => 'checkbox',
+      'value' => 'on',
+      'label' => __('Send email on new appointment request', 'pn-tasks-manager'),
+      'description' => __('Notify admin when a new appointment is booked.', 'pn-tasks-manager'),
+    ];
+
+    $pn_tasks_manager_options['pn_tasks_manager_email_reminder_24h_enabled'] = [
+      'id' => 'pn_tasks_manager_email_reminder_24h_enabled',
+      'class' => 'pn-tasks-manager-input pn-tasks-manager-width-100-percent',
+      'input' => 'input',
+      'type' => 'checkbox',
+      'value' => 'on',
+      'label' => __('Send reminder email 24h before', 'pn-tasks-manager'),
+      'description' => __('Send reminder to user 24 hours before the appointment.', 'pn-tasks-manager'),
+    ];
+
+    $pn_tasks_manager_options['pn_tasks_manager_email_cancellation_enabled'] = [
+      'id' => 'pn_tasks_manager_email_cancellation_enabled',
+      'class' => 'pn-tasks-manager-input pn-tasks-manager-width-100-percent',
+      'input' => 'input',
+      'type' => 'checkbox',
+      'value' => 'on',
+      'label' => __('Send email on cancellation', 'pn-tasks-manager'),
+      'description' => __('Notify user and admin when appointment is cancelled.', 'pn-tasks-manager'),
+    ];
+
+    $pn_tasks_manager_options['pn_tasks_manager_appointment_admin_email'] = [
+      'id' => 'pn_tasks_manager_appointment_admin_email',
+      'class' => 'pn-tasks-manager-input pn-tasks-manager-width-100-percent',
+      'input' => 'input',
+      'type' => 'email',
+      'label' => __('Admin email for notifications', 'pn-tasks-manager'),
+      'placeholder' => get_option('admin_email'),
+      'value' => get_option('admin_email'),
+      'description' => __('Email address to receive appointment notifications. Defaults to WordPress admin email.', 'pn-tasks-manager'),
+    ];
+
+    $pn_tasks_manager_options['pn_tasks_manager_email_section_end'] = [
+      'id' => 'pn_tasks_manager_email_section_end',
+      'section' => 'end',
+    ];
+
+    $pn_tasks_manager_options['pn_tasks_manager_booking_section_end'] = [
+      'id' => 'pn_tasks_manager_booking_section_end',
+      'section' => 'end',
+    ];
+
+    $pn_tasks_manager_options['pn_tasks_manager_system_section_start'] = [
+      'id' => 'pn_tasks_manager_system_section_start',
+      'section' => 'start',
+      'label' => __('System', 'pn-tasks-manager'),
+    ];
+
+    // Plugin Pages subsection
     $pn_tasks_manager_options['pn_tasks_manager_pages_section_start'] = [
       'id' => 'pn_tasks_manager_pages_section_start',
       'section' => 'start',
-      'label' => __('Plugin Pages', 'pn-tasks-manager'),
+      'label' => __('Pages', 'pn-tasks-manager'),
       'description' => __('Create and manage the pages that display the plugin blocks.', 'pn-tasks-manager'),
     ];
 
@@ -42,11 +256,11 @@ class PN_TASKS_MANAGER_Settings {
       'section' => 'end',
     ];
 
-    // Colors section
+    // Colors subsection
     $pn_tasks_manager_options['pn_tasks_manager_colors_section_start'] = [
       'id' => 'pn_tasks_manager_colors_section_start',
       'section' => 'start',
-      'label' => __('Main colors', 'pn-tasks-manager'),
+      'label' => __('Colors', 'pn-tasks-manager'),
       'description' => __('Configure the colors used in the main CSS :root.', 'pn-tasks-manager'),
     ];
 
@@ -135,37 +349,9 @@ class PN_TASKS_MANAGER_Settings {
       'section' => 'end',
     ];
 
-    $pn_tasks_manager_options['pn_tasks_manager_system_section_start'] = [
-      'id' => 'pn_tasks_manager_system_section_start',
-      'section' => 'start',
-      'label' => __('System', 'pn-tasks-manager'),
-    ];
-
-    $pn_tasks_manager_options['pn-tasks-manager'] = [
-      'id' => 'pn-tasks-manager',
-      'class' => 'pn-tasks-manager-input pn-tasks-manager-width-100-percent',
-      'input' => 'input',
-      'type' => 'text',
-      'label' => __('Task slug', 'pn-tasks-manager'),
-      'placeholder' => __('Task slug', 'pn-tasks-manager'),
-      'description' => __('This option sets the slug of the main Task archive page, and the Task pages. By default they will be:', 'pn-tasks-manager') . '<br><a href="' . esc_url(home_url('/pn-tasks-manager-task')) . '" target="_blank">' . esc_url(home_url('/pn-tasks-manager-task')) . '</a><br>' . esc_url(home_url('/pn-tasks-manager-task/task-name')),
-    ];
-    $pn_tasks_manager_options['pn_tasks_manager_options_remove'] = [
-      'id' => 'pn_tasks_manager_options_remove',
-      'class' => 'pn-tasks-manager-input pn-tasks-manager-width-100-percent',
-      'input' => 'input',
-      'type' => 'checkbox',
-      'label' => __('Remove plugin options on deactivation', 'pn-tasks-manager'),
-      'description' => __('If you activate this option the plugin will remove all options on deactivation. Please, be careful. This process cannot be undone.', 'pn-tasks-manager'),
-    ];
-
-    $pn_tasks_manager_options['pn_tasks_manager_system_section_end'] = [
-      'id' => 'pn_tasks_manager_system_section_end',
-      'section' => 'end',
-    ];
-
-    $pn_tasks_manager_options['pn_tasks_manager_role_section_start'] = [
-      'id' => 'pn_tasks_manager_role_section_start',
+    // User Roles subsection
+    $pn_tasks_manager_options['pn_tasks_manager_roles_section_start'] = [
+      'id' => 'pn_tasks_manager_roles_section_start',
       'section' => 'start',
       'label' => __('User Roles', 'pn-tasks-manager'),
       'description' => __('Manage user role assignments for this plugin.', 'pn-tasks-manager'),
@@ -179,8 +365,52 @@ class PN_TASKS_MANAGER_Settings {
       'role_label' => __('PN Tasks Manager', 'pn-tasks-manager'),
     ];
 
-    $pn_tasks_manager_options['pn_tasks_manager_role_section_end'] = [
-      'id' => 'pn_tasks_manager_role_section_end',
+    $pn_tasks_manager_options['pn_tasks_manager_roles_section_end'] = [
+      'id' => 'pn_tasks_manager_roles_section_end',
+      'section' => 'end',
+    ];
+
+    // System Configuration subsection
+    $pn_tasks_manager_options['pn_tasks_manager_system_config_section_start'] = [
+      'id' => 'pn_tasks_manager_system_config_section_start',
+      'section' => 'start',
+      'label' => __('System Configuration', 'pn-tasks-manager'),
+    ];
+
+    $pn_tasks_manager_options['pn-tasks-manager'] = [
+      'id' => 'pn-tasks-manager',
+      'class' => 'pn-tasks-manager-input pn-tasks-manager-width-100-percent',
+      'input' => 'input',
+      'type' => 'text',
+      'label' => __('Task slug', 'pn-tasks-manager'),
+      'placeholder' => __('Task slug', 'pn-tasks-manager'),
+      'description' => __('This option sets the slug of the main Task archive page, and the Task pages. By default they will be:', 'pn-tasks-manager') . '<br><a href="' . esc_url(home_url('/pn-tasks-manager-task')) . '" target="_blank">' . esc_url(home_url('/pn-tasks-manager-task')) . '</a><br>' . esc_url(home_url('/pn-tasks-manager-task/task-name')),
+    ];
+    $pn_tasks_manager_options['pn_tasks_manager_allow_indexing'] = [
+      'id' => 'pn_tasks_manager_allow_indexing',
+      'class' => 'pn-tasks-manager-input pn-tasks-manager-width-100-percent',
+      'input' => 'input',
+      'type' => 'checkbox',
+      'label' => __('Allow search engine indexing on task pages', 'pn-tasks-manager'),
+      'description' => __('By default, task management pages include a noindex tag to prevent search engines from indexing them. Enable this option to remove those tags and allow indexing.', 'pn-tasks-manager'),
+    ];
+
+    $pn_tasks_manager_options['pn_tasks_manager_options_remove'] = [
+      'id' => 'pn_tasks_manager_options_remove',
+      'class' => 'pn-tasks-manager-input pn-tasks-manager-width-100-percent',
+      'input' => 'input',
+      'type' => 'checkbox',
+      'label' => __('Remove plugin options on deactivation', 'pn-tasks-manager'),
+      'description' => __('If you activate this option the plugin will remove all options on deactivation. Please, be careful. This process cannot be undone.', 'pn-tasks-manager'),
+    ];
+
+    $pn_tasks_manager_options['pn_tasks_manager_system_config_section_end'] = [
+      'id' => 'pn_tasks_manager_system_config_section_end',
+      'section' => 'end',
+    ];
+
+    $pn_tasks_manager_options['pn_tasks_manager_system_section_end'] = [
+      'id' => 'pn_tasks_manager_system_section_end',
       'section' => 'end',
     ];
 
@@ -199,21 +429,24 @@ class PN_TASKS_MANAGER_Settings {
 	 */
 	public function pn_tasks_manager_admin_menu() {
     add_menu_page(
-      esc_html__('PN Tasks Manager', 'pn-tasks-manager'), 
-      esc_html__('PN Tasks Manager', 'pn-tasks-manager'), 
-      'administrator', 
-      'pn_tasks_manager_options', 
-      [$this, 'pn_tasks_manager_options'], 
+      esc_html__('PN Tasks Manager', 'pn-tasks-manager'),
+      esc_html__('PN Tasks Manager', 'pn-tasks-manager'),
+      'administrator',
+      'pn_tasks_manager_options',
+      [$this, 'pn_tasks_manager_options'],
       esc_url(PN_TASKS_MANAGER_URL . 'assets/media/pn-tasks-manager-menu-icon.svg'),
+      25
     );
-		
+
+    // Add Settings submenu at position 0 to appear first
     add_submenu_page(
       'pn_tasks_manager_options',
-      esc_html__('Settings', 'pn-tasks-manager'), 
-      esc_html__('Settings', 'pn-tasks-manager'), 
-      'administrator', 
-      'pn_tasks_manager_options', 
-      [$this, 'pn_tasks_manager_options'], 
+      esc_html__('Settings', 'pn-tasks-manager'),
+      esc_html__('Settings', 'pn-tasks-manager'),
+      'administrator',
+      'pn_tasks_manager_options',
+      [$this, 'pn_tasks_manager_options'],
+      0
     );
 	}
 
@@ -224,11 +457,13 @@ class PN_TASKS_MANAGER_Settings {
         <h1 class="pn-tasks-manager-mb-30"><?php esc_html_e('PN Tasks Manager Settings', 'pn-tasks-manager'); ?></h1>
         <div class="pn-tasks-manager-options-fields pn-tasks-manager-mb-30 pn-tasks-manager-settings-pb-80">
           <form action="" method="post" id="pn-tasks-manager-form-setting" class="pn-tasks-manager-form pn-tasks-manager-p-30">
-          <?php 
+          <?php
             $options = self::pn_tasks_manager_get_options();
 
             foreach ($options as $pn_tasks_manager_option) {
-              PN_TASKS_MANAGER_Forms::pn_tasks_manager_input_wrapper_builder($pn_tasks_manager_option, 'option', 0, 0, 'half');
+              // Use full width for timeslots field
+              $width = (isset($pn_tasks_manager_option['id']) && $pn_tasks_manager_option['id'] === 'pn_tasks_manager_booking_timeslots') ? 'full' : 'half';
+              PN_TASKS_MANAGER_Forms::pn_tasks_manager_input_wrapper_builder($pn_tasks_manager_option, 'option', 0, 0, $width);
             }
           ?>
           <input type="submit" name="pn_tasks_manager_submit" id="pn_tasks_manager_submit" class="pn-tasks-manager-settings-hidden-submit" data-pn-tasks-manager-type="option" value="<?php esc_attr_e('Save options', 'pn-tasks-manager'); ?>">
@@ -354,6 +589,10 @@ class PN_TASKS_MANAGER_Settings {
       wp_enqueue_style('pn-tasks-manager-tooltips', PN_TASKS_MANAGER_URL . 'assets/css/pn-tasks-manager-tooltips.css', [], PN_TASKS_MANAGER_VERSION);
       wp_enqueue_script('pn-tasks-manager-tooltips', PN_TASKS_MANAGER_URL . 'assets/js/pn-tasks-manager-tooltips.js', ['jquery'], PN_TASKS_MANAGER_VERSION, true);
 
+      // Enqueue booking settings visual interface
+      wp_enqueue_style('pn-tasks-manager-booking-settings', PN_TASKS_MANAGER_URL . 'assets/css/admin/pn-tasks-manager-booking-settings.css', [], PN_TASKS_MANAGER_VERSION);
+      wp_enqueue_script('pn-tasks-manager-booking-settings', PN_TASKS_MANAGER_URL . 'assets/js/admin/pn-tasks-manager-booking-settings.js', ['jquery'], PN_TASKS_MANAGER_VERSION, true);
+
       wp_enqueue_script(
         'pn-tasks-manager-settings-footer',
         PN_TASKS_MANAGER_URL . 'assets/js/admin/pn-tasks-manager-settings-footer.js',
@@ -383,6 +622,32 @@ class PN_TASKS_MANAGER_Settings {
           'activateError'  => __('Error activating plugin.', 'pn-tasks-manager'),
           'active'         => __('Active', 'pn-tasks-manager'),
           'activate'       => __('Activate', 'pn-tasks-manager'),
+        ],
+      ]);
+
+      wp_localize_script('pn-tasks-manager-booking-settings', 'pnTasksManagerBookingSettings', [
+        'ajaxUrl' => admin_url('admin-ajax.php'),
+        'nonce'   => wp_create_nonce('pn-tasks-manager-nonce'),
+        'i18n'    => [
+          'day'            => __('Day', 'pn-tasks-manager'),
+          'enabled'        => __('Enabled', 'pn-tasks-manager'),
+          'timeSlots'      => __('Time Slots', 'pn-tasks-manager'),
+          'addTimeSlot'    => __('Add Time Slot', 'pn-tasks-manager'),
+          'monday'         => __('Monday', 'pn-tasks-manager'),
+          'tuesday'        => __('Tuesday', 'pn-tasks-manager'),
+          'wednesday'      => __('Wednesday', 'pn-tasks-manager'),
+          'thursday'       => __('Thursday', 'pn-tasks-manager'),
+          'friday'         => __('Friday', 'pn-tasks-manager'),
+          'saturday'       => __('Saturday', 'pn-tasks-manager'),
+          'sunday'         => __('Sunday', 'pn-tasks-manager'),
+          'noHolidays'     => __('No holidays configured. Click "Add Holiday" to create one or use the import button below.', 'pn-tasks-manager'),
+          'addHoliday'     => __('Add Holiday', 'pn-tasks-manager'),
+          'holidayName'    => __('Holiday name', 'pn-tasks-manager'),
+          'imported'       => __('Imported', 'pn-tasks-manager'),
+          'importing'      => __('Importing...', 'pn-tasks-manager'),
+          'importHolidays' => __('Import Holidays from API', 'pn-tasks-manager'),
+          'importSuccess'  => __('Holidays imported successfully!', 'pn-tasks-manager'),
+          'importError'    => __('Error importing holidays. Please try again.', 'pn-tasks-manager'),
         ],
       ]);
       ?>

@@ -777,8 +777,8 @@
                   '<span class="pn-tasks-manager-page-manager-badge pn-tasks-manager-ml-10">Publish</span>' +
                 '</div>' +
                 '<div class="pn-tasks-manager-page-manager-actions">' +
-                  '<a href="' + data.page_url + '" target="_blank" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-btn-transparent pn-tasks-manager-mr-10"><i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">visibility</i> ' + ((typeof pn_tasks_manager_i18n !== 'undefined' && pn_tasks_manager_i18n.view) ? pn_tasks_manager_i18n.view : 'View') + '</a>' +
-                  '<a href="' + data.edit_url + '" target="_blank" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-btn-transparent pn-tasks-manager-mr-10"><i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">edit</i> ' + ((typeof pn_tasks_manager_i18n !== 'undefined' && pn_tasks_manager_i18n.edit) ? pn_tasks_manager_i18n.edit : 'Edit') + '</a>' +
+                  '<a href="' + data.page_url + '" target="_blank" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-btn-transparent pn-tasks-manager-mr-20"><i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">visibility</i> ' + ((typeof pn_tasks_manager_i18n !== 'undefined' && pn_tasks_manager_i18n.view) ? pn_tasks_manager_i18n.view : 'View') + '</a>' +
+                  '<a href="' + data.edit_url + '" target="_blank" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-btn-transparent pn-tasks-manager-mr-20"><i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">edit</i> ' + ((typeof pn_tasks_manager_i18n !== 'undefined' && pn_tasks_manager_i18n.edit) ? pn_tasks_manager_i18n.edit : 'Edit') + '</a>' +
                   '<button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-btn-transparent pn-tasks-manager-page-manager-unlink-btn"><i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">link_off</i> ' + ((typeof pn_tasks_manager_i18n !== 'undefined' && pn_tasks_manager_i18n.unlink) ? pn_tasks_manager_i18n.unlink : 'Unlink') + '</button>' +
                 '</div>' +
               '</div>'
@@ -827,7 +827,7 @@
               '<div class="pn-tasks-manager-page-manager-create">' +
                 '<div class="pn-tasks-manager-page-manager-create-form">' +
                   '<input type="text" class="pn-tasks-manager-input pn-tasks-manager-page-manager-title-input pn-tasks-manager-width-100-percent pn-tasks-manager-mb-10" placeholder="' + ((typeof pn_tasks_manager_i18n !== 'undefined' && pn_tasks_manager_i18n.page_title) ? pn_tasks_manager_i18n.page_title : 'Page title') + '" value="' + label + '">' +
-                  '<button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-page-manager-create-btn"><i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">add_circle</i> ' + ((typeof pn_tasks_manager_i18n !== 'undefined' && pn_tasks_manager_i18n.create_page) ? pn_tasks_manager_i18n.create_page : 'Create page') + '</button>' +
+                  '<button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-btn-transparent pn-tasks-manager-page-manager-create-btn"><i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">add_circle</i> ' + ((typeof pn_tasks_manager_i18n !== 'undefined' && pn_tasks_manager_i18n.create_page) ? pn_tasks_manager_i18n.create_page : 'Create page') + '</button>' +
                 '</div>' +
               '</div>'
             );

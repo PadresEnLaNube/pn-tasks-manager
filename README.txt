@@ -3,8 +3,8 @@ Contributors: felixmartinez, hamlet237
 Donate link: https://padresenlanube.com/
 Tags: task, time manager, tasking, time tracking, performance
 Requires at least: 3.0
-Tested up to: 6.9.1
-Stable tag: 1.0.12
+Tested up to: 7.0
+Stable tag: 1.0.45
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Manage your tasks and time tracking with this plugin. Create tasks, assign them to users, and track the time spent on each task.
@@ -40,7 +40,7 @@ PN Tasks Manager is a comprehensive WordPress plugin designed to help you manage
 
 * **User Ranking**: Track and display user rankings based on completed task hours, motivating team members and recognizing top contributors (admin-only feature).
 
-* **Email Notifications**: Automatically notify users when tasks are assigned to them (requires MailPN plugin for full functionality).
+* **Email Notifications**: Automatically notify users when tasks are assigned to them. Supports automatic email notifications for appointments (requires MailPN plugin for enhanced functionality, falls back to wp_mail).
 
 * **Gutenberg Blocks**: Full integration with WordPress block editor. Use blocks to display:
   * Calendar views
@@ -55,6 +55,7 @@ PN Tasks Manager is a comprehensive WordPress plugin designed to help you manage
   * `[pn-tasks-manager-joinable-tasks]` - List tasks users can join
   * `[pn-tasks-manager-users-ranking]` - Display user rankings
   * `[pn-tasks-manager-task]` - Display individual tasks
+  * `[pn-tasks-manager-booking]` - Display appointment booking interface (NEW in 1.0.14)
   * `[pn-tasks-manager-call-to-action]` - Create custom call-to-action elements
 
 * **Role-Based Permissions**: Flexible permission system that integrates with WordPress user roles. Control who can create, edit, delete, and manage tasks.
@@ -73,6 +74,19 @@ PN Tasks Manager is a comprehensive WordPress plugin designed to help you manage
 
 * **Task Icons and Colors**: Customize task appearance with icons and colors for quick visual identification.
 
+* **Appointment Booking System (NEW in 1.0.14)**: Complete Calendly-style appointment scheduling system:
+  * Public booking interface with 6-step flow
+  * Customizable availability hours per day of the week
+  * Automatic holiday management with API integration (Nager.Date)
+  * Time slot management with visual availability indicators
+  * Automatic email notifications (appointment confirmation, 24h reminders, cancellations)
+  * WP Cron integration for automated reminder emails
+  * Admin management of appointments in WordPress dashboard
+  * Responsive design for mobile and desktop
+  * Support for break periods during work hours
+  * Custom appointment duration settings
+  * Email fallback system (MailPN → wp_mail)
+
 = Use Cases =
 
 * **Project Management**: Organize team projects with assigned tasks and deadlines
@@ -81,6 +95,8 @@ PN Tasks Manager is a comprehensive WordPress plugin designed to help you manage
 * **Time Tracking**: Monitor time spent on various activities and projects
 * **Team Collaboration**: Assign and track tasks across team members
 * **Personal Organization**: Manage personal tasks and schedules
+* **Appointment Scheduling**: Accept online bookings from clients and customers
+* **Service Businesses**: Schedule appointments for consultations, services, or meetings
 
 = Technical Features =
 
@@ -174,6 +190,114 @@ To uninstall the plugin, go to the 'Plugins' screen in WordPress, find the PN Ta
 
 
 == Changelog ==
+
+= 1.0.14 =
+
+**Major Update: Appointment Booking System**
+
+This release introduces a complete appointment scheduling system inspired by Calendly, transforming PN Tasks Manager into a comprehensive task and appointment management solution.
+
+**New Features:**
+
+* **Appointment Booking Interface**: Calendly-style public booking interface with 6-step user flow
+  - Service information display
+  - Interactive calendar with availability indicators
+  - Visual time slot selection
+  - User information form
+  - Booking confirmation and review
+  - Success confirmation page
+
+* **Appointment Management**:
+  - New "Appointments" custom post type
+  - Complete CRUD operations for appointments
+  - Admin dashboard integration
+  - Appointment status tracking (confirmed/cancelled)
+  - User information storage (name, email, phone, notes)
+
+* **Availability System**:
+  - Configure available hours per day of the week
+  - Set break periods during work hours
+  - Holiday management with automatic API integration
+  - Real-time availability calculation
+  - Prevent double-booking with automatic validation
+
+* **Email Notifications**:
+  - Automatic appointment confirmation emails to admin
+  - 24-hour reminder emails to users
+  - Cancellation notifications to users and admin
+  - Smart fallback system: MailPN → wp_mail()
+  - Email tracking to prevent duplicates
+  - Customizable HTML email templates
+
+* **Holiday Integration**:
+  - Integration with Nager.Date API (free, no API key required)
+  - Auto-import holidays for 100+ countries
+  - Support for Spain, Mexico, Argentina, Colombia, Peru, USA, UK, France, Germany, Italy
+  - Manual holiday management
+  - Visual holiday indicators in calendar
+
+* **WP Cron Integration**:
+  - Automated reminder email scheduling
+  - Configurable reminder timing (default 24h before appointment)
+  - Daily cleanup of orphaned cron jobs
+  - Automatic cron management on plugin activation/deactivation
+
+* **Responsive Design**:
+  - Mobile-friendly booking interface
+  - Touch-optimized calendar and time slot selection
+  - Responsive grid layouts
+  - Modern CSS with smooth transitions
+
+* **Developer Features**:
+  - Well-documented code structure
+  - Action hooks for extensibility
+  - Filter hooks for customization
+  - Separate classes for availability, management, emails, and reminders
+  - RESTful AJAX handlers
+
+**New Shortcode:**
+* `[pn-tasks-manager-booking]` - Display the complete appointment booking interface
+
+**New Settings:**
+* Appointment Scheduling section with availability configuration
+* Email Notifications section with individual email type controls
+* Holiday country selection for API integration
+* Default appointment duration setting
+* Admin notification email configuration
+
+**Technical Improvements:**
+* New custom post type: pn_tasks_appointment
+* 6 new PHP classes for appointment system
+* 3 email templates (appointment-request, reminder-24h, cancellation)
+* New JavaScript file for booking interface (2.5KB minified)
+* New CSS file for booking styles (3KB minified)
+* Enhanced AJAX handler with 5 new endpoints
+* Improved security with data validation and sanitization
+
+**Files Added:**
+* includes/class-pn-tasks-manager-post-type-appointment.php
+* includes/class-pn-tasks-manager-appointment-availability.php
+* includes/class-pn-tasks-manager-appointment-manager.php
+* includes/class-pn-tasks-manager-email-service.php
+* includes/class-pn-tasks-manager-email-templates.php
+* includes/class-pn-tasks-manager-appointment-reminders.php
+* assets/js/pn-tasks-manager-booking.js
+* assets/css/pn-tasks-manager-booking.css
+* templates/booking-interface.php
+* templates/emails/appointment-request.php
+* templates/emails/reminder-24h.php
+* templates/emails/cancellation.php
+
+**Upgrade Notes:**
+* New appointments CPT will be registered automatically
+* Flush rewrite rules on activation
+* Daily cron job scheduled for cleanup
+* Default settings applied for new options
+* No breaking changes to existing task functionality
+
+= 1.0.12 =
+
+Previous release notes...
 
 = 1.0.0 =
 

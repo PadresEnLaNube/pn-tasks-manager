@@ -30,12 +30,35 @@ class PN_TASKS_MANAGER_Deactivator {
 	 * @since    1.0.0
 	 */
 	public static function pn_tasks_manager_deactivate() {
-		// Clear scheduled cron job
+		// Clear scheduled cron job for repeated tasks
 		$timestamp = wp_next_scheduled('pn_tasks_manager_reset_repeated_tasks');
 		if ($timestamp) {
 			wp_unschedule_event($timestamp, 'pn_tasks_manager_reset_repeated_tasks');
 		}
-		
+
+		// Clear daily cleanup cron
+		$timestamp_cleanup = wp_next_scheduled('pn_tasks_manager_daily_cleanup');
+		if ($timestamp_cleanup) {
+			wp_unschedule_event($timestamp_cleanup, 'pn_tasks_manager_daily_cleanup');
+		}
+
+		// Clear all appointment reminder crons
+		$appointments = get_posts([
+			'post_type' => 'pn_tasks_appointment',
+			'posts_per_page' => -1,
+			'fields' => 'ids',
+			'post_status' => 'any',
+		]);
+
+		if (!empty($appointments)) {
+			foreach ($appointments as $appointment_id) {
+				$reminder_timestamp = wp_next_scheduled('pn_tasks_manager_send_appointment_reminder', [$appointment_id]);
+				if ($reminder_timestamp) {
+					wp_unschedule_event($reminder_timestamp, 'pn_tasks_manager_send_appointment_reminder', [$appointment_id]);
+				}
+			}
+		}
+
 		$plugin_post = new PN_TASKS_MANAGER_Post_Type_Task();
 		
 		if (get_option('pn_tasks_manager_options_remove') == 'on') {

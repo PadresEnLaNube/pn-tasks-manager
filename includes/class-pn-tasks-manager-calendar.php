@@ -12,8 +12,100 @@
  */
 class PN_TASKS_MANAGER_Calendar {
   /**
+   * Get appointments for a specific date range
+   *
+   * @param string $start_date Start date in Y-m-d format
+   * @param string $end_date End date in Y-m-d format
+   * @return array Array of appointments by date
+   */
+  private function pn_tasks_manager_get_appointments_for_range($start_date, $end_date) {
+    $appointments_by_date = [];
+    $current_user_id = get_current_user_id();
+    $is_admin = current_user_can('administrator') || current_user_can('manage_options');
+
+    // Build meta query for date range
+    $args = [
+      'post_type' => 'pn_tasks_appointment',
+      'post_status' => 'publish',
+      'numberposts' => -1,
+      'meta_query' => [
+        'relation' => 'AND',
+        [
+          'key' => 'pn_tasks_manager_appointment_date',
+          'value' => $start_date,
+          'compare' => '>=',
+          'type' => 'DATE'
+        ],
+        [
+          'key' => 'pn_tasks_manager_appointment_date',
+          'value' => $end_date,
+          'compare' => '<=',
+          'type' => 'DATE'
+        ],
+        [
+          'key' => 'pn_tasks_manager_appointment_status',
+          'value' => 'confirmed',
+          'compare' => '='
+        ]
+      ]
+    ];
+
+    $appointments = get_posts($args);
+
+    foreach ($appointments as $appointment) {
+      $appointment_id = $appointment->ID;
+      $appointment_date = get_post_meta($appointment_id, 'pn_tasks_manager_appointment_date', true);
+      $appointment_start_time = get_post_meta($appointment_id, 'pn_tasks_manager_appointment_start_time', true);
+      $appointment_user_name = get_post_meta($appointment_id, 'pn_tasks_manager_appointment_user_name', true);
+      $appointment_user_email = get_post_meta($appointment_id, 'pn_tasks_manager_appointment_user_email', true);
+      $appointment_user_id = get_post_meta($appointment_id, 'pn_tasks_manager_appointment_user_id', true);
+
+      // Check permissions: admins see all, logged-in users see only their own (by user_id or email)
+      $can_view = false;
+      if ($is_admin) {
+        $can_view = true;
+      } elseif ($current_user_id > 0) {
+        // Check by user_id first (more reliable), then by email
+        if (!empty($appointment_user_id) && intval($appointment_user_id) === $current_user_id) {
+          $can_view = true;
+        } else {
+          $user = wp_get_current_user();
+          if ($user && $user->user_email === $appointment_user_email) {
+            $can_view = true;
+          }
+        }
+      }
+
+      if (!$can_view) {
+        continue;
+      }
+
+      if (!isset($appointments_by_date[$appointment_date])) {
+        $appointments_by_date[$appointment_date] = [];
+      }
+
+      // Use a distinct color for appointments
+      $appointment_color = '#10b981'; // Green color for appointments
+
+      $appointments_by_date[$appointment_date][] = [
+        'id' => $appointment_id,
+        'title' => __('Appointment:', 'pn-tasks-manager') . ' ' . $appointment_user_name,
+        'time' => !empty($appointment_start_time) ? $appointment_start_time : '',
+        'timestamp' => strtotime($appointment_date . ' ' . $appointment_start_time),
+        'icon' => 'event_available',
+        'color' => $appointment_color,
+        'type' => 'appointment',
+        'user_name' => $appointment_user_name,
+        'user_email' => $appointment_user_email
+      ];
+    }
+
+    return $appointments_by_date;
+  }
+
+  /**
    * Get tasks for a specific date range
-   * 
+   *
    * @param string $start_date Start date in Y-m-d format
    * @param string $end_date End date in Y-m-d format
    * @param bool $hide_others If true and user is admin, hide tasks from others (but keep public tasks visible)
@@ -294,13 +386,24 @@ class PN_TASKS_MANAGER_Calendar {
       }
     }
     
-    // Sort tasks by time within each date
+    // Get appointments for the same date range
+    $appointments_by_date = $this->pn_tasks_manager_get_appointments_for_range($start_date, $end_date);
+
+    // Merge appointments with tasks
+    foreach ($appointments_by_date as $date => $appointments) {
+      if (!isset($tasks_by_date[$date])) {
+        $tasks_by_date[$date] = [];
+      }
+      $tasks_by_date[$date] = array_merge($tasks_by_date[$date], $appointments);
+    }
+
+    // Sort tasks and appointments by time within each date
     foreach ($tasks_by_date as $date => $tasks_list) {
       usort($tasks_by_date[$date], function($a, $b) {
         return $a['timestamp'] - $b['timestamp'];
       });
     }
-    
+
     return $tasks_by_date;
   }
 
@@ -402,12 +505,10 @@ class PN_TASKS_MANAGER_Calendar {
           </button>
         </div>
         <?php if ($is_admin): ?>
-        <div class="pn-tasks-manager-calendar-filter">
-          <label class="pn-tasks-manager-calendar-filter-label">
+          <label class="pn-tasks-manager-calendar-view-btn pn-tasks-manager-calendar-filter-btn <?php echo $hide_others_default ? 'active' : ''; ?>">
             <input type="checkbox" class="pn-tasks-manager-calendar-filter-checkbox" <?php echo $hide_others_default ? 'checked' : ''; ?>>
-            <span><?php esc_html_e('Hide tasks from others', 'pn-tasks-manager'); ?></span>
+            <?php esc_html_e('Hide tasks from others', 'pn-tasks-manager'); ?>
           </label>
-        </div>
         <?php endif; ?>
       </div>
       
@@ -586,19 +687,24 @@ class PN_TASKS_MANAGER_Calendar {
             
             if (!empty($day_tasks)) {
               $tasks_count = count($day_tasks);
-              
+
+              // Mobile counter badge - shows count, hidden on desktop
+              echo '<div class="pn-tasks-manager-calendar-day-count" data-calendar-year="' . esc_attr($day_year) . '" data-calendar-month="' . esc_attr($day_month) . '" data-calendar-day="' . esc_attr($day_day) . '" title="' . esc_attr(sprintf(_n('%d event', '%d events', $tasks_count, 'pn-tasks-manager'), $tasks_count)) . '">' . esc_html($tasks_count) . '</div>';
+
+              // Desktop task icons - hidden on mobile
               echo '<div class="pn-tasks-manager-calendar-day-tasks">';
               foreach ($day_tasks as $task) {
                 $task_icon = isset($task['icon']) ? $task['icon'] : 'event';
                 $task_color = isset($task['color']) ? $task['color'] : (get_option('pn_tasks_manager_color_main') ?: '#b84a00');
                 $task_title = esc_html($task['title']);
                 $task_time = !empty($task['time']) ? esc_html($task['time']) : '';
+                $task_type = isset($task['type']) ? esc_attr($task['type']) : 'task';
                 $tooltip_text = $task_title;
                 if (!empty($task_time)) {
                   $tooltip_text = $task_time . ' - ' . $tooltip_text;
                 }
-                
-                echo '<div class="pn-tasks-manager-calendar-task-icon pn-tasks-manager-tooltip" data-task-id="' . esc_attr($task['id']) . '" title="' . esc_attr($tooltip_text) . '" style="color: ' . esc_attr($task_color) . ';">';
+
+                echo '<div class="pn-tasks-manager-calendar-task-icon pn-tasks-manager-tooltip" data-task-id="' . esc_attr($task['id']) . '" data-type="' . $task_type . '" title="' . esc_attr($tooltip_text) . '" style="color: ' . esc_attr($task_color) . ';">';
                 echo '<i class="material-icons-outlined">' . esc_html($task_icon) . '</i>';
                 echo '</div>';
               }
@@ -676,7 +782,8 @@ class PN_TASKS_MANAGER_Calendar {
             foreach ($day_tasks as $task) {
               $task_icon = isset($task['icon']) ? $task['icon'] : 'event';
               $task_color = isset($task['color']) ? $task['color'] : (get_option('pn_tasks_manager_color_main') ?: '#b84a00');
-              echo '<div class="pn-tasks-manager-calendar-task-item pn-tasks-manager-calendar-task-item-week" data-task-id="' . esc_attr($task['id']) . '">';
+              $task_type = isset($task['type']) ? esc_attr($task['type']) : 'task';
+              echo '<div class="pn-tasks-manager-calendar-task-item pn-tasks-manager-calendar-task-item-week" data-task-id="' . esc_attr($task['id']) . '" data-type="' . $task_type . '">';
               echo '<span class="pn-tasks-manager-calendar-task-icon-week" style="color: ' . esc_attr($task_color) . ';">';
               echo '<i class="material-icons-outlined">' . esc_html($task_icon) . '</i>';
               echo '</span>';
@@ -726,11 +833,12 @@ class PN_TASKS_MANAGER_Calendar {
       <div class="pn-tasks-manager-calendar-day-content">
         <?php if (!empty($day_tasks)): ?>
           <div class="pn-tasks-manager-calendar-day-tasks-list">
-            <?php foreach ($day_tasks as $task): 
+            <?php foreach ($day_tasks as $task):
               $task_icon = isset($task['icon']) ? $task['icon'] : 'event';
               $task_color = isset($task['color']) ? $task['color'] : (get_option('pn_tasks_manager_color_main') ?: '#b84a00');
+              $task_type = isset($task['type']) ? esc_attr($task['type']) : 'task';
             ?>
-              <div class="pn-tasks-manager-calendar-task-item pn-tasks-manager-calendar-task-item-day" data-task-id="<?php echo esc_attr($task['id']); ?>">
+              <div class="pn-tasks-manager-calendar-task-item pn-tasks-manager-calendar-task-item-day" data-task-id="<?php echo esc_attr($task['id']); ?>" data-type="<?php echo $task_type; ?>">
                 <div class="pn-tasks-manager-calendar-task-icon-day" style="color: <?php echo esc_attr($task_color); ?>;">
                   <i class="material-icons-outlined"><?php echo esc_html($task_icon); ?></i>
                 </div>
@@ -855,12 +963,13 @@ class PN_TASKS_MANAGER_Calendar {
                 $task_color = isset($task['color']) ? $task['color'] : (get_option('pn_tasks_manager_color_main') ?: '#b84a00');
                 $task_title = esc_html($task['title']);
                 $task_time = !empty($task['time']) ? esc_html($task['time']) : '';
+                $task_type = isset($task['type']) ? esc_attr($task['type']) : 'task';
                 $tooltip_text = $task_title;
                 if (!empty($task_time)) {
                   $tooltip_text = $task_time . ' - ' . $tooltip_text;
                 }
-                
-                echo '<span class="pn-tasks-manager-calendar-year-task-icon pn-tasks-manager-tooltip" data-task-id="' . esc_attr($task['id']) . '" title="' . esc_attr($tooltip_text) . '" style="color: ' . esc_attr($task_color) . ';">';
+
+                echo '<span class="pn-tasks-manager-calendar-year-task-icon pn-tasks-manager-tooltip" data-task-id="' . esc_attr($task['id']) . '" data-type="' . $task_type . '" title="' . esc_attr($tooltip_text) . '" style="color: ' . esc_attr($task_color) . ';">';
                 echo '<i class="material-icons-outlined">' . esc_html($task_icon) . '</i>';
                 echo '</span>';
               }

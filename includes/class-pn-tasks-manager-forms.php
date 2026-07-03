@@ -314,6 +314,25 @@ class PN_TASKS_MANAGER_Forms {
           <textarea id="<?php echo esc_attr($pn_tasks_manager_input['id']) . ((array_key_exists('multiple', $pn_tasks_manager_input) && $pn_tasks_manager_input['multiple']) ? '[]' : ''); ?>" name="<?php echo esc_attr($pn_tasks_manager_input['id']) . ((array_key_exists('multiple', $pn_tasks_manager_input) && $pn_tasks_manager_input['multiple']) ? '[]' : ''); ?>" <?php echo wp_kses_post($pn_tasks_manager_parent_block); ?> class="pn-tasks-manager-field <?php echo array_key_exists('class', $pn_tasks_manager_input) ? esc_attr($pn_tasks_manager_input['class']) : ''; ?>" <?php echo ((array_key_exists('required', $pn_tasks_manager_input) && $pn_tasks_manager_input['required'] == true) ? 'required' : ''); ?> <?php echo (((array_key_exists('disabled', $pn_tasks_manager_input) && $pn_tasks_manager_input['disabled'] == 'true') || $disabled) ? 'disabled' : ''); ?> <?php echo (array_key_exists('multiple', $pn_tasks_manager_input) && $pn_tasks_manager_input['multiple'] ? 'multiple' : ''); ?> placeholder="<?php echo (array_key_exists('placeholder', $pn_tasks_manager_input) ? esc_attr($pn_tasks_manager_input['placeholder']) : ''); ?>"><?php echo esc_html($pn_tasks_manager_value); ?></textarea>
         <?php
         break;
+      case 'custom_availability_schedule':
+        ?>
+          <div id="pn-tasks-manager-availability-schedule" class="pn-tasks-manager-booking-settings-section"></div>
+          <input type="hidden" id="<?php echo esc_attr($pn_tasks_manager_input['id']); ?>" name="<?php echo esc_attr($pn_tasks_manager_input['id']); ?>" value="<?php echo esc_attr($pn_tasks_manager_value); ?>" />
+        <?php
+        break;
+      case 'custom_holidays_manager':
+        ?>
+          <div id="pn-tasks-manager-holidays-manager" class="pn-tasks-manager-booking-settings-section"></div>
+          <input type="hidden" id="<?php echo esc_attr($pn_tasks_manager_input['id']); ?>" name="<?php echo esc_attr($pn_tasks_manager_input['id']); ?>" value="<?php echo esc_attr($pn_tasks_manager_value); ?>" />
+          <div style="margin-top: 15px;">
+            <button type="button" id="pn-tasks-manager-import-holidays-btn" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-btn-transparent">
+              <i class="material-icons-outlined" style="vertical-align: middle; font-size: 18px;">download</i>
+              <?php esc_html_e('Import Holidays from API', 'pn-tasks-manager'); ?>
+            </button>
+            <p class="description"><?php esc_html_e('Import public holidays for the selected country from Nager.Date API.', 'pn-tasks-manager'); ?></p>
+          </div>
+        <?php
+        break;
       case 'image':
         ?>
           <div class="pn-tasks-manager-field pn-tasks-manager-images-block" <?php echo wp_kses_post($pn_tasks_manager_parent_block); ?> data-pn-tasks-manager-multiple="<?php echo (array_key_exists('multiple', $pn_tasks_manager_input) && $pn_tasks_manager_input['multiple']) ? 'true' : 'false'; ?>">
@@ -705,8 +724,8 @@ class PN_TASKS_MANAGER_Forms {
                 <span class="pn-tasks-manager-page-manager-badge pn-tasks-manager-ml-10"><?php echo esc_html(ucfirst($page->post_status)); ?></span>
               </div>
               <div class="pn-tasks-manager-page-manager-actions">
-                <a href="<?php echo esc_url(get_permalink($page_id)); ?>" target="_blank" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-btn-transparent pn-tasks-manager-mr-10"><i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">visibility</i> <?php esc_html_e('View', 'pn-tasks-manager'); ?></a>
-                <a href="<?php echo esc_url(get_edit_post_link($page_id)); ?>" target="_blank" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-btn-transparent pn-tasks-manager-mr-10"><i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">edit</i> <?php esc_html_e('Edit', 'pn-tasks-manager'); ?></a>
+                <a href="<?php echo esc_url(get_permalink($page_id)); ?>" target="_blank" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-btn-transparent pn-tasks-manager-mr-20"><i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">visibility</i> <?php esc_html_e('View', 'pn-tasks-manager'); ?></a>
+                <a href="<?php echo esc_url(get_edit_post_link($page_id)); ?>" target="_blank" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-btn-transparent pn-tasks-manager-mr-20"><i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">edit</i> <?php esc_html_e('Edit', 'pn-tasks-manager'); ?></a>
                 <button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-btn-transparent pn-tasks-manager-page-manager-unlink-btn"><i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">link_off</i> <?php esc_html_e('Unlink', 'pn-tasks-manager'); ?></button>
               </div>
             </div>
@@ -714,7 +733,7 @@ class PN_TASKS_MANAGER_Forms {
             <div class="pn-tasks-manager-page-manager-create">
               <div class="pn-tasks-manager-page-manager-create-form">
                 <input type="text" class="pn-tasks-manager-input pn-tasks-manager-page-manager-title-input pn-tasks-manager-width-100-percent pn-tasks-manager-mb-10" placeholder="<?php esc_attr_e('Page title', 'pn-tasks-manager'); ?>" value="<?php echo esc_attr(isset($pn_tasks_manager_input['label']) ? $pn_tasks_manager_input['label'] : ''); ?>">
-                <button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-page-manager-create-btn"><i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">add_circle</i> <?php esc_html_e('Create page', 'pn-tasks-manager'); ?></button>
+                <button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-btn-transparent pn-tasks-manager-page-manager-create-btn"><i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">add_circle</i> <?php esc_html_e('Create page', 'pn-tasks-manager'); ?></button>
               </div>
             </div>
           <?php endif; ?>
@@ -752,7 +771,6 @@ class PN_TASKS_MANAGER_Forms {
                 <option value="<?php echo esc_attr($user->ID); ?>" <?php echo $has_role ? 'data-has-role="true"' : ''; ?>><?php echo esc_html($user->display_name . ' (' . $user->user_email . ')'); ?><?php if ($has_role): ?> ✓<?php endif; ?></option>
               <?php endforeach; ?>
             </select>
-            <p class="pn-tasks-manager-font-size-small pn-tasks-manager-color-gray pn-tasks-manager-mt-5"><?php esc_html_e('Hold Ctrl (Windows) or Cmd (Mac) to select multiple users. Users with ✓ already have this role.', 'pn-tasks-manager'); ?></p>
           </div>
           <div class="pn-tasks-manager-role-actions pn-tasks-manager-mb-20">
             <input type="hidden" class="pn-tasks-manager-role-nonce" value="<?php echo esc_attr(wp_create_nonce('pn-tasks-manager-role-assignment')); ?>">
@@ -1193,12 +1211,116 @@ class PN_TASKS_MANAGER_Forms {
   public static function pn_tasks_manager_sanitizer($value, $node = '', $type = '', $field_config = []) {
     // Use the new validation system
     $result = PN_TASKS_MANAGER_Validation::pn_tasks_manager_validate_and_sanitize($value, $node, $type, $field_config);
-    
+
     // If validation failed, return empty value and log the error
     if (is_wp_error($result)) {
         return '';
     }
-    
+
     return $result;
+  }
+
+  /**
+   * Scan published / draft / private pages looking for a specific shortcode or
+   * Gutenberg block.
+   *
+   * @param string|null $shortcode Shortcode tag (without brackets).
+   * @param string|null $block     Optional block name (e.g. 'pn-tasks-manager/task-list').
+   * @return int|false  Page ID on success, false when not found.
+   */
+  public static function pn_tasks_manager_find_page_by_content($shortcode = null, $block = null) {
+    $pages = get_posts([
+      'post_type'   => 'page',
+      'post_status' => ['publish', 'draft', 'private'],
+      'numberposts' => -1,
+      'fields'      => 'ids',
+    ]);
+
+    foreach ($pages as $page_id) {
+      $content = get_post_field('post_content', $page_id);
+
+      if (!empty($shortcode) && has_shortcode($content, $shortcode)) {
+        return $page_id;
+      }
+
+      if ($block && strpos($content, '<!-- wp:' . $block) !== false) {
+        return $page_id;
+      }
+    }
+
+    return false;
+  }
+
+  /**
+   * For every managed-page entry whose option is empty or points to a trashed
+   * page, try to auto-detect the page by scanning site content.
+   *
+   * @param array $managed_pages Associative array keyed by option name.
+   * @return array Subset of $managed_pages that could NOT be auto-detected.
+   */
+  public static function pn_tasks_manager_auto_detect_pages($managed_pages) {
+    $missing = [];
+
+    foreach ($managed_pages as $option_key => $cfg) {
+      $current = get_option($option_key);
+
+      if ($current) {
+        $page = get_post(intval($current));
+        if ($page && $page->post_status !== 'trash') {
+          continue;
+        }
+      }
+
+      $shortcode = isset($cfg['shortcode']) ? $cfg['shortcode'] : null;
+      $block = isset($cfg['block']) ? $cfg['block'] : null;
+      $found = self::pn_tasks_manager_find_page_by_content($shortcode, $block);
+
+      if ($found) {
+        update_option($option_key, $found);
+      } else {
+        $missing[$option_key] = $cfg;
+      }
+    }
+
+    return $missing;
+  }
+
+  /**
+   * Render an alert block for every managed page that has not been detected.
+   *
+   * @param array $managed_pages Same format accepted by auto_detect_pages().
+   */
+  public static function pn_tasks_manager_page_manager_alerts($managed_pages) {
+    $missing = self::pn_tasks_manager_auto_detect_pages($managed_pages);
+
+    if (empty($missing)) {
+      return;
+    }
+    ?>
+    <div class="pn-tasks-manager-options-fields pn-tasks-manager-mb-30">
+      <div class="pn-tasks-manager-p-30">
+        <p class="pn-tasks-manager-mb-15">
+          <i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">warning</i>
+          <?php esc_html_e('The following plugin pages have not been detected. You can create them below or assign them manually in the Pages section.', 'pn-tasks-manager'); ?>
+        </p>
+        <?php foreach ($missing as $option_key => $cfg):
+          $label = isset($cfg['label']) ? $cfg['label'] : '';
+        ?>
+          <div class="pn-tasks-manager-mb-15">
+            <h4 class="pn-tasks-manager-mb-5"><?php echo esc_html($label); ?></h4>
+            <?php
+            self::pn_tasks_manager_input_builder([
+              'id'          => $option_key,
+              'input'       => 'page_manager',
+              'label'       => $label,
+              'block_name'  => isset($cfg['block']) ? $cfg['block'] : '',
+              'page_option' => $option_key,
+            ], 'option');
+            ?>
+          </div>
+        <?php endforeach; ?>
+      </div>
+    </div>
+    <?php
   }
 }

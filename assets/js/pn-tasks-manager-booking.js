@@ -1,0 +1,1020 @@
+/**
+ * PN Tasks Manager - Booking Interface
+ *
+ * Handles the multi-step booking process for appointments
+ *
+ * @package    PN_TASKS_MANAGER
+ * @since      1.0.13
+ */
+
+(function($) {
+	'use strict';
+
+	// Booking state
+	const bookingState = {
+		currentStep: 1,
+		selectedDate: null,
+		selectedTime: null,
+		formData: {},
+		availableSlots: [],
+		dateAvailability: {},
+		editMode: false,
+		editingAppointmentId: null
+	};
+
+	// Initialize booking interface
+	function initBooking() {
+		// Check for appointment management parameters in URL
+		const urlParams = new URLSearchParams(window.location.search);
+		const appointmentId = urlParams.get('appointment_id');
+		const action = urlParams.get('action');
+		const token = urlParams.get('token');
+
+		if (appointmentId && token) {
+			// Load appointment management interface
+			loadAppointmentManagement(appointmentId, action, token);
+			return;
+		}
+
+		// Show first step
+		showStep(1);
+
+		// Bind event handlers
+		bindEvents();
+
+		// Load initial data
+		loadDateAvailability();
+
+		// Check for existing appointments if email is pre-filled
+		const emailField = $('#pn-tasks-manager-booking-email');
+		if (emailField.length && emailField.val().trim()) {
+			handleEmailCheck({ currentTarget: emailField[0] });
+		}
+	}
+
+	// Bind all event handlers
+	function bindEvents() {
+		// Step navigation
+		$(document).on('click', '[data-step-next]', handleNextStep);
+		$(document).on('click', '[data-step-prev]', handlePrevStep);
+
+		// Calendar date selection
+		$(document).on('click', '.pn-tasks-manager-booking-calendar-day.available:not(.disabled)', handleDateSelect);
+
+		// Time slot selection
+		$(document).on('click', '.pn-tasks-manager-booking-timeslot.available:not(.disabled)', handleTimeSelect);
+
+		// Form submission
+		$(document).on('submit', '#pn-tasks-manager-booking-form', handleFormSubmit);
+
+		// Email field blur - check for existing appointments
+		$(document).on('blur', '#pn-tasks-manager-booking-email', handleEmailCheck);
+
+		// Edit appointment button
+		$(document).on('click', '.pn-tasks-manager-edit-appointment', handleEditAppointment);
+	}
+
+	// Show specific step
+	function showStep(step) {
+		// Hide all steps
+		$('.pn-tasks-manager-booking-step-content').addClass('pn-tasks-manager-booking-hidden');
+
+		// Show target step
+		$('#pn-tasks-manager-booking-step-' + step).removeClass('pn-tasks-manager-booking-hidden');
+
+		// Update step indicators
+		updateStepIndicators(step);
+
+		// Update state
+		bookingState.currentStep = step;
+
+		// Render step content
+		renderStepContent(step);
+
+		// Scroll to top of booking container
+		$('html, body').animate({
+			scrollTop: $('.pn-tasks-manager-booking-container').offset().top - 50
+		}, 400);
+	}
+
+	// Update step indicators in navigation
+	function updateStepIndicators(currentStep) {
+		$('.pn-tasks-manager-booking-step').each(function() {
+			const stepNum = $(this).data('step');
+			$(this).removeClass('active completed');
+
+			if (stepNum < currentStep) {
+				$(this).addClass('completed');
+			} else if (stepNum === currentStep) {
+				$(this).addClass('active');
+			}
+		});
+	}
+
+	// Render content for specific step
+	function renderStepContent(step) {
+		switch (step) {
+			case 2:
+				// Check if we have availability data, if not load it first
+				if (Object.keys(bookingState.dateAvailability).length === 0) {
+					console.log('No availability data, loading...');
+					loadDateAvailability();
+				} else {
+					console.log('Rendering calendar with existing data');
+					renderCalendar();
+				}
+				break;
+			case 3:
+				if (bookingState.selectedDate) {
+					loadTimeSlots(bookingState.selectedDate);
+				}
+				break;
+			case 5:
+				renderSummary();
+				break;
+		}
+	}
+
+	// Load date availability for calendar
+	function loadDateAvailability() {
+		const startDate = new Date();
+		const endDate = new Date();
+
+		const rangeMode = pnTasksManagerBooking.rangeMode || 'months';
+		const rangeValue = pnTasksManagerBooking.rangeValue || 3;
+
+		if (rangeMode === 'months') {
+			// Show complete months
+			endDate.setMonth(endDate.getMonth() + rangeValue);
+			endDate.setDate(0); // Last day of the previous month (end of the range)
+			endDate.setDate(endDate.getDate() + 1); // Add one day to include it
+		} else {
+			// Show specific days ahead
+			endDate.setDate(endDate.getDate() + rangeValue);
+		}
+
+		const data = {
+			action: 'pn_tasks_manager_ajax_nopriv',
+			pn_tasks_manager_ajax_nopriv_type: 'pn_tasks_manager_booking_get_date_availability',
+			start_date: formatDate(startDate),
+			end_date: formatDate(endDate)
+		};
+
+		console.log('Loading availability from', formatDate(startDate), 'to', formatDate(endDate));
+
+		$.ajax({
+			url: pnTasksManagerBooking.ajaxUrl,
+			method: 'POST',
+			data: data,
+			success: function(response) {
+				console.log('Availability response:', response);
+				if (response && response.success) {
+					bookingState.dateAvailability = response.data;
+					console.log('Date availability loaded:', bookingState.dateAvailability);
+					renderCalendar();
+				} else {
+					console.error('Failed to load availability:', response);
+				}
+			},
+			error: function(xhr, status, error) {
+				console.error('AJAX error loading availability:', status, error);
+				console.log('Response:', xhr.responseText);
+			}
+		});
+	}
+
+	// Render calendar with multiple months
+	function renderCalendar() {
+		const calendar = $('#pn-tasks-manager-booking-calendar');
+		if (!calendar.length) return;
+
+		calendar.empty();
+
+		// Show loading if no availability data yet
+		if (Object.keys(bookingState.dateAvailability).length === 0) {
+			calendar.html('<div class="pn-tasks-manager-booking-loading">' +
+				'<div class="pn-tasks-manager-loader-circle-wrapper">' +
+				'<div class="pn-tasks-manager-text-align-center">' +
+				'<div class="pn-tasks-manager-loader-circle pn-tasks-manager-booking-loader-large">' +
+				'<div></div><div></div><div></div><div></div>' +
+				'</div>' +
+				'</div>' +
+				'</div>' +
+				'</div>');
+			return;
+		}
+
+		const today = new Date();
+		today.setHours(0, 0, 0, 0);
+
+		const rangeMode = pnTasksManagerBooking.rangeMode || 'months';
+		const rangeValue = pnTasksManagerBooking.rangeValue || 3;
+
+		let monthsToRender;
+
+		if (rangeMode === 'months') {
+			// Show exact number of complete months
+			monthsToRender = rangeValue;
+		} else {
+			// Calculate months needed to cover the days
+			monthsToRender = Math.ceil(rangeValue / 30);
+		}
+
+		// Render calculated months
+		for (let monthOffset = 0; monthOffset < monthsToRender; monthOffset++) {
+			const monthDate = new Date(today.getFullYear(), today.getMonth() + monthOffset, 1);
+			renderMonth(calendar, monthDate, today);
+		}
+	}
+
+	// Render a single month
+	function renderMonth(container, monthDate, today) {
+		const monthContainer = $('<div class="pn-tasks-manager-booking-month">');
+
+		// Month title
+		const monthNames = pnTasksManagerBooking.i18n.months || [
+			'January', 'February', 'March', 'April', 'May', 'June',
+			'July', 'August', 'September', 'October', 'November', 'December'
+		];
+		const monthTitle = $('<h3 class="pn-tasks-manager-booking-month-title">');
+		monthTitle.text(monthNames[monthDate.getMonth()] + ' ' + monthDate.getFullYear());
+		monthContainer.append(monthTitle);
+
+		// Calendar grid
+		const monthGrid = $('<div class="pn-tasks-manager-booking-calendar-grid">');
+
+		// Determine if week starts on Monday (European style) or Sunday (US style)
+		const locale = (pnTasksManagerBooking.locale || 'en-US').replace('_', '-');
+		const weekStartsOnMonday = !locale.startsWith('en-US');
+
+		// Weekday headers - reorder if week starts on Monday
+		let weekdays = pnTasksManagerBooking.i18n.weekdays || ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+		if (weekStartsOnMonday) {
+			// Move Sunday to the end: [MON, TUE, WED, THU, FRI, SAT, SUN]
+			weekdays = [...weekdays.slice(1), weekdays[0]];
+		}
+		weekdays.forEach(day => {
+			monthGrid.append($('<div class="pn-tasks-manager-booking-calendar-header">').text(day));
+		});
+
+		// Get first and last day of month
+		const firstDay = new Date(monthDate.getFullYear(), monthDate.getMonth(), 1);
+		const lastDay = new Date(monthDate.getFullYear(), monthDate.getMonth() + 1, 0);
+
+		// Add empty cells for days before month start
+		let firstDayOfWeek = firstDay.getDay();
+		if (weekStartsOnMonday) {
+			// Convert Sunday=0 to Sunday=6, and shift others down by 1
+			firstDayOfWeek = firstDayOfWeek === 0 ? 6 : firstDayOfWeek - 1;
+		}
+		for (let i = 0; i < firstDayOfWeek; i++) {
+			monthGrid.append($('<div class="pn-tasks-manager-booking-calendar-day empty">'));
+		}
+
+		// Render actual days of the month
+		const currentDate = new Date(firstDay);
+		while (currentDate <= lastDay) {
+			const dateStr = formatDate(currentDate);
+			const dayElement = $('<div class="pn-tasks-manager-booking-calendar-day">');
+			dayElement.text(currentDate.getDate());
+			dayElement.attr('data-date', dateStr);
+
+			// Check if past date
+			const currentDateMidnight = new Date(currentDate);
+			currentDateMidnight.setHours(0, 0, 0, 0);
+
+			if (currentDateMidnight < today) {
+				dayElement.addClass('disabled past');
+			} else {
+				// Check availability
+				const availability = bookingState.dateAvailability[dateStr];
+				if (availability === 'available') {
+					dayElement.addClass('available');
+				} else if (availability === 'fully_booked') {
+					dayElement.addClass('unavailable fully-booked');
+				} else if (availability === 'unavailable') {
+					dayElement.addClass('unavailable holiday');
+				} else {
+					dayElement.addClass('unavailable');
+				}
+			}
+
+			// Check if selected
+			if (bookingState.selectedDate === dateStr) {
+				dayElement.addClass('selected');
+			}
+
+			monthGrid.append(dayElement);
+			currentDate.setDate(currentDate.getDate() + 1);
+		}
+
+		// Add empty cells to complete the grid
+		let lastDayOfWeek = lastDay.getDay();
+		if (weekStartsOnMonday) {
+			// Convert Sunday=0 to Sunday=6, and shift others down by 1
+			lastDayOfWeek = lastDayOfWeek === 0 ? 6 : lastDayOfWeek - 1;
+		}
+		const emptyCellsAfter = lastDayOfWeek === 6 ? 0 : 6 - lastDayOfWeek;
+		for (let i = 0; i < emptyCellsAfter; i++) {
+			monthGrid.append($('<div class="pn-tasks-manager-booking-calendar-day empty">'));
+		}
+
+		monthContainer.append(monthGrid);
+		container.append(monthContainer);
+	}
+
+	// Handle date selection
+	function handleDateSelect(e) {
+		const date = $(e.currentTarget).data('date');
+		bookingState.selectedDate = date;
+
+		// Update calendar UI
+		$('.pn-tasks-manager-booking-calendar-day').removeClass('selected');
+		$(e.currentTarget).addClass('selected');
+
+		// Enable next button
+		$('[data-step-next]').prop('disabled', false);
+	}
+
+	// Load time slots for selected date
+	function loadTimeSlots(date) {
+		showLoading('#pn-tasks-manager-booking-timeslots-container');
+
+		const data = {
+			action: 'pn_tasks_manager_ajax_nopriv',
+			pn_tasks_manager_ajax_nopriv_type: 'pn_tasks_manager_booking_get_slots',
+			date: date
+		};
+
+		console.log('Loading time slots for date:', date);
+
+		$.ajax({
+			url: pnTasksManagerBooking.ajaxUrl,
+			method: 'POST',
+			data: data,
+			success: function(response) {
+				console.log('Time slots response:', response);
+				if (response && response.success) {
+					bookingState.availableSlots = response.data;
+					console.log('Available slots:', bookingState.availableSlots);
+					renderTimeSlots();
+				} else {
+					console.error('No slots available or error in response');
+					showError('#pn-tasks-manager-booking-timeslots-container', pnTasksManagerBooking.i18n.noSlotsAvailable);
+				}
+			},
+			error: function(xhr, status, error) {
+				console.error('AJAX error loading time slots:', status, error);
+				console.log('Response:', xhr.responseText);
+				showError('#pn-tasks-manager-booking-timeslots-container', pnTasksManagerBooking.i18n.errorLoadingSlots);
+			}
+		});
+	}
+
+	// Render time slots
+	function renderTimeSlots() {
+		const containerWrapper = $('#pn-tasks-manager-booking-timeslots-container');
+		if (!containerWrapper.length) return;
+
+		// Recreate the inner container (it may have been removed by showLoading)
+		containerWrapper.html('<div id="pn-tasks-manager-booking-timeslots" class="pn-tasks-manager-booking-timeslots"></div>');
+		const container = $('#pn-tasks-manager-booking-timeslots');
+
+		if (!bookingState.availableSlots || bookingState.availableSlots.length === 0) {
+			container.append($('<p>').text(pnTasksManagerBooking.i18n.noSlotsAvailable));
+			return;
+		}
+
+		bookingState.availableSlots.forEach(slot => {
+			const slotElement = $('<div class="pn-tasks-manager-booking-timeslot">');
+			slotElement.text(slot.time);
+			slotElement.attr('data-time', slot.time);
+
+			if (slot.available) {
+				slotElement.addClass('available');
+			} else {
+				slotElement.addClass('booked');
+			}
+
+			if (bookingState.selectedTime === slot.time) {
+				slotElement.addClass('selected');
+			}
+
+			container.append(slotElement);
+		});
+	}
+
+	// Handle time selection
+	function handleTimeSelect(e) {
+		const time = $(e.currentTarget).data('time');
+		bookingState.selectedTime = time;
+
+		// Update UI
+		$('.pn-tasks-manager-booking-timeslot').removeClass('selected');
+		$(e.currentTarget).addClass('selected');
+
+		// Enable next button
+		$('[data-step-next]').prop('disabled', false);
+	}
+
+	// Handle next step
+	function handleNextStep(e) {
+		e.preventDefault();
+
+		if (!validateCurrentStep()) {
+			return;
+		}
+
+		if (bookingState.currentStep < 6) {
+			showStep(bookingState.currentStep + 1);
+		}
+	}
+
+	// Handle previous step
+	function handlePrevStep(e) {
+		e.preventDefault();
+
+		if (bookingState.currentStep > 1) {
+			showStep(bookingState.currentStep - 1);
+		}
+	}
+
+	// Validate current step
+	function validateCurrentStep() {
+		switch (bookingState.currentStep) {
+			case 2:
+				if (!bookingState.selectedDate) {
+					showMessage(pnTasksManagerBooking.i18n.selectDate, 'error');
+					return false;
+				}
+				break;
+			case 3:
+				if (!bookingState.selectedTime) {
+					showMessage(pnTasksManagerBooking.i18n.selectTime, 'error');
+					return false;
+				}
+				break;
+		}
+		return true;
+	}
+
+	// Handle form submission
+	function handleFormSubmit(e) {
+		e.preventDefault();
+
+		console.log('Form submitted');
+
+		// Collect form data
+		bookingState.formData = {
+			name: $('#pn-tasks-manager-booking-name').val(),
+			email: $('#pn-tasks-manager-booking-email').val(),
+			phone: $('#pn-tasks-manager-booking-phone').val(),
+			notes: $('#pn-tasks-manager-booking-notes').val()
+		};
+
+		console.log('Form data collected:', bookingState.formData);
+
+		// Show confirmation step
+		showStep(5);
+	}
+
+	// Render summary
+	function renderSummary() {
+		console.log('Rendering summary with state:', bookingState);
+		console.log('Selected date:', bookingState.selectedDate);
+		console.log('Selected time:', bookingState.selectedTime);
+		console.log('Form data:', bookingState.formData);
+
+		$('#pn-tasks-manager-booking-summary-date').text(formatDisplayDate(bookingState.selectedDate));
+		$('#pn-tasks-manager-booking-summary-time').text(bookingState.selectedTime);
+		$('#pn-tasks-manager-booking-summary-name').text(bookingState.formData.name);
+		$('#pn-tasks-manager-booking-summary-email').text(bookingState.formData.email);
+
+		if (bookingState.formData.phone) {
+			$('#pn-tasks-manager-booking-summary-phone').text(bookingState.formData.phone);
+			$('#pn-tasks-manager-booking-summary-phone').parent().show();
+		} else {
+			$('#pn-tasks-manager-booking-summary-phone').parent().hide();
+		}
+
+		if (bookingState.formData.notes) {
+			$('#pn-tasks-manager-booking-summary-notes').text(bookingState.formData.notes);
+			$('#pn-tasks-manager-booking-summary-notes-container').show();
+		} else {
+			$('#pn-tasks-manager-booking-summary-notes-container').hide();
+		}
+	}
+
+	// Confirm and create/update appointment
+	window.confirmBooking = function() {
+		const button = $('#pn-tasks-manager-booking-confirm-btn');
+		button.prop('disabled', true).text(pnTasksManagerBooking.i18n.processing);
+
+		const data = {
+			action: 'pn_tasks_manager_ajax_nopriv',
+			pn_tasks_manager_ajax_nopriv_type: bookingState.editMode ? 'pn_tasks_manager_booking_update' : 'pn_tasks_manager_booking_create',
+			pn_tasks_manager_ajax_nopriv_nonce: pnTasksManagerBooking.nonce,
+			date: bookingState.selectedDate,
+			time: bookingState.selectedTime,
+			name: bookingState.formData.name,
+			email: bookingState.formData.email,
+			phone: bookingState.formData.phone,
+			notes: bookingState.formData.notes
+		};
+
+		// Add appointment ID if in edit mode
+		if (bookingState.editMode) {
+			data.appointment_id = bookingState.editingAppointmentId;
+		}
+
+		const errorMessage = bookingState.editMode ? pnTasksManagerBooking.i18n.errorUpdating : pnTasksManagerBooking.i18n.errorCreating;
+
+		$.ajax({
+			url: pnTasksManagerBooking.ajaxUrl,
+			method: 'POST',
+			data: data,
+			success: function(response) {
+				if (response && response.success) {
+					// Update success message for edit mode
+					if (bookingState.editMode) {
+						$('#pn-tasks-manager-booking-step-6 h2').text(pnTasksManagerBooking.i18n.appointmentUpdated);
+						$('#pn-tasks-manager-booking-step-6 p').text(pnTasksManagerBooking.i18n.appointmentUpdatedMessage);
+					}
+					showStep(6);
+				} else {
+					showMessage(response.message || errorMessage, 'error');
+					button.prop('disabled', false).text(pnTasksManagerBooking.i18n.confirm);
+				}
+			},
+			error: function() {
+				showMessage(errorMessage, 'error');
+				button.prop('disabled', false).text(pnTasksManagerBooking.i18n.confirm);
+			}
+		});
+	};
+
+	// Check for existing appointments
+	function handleEmailCheck(e) {
+		const email = $(e.currentTarget).val().trim();
+
+		// Validate email format
+		if (!email || !isValidEmail(email)) {
+			return;
+		}
+
+		// Clear previous notifications
+		$('#pn-tasks-manager-existing-appointments').addClass('pn-tasks-manager-booking-hidden').html('');
+
+		const data = {
+			action: 'pn_tasks_manager_ajax_nopriv',
+			pn_tasks_manager_ajax_nopriv_type: 'pn_tasks_manager_booking_check_existing',
+			email: email
+		};
+
+		$.ajax({
+			url: pnTasksManagerBooking.ajaxUrl,
+			method: 'POST',
+			data: data,
+			success: function(response) {
+				if (response && response.success && response.has_appointments) {
+					showExistingAppointments(response.appointments);
+				}
+			},
+			error: function(xhr, status, error) {
+				console.error('Error checking existing appointments:', status, error);
+			}
+		});
+	}
+
+	// Show existing appointments notification
+	function showExistingAppointments(appointments) {
+		const container = $('#pn-tasks-manager-existing-appointments');
+		let html = '<div class="pn-tasks-manager-booking-message info">';
+		html += '<h4>' + pnTasksManagerBooking.i18n.existingAppointmentsTitle + '</h4>';
+		html += '<p>' + pnTasksManagerBooking.i18n.existingAppointmentsMessage + '</p>';
+
+		appointments.forEach(function(appointment, index) {
+			html += '<div class="pn-tasks-manager-existing-appointment" data-appointment-id="' + appointment.id + '">';
+			html += '<strong>' + pnTasksManagerBooking.i18n.date + ':</strong> ' + formatDisplayDate(appointment.date) + '<br>';
+			html += '<strong>' + pnTasksManagerBooking.i18n.time + ':</strong> ' + appointment.start_time + ' - ' + appointment.end_time + '<br>';
+			if (appointment.notes) {
+				html += '<strong>' + pnTasksManagerBooking.i18n.notes + ':</strong> ' + appointment.notes + '<br>';
+			}
+			html += '<div class="pn-tasks-manager-existing-appointment-actions" style="margin-top: 10px;">';
+			html += '<button type="button" class="pn-tasks-manager-booking-btn pn-tasks-manager-booking-btn-primary pn-tasks-manager-booking-btn-small pn-tasks-manager-edit-appointment" data-appointment-id="' + appointment.id + '">';
+			html += pnTasksManagerBooking.i18n.editAppointment;
+			html += '</button>';
+			html += '</div>';
+			html += '</div>';
+		});
+
+		html += '</div>';
+
+		container.html(html).removeClass('pn-tasks-manager-booking-hidden');
+
+		// Disable form submission if there are active appointments and not in edit mode
+		if (!bookingState.editMode) {
+			$('#pn-tasks-manager-booking-form button[type="submit"]').prop('disabled', true);
+		}
+	}
+
+	// Handle edit appointment
+	function handleEditAppointment(e) {
+		e.preventDefault();
+		const appointmentId = $(e.currentTarget).data('appointment-id');
+
+		// Get appointment data from the displayed info
+		const appointmentDiv = $(e.currentTarget).closest('.pn-tasks-manager-existing-appointment');
+
+		// Load appointment data via AJAX to get full details
+		const data = {
+			action: 'pn_tasks_manager_ajax_nopriv',
+			pn_tasks_manager_ajax_nopriv_type: 'pn_tasks_manager_booking_get_appointment',
+			appointment_id: appointmentId
+		};
+
+		$.ajax({
+			url: pnTasksManagerBooking.ajaxUrl,
+			method: 'POST',
+			data: data,
+			success: function(response) {
+				if (response && response.success && response.appointment) {
+					const appointment = response.appointment;
+
+					// Set edit mode
+					bookingState.editMode = true;
+					bookingState.editingAppointmentId = appointmentId;
+					bookingState.selectedDate = appointment.date;
+					bookingState.selectedTime = appointment.start_time;
+
+					// Pre-fill form data
+					bookingState.formData = {
+						name: appointment.user_name,
+						email: appointment.user_email,
+						phone: appointment.user_phone || '',
+						notes: appointment.notes || ''
+					};
+
+					// Hide existing appointments message
+					$('#pn-tasks-manager-existing-appointments').addClass('pn-tasks-manager-booking-hidden');
+
+					// Enable form submission
+					$('#pn-tasks-manager-booking-form button[type="submit"]').prop('disabled', false);
+
+					// Update form title to indicate edit mode
+					$('#pn-tasks-manager-booking-step-4 h2').text(pnTasksManagerBooking.i18n.editYourAppointment);
+					$('#pn-tasks-manager-booking-step-4 .subtitle').text(pnTasksManagerBooking.i18n.editAppointmentSubtitle);
+
+					// Change button text
+					$('#pn-tasks-manager-booking-form button[type="submit"]').text(pnTasksManagerBooking.i18n.updateBooking);
+
+					// Scroll to top
+					$('html, body').animate({
+						scrollTop: $('.pn-tasks-manager-booking-container').offset().top - 50
+					}, 400);
+
+					showMessage(pnTasksManagerBooking.i18n.editModeEnabled, 'info');
+				} else {
+					showMessage(pnTasksManagerBooking.i18n.errorLoadingAppointment, 'error');
+				}
+			},
+			error: function(xhr, status, error) {
+				console.error('Error loading appointment:', status, error);
+				showMessage(pnTasksManagerBooking.i18n.errorLoadingAppointment, 'error');
+			}
+		});
+	}
+
+	// Validate email format
+	function isValidEmail(email) {
+		const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+		return re.test(email);
+	}
+
+	// Utility functions
+	function formatDate(date) {
+		const year = date.getFullYear();
+		const month = String(date.getMonth() + 1).padStart(2, '0');
+		const day = String(date.getDate()).padStart(2, '0');
+		return `${year}-${month}-${day}`;
+	}
+
+	function formatDisplayDate(dateStr) {
+		const date = new Date(dateStr + 'T00:00:00');
+		// Convert WordPress locale format (es_ES) to JavaScript format (es-ES)
+		const locale = (pnTasksManagerBooking.locale || 'en-US').replace('_', '-');
+		return date.toLocaleDateString(locale, {
+			weekday: 'long',
+			year: 'numeric',
+			month: 'long',
+			day: 'numeric'
+		});
+	}
+
+	function showLoading(container) {
+		$(container).html('<div class="pn-tasks-manager-booking-loading">' +
+			'<div class="pn-tasks-manager-loader-circle-wrapper">' +
+			'<div class="pn-tasks-manager-text-align-center">' +
+			'<div class="pn-tasks-manager-loader-circle pn-tasks-manager-booking-loader-large">' +
+			'<div></div><div></div><div></div><div></div>' +
+			'</div>' +
+			'</div>' +
+			'</div>' +
+			'</div>');
+	}
+
+	function hideLoading(container) {
+		$(container).find('.pn-tasks-manager-booking-loading').remove();
+	}
+
+	function showMessage(message, type) {
+		const messageEl = $('<div class="pn-tasks-manager-booking-message ' + type + '">').text(message);
+		$('.pn-tasks-manager-booking-content').prepend(messageEl);
+
+		setTimeout(function() {
+			messageEl.fadeOut(function() {
+				$(this).remove();
+			});
+		}, 5000);
+	}
+
+	function showError(container, message) {
+		$(container).html('<div class="pn-tasks-manager-booking-message error">' + message + '</div>');
+	}
+
+	// ========================================
+	// APPOINTMENT MANAGEMENT INTERFACE
+	// ========================================
+
+	/**
+	 * Load appointment management interface from email link
+	 */
+	function loadAppointmentManagement(appointmentId, action, token) {
+		// Hide all booking steps
+		$('.pn-tasks-manager-booking-step-content').addClass('pn-tasks-manager-booking-hidden');
+		$('.pn-tasks-manager-booking-steps').addClass('pn-tasks-manager-booking-hidden');
+
+		// Show loading
+		const container = $('.pn-tasks-manager-booking-container');
+		container.prepend('<div class="pn-tasks-manager-booking-loading"><div class="pn-tasks-manager-spinner"></div></div>');
+
+		// Load appointment data
+		$.ajax({
+			url: pnTasksManagerBooking.ajaxUrl,
+			method: 'POST',
+			data: {
+				action: 'pn_tasks_manager_ajax_nopriv',
+				pn_tasks_manager_ajax_nopriv_type: 'pn_tasks_manager_booking_get_appointment',
+				appointment_id: appointmentId,
+				token: token
+			},
+			success: function(response) {
+				$('.pn-tasks-manager-booking-loading').remove();
+
+				if (response && response.success && response.appointment) {
+					if (action === 'cancel') {
+						showCancelInterface(response.appointment, token);
+					} else {
+						showManageInterface(response.appointment, token);
+					}
+				} else {
+					showManagementError(response.message || pnTasksManagerBooking.i18n.errorLoadingAppointment);
+				}
+			},
+			error: function() {
+				$('.pn-tasks-manager-booking-loading').remove();
+				showManagementError(pnTasksManagerBooking.i18n.errorLoadingAppointment);
+			}
+		});
+	}
+
+	/**
+	 * Show appointment management interface
+	 */
+	function showManageInterface(appointment, token) {
+		const html = `
+			<div class="pn-tasks-manager-appointment-management">
+				<h2>${pnTasksManagerBooking.i18n.manageAppointment || 'Manage Your Appointment'}</h2>
+
+				<div class="pn-tasks-manager-appointment-details">
+					<div class="pn-tasks-manager-appointment-detail-item">
+						<strong>${pnTasksManagerBooking.i18n.date}:</strong>
+						<span>${formatDisplayDate(appointment.date)}</span>
+					</div>
+					<div class="pn-tasks-manager-appointment-detail-item">
+						<strong>${pnTasksManagerBooking.i18n.time}:</strong>
+						<span>${appointment.start_time} - ${appointment.end_time}</span>
+					</div>
+					<div class="pn-tasks-manager-appointment-detail-item">
+						<strong>${pnTasksManagerBooking.i18n.name}:</strong>
+						<span>${appointment.user_name}</span>
+					</div>
+					<div class="pn-tasks-manager-appointment-detail-item">
+						<strong>${pnTasksManagerBooking.i18n.email}:</strong>
+						<span>${appointment.user_email}</span>
+					</div>
+					${appointment.user_phone ? `
+						<div class="pn-tasks-manager-appointment-detail-item">
+							<strong>${pnTasksManagerBooking.i18n.phone}:</strong>
+							<span>${appointment.user_phone}</span>
+						</div>
+					` : ''}
+					${appointment.notes ? `
+						<div class="pn-tasks-manager-appointment-detail-item">
+							<strong>${pnTasksManagerBooking.i18n.notes}:</strong>
+							<span>${appointment.notes}</span>
+						</div>
+					` : ''}
+				</div>
+
+				<div class="pn-tasks-manager-appointment-actions">
+					<button type="button" class="pn-tasks-manager-booking-btn pn-tasks-manager-booking-btn-primary" id="pn-tasks-manager-edit-appointment-btn">
+						${pnTasksManagerBooking.i18n.modifyAppointment || 'Modify Appointment'}
+					</button>
+					<button type="button" class="pn-tasks-manager-booking-btn pn-tasks-manager-booking-btn-danger" id="pn-tasks-manager-cancel-appointment-btn">
+						${pnTasksManagerBooking.i18n.cancelAppointment || 'Cancel Appointment'}
+					</button>
+					<button type="button" class="pn-tasks-manager-booking-btn pn-tasks-manager-booking-btn-secondary" id="pn-tasks-manager-new-appointment-btn">
+						${pnTasksManagerBooking.i18n.bookNewAppointment || 'Book New Appointment'}
+					</button>
+				</div>
+
+				<div id="pn-tasks-manager-management-message"></div>
+			</div>
+		`;
+
+		$('.pn-tasks-manager-booking-container').html(html);
+
+		// Bind action buttons
+		$('#pn-tasks-manager-edit-appointment-btn').on('click', function() {
+			startEditingAppointment(appointment, token);
+		});
+
+		$('#pn-tasks-manager-cancel-appointment-btn').on('click', function() {
+			showCancelInterface(appointment, token);
+		});
+
+		$('#pn-tasks-manager-new-appointment-btn').on('click', function() {
+			bookNewAppointment();
+		});
+	}
+
+	/**
+	 * Show cancel appointment interface
+	 */
+	function showCancelInterface(appointment, token) {
+		const html = `
+			<div class="pn-tasks-manager-appointment-management">
+				<h2>${pnTasksManagerBooking.i18n.cancelAppointment || 'Cancel Appointment'}</h2>
+
+				<div class="pn-tasks-manager-booking-message warning">
+					<p>${pnTasksManagerBooking.i18n.cancelWarning || 'Are you sure you want to cancel this appointment?'}</p>
+				</div>
+
+				<div class="pn-tasks-manager-appointment-details">
+					<div class="pn-tasks-manager-appointment-detail-item">
+						<strong>${pnTasksManagerBooking.i18n.date}:</strong>
+						<span>${formatDisplayDate(appointment.date)}</span>
+					</div>
+					<div class="pn-tasks-manager-appointment-detail-item">
+						<strong>${pnTasksManagerBooking.i18n.time}:</strong>
+						<span>${appointment.start_time} - ${appointment.end_time}</span>
+					</div>
+				</div>
+
+				<div class="pn-tasks-manager-booking-form-group">
+					<label for="pn-tasks-manager-cancel-reason">${pnTasksManagerBooking.i18n.cancelReason || 'Reason for cancellation (optional)'}:</label>
+					<textarea id="pn-tasks-manager-cancel-reason" class="pn-tasks-manager-booking-input" rows="3"></textarea>
+				</div>
+
+				<div class="pn-tasks-manager-appointment-actions">
+					<button type="button" class="pn-tasks-manager-booking-btn pn-tasks-manager-booking-btn-danger" id="pn-tasks-manager-confirm-cancel-btn">
+						${pnTasksManagerBooking.i18n.confirmCancel || 'Confirm Cancellation'}
+					</button>
+					<button type="button" class="pn-tasks-manager-booking-btn pn-tasks-manager-booking-btn-secondary" id="pn-tasks-manager-back-to-manage-btn">
+						${pnTasksManagerBooking.i18n.back || 'Back'}
+					</button>
+				</div>
+
+				<div id="pn-tasks-manager-management-message"></div>
+			</div>
+		`;
+
+		$('.pn-tasks-manager-booking-container').html(html);
+
+		// Bind buttons
+		$('#pn-tasks-manager-confirm-cancel-btn').on('click', function() {
+			confirmCancelAppointment(appointment.id, token);
+		});
+
+		$('#pn-tasks-manager-back-to-manage-btn').on('click', function() {
+			showManageInterface(appointment, token);
+		});
+	}
+
+	/**
+	 * Start editing appointment
+	 */
+	function startEditingAppointment(appointment, token) {
+		// Set edit mode
+		bookingState.editMode = true;
+		bookingState.editingAppointmentId = appointment.id;
+		bookingState.editingAppointmentToken = token;
+
+		// Pre-fill form data
+		bookingState.formData = {
+			name: appointment.user_name,
+			email: appointment.user_email,
+			phone: appointment.user_phone || '',
+			notes: appointment.notes || ''
+		};
+
+		// Pre-select date and time
+		bookingState.selectedDate = appointment.date;
+		bookingState.selectedTime = appointment.start_time;
+
+		// Reload booking interface
+		location.href = location.pathname;
+	}
+
+	/**
+	 * Confirm appointment cancellation
+	 */
+	function confirmCancelAppointment(appointmentId, token) {
+		const button = $('#pn-tasks-manager-confirm-cancel-btn');
+		const originalText = button.text();
+		button.prop('disabled', true).text(pnTasksManagerBooking.i18n.processing || 'Processing...');
+
+		const reason = $('#pn-tasks-manager-cancel-reason').val();
+
+		$.ajax({
+			url: pnTasksManagerBooking.ajaxUrl,
+			method: 'POST',
+			data: {
+				action: 'pn_tasks_manager_ajax_nopriv',
+				pn_tasks_manager_ajax_nopriv_type: 'pn_tasks_manager_booking_cancel',
+				appointment_id: appointmentId,
+				token: token,
+				reason: reason
+			},
+			success: function(response) {
+				if (response && response.success) {
+					$('.pn-tasks-manager-appointment-management').html(`
+						<div class="pn-tasks-manager-booking-message success">
+							<h2>${pnTasksManagerBooking.i18n.appointmentCancelled || 'Appointment Cancelled'}</h2>
+							<p>${pnTasksManagerBooking.i18n.appointmentCancelledMessage || 'Your appointment has been successfully cancelled.'}</p>
+							<button type="button" class="pn-tasks-manager-booking-btn pn-tasks-manager-booking-btn-primary" id="pn-tasks-manager-new-appointment-btn">
+								${pnTasksManagerBooking.i18n.bookNewAppointment || 'Book New Appointment'}
+							</button>
+						</div>
+					`);
+
+					$('#pn-tasks-manager-new-appointment-btn').on('click', bookNewAppointment);
+				} else {
+					showMessage(response.message || pnTasksManagerBooking.i18n.errorCancellingAppointment, 'error');
+					button.prop('disabled', false).text(originalText);
+				}
+			},
+			error: function() {
+				showMessage(pnTasksManagerBooking.i18n.errorCancellingAppointment || 'Error cancelling appointment', 'error');
+				button.prop('disabled', false).text(originalText);
+			}
+		});
+	}
+
+	/**
+	 * Book new appointment (clear URL params and reload)
+	 */
+	function bookNewAppointment() {
+		// Clear URL parameters and reload
+		window.location.href = window.location.pathname;
+	}
+
+	/**
+	 * Show management error
+	 */
+	function showManagementError(message) {
+		const html = `
+			<div class="pn-tasks-manager-appointment-management">
+				<div class="pn-tasks-manager-booking-message error">
+					<h2>${pnTasksManagerBooking.i18n.error || 'Error'}</h2>
+					<p>${message}</p>
+					<button type="button" class="pn-tasks-manager-booking-btn pn-tasks-manager-booking-btn-primary" id="pn-tasks-manager-new-appointment-btn">
+						${pnTasksManagerBooking.i18n.bookNewAppointment || 'Book New Appointment'}
+					</button>
+				</div>
+			</div>
+		`;
+
+		$('.pn-tasks-manager-booking-container').html(html);
+		$('#pn-tasks-manager-new-appointment-btn').on('click', bookNewAppointment);
+	}
+
+	// Initialize on document ready
+	$(document).ready(function() {
+		if ($('.pn-tasks-manager-booking-container').length) {
+			initBooking();
+		}
+	});
+
+})(jQuery);

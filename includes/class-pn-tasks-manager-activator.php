@@ -27,6 +27,14 @@ class PN_TASKS_MANAGER_Activator {
       wp_schedule_event(time(), 'hourly', 'pn_tasks_manager_reset_repeated_tasks');
     }
 
+    // Schedule daily cleanup of orphaned appointment reminder crons
+    if (!wp_next_scheduled('pn_tasks_manager_daily_cleanup')) {
+      wp_schedule_event(time(), 'daily', 'pn_tasks_manager_daily_cleanup');
+    }
+
+    // Flush rewrite rules to register new appointment CPT
+    flush_rewrite_rules();
+
     $post_functions = new PN_TASKS_MANAGER_Functions_Post();
     $attachment_functions = new PN_TASKS_MANAGER_Functions_Attachment();
 

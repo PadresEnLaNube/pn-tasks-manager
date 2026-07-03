@@ -23,6 +23,14 @@
       $(document).on('change', '.pn-tasks-manager-calendar-filter-checkbox', function(e) {
         e.preventDefault();
         var hideOthers = $(this).is(':checked');
+
+        // Toggle active class on parent label
+        if (hideOthers) {
+          $(this).parent('.pn-tasks-manager-calendar-filter-btn').addClass('active');
+        } else {
+          $(this).parent('.pn-tasks-manager-calendar-filter-btn').removeClass('active');
+        }
+
         showLoader();
         changeView(currentView, currentYear, currentMonth, currentDay, hideOthers);
       });
@@ -35,23 +43,33 @@
         handleNavigation(action);
       });
 
-      // Task click handler (open task view using existing popup system)
+      // Task/Appointment click handler (open task or appointment view)
       $(document).on('click', '.pn-tasks-manager-calendar-task-item', function(e) {
         e.preventDefault();
         e.stopPropagation();
-        var taskId = $(this).attr('data-task-id');
-        if (taskId) {
-          openTaskView(taskId);
+        var itemId = $(this).attr('data-task-id');
+        var itemType = $(this).attr('data-type');
+        if (itemId) {
+          if (itemType === 'appointment') {
+            openAppointmentView(itemId);
+          } else {
+            openTaskView(itemId);
+          }
         }
       });
 
-      // Task icon click handler (open task view using existing popup system)
+      // Task/Appointment icon click handler
       $(document).on('click', '.pn-tasks-manager-calendar-task-icon, .pn-tasks-manager-calendar-year-task-icon', function(e) {
         e.preventDefault();
         e.stopPropagation();
-        var taskId = $(this).attr('data-task-id');
-        if (taskId) {
-          openTaskView(taskId);
+        var itemId = $(this).attr('data-task-id');
+        var itemType = $(this).attr('data-type');
+        if (itemId) {
+          if (itemType === 'appointment') {
+            openAppointmentView(itemId);
+          } else {
+            openTaskView(itemId);
+          }
         }
       });
 
@@ -85,7 +103,20 @@
         var year = parseInt($(this).attr('data-calendar-year'));
         var month = parseInt($(this).attr('data-calendar-month'));
         var day = parseInt($(this).attr('data-calendar-day'));
-        
+
+        if (year && month && day) {
+          changeView('day', year, month, day);
+        }
+      });
+
+      // Mobile event counter click handler - navigate to day view
+      $(document).on('click', '.pn-tasks-manager-calendar-day-count', function(e) {
+        e.preventDefault();
+        e.stopPropagation(); // Prevent triggering task clicks
+        var year = parseInt($(this).attr('data-calendar-year'));
+        var month = parseInt($(this).attr('data-calendar-month'));
+        var day = parseInt($(this).attr('data-calendar-day'));
+
         if (year && month && day) {
           changeView('day', year, month, day);
         }
@@ -753,6 +784,140 @@
           // Fallback: redirect to task page
           var taskUrl = window.location.origin + '/?p=' + taskId;
           window.location.href = taskUrl;
+        }
+      }
+
+      function openAppointmentView(appointmentId) {
+        // Create or use appointment details popup
+        var ajax_url = (typeof pn_tasks_manager_ajax !== 'undefined' && pn_tasks_manager_ajax.ajax_url)
+          ? pn_tasks_manager_ajax.ajax_url
+          : ((typeof pn_tasks_manager_calendar_vars !== 'undefined' && pn_tasks_manager_calendar_vars.ajax_url)
+            ? pn_tasks_manager_calendar_vars.ajax_url
+            : (typeof ajaxurl !== 'undefined' ? ajaxurl : '/wp-admin/admin-ajax.php'));
+
+        // Get or create appointment popup
+        var popupElement = $('#pn-tasks-manager-popup-appointment-view');
+        if (!popupElement.length) {
+          // Create popup dynamically
+          $('body').append('<div id="pn-tasks-manager-popup-appointment-view" class="pn-tasks-manager-popup pn-tasks-manager-popup-size-medium pn-tasks-manager-display-none-soft"><div class="pn-tasks-manager-popup-content"></div></div>');
+          popupElement = $('#pn-tasks-manager-popup-appointment-view');
+        }
+
+        var loadingText = (typeof pn_tasks_manager_i18n !== 'undefined' && pn_tasks_manager_i18n.loading) ? pn_tasks_manager_i18n.loading : 'Loading...';
+        popupElement.find('.pn-tasks-manager-popup-content').html('<div class="pn-tasks-manager-text-align-center pn-tasks-manager-p-30">' + loadingText + '</div>');
+
+        // Open popup with appointment details
+        if (typeof PN_TASKS_MANAGER_Popups !== 'undefined') {
+          PN_TASKS_MANAGER_Popups.open(popupElement, {
+            beforeShow: function() {
+              // Fetch appointment details via AJAX
+              var ajax_nonce = (typeof pn_tasks_manager_ajax !== 'undefined' && pn_tasks_manager_ajax.pn_tasks_manager_ajax_nonce)
+                ? pn_tasks_manager_ajax.pn_tasks_manager_ajax_nonce
+                : ((typeof pn_tasks_manager_calendar_vars !== 'undefined' && pn_tasks_manager_calendar_vars.ajax_nonce)
+                  ? pn_tasks_manager_calendar_vars.ajax_nonce
+                  : '');
+
+              var data = {
+                action: 'pn_tasks_manager_ajax',
+                pn_tasks_manager_ajax_type: 'pn_tasks_manager_appointment_view',
+                pn_tasks_manager_ajax_nonce: ajax_nonce,
+                appointment_id: appointmentId
+              };
+
+              $.ajax({
+                url: ajax_url,
+                type: 'POST',
+                data: data,
+                dataType: 'json',
+                success: function(response) {
+                  try {
+                    var response_json = typeof response === 'object' ? response : JSON.parse(response);
+
+                    if (response_json.error_key) {
+                      var errorMsg = response_json.error_content || 'An error occurred while loading the appointment.';
+                      popupElement.find('.pn-tasks-manager-popup-content').html('<div class="pn-tasks-manager-text-align-center pn-tasks-manager-p-30">' + errorMsg + '</div>');
+                      return;
+                    }
+
+                    if (response_json && response_json.html) {
+                      popupElement.find('.pn-tasks-manager-popup-content').html(response_json.html);
+                    } else {
+                      var errorText = (typeof pn_tasks_manager_i18n !== 'undefined' && pn_tasks_manager_i18n.an_error_has_occurred) ? pn_tasks_manager_i18n.an_error_has_occurred : 'Error loading appointment';
+                      popupElement.find('.pn-tasks-manager-popup-content').html('<div class="pn-tasks-manager-text-align-center pn-tasks-manager-p-30">' + errorText + '</div>');
+                    }
+                  } catch (e) {
+                    var errorText = (typeof pn_tasks_manager_i18n !== 'undefined' && pn_tasks_manager_i18n.an_error_has_occurred) ? pn_tasks_manager_i18n.an_error_has_occurred : 'Error loading appointment';
+                    popupElement.find('.pn-tasks-manager-popup-content').html('<div class="pn-tasks-manager-text-align-center pn-tasks-manager-p-30">' + errorText + '</div>');
+                  }
+                },
+                error: function(xhr, status, error) {
+                  var errorText = (typeof pn_tasks_manager_i18n !== 'undefined' && pn_tasks_manager_i18n.an_error_has_occurred) ? pn_tasks_manager_i18n.an_error_has_occurred : 'Error loading appointment';
+                  popupElement.find('.pn-tasks-manager-popup-content').html('<div class="pn-tasks-manager-text-align-center pn-tasks-manager-p-30">' + errorText + '</div>');
+                }
+              });
+            }
+          });
+        } else {
+          // Fallback if popup system is not available - create a simple modal
+          var ajax_nonce = (typeof pn_tasks_manager_ajax !== 'undefined' && pn_tasks_manager_ajax.pn_tasks_manager_ajax_nonce)
+            ? pn_tasks_manager_ajax.pn_tasks_manager_ajax_nonce
+            : ((typeof pn_tasks_manager_calendar_vars !== 'undefined' && pn_tasks_manager_calendar_vars.ajax_nonce)
+              ? pn_tasks_manager_calendar_vars.ajax_nonce
+              : '');
+
+          var data = {
+            action: 'pn_tasks_manager_ajax',
+            pn_tasks_manager_ajax_type: 'pn_tasks_manager_appointment_view',
+            pn_tasks_manager_ajax_nonce: ajax_nonce,
+            appointment_id: appointmentId
+          };
+
+          $.ajax({
+            url: ajax_url,
+            type: 'POST',
+            data: data,
+            dataType: 'json',
+            success: function(response) {
+              try {
+                var response_json = typeof response === 'object' ? response : JSON.parse(response);
+
+                if (response_json.error_key) {
+                  alert(response_json.error_content || 'Error loading appointment');
+                  return;
+                }
+
+                if (response_json && response_json.html) {
+                  // Create simple overlay and modal
+                  var overlay = $('<div class="pn-tasks-manager-simple-overlay" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 9998;"></div>');
+                  var modal = $('<div class="pn-tasks-manager-simple-modal" style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; border-radius: 8px; max-width: 600px; max-height: 80vh; overflow-y: auto; z-index: 9999; box-shadow: 0 4px 20px rgba(0,0,0,0.3);"></div>');
+
+                  modal.html(response_json.html);
+
+                  // Close on overlay click
+                  overlay.on('click', function() {
+                    overlay.remove();
+                    modal.remove();
+                  });
+
+                  // Close on close button click
+                  modal.on('click', '.pn-tasks-manager-popup-close-wrapper', function() {
+                    overlay.remove();
+                    modal.remove();
+                  });
+
+                  $('body').append(overlay);
+                  $('body').append(modal);
+                } else {
+                  alert('Error loading appointment details');
+                }
+              } catch (e) {
+                alert('Error loading appointment details');
+              }
+            },
+            error: function(xhr, status, error) {
+              alert('Error loading appointment details');
+            }
+          });
         }
       }
     }

@@ -1,0 +1,358 @@
+/**
+ * PN Tasks Manager - Booking Settings Styles
+ *
+ * Visual interface styles for availability schedules and holidays management
+ *
+ * @package    PN_TASKS_MANAGER
+ * @since      1.0.20
+ */
+
+/* ============================================
+   AVAILABILITY SCHEDULE TABLE
+   ============================================ */
+
+.pn-tasks-manager-schedule-table {
+	background: #fff;
+	border: 1px solid #ddd;
+	border-radius: 4px;
+	overflow: hidden;
+	margin: 10px 0;
+	width: 100%;
+}
+
+.pn-tasks-manager-schedule-header {
+	display: grid;
+	grid-template-columns: 140px 110px 1fr;
+	background: #f7f7f7;
+	border-bottom: 2px solid #ddd;
+	font-weight: 600;
+	padding: 12px 15px;
+	gap: 20px;
+}
+
+.pn-tasks-manager-schedule-row {
+	display: grid;
+	grid-template-columns: 140px 110px 1fr;
+	padding: 15px;
+	gap: 20px;
+	border-bottom: 1px solid #eee;
+	align-items: flex-start;
+}
+
+.pn-tasks-manager-schedule-row:last-child {
+	border-bottom: none;
+}
+
+.pn-tasks-manager-schedule-row:hover {
+	background: #fafafa;
+}
+
+.pn-tasks-manager-schedule-col-day strong {
+	font-size: 14px;
+}
+
+/* ============================================
+   TOGGLE SWITCH
+   ============================================ */
+
+.pn-tasks-manager-switch {
+	position: relative;
+	display: inline-block;
+	width: 50px;
+	height: 24px;
+}
+
+.pn-tasks-manager-switch input {
+	opacity: 0;
+	width: 0;
+	height: 0;
+}
+
+.pn-tasks-manager-slider {
+	position: absolute;
+	cursor: pointer;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background-color: #ccc;
+	transition: 0.3s;
+	border-radius: 24px;
+}
+
+.pn-tasks-manager-slider:before {
+	position: absolute;
+	content: "";
+	height: 18px;
+	width: 18px;
+	left: 3px;
+	bottom: 3px;
+	background-color: white;
+	transition: 0.3s;
+	border-radius: 50%;
+}
+
+.pn-tasks-manager-switch input:checked + .pn-tasks-manager-slider {
+	background-color: var(--pn-tasks-manager-color-main, #b84a00);
+}
+
+.pn-tasks-manager-switch input:checked + .pn-tasks-manager-slider:before {
+	transform: translateX(26px);
+}
+
+/* ============================================
+   TIME SLOTS MANAGEMENT
+   ============================================ */
+
+.pn-tasks-manager-schedule-col-timeslots {
+	width: 100%;
+}
+
+.pn-tasks-manager-timeslots-container {
+	margin-bottom: 10px;
+}
+
+.pn-tasks-manager-time-slot {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 10px;
+	padding: 10px;
+	background: #f9f9f9;
+	border: 1px solid #e5e5e5;
+	border-radius: 4px;
+}
+
+.pn-tasks-manager-time-slot input[type="time"] {
+	padding: 6px 10px;
+	border: 1px solid #ddd;
+	border-radius: 4px;
+	font-size: 14px;
+	width: 110px;
+}
+
+.pn-tasks-manager-time-slot input[type="time"]:disabled {
+	background: #f5f5f5;
+	color: #999;
+}
+
+.pn-tasks-manager-schedule-separator {
+	color: #666;
+	font-weight: 600;
+}
+
+.pn-tasks-manager-time-slot .button {
+	padding: 4px 10px;
+	height: auto;
+	line-height: 1.5;
+}
+
+.pn-tasks-manager-schedule-col-timeslots .add-timeslot {
+	margin-top: 5px;
+}
+
+.pn-tasks-manager-schedule-col-timeslots .add-timeslot .material-icons-outlined {
+	font-size: 18px;
+	vertical-align: middle;
+	margin-right: 4px;
+}
+
+/* Delete Button Styles */
+.pn-tasks-manager-delete-btn {
+	background: none;
+	border: none;
+	padding: 4px;
+	cursor: pointer;
+	color: #9ca3af;
+	transition: color 0.2s;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 4px;
+}
+
+.pn-tasks-manager-delete-btn:hover {
+	color: #ef4444;
+	background: none;
+}
+
+.pn-tasks-manager-delete-btn:disabled {
+	opacity: 0.4;
+	cursor: not-allowed;
+}
+
+.pn-tasks-manager-delete-btn .material-icons-outlined {
+	font-size: 20px;
+}
+
+/* ============================================
+   HOLIDAYS MANAGER
+   ============================================ */
+
+.pn-tasks-manager-holidays-list {
+	background: #fff;
+	border: 1px solid #ddd;
+	border-radius: 4px;
+	padding: 15px;
+	margin: 10px 0;
+	max-height: 400px;
+	overflow-y: auto;
+}
+
+.pn-tasks-manager-no-holidays {
+	text-align: center;
+	color: #999;
+	padding: 40px 20px;
+	font-style: italic;
+}
+
+.pn-tasks-manager-holiday-row {
+	display: grid;
+	grid-template-columns: 150px 1fr 100px 80px;
+	gap: 15px;
+	padding: 12px;
+	border-bottom: 1px solid #eee;
+	align-items: center;
+}
+
+.pn-tasks-manager-holiday-row:last-child {
+	border-bottom: none;
+}
+
+.pn-tasks-manager-holiday-row:hover {
+	background: #fafafa;
+}
+
+.pn-tasks-manager-holiday-date input[type="date"],
+.pn-tasks-manager-holiday-name input[type="text"] {
+	width: 100%;
+	padding: 6px 10px;
+	border: 1px solid #ddd;
+	border-radius: 4px;
+	font-size: 14px;
+}
+
+.pn-tasks-manager-holiday-badge {
+	display: inline-block;
+	padding: 4px 10px;
+	background: #3b82f6;
+	color: white;
+	border-radius: 12px;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.pn-tasks-manager-holiday-actions {
+	display: flex;
+	align-items: center;
+}
+
+.pn-tasks-manager-add-holiday {
+	margin-top: 15px;
+}
+
+.pn-tasks-manager-add-holiday .button .material-icons-outlined,
+#pn-tasks-manager-import-holidays-btn .material-icons-outlined {
+	font-size: 18px;
+	vertical-align: middle;
+	margin-right: 4px;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media screen and (max-width: 1200px) {
+	.pn-tasks-manager-schedule-header,
+	.pn-tasks-manager-schedule-row {
+		grid-template-columns: 100px 80px 1fr;
+		gap: 10px;
+		padding: 12px;
+	}
+
+	.pn-tasks-manager-time-slot input[type="time"] {
+		width: 100px;
+	}
+}
+
+@media screen and (max-width: 900px) {
+	.pn-tasks-manager-schedule-header {
+		display: none;
+	}
+
+	.pn-tasks-manager-schedule-row {
+		grid-template-columns: 1fr;
+		gap: 12px;
+		padding: 15px;
+		border: 1px solid #ddd;
+		margin-bottom: 10px;
+		border-radius: 4px;
+	}
+
+	.pn-tasks-manager-schedule-col-day {
+		font-size: 16px;
+		padding-bottom: 5px;
+		border-bottom: 1px solid #eee;
+	}
+
+	.pn-tasks-manager-schedule-col-enabled,
+	.pn-tasks-manager-schedule-col-timeslots {
+		padding-left: 10px;
+	}
+
+	.pn-tasks-manager-schedule-col-enabled::before {
+		content: "Enabled: ";
+		font-weight: 600;
+		margin-right: 10px;
+	}
+
+	.pn-tasks-manager-holiday-row {
+		grid-template-columns: 1fr;
+		gap: 10px;
+		border: 1px solid #ddd;
+		margin-bottom: 10px;
+		border-radius: 4px;
+	}
+}
+
+@media screen and (max-width: 600px) {
+	.pn-tasks-manager-time-slot {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 8px;
+	}
+
+	.pn-tasks-manager-time-slot input[type="time"] {
+		width: 100%;
+	}
+
+	.pn-tasks-manager-schedule-separator {
+		display: none;
+	}
+}
+
+/* ============================================
+   BUTTON OVERRIDES
+   ============================================ */
+
+/* Fix transparent button hover to be readable */
+.pn-tasks-manager-btn-transparent:hover {
+	background-color: var(--pn-tasks-manager-color-main, #b84a00) !important;
+	color: #ffffff !important;
+	border-color: var(--pn-tasks-manager-color-main, #b84a00) !important;
+}
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+
+.pn-tasks-manager-booking-settings-section {
+	margin-top: 20px;
+	margin-bottom: 30px;
+}
+
+.pn-tasks-manager-booking-settings-description {
+	color: #666;
+	font-style: italic;
+	margin-bottom: 10px;
+}

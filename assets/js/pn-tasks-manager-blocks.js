@@ -17,6 +17,7 @@
     { name: 'pn-tasks-manager/calendar', icon: 'calendar_month', title: i18n.__( 'Calendar (PN Tasks Manager)', 'pn-tasks-manager' ), desc: i18n.__( 'Renders the PN Tasks Manager calendar.', 'pn-tasks-manager' ) },
     { name: 'pn-tasks-manager/task', icon: 'assignment', title: i18n.__( 'Task (PN Tasks Manager)', 'pn-tasks-manager' ), desc: i18n.__( 'Displays a single task contextually.', 'pn-tasks-manager' ) },
     { name: 'pn-tasks-manager/task-list', icon: 'checklist', title: i18n.__( 'Task List (PN Tasks Manager)', 'pn-tasks-manager' ), desc: i18n.__( 'Displays the task list.', 'pn-tasks-manager' ) },
+    { name: 'pn-tasks-manager/booking', icon: 'event_available', title: i18n.__( 'Appointment Booking (PN Tasks Manager)', 'pn-tasks-manager' ), desc: i18n.__( 'Calendly-style appointment booking interface with availability calendar and time slots.', 'pn-tasks-manager' ) },
   ];
 
   defs.forEach( function( def ) {

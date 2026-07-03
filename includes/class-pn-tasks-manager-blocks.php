@@ -29,6 +29,7 @@ class PN_TASKS_MANAGER_Blocks {
     $this->register_shortcode_block('pn-tasks-manager/calendar', __('Calendar (PN Tasks Manager)', 'pn-tasks-manager'), '[pn-tasks-manager-calendar]');
     $this->register_shortcode_block('pn-tasks-manager/task', __('Task (PN Tasks Manager)', 'pn-tasks-manager'), '[pn-tasks-manager-task]');
     $this->register_shortcode_block('pn-tasks-manager/task-list', __('Task List (PN Tasks Manager)', 'pn-tasks-manager'), '[pn-tasks-manager-task-list]');
+    $this->register_shortcode_block('pn-tasks-manager/booking', __('Appointment Booking (PN Tasks Manager)', 'pn-tasks-manager'), '[pn-tasks-manager-booking]');
   }
 
   private function register_shortcode_block($name, $title, $shortcode) {
