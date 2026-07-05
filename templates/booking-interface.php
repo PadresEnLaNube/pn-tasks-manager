@@ -11,9 +11,23 @@
 if (!defined('ABSPATH')) {
 	exit;
 }
+
+// Check if user is admin
+$is_admin = current_user_can('manage_options');
+$booking_instance_id = 'booking_' . get_the_ID(); // Unique ID for this booking form instance
 ?>
 
-<div class="pn-tasks-manager-booking-container">
+<div class="pn-tasks-manager-booking-container" data-booking-instance="<?php echo esc_attr($booking_instance_id); ?>">
+
+	<?php if ($is_admin): ?>
+		<!-- Admin Panel Toggle (Frontend) -->
+		<div class="pn-tasks-manager-booking-admin-panel">
+			<button type="button" id="pn-tasks-manager-config-fields-btn" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-btn-transparent">
+				<i class="material-icons-outlined" style="vertical-align: middle; font-size: 18px;">settings</i>
+				<?php esc_html_e('Configure Custom Fields', 'pn-tasks-manager'); ?>
+			</button>
+		</div>
+	<?php endif; ?>
 	<!-- Steps Navigation -->
 	<div class="pn-tasks-manager-booking-steps">
 		<div class="pn-tasks-manager-booking-step active" data-step="1">
@@ -51,10 +65,33 @@ if (!defined('ABSPATH')) {
 	<div class="pn-tasks-manager-booking-content">
 		<!-- Step 1: Service Info -->
 		<div id="pn-tasks-manager-booking-step-1" class="pn-tasks-manager-booking-step-content">
-			<h2><?php esc_html_e('Schedule an Appointment', 'pn-tasks-manager'); ?></h2>
+			<?php
+			// Get custom welcome screen settings
+			$welcome_image = get_option('pn_tasks_manager_booking_welcome_image', '');
+			$welcome_title = get_option('pn_tasks_manager_booking_welcome_title', '');
+			$welcome_description = get_option('pn_tasks_manager_booking_welcome_description', '');
+
+			// Use defaults if not set
+			if (empty($welcome_title)) {
+				$welcome_title = __('Schedule an Appointment', 'pn-tasks-manager');
+			}
+			if (empty($welcome_description)) {
+				$welcome_description = __('Choose a convenient time for your appointment. Our team is ready to assist you. The typical appointment duration is 60 minutes.', 'pn-tasks-manager');
+			}
+			?>
+
+			<?php if (!empty($welcome_image)): ?>
+				<div class="pn-tasks-manager-booking-welcome-image">
+					<?php echo wp_get_attachment_image($welcome_image, 'medium', false, ['style' => 'border-radius: 50%; width: 150px; height: 150px; object-fit: cover; margin: 0 auto 20px;']); ?>
+				</div>
+			<?php endif; ?>
+
+			<h2><?php echo esc_html($welcome_title); ?></h2>
 			<p class="subtitle"><?php esc_html_e('Choose a convenient time for your appointment.', 'pn-tasks-manager'); ?></p>
 
-			<p><?php echo wp_kses_post(__('Our team is ready to assist you. The typical appointment duration is <strong>60 minutes</strong>.', 'pn-tasks-manager')); ?></p>
+			<div class="pn-tasks-manager-booking-welcome-content">
+				<?php echo wp_kses_post($welcome_description); ?>
+			</div>
 
 			<div class="pn-tasks-manager-booking-actions">
 				<button type="button" class="pn-tasks-manager-booking-btn pn-tasks-manager-booking-btn-primary" data-step-next>
@@ -137,6 +174,9 @@ if (!defined('ABSPATH')) {
 					</label>
 					<textarea id="pn-tasks-manager-booking-notes" class="pn-tasks-manager-booking-form-textarea"></textarea>
 				</div>
+
+				<!-- Custom Fields Container -->
+				<div id="pn-tasks-manager-booking-custom-fields"></div>
 
 				<div class="pn-tasks-manager-booking-actions">
 					<button type="button" class="pn-tasks-manager-booking-btn pn-tasks-manager-booking-btn-secondary" data-step-prev>

@@ -58,6 +58,9 @@
 		$(document).on('click', '[data-step-next]', handleNextStep);
 		$(document).on('click', '[data-step-prev]', handlePrevStep);
 
+		// Click on step indicators to navigate back
+		$(document).on('click', '.pn-tasks-manager-booking-step', handleStepClick);
+
 		// Calendar date selection
 		$(document).on('click', '.pn-tasks-manager-booking-calendar-day.available:not(.disabled)', handleDateSelect);
 
@@ -294,6 +297,15 @@
 					dayElement.addClass('unavailable fully-booked');
 				} else if (availability === 'unavailable') {
 					dayElement.addClass('unavailable holiday');
+
+					// Add tooltip for holidays
+					if (pnTasksManagerBooking.holidays && pnTasksManagerBooking.holidays[dateStr]) {
+						const holidayName = pnTasksManagerBooking.holidays[dateStr].name || '';
+						if (holidayName) {
+							dayElement.addClass('pn-tasks-manager-tooltip');
+							dayElement.attr('title', holidayName);
+						}
+					}
 				} else {
 					dayElement.addClass('unavailable');
 				}
@@ -439,6 +451,21 @@
 		}
 	}
 
+	// Handle step indicator click
+	function handleStepClick(e) {
+		e.preventDefault();
+
+		const clickedStep = parseInt($(e.currentTarget).data('step'));
+		const currentStep = bookingState.currentStep;
+
+		// Only allow clicking on completed steps (previous steps) and current step
+		if (clickedStep < currentStep) {
+			showStep(clickedStep);
+		}
+		// If clicking on current step, do nothing (already there)
+		// If clicking on future step, do nothing (not allowed)
+	}
+
 	// Validate current step
 	function validateCurrentStep() {
 		switch (bookingState.currentStep) {
@@ -521,6 +548,28 @@
 			phone: bookingState.formData.phone,
 			notes: bookingState.formData.notes
 		};
+
+		// Collect custom field values
+		const customFields = {};
+		$('#pn-tasks-manager-booking-custom-fields').find('input, select, textarea').each(function() {
+			const field = $(this);
+			const name = field.attr('name');
+
+			if (name && name.startsWith('custom_fields[')) {
+				const fieldId = name.replace('custom_fields[', '').replace(']', '');
+
+				if (field.attr('type') === 'checkbox') {
+					customFields[fieldId] = field.is(':checked') ? field.val() : '';
+				} else {
+					customFields[fieldId] = field.val();
+				}
+			}
+		});
+
+		// Add custom fields to data if any exist
+		if (Object.keys(customFields).length > 0) {
+			data.custom_fields = JSON.stringify(customFields);
+		}
 
 		// Add appointment ID if in edit mode
 		if (bookingState.editMode) {
@@ -762,6 +811,7 @@
 		$.ajax({
 			url: pnTasksManagerBooking.ajaxUrl,
 			method: 'POST',
+			dataType: 'json',
 			data: {
 				action: 'pn_tasks_manager_ajax_nopriv',
 				pn_tasks_manager_ajax_nopriv_type: 'pn_tasks_manager_booking_get_appointment',
@@ -771,6 +821,12 @@
 			success: function(response) {
 				$('.pn-tasks-manager-booking-loading').remove();
 
+				// Log debug version to confirm code version
+			if (response && response.debug_version) {
+				console.log('✓ AJAX Code Version:', response.debug_version);
+			}
+			console.log('Appointment response:', response);
+
 				if (response && response.success && response.appointment) {
 					if (action === 'cancel') {
 						showCancelInterface(response.appointment, token);
@@ -778,11 +834,18 @@
 						showManageInterface(response.appointment, token);
 					}
 				} else {
-					showManagementError(response.message || pnTasksManagerBooking.i18n.errorLoadingAppointment);
+					const errorMsg = response && response.message ? response.message : pnTasksManagerBooking.i18n.errorLoadingAppointment;
+					console.error('Appointment load failed:', errorMsg);
+					if (response && response.debug_version) {
+					console.error('Error from version:', response.debug_version);
+					console.error('Full error response:', response);
+				}
+				showManagementError(errorMsg);
 				}
 			},
-			error: function() {
+			error: function(xhr, status, error) {
 				$('.pn-tasks-manager-booking-loading').remove();
+				console.error('AJAX error:', status, error, xhr.responseText);
 				showManagementError(pnTasksManagerBooking.i18n.errorLoadingAppointment);
 			}
 		});

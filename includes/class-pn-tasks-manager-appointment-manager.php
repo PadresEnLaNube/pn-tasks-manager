@@ -389,13 +389,18 @@ class PN_TASKS_MANAGER_Appointment_Manager {
 		$secret = wp_salt('auth');
 		$appointment = get_post($appointment_id);
 
-		if (!$appointment) {
+		if (!$appointment || $appointment->post_type !== 'pn_tasks_appointment') {
 			return '';
 		}
 
 		// Create token using appointment ID, email, and date
 		$user_email = get_post_meta($appointment_id, 'pn_tasks_manager_appointment_user_email', true);
 		$date = get_post_meta($appointment_id, 'pn_tasks_manager_appointment_date', true);
+
+		// Validate required data exists
+		if (empty($user_email) || empty($date)) {
+			return '';
+		}
 
 		return hash_hmac('sha256', $appointment_id . '|' . $user_email . '|' . $date, $secret);
 	}
@@ -408,7 +413,16 @@ class PN_TASKS_MANAGER_Appointment_Manager {
 	 * @return bool True if valid, false otherwise.
 	 */
 	public static function pn_tasks_manager_verify_appointment_token($appointment_id, $token) {
+		if (empty($token)) {
+			return false;
+		}
+
 		$expected_token = self::pn_tasks_manager_generate_appointment_token($appointment_id);
+
+		if (empty($expected_token)) {
+			return false;
+		}
+
 		return hash_equals($expected_token, $token);
 	}
 
@@ -420,7 +434,7 @@ class PN_TASKS_MANAGER_Appointment_Manager {
 	 * @return string Management URL.
 	 */
 	public static function pn_tasks_manager_get_management_url($appointment_id, $action = 'manage') {
-		$booking_page_id = get_option('pn_tasks_manager_booking_page_id');
+		$booking_page_id = get_option('pn_tasks_manager_booking_page');
 
 		if (!$booking_page_id) {
 			return '';
@@ -428,6 +442,10 @@ class PN_TASKS_MANAGER_Appointment_Manager {
 
 		$token = self::pn_tasks_manager_generate_appointment_token($appointment_id);
 		$url = get_permalink($booking_page_id);
+
+		if (!$url) {
+			return '';
+		}
 
 		return add_query_arg([
 			'appointment_id' => $appointment_id,

@@ -1,0 +1,340 @@
+/**
+ * Custom Booking Fields Manager Styles
+ */
+
+/* Fields List */
+.pn-tasks-manager-custom-fields-table {
+	margin-top: 15px;
+}
+
+.pn-tasks-manager-custom-field-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 15px;
+	background: #fff;
+	border: 1px solid #ddd;
+	border-radius: 4px;
+	margin-bottom: 10px;
+	transition: box-shadow 0.2s;
+}
+
+.pn-tasks-manager-custom-field-row:hover {
+	box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.pn-tasks-manager-custom-field-info {
+	flex: 1;
+}
+
+.pn-tasks-manager-custom-field-label {
+	margin-bottom: 5px;
+	font-size: 14px;
+}
+
+.pn-tasks-manager-custom-field-label strong {
+	color: #23282d;
+}
+
+.pn-tasks-manager-custom-field-meta {
+	display: flex;
+	gap: 15px;
+	font-size: 12px;
+	color: #666;
+}
+
+.pn-tasks-manager-custom-field-type {
+	padding: 2px 8px;
+	background: #f0f0f0;
+	border-radius: 3px;
+	font-weight: 500;
+}
+
+.pn-tasks-manager-custom-field-id {
+	font-family: monospace;
+}
+
+.pn-tasks-manager-custom-field-actions {
+	display: flex;
+	gap: 5px;
+}
+
+.pn-tasks-manager-custom-field-actions .pn-tasks-manager-btn {
+	padding: 5px 10px;
+	min-width: auto;
+}
+
+.pn-tasks-manager-custom-field-actions .material-icons-outlined {
+	font-size: 18px;
+	vertical-align: middle;
+}
+
+/* Badge */
+.pn-tasks-manager-badge {
+	display: inline-block;
+	padding: 2px 8px;
+	font-size: 11px;
+	font-weight: 600;
+	border-radius: 3px;
+	text-transform: uppercase;
+	margin-left: 8px;
+}
+
+.pn-tasks-manager-badge-required {
+	background: var(--pn-tasks-manager-color-main, #b84a00);
+	color: #fff;
+}
+
+/* Modal */
+.pn-tasks-manager-modal-overlay {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background: rgba(0, 0, 0, 0.5);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	z-index: 100000;
+	animation: fadeIn 0.2s;
+}
+
+@keyframes fadeIn {
+	from { opacity: 0; }
+	to { opacity: 1; }
+}
+
+.pn-tasks-manager-modal {
+	background: #fff;
+	border-radius: 8px;
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+	max-width: 600px;
+	width: 90%;
+	max-height: 90vh;
+	display: flex;
+	flex-direction: column;
+	animation: slideIn 0.3s;
+}
+
+@keyframes slideIn {
+	from {
+		transform: translateY(-20px);
+		opacity: 0;
+	}
+	to {
+		transform: translateY(0);
+		opacity: 1;
+	}
+}
+
+.pn-tasks-manager-modal-header {
+	padding: 20px 24px;
+	border-bottom: 1px solid #e0e0e0;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.pn-tasks-manager-modal-header h2 {
+	margin: 0;
+	font-size: 20px;
+	color: #23282d;
+}
+
+.pn-tasks-manager-modal-close {
+	background: none;
+	border: none;
+	padding: 5px;
+	cursor: pointer;
+	color: #666;
+	transition: color 0.2s;
+}
+
+.pn-tasks-manager-modal-close:hover {
+	color: #333;
+}
+
+.pn-tasks-manager-modal-close .material-icons-outlined {
+	font-size: 24px;
+}
+
+.pn-tasks-manager-modal-body {
+	padding: 24px;
+	overflow-y: auto;
+	flex: 1;
+}
+
+.pn-tasks-manager-modal-footer {
+	padding: 16px 24px;
+	border-top: 1px solid #e0e0e0;
+	display: flex;
+	justify-content: flex-end;
+	gap: 10px;
+}
+
+/* Form Group */
+.pn-tasks-manager-form-group {
+	margin-bottom: 20px;
+}
+
+.pn-tasks-manager-form-group label {
+	display: block;
+	margin-bottom: 6px;
+	font-weight: 600;
+	color: #23282d;
+}
+
+.pn-tasks-manager-form-group .required {
+	color: var(--pn-tasks-manager-color-main, #b84a00);
+}
+
+.pn-tasks-manager-form-group .description {
+	margin-top: 6px;
+	font-size: 12px;
+	color: #666;
+	font-style: italic;
+}
+
+.pn-tasks-manager-form-group input[type="text"],
+.pn-tasks-manager-form-group input[type="email"],
+.pn-tasks-manager-form-group select,
+.pn-tasks-manager-form-group textarea {
+	width: 100%;
+	padding: 10px 12px;
+	border: 1px solid #ddd;
+	border-radius: 4px;
+	font-size: 14px;
+	transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.pn-tasks-manager-form-group input[type="text"]:focus,
+.pn-tasks-manager-form-group input[type="email"]:focus,
+.pn-tasks-manager-form-group select:focus,
+.pn-tasks-manager-form-group textarea:focus {
+	outline: none;
+	border-color: var(--pn-tasks-manager-color-main, #b84a00);
+	box-shadow: 0 0 0 3px rgba(184, 74, 0, 0.1);
+}
+
+.pn-tasks-manager-form-group input[readonly] {
+	background: #f5f5f5;
+	cursor: not-allowed;
+}
+
+.pn-tasks-manager-checkbox-label {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	cursor: pointer;
+	font-weight: normal !important;
+}
+
+.pn-tasks-manager-checkbox-label input[type="checkbox"] {
+	width: auto;
+	margin: 0;
+}
+
+/* Options Manager */
+.pn-tasks-manager-options-manager {
+	border: 1px solid #ddd;
+	border-radius: 4px;
+	background: #fafafa;
+	padding: 10px;
+	margin-bottom: 10px;
+	min-height: 100px;
+	max-height: 300px;
+	overflow-y: auto;
+}
+
+.pn-tasks-manager-option-item {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 8px 10px;
+	background: #fff;
+	border: 1px solid #ddd;
+	border-radius: 4px;
+	margin-bottom: 6px;
+	transition: box-shadow 0.2s;
+}
+
+.pn-tasks-manager-option-item:hover {
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.pn-tasks-manager-option-item:last-child {
+	margin-bottom: 0;
+}
+
+.pn-tasks-manager-option-handle {
+	color: #999;
+	cursor: grab;
+	display: flex;
+	align-items: center;
+}
+
+.pn-tasks-manager-option-handle .material-icons-outlined {
+	font-size: 20px;
+}
+
+.pn-tasks-manager-option-label {
+	flex: 1;
+	font-size: 14px;
+	color: #23282d;
+}
+
+.pn-tasks-manager-option-actions {
+	display: flex;
+	gap: 4px;
+}
+
+.pn-tasks-manager-option-actions button {
+	background: none;
+	border: none;
+	padding: 4px;
+	cursor: pointer;
+	color: #666;
+	border-radius: 3px;
+	transition: background-color 0.2s, color 0.2s;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.pn-tasks-manager-option-actions button:hover {
+	background: #f0f0f0;
+	color: #333;
+}
+
+.pn-tasks-manager-option-actions button .material-icons-outlined {
+	font-size: 18px;
+}
+
+.pn-tasks-manager-option-delete:hover {
+	color: #dc3545;
+}
+
+.pn-tasks-manager-option-move-up:hover,
+.pn-tasks-manager-option-move-down:hover {
+	color: var(--pn-tasks-manager-color-main, #b84a00);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+	.pn-tasks-manager-modal {
+		width: 95%;
+		max-height: 95vh;
+	}
+
+	.pn-tasks-manager-custom-field-row {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 10px;
+	}
+
+	.pn-tasks-manager-custom-field-actions {
+		width: 100%;
+		justify-content: flex-end;
+	}
+}

@@ -7,11 +7,11 @@
  * @since      1.0.20
  */
 
-(function($) {
+(function ($) {
 	'use strict';
 
 	// Initialize when document is ready
-	$(document).ready(function() {
+	$(document).ready(function () {
 		initAvailabilitySchedule();
 		initHolidaysManager();
 	});
@@ -37,7 +37,7 @@
 		renderAvailabilitySchedule(container, schedule);
 
 		// Save to hidden field when changes occur
-		container.on('change', 'input, select', function() {
+		container.on('change', 'input, select', function () {
 			const newSchedule = collectScheduleData(container);
 			hiddenField.val(JSON.stringify(newSchedule));
 		});
@@ -79,7 +79,7 @@
 		html += '<div class="pn-tasks-manager-schedule-col-timeslots">' + pnTasksManagerBookingSettings.i18n.timeSlots + '</div>';
 		html += '</div>';
 
-		Object.keys(days).forEach(function(dayKey) {
+		Object.keys(days).forEach(function (dayKey) {
 			const dayData = schedule[dayKey] || { enabled: false, time_slots: [] };
 			const isEnabled = dayData.enabled;
 			const timeSlots = dayData.time_slots || [];
@@ -104,7 +104,7 @@
 			html += '<div class="pn-tasks-manager-timeslots-container" data-day="' + dayKey + '">';
 
 			if (timeSlots.length > 0) {
-				timeSlots.forEach(function(timeSlot, index) {
+				timeSlots.forEach(function (timeSlot, index) {
 					html += renderTimeSlot(timeSlot, index, !isEnabled);
 				});
 			} else if (isEnabled) {
@@ -148,7 +148,7 @@
 	 */
 	function bindScheduleEvents(container) {
 		// Toggle day enabled
-		container.on('change', '.day-enabled', function() {
+		container.on('change', '.day-enabled', function () {
 			const row = $(this).closest('.pn-tasks-manager-schedule-row');
 			const isEnabled = $(this).is(':checked');
 
@@ -165,7 +165,7 @@
 		});
 
 		// Add time slot
-		container.on('click', '.add-timeslot', function() {
+		container.on('click', '.add-timeslot', function () {
 			const dayKey = $(this).data('day');
 			const timeslotsContainer = container.find('.pn-tasks-manager-timeslots-container[data-day="' + dayKey + '"]');
 			const newSlot = renderTimeSlot({ start: '09:00', end: '17:00' }, timeslotsContainer.children().length, false);
@@ -176,7 +176,7 @@
 		});
 
 		// Remove time slot
-		container.on('click', '.remove-timeslot', function() {
+		container.on('click', '.remove-timeslot', function () {
 			$(this).closest('.pn-tasks-manager-time-slot').remove();
 			container.trigger('change');
 		});
@@ -188,12 +188,12 @@
 	function collectScheduleData(container) {
 		const schedule = {};
 
-		container.find('.pn-tasks-manager-schedule-row').each(function() {
+		container.find('.pn-tasks-manager-schedule-row').each(function () {
 			const dayKey = $(this).data('day');
 			const isEnabled = $(this).find('.day-enabled').is(':checked');
 
 			const timeSlots = [];
-			$(this).find('.pn-tasks-manager-time-slot').each(function() {
+			$(this).find('.pn-tasks-manager-time-slot').each(function () {
 				timeSlots.push({
 					start: $(this).find('.timeslot-start').val(),
 					end: $(this).find('.timeslot-end').val()
@@ -230,13 +230,13 @@
 		renderHolidaysManager(container, holidays);
 
 		// Save to hidden field when changes occur
-		container.on('change', function() {
+		container.on('change', function () {
 			const newHolidays = collectHolidaysData(container);
 			hiddenField.val(JSON.stringify(newHolidays));
 		});
 
 		// Import holidays button
-		$('#pn-tasks-manager-import-holidays-btn').on('click', function(e) {
+		$('#pn-tasks-manager-import-holidays-btn').on('click', function (e) {
 			e.preventDefault();
 			importHolidaysFromAPI();
 		});
@@ -253,7 +253,7 @@
 		if (sortedDates.length === 0) {
 			html += '<p class="pn-tasks-manager-no-holidays">' + pnTasksManagerBookingSettings.i18n.noHolidays + '</p>';
 		} else {
-			sortedDates.forEach(function(date) {
+			sortedDates.forEach(function (date) {
 				const holiday = holidays[date];
 				html += renderHolidayRow(date, holiday);
 			});
@@ -263,7 +263,7 @@
 
 		html += '<div class="pn-tasks-manager-add-holiday">';
 		html += '<button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-btn-transparent" id="add-holiday-btn">';
-		html += '<i class="material-icons-outlined">add</i> ' + pnTasksManagerBookingSettings.i18n.addHoliday;
+		html += pnTasksManagerBookingSettings.i18n.addHoliday;
 		html += '</button>';
 		html += '</div>';
 
@@ -303,7 +303,7 @@
 	 */
 	function bindHolidaysEvents(container) {
 		// Add new holiday
-		container.on('click', '#add-holiday-btn', function() {
+		container.on('click', '#add-holiday-btn', function () {
 			const today = new Date().toISOString().split('T')[0];
 			const newRow = renderHolidayRow(today, { name: '', all_day: true, custom: true });
 			container.find('.pn-tasks-manager-holidays-list').append(newRow);
@@ -312,7 +312,7 @@
 		});
 
 		// Remove holiday
-		container.on('click', '.remove-holiday', function() {
+		container.on('click', '.remove-holiday', function () {
 			$(this).closest('.pn-tasks-manager-holiday-row').remove();
 
 			if (container.find('.pn-tasks-manager-holiday-row').length === 0) {
@@ -325,7 +325,7 @@
 		});
 
 		// Update holiday date or name
-		container.on('change', '.holiday-date, .holiday-name', function() {
+		container.on('change', '.holiday-date, .holiday-name', function () {
 			container.trigger('change');
 		});
 	}
@@ -336,7 +336,7 @@
 	function collectHolidaysData(container) {
 		const holidays = {};
 
-		container.find('.pn-tasks-manager-holiday-row').each(function() {
+		container.find('.pn-tasks-manager-holiday-row').each(function () {
 			const date = $(this).find('.holiday-date').val();
 			const name = $(this).find('.holiday-name').val();
 			const isCustom = !$(this).find('.pn-tasks-manager-holiday-badge').length;
@@ -367,12 +367,13 @@
 			url: pnTasksManagerBookingSettings.ajaxUrl,
 			method: 'POST',
 			data: {
-				action: 'pn_tasks_manager_ajax_nopriv',
-				pn_tasks_manager_ajax_nopriv_type: 'pn_tasks_manager_booking_fetch_holidays',
+				action: 'pn_tasks_manager_ajax',
+				pn_tasks_manager_ajax_type: 'pn_tasks_manager_booking_fetch_holidays',
+				pn_tasks_manager_ajax_nonce: pnTasksManagerBookingSettings.nonce,
 				country: country,
 				year: year
 			},
-			success: function(response) {
+			success: function (response) {
 				if (response && response.success) {
 					// Update hidden field
 					$('#pn_tasks_manager_booking_holidays').val(JSON.stringify(response.holidays));
@@ -381,16 +382,23 @@
 					const container = $('#pn-tasks-manager-holidays-manager');
 					renderHolidaysManager(container, response.holidays);
 
-					alert(pnTasksManagerBookingSettings.i18n.importSuccess);
+					alert(response.message || pnTasksManagerBookingSettings.i18n.importSuccess);
 				} else {
-					alert(pnTasksManagerBookingSettings.i18n.importError);
+					console.error('API returned error:', response.message);
+					alert(response.message || pnTasksManagerBookingSettings.i18n.importError);
 				}
 			},
-			error: function() {
-				alert(pnTasksManagerBookingSettings.i18n.importError);
+			error: function (xhr, status, error) {
+				console.error('Import holidays AJAX error:', {
+					status: status,
+					error: error,
+					responseText: xhr.responseText,
+					xhr: xhr
+				});
+				alert(pnTasksManagerBookingSettings.i18n.importError + '\n\nDetails: ' + error);
 			},
-			complete: function() {
-				button.prop('disabled', false).html('<i class="material-icons-outlined">download</i> ' + pnTasksManagerBookingSettings.i18n.importHolidays);
+			complete: function () {
+				button.prop('disabled', false).html(pnTasksManagerBookingSettings.i18n.importHolidays);
 			}
 		});
 	}

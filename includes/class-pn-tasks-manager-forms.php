@@ -316,15 +316,15 @@ class PN_TASKS_MANAGER_Forms {
         break;
       case 'custom_availability_schedule':
         ?>
-          <div id="pn-tasks-manager-availability-schedule" class="pn-tasks-manager-booking-settings-section"></div>
-          <input type="hidden" id="<?php echo esc_attr($pn_tasks_manager_input['id']); ?>" name="<?php echo esc_attr($pn_tasks_manager_input['id']); ?>" value="<?php echo esc_attr($pn_tasks_manager_value); ?>" />
+          <div id="pn-tasks-manager-availability-schedule" class="pn-tasks-manager-booking-settings-section pn-tasks-manager-field" <?php echo wp_kses_post($pn_tasks_manager_parent_block); ?>></div>
+          <input type="hidden" id="<?php echo esc_attr($pn_tasks_manager_input['id']); ?>" name="<?php echo esc_attr($pn_tasks_manager_input['id']); ?>" class="pn-tasks-manager-field" value="<?php echo esc_attr($pn_tasks_manager_value); ?>" <?php echo wp_kses_post($pn_tasks_manager_parent_block); ?> />
         <?php
         break;
       case 'custom_holidays_manager':
         ?>
-          <div id="pn-tasks-manager-holidays-manager" class="pn-tasks-manager-booking-settings-section"></div>
-          <input type="hidden" id="<?php echo esc_attr($pn_tasks_manager_input['id']); ?>" name="<?php echo esc_attr($pn_tasks_manager_input['id']); ?>" value="<?php echo esc_attr($pn_tasks_manager_value); ?>" />
-          <div style="margin-top: 15px;">
+          <div id="pn-tasks-manager-holidays-manager" class="pn-tasks-manager-booking-settings-section pn-tasks-manager-field" <?php echo wp_kses_post($pn_tasks_manager_parent_block); ?>></div>
+          <input type="hidden" id="<?php echo esc_attr($pn_tasks_manager_input['id']); ?>" name="<?php echo esc_attr($pn_tasks_manager_input['id']); ?>" class="pn-tasks-manager-field" value="<?php echo esc_attr($pn_tasks_manager_value); ?>" <?php echo wp_kses_post($pn_tasks_manager_parent_block); ?> />
+          <div class="pn-tasks-manager-field" style="margin-top: 15px;" <?php echo wp_kses_post($pn_tasks_manager_parent_block); ?>>
             <button type="button" id="pn-tasks-manager-import-holidays-btn" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-btn-transparent">
               <i class="material-icons-outlined" style="vertical-align: middle; font-size: 18px;">download</i>
               <?php esc_html_e('Import Holidays from API', 'pn-tasks-manager'); ?>
@@ -785,10 +785,12 @@ class PN_TASKS_MANAGER_Forms {
   }
 
   public static function pn_tasks_manager_input_wrapper_builder($input_array, $type, $pn_tasks_manager_id = 0, $disabled = 0, $pn_tasks_manager_format = 'half'){
+    // Build parent block attributes for sections and regular fields
+    $pn_tasks_manager_parent_block = (!empty($input_array['parent']) ? 'data-pn-tasks-manager-parent="' . $input_array['parent'] . '"' : '') . ' ' . (!empty($input_array['parent_option']) ? 'data-pn-tasks-manager-parent-option="' . $input_array['parent_option'] . '"' : '');
     ?>
-      <?php if (array_key_exists('section', $input_array) && !empty($input_array['section'])): ?>      
+      <?php if (array_key_exists('section', $input_array) && !empty($input_array['section'])): ?>
         <?php if ($input_array['section'] == 'start'): ?>
-          <div class="pn-tasks-manager-toggle-wrapper pn-tasks-manager-section-wrapper pn-tasks-manager-position-relative <?php echo array_key_exists('class', $input_array) ? esc_attr($input_array['class']) : ''; ?>" id="<?php echo array_key_exists('id', $input_array) ? esc_attr($input_array['id']) : ''; ?>">
+          <div class="pn-tasks-manager-toggle-wrapper pn-tasks-manager-section-wrapper pn-tasks-manager-position-relative pn-tasks-manager-input-wrapper pn-tasks-manager-field <?php echo array_key_exists('class', $input_array) ? esc_attr($input_array['class']) : ''; ?>" id="<?php echo array_key_exists('id', $input_array) ? esc_attr($input_array['id']) : ''; ?>" <?php echo wp_kses_post($pn_tasks_manager_parent_block); ?>>
             <a href="#" class="pn-tasks-manager-toggle pn-tasks-manager-width-100-percent pn-tasks-manager-text-decoration-none">
               <div class="pn-tasks-manager-display-table pn-tasks-manager-width-100-percent pn-tasks-manager-mb-20">
                 <div class="pn-tasks-manager-display-inline-table pn-tasks-manager-width-90-percent">

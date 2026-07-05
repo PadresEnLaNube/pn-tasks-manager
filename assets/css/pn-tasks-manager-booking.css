@@ -22,7 +22,6 @@
 	align-items: center;
 	margin-bottom: 40px;
 	padding: 20px;
-	border-bottom: 1px solid #e5e7eb;
 }
 
 .pn-tasks-manager-booking-step {
@@ -34,6 +33,21 @@
 	font-size: 14px;
 	font-weight: 500;
 	transition: color 0.2s;
+	cursor: default;
+}
+
+.pn-tasks-manager-booking-step.completed {
+	cursor: pointer;
+}
+
+.pn-tasks-manager-booking-step.completed:hover {
+	color: var(--pn-tasks-manager-color-main, #b84a00);
+}
+
+.pn-tasks-manager-booking-step.completed:hover .pn-tasks-manager-booking-step-number {
+	background-color: var(--pn-tasks-manager-color-main, #b84a00);
+	color: #ffffff;
+	transform: scale(1.05);
 }
 
 .pn-tasks-manager-booking-step-number {
@@ -95,6 +109,21 @@
 	margin: 0 0 30px;
 	color: #6b7280;
 	font-size: 15px;
+}
+
+/* === Welcome Screen Image === */
+.pn-tasks-manager-booking-welcome-image {
+	text-align: center;
+	margin-bottom: 30px;
+}
+
+.pn-tasks-manager-booking-welcome-image img {
+	border-radius: 50%;
+	width: 150px;
+	height: 150px;
+	object-fit: cover;
+	box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+	border: 4px solid #f3f4f6;
 }
 
 /* === Calendar === */
@@ -611,8 +640,13 @@
 }
 
 @keyframes spin {
-	0% { transform: rotate(0deg); }
-	100% { transform: rotate(360deg); }
+	0% {
+		transform: rotate(0deg);
+	}
+
+	100% {
+		transform: rotate(360deg);
+	}
 }
 
 #pn-tasks-manager-management-message {
@@ -634,4 +668,16 @@
 /* === Hidden Elements === */
 .pn-tasks-manager-booking-hidden {
 	display: none !important;
+}
+
+/* === Admin Panel (Frontend) === */
+.pn-tasks-manager-booking-admin-panel {
+	text-align: right;
+	margin-bottom: 15px;
+	padding-bottom: 15px;
+}
+
+.pn-tasks-manager-booking-admin-panel .pn-tasks-manager-btn {
+	font-size: 13px;
+	padding: 8px 16px;
 }

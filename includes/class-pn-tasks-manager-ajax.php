@@ -979,6 +979,129 @@ class PN_TASKS_MANAGER_Ajax
           echo wp_json_encode(['error_key' => '']);
           exit;
           break;
+
+        case 'get_booking_custom_fields':
+          header('Content-Type: application/json; charset=utf-8');
+          status_header(200);
+
+          if (!current_user_can('manage_options')) {
+            echo wp_json_encode(['success' => false, 'message' => __('Permission denied.', 'pn-tasks-manager')]);
+            exit;
+          }
+
+          $booking_instance = isset($_POST['booking_instance']) ? sanitize_text_field(wp_unslash($_POST['booking_instance'])) : '';
+
+          if (empty($booking_instance)) {
+            echo wp_json_encode(['success' => false, 'message' => __('Invalid booking instance.', 'pn-tasks-manager')]);
+            exit;
+          }
+
+          $fields_json = get_option('pn_tasks_manager_booking_fields_' . $booking_instance, '[]');
+          $fields = json_decode($fields_json, true);
+
+          if (!is_array($fields)) {
+            $fields = [];
+          }
+
+          echo wp_json_encode(['success' => true, 'fields' => $fields]);
+          exit;
+          break;
+
+        case 'save_booking_custom_fields':
+          header('Content-Type: application/json; charset=utf-8');
+          status_header(200);
+
+          if (!current_user_can('manage_options')) {
+            echo wp_json_encode(['success' => false, 'message' => __('Permission denied.', 'pn-tasks-manager')]);
+            exit;
+          }
+
+          $booking_instance = isset($_POST['booking_instance']) ? sanitize_text_field(wp_unslash($_POST['booking_instance'])) : '';
+          $fields_data = isset($_POST['fields']) ? wp_unslash($_POST['fields']) : '[]';
+
+          if (empty($booking_instance)) {
+            echo wp_json_encode(['success' => false, 'message' => __('Invalid booking instance.', 'pn-tasks-manager')]);
+            exit;
+          }
+
+          // Validate JSON
+          $fields = json_decode($fields_data, true);
+          if (!is_array($fields)) {
+            echo wp_json_encode(['success' => false, 'message' => __('Invalid fields data.', 'pn-tasks-manager')]);
+            exit;
+          }
+
+          // Save to database
+          update_option('pn_tasks_manager_booking_fields_' . $booking_instance, wp_json_encode($fields));
+
+          echo wp_json_encode(['success' => true, 'message' => __('Custom fields saved successfully.', 'pn-tasks-manager')]);
+          exit;
+          break;
+
+        case 'pn_tasks_manager_booking_fetch_holidays':
+          header('Content-Type: application/json; charset=utf-8');
+          status_header(200);
+
+          if (!current_user_can('manage_options')) {
+            echo wp_json_encode(['success' => false, 'message' => __('Permission denied.', 'pn-tasks-manager')]);
+            exit;
+          }
+
+          $country = isset($_POST['country']) ? sanitize_text_field(wp_unslash($_POST['country'])) : 'US';
+          $year = isset($_POST['year']) ? absint(wp_unslash($_POST['year'])) : gmdate('Y');
+
+          $api_url = 'https://date.nager.at/api/v3/PublicHolidays/' . $year . '/' . $country;
+          $response = wp_remote_get($api_url, ['timeout' => 15]);
+
+          if (is_wp_error($response)) {
+            echo wp_json_encode([
+              'success' => false,
+              'message' => __('Failed to connect to holidays API: ', 'pn-tasks-manager') . $response->get_error_message()
+            ]);
+            exit;
+          }
+
+          $response_code = wp_remote_retrieve_response_code($response);
+          if ($response_code !== 200) {
+            echo wp_json_encode([
+              'success' => false,
+              'message' => sprintf(__('API returned error code: %d', 'pn-tasks-manager'), $response_code)
+            ]);
+            exit;
+          }
+
+          $holidays_data = json_decode(wp_remote_retrieve_body($response), true);
+          if (empty($holidays_data) || !is_array($holidays_data)) {
+            echo wp_json_encode(['success' => false, 'message' => __('No holidays found for this country.', 'pn-tasks-manager')]);
+            exit;
+          }
+
+          $formatted_holidays = [];
+          foreach ($holidays_data as $holiday) {
+            if (isset($holiday['date'])) {
+              $formatted_holidays[$holiday['date']] = [
+                'name' => isset($holiday['localName']) && !empty($holiday['localName']) ? $holiday['localName'] : $holiday['name'],
+                'all_day' => true,
+                'custom' => false,
+              ];
+            }
+          }
+
+          $existing_holidays_json = get_option('pn_tasks_manager_booking_holidays', '{}');
+          $existing_holidays = json_decode($existing_holidays_json, true);
+          if (!is_array($existing_holidays)) {
+            $existing_holidays = [];
+          }
+          $merged_holidays = array_merge($existing_holidays, $formatted_holidays);
+          update_option('pn_tasks_manager_booking_holidays', wp_json_encode($merged_holidays));
+
+          echo wp_json_encode([
+            'success' => true,
+            'holidays' => $merged_holidays,
+            'message' => sprintf(__('Successfully imported %d holidays.', 'pn-tasks-manager'), count($formatted_holidays))
+          ]);
+          exit;
+          break;
       }
 
       echo wp_json_encode([
