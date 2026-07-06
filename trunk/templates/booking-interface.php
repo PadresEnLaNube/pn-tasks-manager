@@ -15,9 +15,37 @@ if (!defined('ABSPATH')) {
 // Check if user is admin
 $is_admin = current_user_can('manage_options');
 $booking_instance_id = 'booking_' . get_the_ID(); // Unique ID for this booking form instance
+
+// Get shortcode ID and config (passed from shortcode function)
+if (!isset($shortcode_id)) {
+	global $post;
+	$shortcode_id = 'booking_' . ($post ? $post->ID : 'global') . '_' . md5('');
+}
+if (!isset($pn_tasks_manager_shortcode_config)) {
+	$pn_tasks_manager_shortcode_config = PN_TASKS_MANAGER_Shortcode_Config::get_config($shortcode_id);
+}
 ?>
 
-<div class="pn-tasks-manager-booking-container" data-booking-instance="<?php echo esc_attr($booking_instance_id); ?>">
+<div class="pn-tasks-manager-shortcode-wrapper" style="position: relative;">
+	<?php echo wp_kses_post(PN_TASKS_MANAGER_Shortcode_Config::render_edit_button($shortcode_id, 'booking')); ?>
+
+	<?php if (!empty($pn_tasks_manager_shortcode_config['image_url'])): ?>
+		<div class="pn-tasks-manager-shortcode-image pn-tasks-manager-mb-20">
+			<img src="<?php echo esc_url($pn_tasks_manager_shortcode_config['image_url']); ?>" alt="<?php echo esc_attr($pn_tasks_manager_shortcode_config['title']); ?>" style="max-width: 100%; height: auto; border-radius: 8px;">
+		</div>
+	<?php endif; ?>
+
+	<?php if (!empty($pn_tasks_manager_shortcode_config['title'])): ?>
+		<h2 class="pn-tasks-manager-shortcode-title pn-tasks-manager-mb-15"><?php echo esc_html($pn_tasks_manager_shortcode_config['title']); ?></h2>
+	<?php endif; ?>
+
+	<?php if (!empty($pn_tasks_manager_shortcode_config['description'])): ?>
+		<div class="pn-tasks-manager-shortcode-description pn-tasks-manager-mb-20">
+			<?php echo wp_kses_post($pn_tasks_manager_shortcode_config['description']); ?>
+		</div>
+	<?php endif; ?>
+
+	<div class="pn-tasks-manager-booking-container" data-booking-instance="<?php echo esc_attr($booking_instance_id); ?>">
 
 	<?php if ($is_admin): ?>
 		<!-- Admin Panel Toggle (Frontend) -->
@@ -244,3 +272,4 @@ $booking_instance_id = 'booking_' . get_the_ID(); // Unique ID for this booking 
 		</div>
 	</div>
 </div>
+</div><!-- .pn-tasks-manager-shortcode-wrapper -->

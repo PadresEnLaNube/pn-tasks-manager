@@ -534,21 +534,58 @@
 
 /* === Responsive === */
 @media (max-width: 768px) {
+	.pn-tasks-manager-booking-container {
+		margin: 20px auto;
+		padding: 15px;
+	}
+
 	.pn-tasks-manager-booking-content {
-		padding: 24px 20px;
+		padding: 24px 16px;
 	}
 
 	.pn-tasks-manager-booking-steps {
 		overflow-x: auto;
 		justify-content: flex-start;
+		padding: 15px 10px;
+		margin-bottom: 30px;
 	}
 
 	.pn-tasks-manager-booking-step-label {
 		display: none;
 	}
 
+	.pn-tasks-manager-booking-content h2 {
+		font-size: 20px;
+	}
+
+	.pn-tasks-manager-booking-content p.subtitle {
+		font-size: 14px;
+		margin-bottom: 20px;
+	}
+
+	/* Calendar optimizations for tablets */
+	.pn-tasks-manager-booking-calendar-grid {
+		gap: 6px;
+	}
+
+	.pn-tasks-manager-booking-calendar-header {
+		padding: 8px 4px;
+		font-size: 10px;
+	}
+
+	.pn-tasks-manager-booking-calendar-day {
+		font-size: 14px;
+		min-height: 44px;
+	}
+
 	.pn-tasks-manager-booking-timeslots {
 		grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+		gap: 10px;
+	}
+
+	.pn-tasks-manager-booking-timeslot {
+		padding: 10px 12px;
+		font-size: 14px;
 	}
 
 	.pn-tasks-manager-booking-actions {
@@ -557,6 +594,180 @@
 
 	.pn-tasks-manager-booking-btn {
 		width: 100%;
+	}
+
+	.pn-tasks-manager-booking-summary {
+		padding: 20px 16px;
+	}
+
+	.pn-tasks-manager-booking-form {
+		max-width: 100%;
+	}
+}
+
+/* Small mobile devices */
+@media (max-width: 480px) {
+	.pn-tasks-manager-booking-container {
+		margin: 10px auto;
+		padding: 10px;
+	}
+
+	.pn-tasks-manager-booking-content {
+		padding: 20px 12px;
+		border-radius: 6px;
+	}
+
+	.pn-tasks-manager-booking-content h2 {
+		font-size: 18px;
+		margin-bottom: 6px;
+	}
+
+	.pn-tasks-manager-booking-content p.subtitle {
+		font-size: 13px;
+		margin-bottom: 15px;
+	}
+
+	.pn-tasks-manager-booking-steps {
+		padding: 10px 5px;
+		margin-bottom: 20px;
+	}
+
+	.pn-tasks-manager-booking-step {
+		padding: 6px 10px;
+	}
+
+	.pn-tasks-manager-booking-step-number {
+		width: 24px;
+		height: 24px;
+		font-size: 12px;
+	}
+
+	.pn-tasks-manager-booking-step-separator {
+		width: 20px;
+		margin: 0 4px;
+	}
+
+	/* Calendar optimizations for small phones */
+	.pn-tasks-manager-booking-calendar {
+		gap: 25px;
+		margin-bottom: 20px;
+	}
+
+	.pn-tasks-manager-booking-month-title {
+		font-size: 16px;
+		margin-bottom: 15px;
+	}
+
+	.pn-tasks-manager-booking-calendar-grid {
+		gap: 4px;
+	}
+
+	.pn-tasks-manager-booking-calendar-header {
+		padding: 6px 2px;
+		font-size: 9px;
+		letter-spacing: 0.3px;
+	}
+
+	.pn-tasks-manager-booking-calendar-day {
+		font-size: 13px;
+		min-height: 38px;
+		border-radius: 6px;
+		/* Remove aspect ratio on very small screens */
+		aspect-ratio: auto;
+		padding: 8px 4px;
+	}
+
+	.pn-tasks-manager-booking-timeslots {
+		grid-template-columns: repeat(2, 1fr);
+		gap: 8px;
+	}
+
+	.pn-tasks-manager-booking-timeslot {
+		padding: 10px 8px;
+		font-size: 13px;
+		border-radius: 6px;
+	}
+
+	.pn-tasks-manager-booking-summary {
+		padding: 16px 12px;
+		border-radius: 6px;
+	}
+
+	.pn-tasks-manager-booking-summary h3 {
+		font-size: 16px;
+		margin-bottom: 12px;
+	}
+
+	.pn-tasks-manager-booking-summary-item {
+		padding: 6px 0;
+		font-size: 14px;
+	}
+
+	.pn-tasks-manager-booking-form-group {
+		margin-bottom: 20px;
+	}
+
+	.pn-tasks-manager-booking-form-label {
+		font-size: 13px;
+		margin-bottom: 6px;
+	}
+
+	.pn-tasks-manager-booking-form-input,
+	.pn-tasks-manager-booking-form-textarea {
+		padding: 10px 12px;
+		font-size: 14px;
+		border-radius: 6px;
+	}
+
+	.pn-tasks-manager-booking-actions {
+		margin-top: 20px;
+		gap: 10px;
+	}
+
+	.pn-tasks-manager-booking-btn {
+		padding: 10px 20px;
+		font-size: 14px;
+		border-radius: 6px;
+	}
+
+	.pn-tasks-manager-booking-welcome-image img {
+		width: 120px;
+		height: 120px;
+	}
+}
+
+/* Extra small devices */
+@media (max-width: 360px) {
+	.pn-tasks-manager-booking-container {
+		padding: 8px;
+	}
+
+	.pn-tasks-manager-booking-content {
+		padding: 16px 10px;
+	}
+
+	.pn-tasks-manager-booking-calendar-grid {
+		gap: 3px;
+	}
+
+	.pn-tasks-manager-booking-calendar-header {
+		padding: 5px 1px;
+		font-size: 8px;
+		letter-spacing: 0.2px;
+	}
+
+	.pn-tasks-manager-booking-calendar-day {
+		font-size: 12px;
+		min-height: 36px;
+		padding: 6px 2px;
+	}
+
+	.pn-tasks-manager-booking-content h2 {
+		font-size: 16px;
+	}
+
+	.pn-tasks-manager-booking-month-title {
+		font-size: 15px;
 	}
 }
 

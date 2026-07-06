@@ -54,7 +54,7 @@ class PN_TASKS_MANAGER
 		if (defined('PN_TASKS_MANAGER_VERSION')) {
 			$this->pn_tasks_manager_version = PN_TASKS_MANAGER_VERSION;
 		} else {
-			$this->pn_tasks_manager_version = '1.0.55';
+			$this->pn_tasks_manager_version = '1.0.69';
 		}
 
 		$this->pn_tasks_manager_plugin_name = 'pn-tasks-manager';
@@ -201,6 +201,16 @@ class PN_TASKS_MANAGER
 		require_once PN_TASKS_MANAGER_DIR . 'includes/class-pn-tasks-manager-settings.php';
 
 		/**
+		 * The class defining tutorial onboarding.
+		 */
+		require_once PN_TASKS_MANAGER_DIR . 'includes/class-pn-tasks-manager-tutorial.php';
+
+		/**
+		 * The class defining shortcode configuration.
+		 */
+		require_once PN_TASKS_MANAGER_DIR . 'includes/class-pn-tasks-manager-shortcode-config.php';
+
+		/**
 		 * The class defining form management.
 		 */
 		require_once PN_TASKS_MANAGER_DIR . 'includes/class-pn-tasks-manager-forms.php';
@@ -306,6 +316,12 @@ class PN_TASKS_MANAGER
 			wp_schedule_event(time(), 'daily', 'pn_tasks_manager_daily_cleanup');
 		}
 		$this->pn_tasks_manager_loader->pn_tasks_manager_add_action('pn_tasks_manager_daily_cleanup', $plugin_reminders, 'pn_tasks_manager_cleanup_orphaned_crons');
+
+		// Shortcode configuration system hooks
+		$this->pn_tasks_manager_loader->pn_tasks_manager_add_action('wp_enqueue_scripts', 'PN_TASKS_MANAGER_Shortcode_Config', 'enqueue_assets');
+		$this->pn_tasks_manager_loader->pn_tasks_manager_add_action('admin_enqueue_scripts', 'PN_TASKS_MANAGER_Shortcode_Config', 'enqueue_assets');
+		$this->pn_tasks_manager_loader->pn_tasks_manager_add_action('wp_footer', 'PN_TASKS_MANAGER_Shortcode_Config', 'render_popup');
+		$this->pn_tasks_manager_loader->pn_tasks_manager_add_action('admin_footer', 'PN_TASKS_MANAGER_Shortcode_Config', 'render_popup');
 	}
 
 	/**

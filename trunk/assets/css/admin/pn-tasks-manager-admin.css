@@ -21,6 +21,22 @@
 .pn-tasks-manager-page-manager-actions { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
 .pn-tasks-manager-page-manager-create-form { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .pn-tasks-manager-page-manager-create-form .pn-tasks-manager-page-manager-title-input { max-width: 300px; }
+
+/* Alert styles */
+.pn-tasks-manager-alert-info { background: #e5f5fa; border: 1px solid #87ceeb; border-radius: 4px; color: #0c5460; }
+.pn-tasks-manager-alert-warning { background: #fff8e1; border: 1px solid #ffecb3; border-radius: 4px; color: #856404; }
+.pn-tasks-manager-alert-info .material-icons-outlined { color: #0c5460; }
+.pn-tasks-manager-alert-warning .material-icons-outlined { color: #856404; }
+
+/* Available pages list */
+.pn-tasks-manager-available-pages-list { max-height: 300px; overflow-y: auto; }
+.pn-tasks-manager-available-page-item { transition: background 0.2s ease; }
+.pn-tasks-manager-available-page-item:hover { background: #f9f9f9; }
+
+/* Divider */
+.pn-tasks-manager-divider { text-align: center; margin: 15px 0; position: relative; }
+.pn-tasks-manager-divider:before { content: ''; display: block; width: 100%; height: 1px; background: #ddd; position: absolute; top: 50%; left: 0; z-index: 1; }
+.pn-tasks-manager-divider span { background: #fff; padding: 0 10px; position: relative; z-index: 2; color: #666; font-size: 12px; font-weight: 500; }
 /* END PAGE MANAGER */
 /* Settings sticky footer bar */
 .pn-tasks-manager-settings-pb-80{padding-bottom:80px}

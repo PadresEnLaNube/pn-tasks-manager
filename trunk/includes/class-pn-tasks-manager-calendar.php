@@ -458,22 +458,29 @@ class PN_TASKS_MANAGER_Calendar {
       'month' => gmdate('m'),
       'day' => gmdate('d'),
     ], $atts);
-    
+
     $current_year = isset($_GET['calendar_year']) ? intval(wp_unslash($_GET['calendar_year'])) : intval($a['year']); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only calendar filters.
     $current_month = isset($_GET['calendar_month']) ? intval(wp_unslash($_GET['calendar_month'])) : intval($a['month']); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only calendar filters.
     $current_day = isset($_GET['calendar_day']) ? intval(wp_unslash($_GET['calendar_day'])) : intval($a['day']); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only calendar filters.
     $current_view = isset($_GET['calendar_view']) ? sanitize_text_field(wp_unslash($_GET['calendar_view'])) : $a['view']; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only calendar filters.
-    
+
+    // Generate unique shortcode ID
+    global $post;
+    $shortcode_id = 'calendar_' . ($post ? $post->ID : 'global') . '_' . md5(serialize($atts));
+
+    // Get shortcode configuration
+    $config = PN_TASKS_MANAGER_Shortcode_Config::get_config($shortcode_id);
+
     // Register and enqueue scripts and styles
     wp_enqueue_style('pn-tasks-manager-calendar', PN_TASKS_MANAGER_URL . 'assets/css/pn-tasks-manager-calendar.css', [], PN_TASKS_MANAGER_VERSION);
     wp_enqueue_script('pn-tasks-manager-calendar', PN_TASKS_MANAGER_URL . 'assets/js/pn-tasks-manager-calendar.js', ['jquery'], PN_TASKS_MANAGER_VERSION, true);
-    
+
     // Localize script with AJAX variables (use same nonce as pn_tasks_manager_ajax for compatibility)
     wp_localize_script('pn-tasks-manager-calendar', 'pn_tasks_manager_calendar_vars', [
       'ajax_url' => admin_url('admin-ajax.php'),
       'ajax_nonce' => wp_create_nonce('pn-tasks-manager-nonce'),
     ]);
-    
+
     // Also make pn_tasks_manager_ajax available if not already localized
     if (!wp_script_is('pn-tasks-manager-ajax', 'enqueued')) {
       wp_localize_script('pn-tasks-manager-calendar', 'pn_tasks_manager_ajax', [
@@ -481,14 +488,33 @@ class PN_TASKS_MANAGER_Calendar {
         'pn_tasks_manager_ajax_nonce' => wp_create_nonce('pn-tasks-manager-nonce'),
       ]);
     }
-    
+
     ob_start();
     ?>
     <?php
     $is_admin = current_user_can('administrator') || current_user_can('manage_options');
     $hide_others_default = isset($_GET['hide_others']) ? (bool) intval(wp_unslash($_GET['hide_others'])) : false; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only calendar filters.
     ?>
-    <div class="pn-tasks-manager-calendar-wrapper" data-calendar-view="<?php echo esc_attr($current_view); ?>" data-calendar-year="<?php echo esc_attr($current_year); ?>" data-calendar-month="<?php echo esc_attr($current_month); ?>" data-calendar-day="<?php echo esc_attr($current_day); ?>" data-hide-others="<?php echo $hide_others_default ? '1' : '0'; ?>">
+    <div class="pn-tasks-manager-shortcode-wrapper" style="position: relative;">
+      <?php echo wp_kses_post(PN_TASKS_MANAGER_Shortcode_Config::render_edit_button($shortcode_id, 'calendar')); ?>
+
+      <?php if (!empty($config['image_url'])): ?>
+        <div class="pn-tasks-manager-shortcode-image pn-tasks-manager-mb-20">
+          <img src="<?php echo esc_url($config['image_url']); ?>" alt="<?php echo esc_attr($config['title']); ?>" style="max-width: 100%; height: auto; border-radius: 8px;">
+        </div>
+      <?php endif; ?>
+
+      <?php if (!empty($config['title'])): ?>
+        <h2 class="pn-tasks-manager-shortcode-title pn-tasks-manager-mb-15"><?php echo esc_html($config['title']); ?></h2>
+      <?php endif; ?>
+
+      <?php if (!empty($config['description'])): ?>
+        <div class="pn-tasks-manager-shortcode-description pn-tasks-manager-mb-20">
+          <?php echo wp_kses_post($config['description']); ?>
+        </div>
+      <?php endif; ?>
+
+      <div class="pn-tasks-manager-calendar-wrapper" data-calendar-view="<?php echo esc_attr($current_view); ?>" data-calendar-year="<?php echo esc_attr($current_year); ?>" data-calendar-month="<?php echo esc_attr($current_month); ?>" data-calendar-day="<?php echo esc_attr($current_day); ?>" data-hide-others="<?php echo $hide_others_default ? '1' : '0'; ?>">
       <div class="pn-tasks-manager-calendar-header">
         <div class="pn-tasks-manager-calendar-view-selector">
           <button class="pn-tasks-manager-calendar-view-btn <?php echo $current_view === 'day' ? 'active' : ''; ?>" data-view="day">
@@ -603,6 +629,7 @@ class PN_TASKS_MANAGER_Calendar {
         </div>
       </div>
     </div>
+    </div><!-- .pn-tasks-manager-shortcode-wrapper -->
     <?php
     return ob_get_clean();
   }

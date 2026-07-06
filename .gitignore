@@ -1,1 +1,14 @@
+# Carpetas de control de versiones
+.svn/
+.git/
+
+# Carpeta de Claude
 .claude/
+
+# Tags
+tags/
+
+# Ignorar todo en la raíz excepto trunk/ y archivos de configuración
+/*
+!/.gitignore
+!/trunk/

@@ -4,7 +4,7 @@ Donate link: https://padresenlanube.com/
 Tags: task, time manager, tasking, time tracking, performance
 Requires at least: 3.0
 Tested up to: 7.0
-Stable tag: 1.0.55
+Stable tag: 1.0.69
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Manage your tasks and time tracking with this plugin. Create tasks, assign them to users, and track the time spent on each task.
@@ -73,6 +73,22 @@ PN Tasks Manager is a comprehensive WordPress plugin designed to help you manage
 * **Task Locations**: Add location information to tasks for events and meetings.
 
 * **Task Icons and Colors**: Customize task appearance with icons and colors for quick visual identification.
+
+* **Interactive Onboarding Tutorial (NEW in 1.0.61)**: First-time user experience enhancement:
+  * 5-step guided tour through plugin features
+  * Spotlight effect highlighting relevant sections
+  * Visual progress indicators and contextual tips
+  * Mobile-responsive and keyboard-navigable
+  * One-time display that respects user preferences
+  * Skip/Resume functionality for flexibility
+
+* **Smart Page Detection (NEW in 1.0.61)**: Intelligent page management system:
+  * Automatically detects existing pages with plugin shortcodes
+  * Recognizes both Gutenberg blocks and classic shortcodes
+  * One-click linking of detected pages to plugin functions
+  * Visual indicators for linked/unlinked status
+  * Create new pages or link existing ones seamlessly
+  * Support for Task List, Calendar, and Booking pages
 
 * **Appointment Booking System (NEW in 1.0.14)**: Complete Calendly-style appointment scheduling system:
   * Public booking interface with 6-step flow
@@ -190,6 +206,173 @@ To uninstall the plugin, go to the 'Plugins' screen in WordPress, find the PN Ta
 
 
 == Changelog ==
+
+= 1.0.65 =
+
+**Shortcode Configuration System**
+
+This update introduces a powerful configuration system that allows each shortcode instance to have custom title, description, and featured image.
+
+**New Features:**
+
+* **Per-Instance Shortcode Configuration**: Each shortcode placed on your site can now have unique customization
+  - Custom title for each shortcode instance
+  - Custom description with rich text support
+  - Featured image selection using WordPress media library
+  - Visual edit button for administrators (displayed only to admins on frontend)
+  - Popup configuration interface similar to custom fields editor
+  - Automatic configuration persistence per shortcode instance
+
+* **Supported Shortcodes**:
+  - `[pn-tasks-manager-calendar]` - Customizable calendar display
+  - `[pn-tasks-manager-joinable-tasks]` - Customizable joinable tasks list
+  - `[pn-tasks-manager-booking]` - Customizable appointment booking interface
+
+* **Admin Configuration UI**:
+  - Settings button appears only for administrators on frontend
+  - Clean popup interface with image preview
+  - WordPress media library integration for image selection
+  - Real-time preview of selected images
+  - AJAX-powered save without page reload
+  - Responsive design for mobile devices
+
+* **Technical Implementation**:
+  - Dedicated configuration class (`PN_TASKS_MANAGER_Shortcode_Config`)
+  - Unique ID generation per shortcode instance
+  - Configuration stored in WordPress options
+  - Automatic asset enqueuing on frontend and admin
+  - Secure AJAX endpoints with nonce verification
+  - Fully sanitized and escaped output
+
+**User Experience:**
+
+* Administrators see a configure button on each shortcode instance
+* Click to open popup with configuration options
+* Select image from media library with visual preview
+* Add custom title and description
+* Save changes with instant feedback
+* Page reloads to display updated shortcode configuration
+* Non-admin users see only the customized content without edit buttons
+
+= 1.0.61 =
+
+**Enhanced Page Management & Onboarding Experience**
+
+This update significantly improves the plugin configuration experience with smart page detection, an interactive tutorial system, and enhanced settings management.
+
+**New Features:**
+
+* **Interactive Tutorial Onboarding**: First-time users now get a guided tour through plugin features
+  - 5-step interactive tutorial with spotlight highlighting
+  - Visual progress indicators
+  - Contextual tips and feature explanations
+  - Keyboard navigation support
+  - Mobile-responsive design
+  - Skip/Resume functionality
+  - One-time display that doesn't interrupt returning users
+
+* **Smart Page Detection**: Automatic recognition of existing pages with plugin shortcodes
+  - Detects pages containing `[pn-tasks-manager-calendar]`, `[pn-tasks-manager-joinable-tasks]`, and `[pn-tasks-manager-booking]` shortcodes
+  - Recognizes both Gutenberg blocks and classic shortcodes
+  - Shows available pages for quick linking in settings
+  - No need to manually create pages if they already exist
+
+* **Enhanced Page Manager**:
+  - Link existing pages to plugin functionality
+  - Create new pages directly from settings
+  - Visual indicators for linked/unlinked pages
+  - One-click page linking from available pages list
+  - Separate management for Task List, Calendar, and Booking pages
+  - Automatic detection when pages contain required content
+
+* **Improved Settings Interface**:
+  - Better visual organization with alert boxes
+  - Dividers between options for clarity
+  - Improved information architecture
+  - Enhanced tooltips and descriptions
+  - More intuitive navigation
+
+**Technical Improvements:**
+
+* **New PHP Classes**:
+  - `PN_TASKS_MANAGER_Tutorial`: Dedicated class for tutorial management
+  - Separated concerns for better code organization
+  - Reusable methods for tutorial steps and progress indicators
+
+* **New Assets**:
+  - `assets/js/admin/pn-tasks-manager-tutorial.js` - Tutorial navigation and positioning logic
+  - `assets/css/admin/pn-tasks-manager-tutorial.css` - Modern tutorial styling with animations
+  - Enhanced `pn-tasks-manager-forms.js` with page linking functionality
+
+* **Database & Options**:
+  - New option: `pn_tasks_manager_tutorial_completed` - Tracks tutorial completion status
+  - Smart page option linking for all three page types
+  - Improved option validation and sanitization
+
+* **AJAX Endpoints**:
+  - `pn_tasks_manager_link_plugin_page` - Link existing pages to plugin functions
+  - `pn_tasks_manager_complete_tutorial` - Save tutorial completion status
+  - Enhanced page search with shortcode/block detection
+
+**Enhanced Features:**
+
+* **Settings Page Management**:
+  - Support for booking page configuration (previously missing from allowed options)
+  - Automatic search for pages containing plugin shortcodes
+  - Display up to 5 available pages per function
+  - Quick link button for each available page
+
+* **User Experience Improvements**:
+  - Welcoming tutorial for new users reduces learning curve
+  - Faster setup with automatic page detection
+  - Clear visual feedback for all actions
+  - Reduced configuration time with smart defaults
+  - Better error messages and status indicators
+
+**Developer Features:**
+
+* **Tutorial System**:
+  - Easy to extend with new tutorial steps
+  - Spotlight positioning system with automatic fallbacks
+  - Responsive design considerations built-in
+  - Action hooks for custom tutorial steps
+  - Methods for resetting tutorial state (useful for testing)
+
+* **Page Detection System**:
+  - Searches both shortcode syntax and Gutenberg block comments
+  - Configurable shortcode-to-block mapping
+  - Extensible for future page types
+  - Query optimization for large sites
+
+**CSS Additions:**
+
+* New alert styles: `.pn-tasks-manager-alert-info`, `.pn-tasks-manager-alert-warning`
+* Divider component: `.pn-tasks-manager-divider`
+* Tutorial-specific styles with smooth animations
+* Responsive breakpoints for mobile devices
+* Material Design-inspired visual language
+
+**Files Added:**
+
+* `includes/class-pn-tasks-manager-tutorial.php` - Tutorial management class
+* `assets/js/admin/pn-tasks-manager-tutorial.js` - Tutorial JavaScript logic
+* `assets/css/admin/pn-tasks-manager-tutorial.css` - Tutorial styles
+
+**Files Modified:**
+
+* `includes/class-pn-tasks-manager-settings.php` - Integrated tutorial system
+* `includes/class-pn-tasks-manager-forms.php` - Enhanced page_manager with page detection
+* `includes/class-pn-tasks-manager-ajax.php` - Added link and tutorial completion handlers
+* `assets/js/pn-tasks-manager-forms.js` - Added page linking functionality
+* `assets/css/admin/pn-tasks-manager-admin.css` - Added new utility styles
+
+**Upgrade Notes:**
+
+* Tutorial will automatically display for users who haven't seen it
+* Existing page configurations remain unchanged
+* New page detection runs automatically on settings page load
+* No database migrations required
+* Fully backward compatible with previous versions
 
 = 1.0.14 =
 

@@ -1,0 +1,225 @@
+/**
+ * PN Tasks Manager - Shortcode Configuration Styles
+ *
+ * @package PN_TASKS_MANAGER
+ * @since 1.0.62
+ */
+
+/* Edit Button Wrapper */
+.pn-tasks-manager-shortcode-config-btn-wrapper {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 100;
+}
+
+.pn-tasks-manager-shortcode-config-edit-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  color: #374151;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.pn-tasks-manager-shortcode-config-edit-btn:hover {
+  background: #ffffff;
+  border-color: var(--pn-tasks-manager-color-main, #b84a00);
+  color: var(--pn-tasks-manager-color-main, #b84a00);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.pn-tasks-manager-shortcode-config-edit-btn .material-icons-outlined {
+  font-size: 18px;
+}
+
+/* Popup Content */
+.pn-tasks-manager-shortcode-config-popup-content {
+  max-width: 600px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.pn-tasks-manager-shortcode-config-popup-header {
+  padding: 24px 24px 16px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.pn-tasks-manager-shortcode-config-popup-header h2 {
+  margin: 0 0 8px;
+  font-size: 22px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.pn-tasks-manager-shortcode-config-popup-subtitle {
+  margin: 0;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.pn-tasks-manager-shortcode-config-popup-body {
+  padding: 24px;
+}
+
+/* Form Groups */
+.pn-tasks-manager-form-group {
+  margin-bottom: 20px;
+}
+
+.pn-tasks-manager-form-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151;
+}
+
+/* Image Preview */
+.pn-tasks-manager-shortcode-config-image-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pn-tasks-manager-shortcode-config-image-preview {
+  border: 2px dashed #d1d5db;
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+  background: #f9fafb;
+  min-height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pn-tasks-manager-shortcode-config-image-preview img {
+  max-width: 100%;
+  max-height: 200px;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.pn-tasks-manager-shortcode-config-no-image {
+  color: #9ca3af;
+  font-size: 14px;
+  margin: 0;
+}
+
+.pn-tasks-manager-shortcode-config-image-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+/* Popup Footer */
+.pn-tasks-manager-shortcode-config-popup-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 24px;
+  border-top: 1px solid #e5e7eb;
+  background: #f9fafb;
+}
+
+.pn-tasks-manager-shortcode-config-popup-footer .pn-tasks-manager-btn {
+  margin: 0;
+}
+
+/* Message */
+.pn-tasks-manager-shortcode-config-message {
+  margin: 16px 24px;
+  padding: 12px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pn-tasks-manager-shortcode-config-message.pn-tasks-manager-color-green {
+  background: #d1fae5;
+  border: 1px solid #6ee7b7;
+  color: #065f46;
+}
+
+.pn-tasks-manager-shortcode-config-message.pn-tasks-manager-color-red {
+  background: #fee2e2;
+  border: 1px solid #fca5a5;
+  color: #991b1b;
+}
+
+.pn-tasks-manager-shortcode-config-message .material-icons-outlined {
+  font-size: 20px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .pn-tasks-manager-shortcode-config-btn-wrapper {
+    top: 5px;
+    right: 5px;
+  }
+
+  .pn-tasks-manager-shortcode-config-edit-btn span {
+    display: none;
+  }
+
+  .pn-tasks-manager-shortcode-config-edit-btn {
+    padding: 6px 10px;
+  }
+
+  .pn-tasks-manager-shortcode-config-popup-content {
+    width: 95%;
+    max-height: 95vh;
+  }
+
+  .pn-tasks-manager-shortcode-config-popup-header {
+    padding: 20px 16px 12px;
+  }
+
+  .pn-tasks-manager-shortcode-config-popup-header h2 {
+    font-size: 18px;
+  }
+
+  .pn-tasks-manager-shortcode-config-popup-body {
+    padding: 20px 16px;
+  }
+
+  .pn-tasks-manager-shortcode-config-popup-footer {
+    flex-direction: column-reverse;
+    padding: 12px 16px;
+  }
+
+  .pn-tasks-manager-shortcode-config-popup-footer .pn-tasks-manager-btn {
+    width: 100%;
+  }
+
+  .pn-tasks-manager-shortcode-config-image-actions {
+    flex-direction: column;
+  }
+
+  .pn-tasks-manager-shortcode-config-image-actions .pn-tasks-manager-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .pn-tasks-manager-shortcode-config-image-preview {
+    min-height: 120px;
+    padding: 15px;
+  }
+
+  .pn-tasks-manager-shortcode-config-image-preview img {
+    max-height: 150px;
+  }
+}

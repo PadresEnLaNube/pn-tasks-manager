@@ -852,6 +852,59 @@
     });
   });
 
+  // PAGE MANAGER: Link existing page
+  $(document).on('click', '.pn-tasks-manager-page-manager-link-btn', function (e) {
+    e.preventDefault(); e.stopPropagation();
+    var $btn = $(this), $wrapper = $btn.closest('.pn-tasks-manager-page-manager-wrapper');
+    var $message = $wrapper.find('.pn-tasks-manager-page-manager-message');
+    var pageOption = $wrapper.data('page-option');
+    var pageId = $btn.data('page-id');
+
+    $btn.prop('disabled', true);
+    $.ajax({
+      url: pn_tasks_manager_ajax.ajax_url, type: 'POST',
+      data: {
+        action: 'pn_tasks_manager_ajax',
+        pn_tasks_manager_ajax_type: 'pn_tasks_manager_link_plugin_page',
+        pn_tasks_manager_ajax_nonce: $('#pn_tasks_manager_nonce').val(),
+        page_option: pageOption,
+        page_id: pageId
+      },
+      dataType: 'json',
+      success: function (response) {
+        try {
+          var data = typeof response === 'string' ? JSON.parse(response) : response;
+          if (data.success) {
+            $message.removeClass('pn-tasks-manager-display-none-soft').html('<p class="pn-tasks-manager-color-green">' + data.message + '</p>');
+            // Replace available pages with page info
+            $wrapper.find('.pn-tasks-manager-page-manager-available').replaceWith(
+              '<div class="pn-tasks-manager-page-manager-info">' +
+                '<div class="pn-tasks-manager-page-manager-status pn-tasks-manager-mb-10">' +
+                  '<i class="material-icons-outlined pn-tasks-manager-vertical-align-middle pn-tasks-manager-color-green">check_circle</i> ' +
+                  '<strong>' + data.page_title + '</strong>' +
+                  '<span class="pn-tasks-manager-page-manager-badge pn-tasks-manager-ml-10">' + data.page_status + '</span>' +
+                '</div>' +
+                '<div class="pn-tasks-manager-page-manager-actions">' +
+                  '<a href="' + data.page_url + '" target="_blank" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-btn-transparent pn-tasks-manager-mr-20"><i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">visibility</i> ' + ((typeof pn_tasks_manager_i18n !== 'undefined' && pn_tasks_manager_i18n.view) ? pn_tasks_manager_i18n.view : 'View') + '</a>' +
+                  '<a href="' + data.edit_url + '" target="_blank" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-btn-transparent pn-tasks-manager-mr-20"><i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">edit</i> ' + ((typeof pn_tasks_manager_i18n !== 'undefined' && pn_tasks_manager_i18n.edit) ? pn_tasks_manager_i18n.edit : 'Edit') + '</a>' +
+                  '<button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-btn-transparent pn-tasks-manager-page-manager-unlink-btn"><i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">link_off</i> ' + ((typeof pn_tasks_manager_i18n !== 'undefined' && pn_tasks_manager_i18n.unlink) ? pn_tasks_manager_i18n.unlink : 'Unlink') + '</button>' +
+                '</div>' +
+              '</div>'
+            );
+          } else {
+            $message.removeClass('pn-tasks-manager-display-none-soft').html('<p class="pn-tasks-manager-color-red">' + (data.message || 'An error occurred.') + '</p>');
+          }
+        } catch (err) {
+          $message.removeClass('pn-tasks-manager-display-none-soft').html('<p class="pn-tasks-manager-color-red">Error parsing server response.</p>');
+        }
+      },
+      error: function () {
+        $message.removeClass('pn-tasks-manager-display-none-soft').html('<p class="pn-tasks-manager-color-red">Connection error. Please try again.</p>');
+      },
+      complete: function () { $btn.prop('disabled', false); }
+    });
+  });
+
   // PAGE MANAGER: Enter key on title input triggers create
   $(document).on('keypress', '.pn-tasks-manager-page-manager-title-input', function (e) {
     if (e.which === 13) {

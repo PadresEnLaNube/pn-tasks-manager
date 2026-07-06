@@ -554,7 +554,7 @@ class PN_TASKS_MANAGER_Settings
       'pn_tasks_manager_options',
       [$this, 'pn_tasks_manager_options'],
       esc_url(PN_TASKS_MANAGER_URL . 'assets/media/pn-tasks-manager-menu-icon.svg'),
-      25
+      58
     );
 
     // Add Settings submenu at position 0 to appear first
@@ -793,6 +793,10 @@ class PN_TASKS_MANAGER_Settings
         'importError' => __('Error importing holidays. Please try again.', 'pn-tasks-manager'),
       ],
     ]);
+
+    // Tutorial Onboarding
+    PN_TASKS_MANAGER_Tutorial::enqueue_assets();
+    PN_TASKS_MANAGER_Tutorial::render();
   ?>
   <?php
   }

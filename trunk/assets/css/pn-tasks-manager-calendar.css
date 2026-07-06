@@ -876,7 +876,14 @@
   }
 
   .pn-tasks-manager-calendar-day {
+    aspect-ratio: auto;
     min-height: 70px;
+    height: 70px;
+  }
+
+  .pn-tasks-manager-calendar-day-empty {
+    min-height: 70px;
+    height: 70px;
   }
 
   .pn-tasks-manager-calendar-task-item {
@@ -892,6 +899,70 @@
   /* Show counter badge on mobile */
   .pn-tasks-manager-calendar-day-count {
     display: flex !important;
+    /* Reduce size on tablets */
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+  }
+
+  .pn-tasks-manager-calendar-day-count:hover {
+    transform: translate(-50%, -50%) scale(1.05);
+  }
+}
+
+/* Small mobile devices - make circles even smaller */
+@media (max-width: 480px) {
+  .pn-tasks-manager-calendar-day-count {
+    width: 26px;
+    height: 26px;
+    font-size: 12px;
+    box-shadow: 0 1px 4px rgba(184, 74, 0, 0.3);
+  }
+
+  .pn-tasks-manager-calendar-day-count:hover {
+    transform: translate(-50%, -50%) scale(1.03);
+    box-shadow: 0 2px 8px rgba(184, 74, 0, 0.4);
+  }
+
+  .pn-tasks-manager-calendar-day {
+    aspect-ratio: auto;
+    min-height: 60px;
+    height: 60px;
+  }
+
+  .pn-tasks-manager-calendar-day-empty {
+    min-height: 60px;
+    height: 60px;
+  }
+
+  .pn-tasks-manager-calendar-days {
+    gap: 5px;
+  }
+}
+
+/* Extra small devices - minimal circles */
+@media (max-width: 360px) {
+  .pn-tasks-manager-calendar-day-count {
+    width: 22px;
+    height: 22px;
+    font-size: 11px;
+    font-weight: 600;
+    box-shadow: 0 1px 3px rgba(184, 74, 0, 0.3);
+  }
+
+  .pn-tasks-manager-calendar-day {
+    aspect-ratio: auto;
+    min-height: 52px;
+    height: 52px;
+  }
+
+  .pn-tasks-manager-calendar-day-empty {
+    min-height: 52px;
+    height: 52px;
+  }
+
+  .pn-tasks-manager-calendar-days {
+    gap: 4px;
   }
 }
 

@@ -780,13 +780,53 @@ class PN_TASKS_MANAGER_Ajax
             exit;
           }
 
-          $allowed_options = ['pn_tasks_manager_page_task_list', 'pn_tasks_manager_page_calendar'];
+          $allowed_options = ['pn_tasks_manager_page_task_list', 'pn_tasks_manager_page_calendar', 'pn_tasks_manager_booking_page'];
           if (!in_array($page_option, $allowed_options, true)) {
             echo wp_json_encode([
               'success' => false,
               'message' => esc_html(__('Invalid page option.', 'pn-tasks-manager')),
             ]);
             exit;
+          }
+
+          // Detect shortcode equivalent for the block
+          $shortcode_map = [
+            'pn-tasks-manager/task-list' => 'pn-tasks-manager-joinable-tasks',
+            'pn-tasks-manager/calendar' => 'pn-tasks-manager-calendar',
+            'pn-tasks-manager/booking' => 'pn-tasks-manager-booking',
+          ];
+
+          // Check if there's an existing page with this shortcode
+          $shortcode = isset($shortcode_map[$block_name]) ? $shortcode_map[$block_name] : '';
+          $existing_page_id = 0;
+
+          if ($shortcode) {
+            global $wpdb;
+            $existing_page = $wpdb->get_row($wpdb->prepare(
+              "SELECT ID, post_title FROM {$wpdb->posts}
+               WHERE post_type = 'page'
+               AND post_status IN ('publish', 'draft')
+               AND (post_content LIKE %s OR post_content LIKE %s)
+               ORDER BY post_status DESC, ID ASC
+               LIMIT 1",
+              '%[' . $shortcode . '%',
+              '%wp:' . $block_name . '%'
+            ));
+
+            if ($existing_page) {
+              $existing_page_id = $existing_page->ID;
+              update_option($page_option, $existing_page_id);
+
+              echo wp_json_encode([
+                'success' => true,
+                'message' => esc_html(sprintf(__('Found and linked existing page: %s', 'pn-tasks-manager'), $existing_page->post_title)),
+                'page_id' => $existing_page_id,
+                'page_title' => esc_html($existing_page->post_title),
+                'page_url' => esc_url(get_permalink($existing_page_id)),
+                'edit_url' => esc_url(get_edit_post_link($existing_page_id, 'raw')),
+              ]);
+              exit;
+            }
           }
 
           $block_content = '<!-- wp:' . esc_attr($block_name) . ' /-->';
@@ -829,7 +869,7 @@ class PN_TASKS_MANAGER_Ajax
 
           $page_option = !empty($_POST['page_option']) ? sanitize_key(wp_unslash($_POST['page_option'])) : '';
 
-          $allowed_options = ['pn_tasks_manager_page_task_list', 'pn_tasks_manager_page_calendar'];
+          $allowed_options = ['pn_tasks_manager_page_task_list', 'pn_tasks_manager_page_calendar', 'pn_tasks_manager_booking_page'];
           if (empty($page_option) || !in_array($page_option, $allowed_options, true)) {
             echo wp_json_encode([
               'success' => false,
@@ -843,6 +883,57 @@ class PN_TASKS_MANAGER_Ajax
           echo wp_json_encode([
             'success' => true,
             'message' => esc_html(__('Page unlinked successfully.', 'pn-tasks-manager')),
+          ]);
+          exit;
+          break;
+        case 'pn_tasks_manager_link_plugin_page':
+          if (!current_user_can('manage_options')) {
+            echo wp_json_encode([
+              'success' => false,
+              'message' => esc_html(__('You do not have permission to manage pages.', 'pn-tasks-manager')),
+            ]);
+            exit;
+          }
+
+          $page_option = !empty($_POST['page_option']) ? sanitize_key(wp_unslash($_POST['page_option'])) : '';
+          $page_id = !empty($_POST['page_id']) ? intval(wp_unslash($_POST['page_id'])) : 0;
+
+          $allowed_options = ['pn_tasks_manager_page_task_list', 'pn_tasks_manager_page_calendar', 'pn_tasks_manager_booking_page'];
+          if (empty($page_option) || !in_array($page_option, $allowed_options, true)) {
+            echo wp_json_encode([
+              'success' => false,
+              'message' => esc_html(__('Invalid page option.', 'pn-tasks-manager')),
+            ]);
+            exit;
+          }
+
+          if (empty($page_id)) {
+            echo wp_json_encode([
+              'success' => false,
+              'message' => esc_html(__('Invalid page ID.', 'pn-tasks-manager')),
+            ]);
+            exit;
+          }
+
+          $page = get_post($page_id);
+          if (!$page || $page->post_type !== 'page' || $page->post_status === 'trash') {
+            echo wp_json_encode([
+              'success' => false,
+              'message' => esc_html(__('Page not found or invalid.', 'pn-tasks-manager')),
+            ]);
+            exit;
+          }
+
+          update_option($page_option, $page_id);
+
+          echo wp_json_encode([
+            'success' => true,
+            'message' => esc_html(__('Page linked successfully.', 'pn-tasks-manager')),
+            'page_id' => $page_id,
+            'page_title' => esc_html($page->post_title),
+            'page_status' => esc_html(ucfirst($page->post_status)),
+            'page_url' => esc_url(get_permalink($page_id)),
+            'edit_url' => esc_url(get_edit_post_link($page_id, 'raw')),
           ]);
           exit;
           break;
@@ -901,6 +992,54 @@ class PN_TASKS_MANAGER_Ajax
           }
 
           echo wp_json_encode(['error_key' => '', 'count' => $count]);
+          exit;
+          break;
+
+        case 'pn_tasks_manager_complete_tutorial':
+          $completed = !empty($_POST['completed']) ? intval($_POST['completed']) : 0;
+          update_option('pn_tasks_manager_tutorial_completed', $completed ? true : false);
+          echo wp_json_encode(['success' => true]);
+          exit;
+          break;
+
+        case 'save_shortcode_config':
+          if (!current_user_can('manage_options')) {
+            echo wp_json_encode([
+              'success' => false,
+              'message' => esc_html__('You do not have permission to save shortcode configurations.', 'pn-tasks-manager'),
+            ]);
+            exit;
+          }
+
+          $shortcode_id = !empty($_POST['shortcode_id']) ? sanitize_text_field(wp_unslash($_POST['shortcode_id'])) : '';
+          $config = [
+            'title' => !empty($_POST['title']) ? sanitize_text_field(wp_unslash($_POST['title'])) : '',
+            'description' => !empty($_POST['description']) ? wp_kses_post(wp_unslash($_POST['description'])) : '',
+            'image_id' => !empty($_POST['image_id']) ? absint($_POST['image_id']) : 0,
+            'image_url' => !empty($_POST['image_url']) ? esc_url_raw(wp_unslash($_POST['image_url'])) : '',
+          ];
+
+          if (empty($shortcode_id)) {
+            echo wp_json_encode([
+              'success' => false,
+              'message' => esc_html__('Invalid shortcode ID.', 'pn-tasks-manager'),
+            ]);
+            exit;
+          }
+
+          $result = PN_TASKS_MANAGER_Shortcode_Config::save_config($shortcode_id, $config);
+
+          if ($result) {
+            echo wp_json_encode([
+              'success' => true,
+              'message' => esc_html__('Configuration saved successfully.', 'pn-tasks-manager'),
+            ]);
+          } else {
+            echo wp_json_encode([
+              'success' => false,
+              'message' => esc_html__('Error saving configuration.', 'pn-tasks-manager'),
+            ]);
+          }
           exit;
           break;
 

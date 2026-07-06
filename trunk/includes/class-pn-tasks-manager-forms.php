@@ -714,6 +714,30 @@ class PN_TASKS_MANAGER_Forms {
         $page_id = !empty($page_option) ? intval(get_option($page_option)) : 0;
         $page = $page_id ? get_post($page_id) : null;
         $page_exists = $page && $page->post_status !== 'trash';
+
+        // Map blocks to shortcodes
+        $shortcode_map = [
+          'pn-tasks-manager/task-list' => 'pn-tasks-manager-joinable-tasks',
+          'pn-tasks-manager/calendar' => 'pn-tasks-manager-calendar',
+          'pn-tasks-manager/booking' => 'pn-tasks-manager-booking',
+        ];
+
+        // Search for existing pages with the shortcode/block if not linked
+        $available_pages = [];
+        if (!$page_exists && isset($shortcode_map[$block_name])) {
+          $shortcode = $shortcode_map[$block_name];
+          global $wpdb;
+          $available_pages = $wpdb->get_results($wpdb->prepare(
+            "SELECT ID, post_title, post_status FROM {$wpdb->posts}
+             WHERE post_type = 'page'
+             AND post_status IN ('publish', 'draft')
+             AND (post_content LIKE %s OR post_content LIKE %s)
+             ORDER BY post_status DESC, ID ASC
+             LIMIT 5",
+            '%[' . $shortcode . '%',
+            '%wp:' . $block_name . '%'
+          ));
+        }
         ?>
         <div class="pn-tasks-manager-page-manager-wrapper" data-page-option="<?php echo esc_attr($page_option); ?>" data-block-name="<?php echo esc_attr($block_name); ?>">
           <?php if ($page_exists): ?>
@@ -727,6 +751,35 @@ class PN_TASKS_MANAGER_Forms {
                 <a href="<?php echo esc_url(get_permalink($page_id)); ?>" target="_blank" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-btn-transparent pn-tasks-manager-mr-20"><i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">visibility</i> <?php esc_html_e('View', 'pn-tasks-manager'); ?></a>
                 <a href="<?php echo esc_url(get_edit_post_link($page_id)); ?>" target="_blank" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-btn-transparent pn-tasks-manager-mr-20"><i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">edit</i> <?php esc_html_e('Edit', 'pn-tasks-manager'); ?></a>
                 <button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-btn-transparent pn-tasks-manager-page-manager-unlink-btn"><i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">link_off</i> <?php esc_html_e('Unlink', 'pn-tasks-manager'); ?></button>
+              </div>
+            </div>
+          <?php elseif (!empty($available_pages)): ?>
+            <div class="pn-tasks-manager-page-manager-available">
+              <div class="pn-tasks-manager-mb-15 pn-tasks-manager-p-15 pn-tasks-manager-alert-info">
+                <i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">info</i>
+                <strong><?php esc_html_e('Existing pages found with the required content', 'pn-tasks-manager'); ?></strong>
+              </div>
+              <div class="pn-tasks-manager-available-pages-list pn-tasks-manager-mb-15">
+                <?php foreach ($available_pages as $avail_page): ?>
+                  <div class="pn-tasks-manager-available-page-item pn-tasks-manager-bordered pn-tasks-manager-border-radius-5 pn-tasks-manager-p-10 pn-tasks-manager-mb-10">
+                    <div class="pn-tasks-manager-display-table pn-tasks-manager-width-100-percent">
+                      <div class="pn-tasks-manager-display-inline-table pn-tasks-manager-width-70-percent">
+                        <strong><?php echo esc_html($avail_page->post_title); ?></strong>
+                        <span class="pn-tasks-manager-page-manager-badge pn-tasks-manager-ml-10"><?php echo esc_html(ucfirst($avail_page->post_status)); ?></span>
+                      </div>
+                      <div class="pn-tasks-manager-display-inline-table pn-tasks-manager-width-30-percent pn-tasks-manager-text-align-right">
+                        <button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-btn-transparent pn-tasks-manager-page-manager-link-btn" data-page-id="<?php echo esc_attr($avail_page->ID); ?>">
+                          <i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">link</i> <?php esc_html_e('Link', 'pn-tasks-manager'); ?>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                <?php endforeach; ?>
+              </div>
+              <div class="pn-tasks-manager-divider pn-tasks-manager-mb-15"><span><?php esc_html_e('Or create a new page', 'pn-tasks-manager'); ?></span></div>
+              <div class="pn-tasks-manager-page-manager-create-form">
+                <input type="text" class="pn-tasks-manager-input pn-tasks-manager-page-manager-title-input pn-tasks-manager-width-100-percent pn-tasks-manager-mb-10" placeholder="<?php esc_attr_e('Page title', 'pn-tasks-manager'); ?>" value="<?php echo esc_attr(isset($pn_tasks_manager_input['label']) ? $pn_tasks_manager_input['label'] : ''); ?>">
+                <button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-btn-transparent pn-tasks-manager-page-manager-create-btn"><i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">add_circle</i> <?php esc_html_e('Create new page', 'pn-tasks-manager'); ?></button>
               </div>
             </div>
           <?php else: ?>

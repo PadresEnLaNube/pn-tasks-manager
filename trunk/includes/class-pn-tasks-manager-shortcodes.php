@@ -93,6 +93,13 @@ class PN_TASKS_MANAGER_Shortcodes {
       'public_only' => '1',
     ], $atts);
 
+    // Generate unique shortcode ID
+    global $post;
+    $shortcode_id = 'joinable_tasks_' . ($post ? $post->ID : 'global') . '_' . md5(serialize($atts));
+
+    // Get shortcode configuration
+    $config = PN_TASKS_MANAGER_Shortcode_Config::get_config($shortcode_id);
+
     $query_args = [
       'fields' => 'ids',
       'numberposts' => -1,
@@ -125,7 +132,26 @@ class PN_TASKS_MANAGER_Shortcodes {
 
     ob_start();
     ?>
-      <div class="pn-tasks-manager-joinable-tasks pn-tasks-manager-max-width-700 pn-tasks-manager-margin-auto">
+      <div class="pn-tasks-manager-shortcode-wrapper" style="position: relative;">
+        <?php echo wp_kses_post(PN_TASKS_MANAGER_Shortcode_Config::render_edit_button($shortcode_id, 'joinable-tasks')); ?>
+
+        <?php if (!empty($config['image_url'])): ?>
+          <div class="pn-tasks-manager-shortcode-image pn-tasks-manager-mb-20">
+            <img src="<?php echo esc_url($config['image_url']); ?>" alt="<?php echo esc_attr($config['title']); ?>" style="max-width: 100%; height: auto; border-radius: 8px;">
+          </div>
+        <?php endif; ?>
+
+        <?php if (!empty($config['title'])): ?>
+          <h2 class="pn-tasks-manager-shortcode-title pn-tasks-manager-mb-15"><?php echo esc_html($config['title']); ?></h2>
+        <?php endif; ?>
+
+        <?php if (!empty($config['description'])): ?>
+          <div class="pn-tasks-manager-shortcode-description pn-tasks-manager-mb-20">
+            <?php echo wp_kses_post($config['description']); ?>
+          </div>
+        <?php endif; ?>
+
+        <div class="pn-tasks-manager-joinable-tasks pn-tasks-manager-max-width-700 pn-tasks-manager-margin-auto">
         <ul class="pn-tasks-manager-list-style-none pn-tasks-manager-p-0">
           <?php if (!empty($tasks)): ?>
             <?php foreach ($tasks as $task_id): ?>
@@ -156,6 +182,7 @@ class PN_TASKS_MANAGER_Shortcodes {
           <?php endif; ?>
         </ul>
       </div>
+      </div><!-- .pn-tasks-manager-shortcode-wrapper -->
 
     <?php
     $pn_tasks_manager_return_string = ob_get_contents();
@@ -170,6 +197,13 @@ class PN_TASKS_MANAGER_Shortcodes {
    */
   public function pn_tasks_manager_booking($atts) {
     $atts = shortcode_atts(['mode' => 'default'], $atts);
+
+    // Generate unique shortcode ID
+    global $post;
+    $shortcode_id = 'booking_' . ($post ? $post->ID : 'global') . '_' . md5(serialize($atts));
+
+    // Get shortcode configuration
+    $pn_tasks_manager_shortcode_config = PN_TASKS_MANAGER_Shortcode_Config::get_config($shortcode_id);
 
     // Auto-configure booking page if not set
     if (!get_option('pn_tasks_manager_booking_page') && is_singular()) {
@@ -351,7 +385,7 @@ class PN_TASKS_MANAGER_Shortcodes {
       ],
     ]);
 
-    // Render template
+    // Render template (variables $shortcode_id and $pn_tasks_manager_shortcode_config will be available in template scope)
     ob_start();
     include PN_TASKS_MANAGER_DIR . 'templates/booking-interface.php';
     return ob_get_clean();
