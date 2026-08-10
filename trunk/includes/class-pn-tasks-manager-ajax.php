@@ -997,7 +997,7 @@ class PN_TASKS_MANAGER_Ajax
 
         case 'pn_tasks_manager_complete_tutorial':
           $completed = !empty($_POST['completed']) ? intval($_POST['completed']) : 0;
-          update_option('pn_tasks_manager_tutorial_completed', $completed ? true : false);
+          update_option('pn_tasks_manager_tutorial_completed', $completed ? 'completed' : 'skipped');
           echo wp_json_encode(['success' => true]);
           exit;
           break;

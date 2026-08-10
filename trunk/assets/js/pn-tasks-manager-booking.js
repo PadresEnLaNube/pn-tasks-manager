@@ -19,11 +19,40 @@
 		availableSlots: [],
 		dateAvailability: {},
 		editMode: false,
-		editingAppointmentId: null
+		editingAppointmentId: null,
+		userTimezone: null,
+		businessTimezone: null,
+		timezoneOffset: 0
 	};
+
+	// List of common timezones for the selector
+	const commonTimezones = [
+		{ value: 'America/New_York', label: 'Eastern Time (US & Canada)' },
+		{ value: 'America/Chicago', label: 'Central Time (US & Canada)' },
+		{ value: 'America/Denver', label: 'Mountain Time (US & Canada)' },
+		{ value: 'America/Los_Angeles', label: 'Pacific Time (US & Canada)' },
+		{ value: 'America/Anchorage', label: 'Alaska' },
+		{ value: 'Pacific/Honolulu', label: 'Hawaii' },
+		{ value: 'Europe/London', label: 'London' },
+		{ value: 'Europe/Paris', label: 'Paris, Madrid, Berlin' },
+		{ value: 'Europe/Rome', label: 'Rome, Amsterdam, Brussels' },
+		{ value: 'Europe/Athens', label: 'Athens, Istanbul, Helsinki' },
+		{ value: 'Europe/Moscow', label: 'Moscow, St. Petersburg' },
+		{ value: 'Asia/Dubai', label: 'Dubai, Abu Dhabi' },
+		{ value: 'Asia/Karachi', label: 'Islamabad, Karachi' },
+		{ value: 'Asia/Kolkata', label: 'Mumbai, Kolkata, New Delhi' },
+		{ value: 'Asia/Bangkok', label: 'Bangkok, Hanoi, Jakarta' },
+		{ value: 'Asia/Shanghai', label: 'Beijing, Shanghai, Hong Kong' },
+		{ value: 'Asia/Tokyo', label: 'Tokyo, Osaka, Sapporo' },
+		{ value: 'Australia/Sydney', label: 'Sydney, Melbourne' },
+		{ value: 'Pacific/Auckland', label: 'Auckland, Wellington' }
+	];
 
 	// Initialize booking interface
 	function initBooking() {
+		// Initialize timezone functionality
+		initTimezone();
+
 		// Check for appointment management parameters in URL
 		const urlParams = new URLSearchParams(window.location.search);
 		const appointmentId = urlParams.get('appointment_id');
@@ -75,6 +104,9 @@
 
 		// Edit appointment button
 		$(document).on('click', '.pn-tasks-manager-edit-appointment', handleEditAppointment);
+
+		// Timezone change
+		$(document).on('change', '#pn-tasks-manager-booking-user-timezone', handleTimezoneChange);
 	}
 
 	// Show specific step
@@ -389,7 +421,16 @@
 		if (!containerWrapper.length) return;
 
 		// Recreate the inner container (it may have been removed by showLoading)
-		containerWrapper.html('<div id="pn-tasks-manager-booking-timeslots" class="pn-tasks-manager-booking-timeslots"></div>');
+		let html = '<div id="pn-tasks-manager-booking-timeslots" class="pn-tasks-manager-booking-timeslots"></div>';
+
+		// Add timezone info if offset exists
+		if (bookingState.timezoneOffset !== 0) {
+			const offsetHours = Math.abs(bookingState.timezoneOffset / 60);
+			const offsetDisplay = bookingState.timezoneOffset > 0 ? `ahead` : `behind`;
+			html = `<p class="pn-tasks-manager-booking-timezone-info">Times shown in your timezone (${bookingState.userTimezone})</p>` + html;
+		}
+
+		containerWrapper.html(html);
 		const container = $('#pn-tasks-manager-booking-timeslots');
 
 		if (!bookingState.availableSlots || bookingState.availableSlots.length === 0) {
@@ -398,9 +439,14 @@
 		}
 
 		bookingState.availableSlots.forEach(slot => {
+			// Convert time to user's timezone
+			const convertedTime = convertTimeToUserTimezone(slot.time, bookingState.selectedDate);
+
 			const slotElement = $('<div class="pn-tasks-manager-booking-timeslot">');
-			slotElement.text(slot.time);
-			slotElement.attr('data-time', slot.time);
+			slotElement.text(convertedTime.displayTime);
+			slotElement.attr('data-time', slot.time); // Store original business time
+			slotElement.attr('data-user-time', convertedTime.time); // Store converted user time
+			slotElement.attr('data-display-time', convertedTime.displayTime);
 
 			if (slot.available) {
 				slotElement.addClass('available');
@@ -513,7 +559,15 @@
 		console.log('Form data:', bookingState.formData);
 
 		$('#pn-tasks-manager-booking-summary-date').text(formatDisplayDate(bookingState.selectedDate));
-		$('#pn-tasks-manager-booking-summary-time').text(bookingState.selectedTime);
+
+		// Show time in user's timezone
+		const convertedTime = convertTimeToUserTimezone(bookingState.selectedTime, bookingState.selectedDate);
+		let timeDisplay = convertedTime.displayTime;
+		if (bookingState.timezoneOffset !== 0) {
+			timeDisplay += ` (${bookingState.userTimezone})`;
+		}
+		$('#pn-tasks-manager-booking-summary-time').text(timeDisplay);
+
 		$('#pn-tasks-manager-booking-summary-name').text(bookingState.formData.name);
 		$('#pn-tasks-manager-booking-summary-email').text(bookingState.formData.email);
 
@@ -546,7 +600,9 @@
 			name: bookingState.formData.name,
 			email: bookingState.formData.email,
 			phone: bookingState.formData.phone,
-			notes: bookingState.formData.notes
+			notes: bookingState.formData.notes,
+			user_timezone: bookingState.userTimezone,
+			business_timezone: bookingState.businessTimezone
 		};
 
 		// Collect custom field values
@@ -1071,6 +1127,144 @@
 
 		$('.pn-tasks-manager-booking-container').html(html);
 		$('#pn-tasks-manager-new-appointment-btn').on('click', bookNewAppointment);
+	}
+
+	/**
+	 * Initialize timezone functionality
+	 */
+	function initTimezone() {
+		// Get business timezone from hidden field
+		const businessTimezone = $('#pn-tasks-manager-booking-business-timezone').val();
+		bookingState.businessTimezone = businessTimezone || 'UTC';
+
+		// Detect user's timezone from browser
+		const detectedTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+		bookingState.userTimezone = detectedTimezone;
+
+		// Populate timezone selector
+		populateTimezoneSelector(detectedTimezone);
+
+		// Calculate initial timezone offset
+		calculateTimezoneOffset();
+	}
+
+	/**
+	 * Populate timezone selector with common timezones
+	 */
+	function populateTimezoneSelector(selectedTimezone) {
+		const $select = $('#pn-tasks-manager-booking-user-timezone');
+		if (!$select.length) return;
+
+		// Clear existing options
+		$select.empty();
+
+		// Add detected timezone first if not in common list
+		const isInCommonList = commonTimezones.some(tz => tz.value === selectedTimezone);
+		if (!isInCommonList && selectedTimezone) {
+			$select.append(`<option value="${selectedTimezone}" selected>${selectedTimezone} (Detected)</option>`);
+			$select.append('<option disabled>───────────</option>');
+		}
+
+		// Add common timezones
+		commonTimezones.forEach(function(tz) {
+			const isSelected = tz.value === selectedTimezone;
+			$select.append(`<option value="${tz.value}" ${isSelected ? 'selected' : ''}>${tz.label}</option>`);
+		});
+	}
+
+	/**
+	 * Handle timezone change
+	 */
+	function handleTimezoneChange(e) {
+		const newTimezone = $(e.currentTarget).val();
+		bookingState.userTimezone = newTimezone;
+
+		// Recalculate timezone offset
+		calculateTimezoneOffset();
+
+		// Reload calendar if on step 2 or later
+		if (bookingState.currentStep >= 2) {
+			loadDateAvailability();
+		}
+
+		// Reload time slots if date is selected
+		if (bookingState.selectedDate && bookingState.currentStep >= 3) {
+			loadTimeSlots(bookingState.selectedDate);
+		}
+	}
+
+	/**
+	 * Calculate timezone offset between user and business timezone
+	 */
+	function calculateTimezoneOffset() {
+		try {
+			// Create a reference date
+			const now = new Date();
+
+			// Get offset for business timezone
+			const businessDate = new Date(now.toLocaleString('en-US', { timeZone: bookingState.businessTimezone }));
+			const utcDate = new Date(now.toLocaleString('en-US', { timeZone: 'UTC' }));
+			const businessOffset = (businessDate - utcDate) / (1000 * 60); // in minutes
+
+			// Get offset for user timezone
+			const userDate = new Date(now.toLocaleString('en-US', { timeZone: bookingState.userTimezone }));
+			const userOffset = (userDate - utcDate) / (1000 * 60); // in minutes
+
+			// Calculate difference (positive means user is ahead of business)
+			bookingState.timezoneOffset = userOffset - businessOffset;
+		} catch (error) {
+			console.error('Error calculating timezone offset:', error);
+			bookingState.timezoneOffset = 0;
+		}
+	}
+
+	/**
+	 * Convert time from business timezone to user timezone
+	 * @param {string} timeString - Time in format "HH:MM"
+	 * @param {string} dateString - Date in format "YYYY-MM-DD"
+	 * @returns {object} - {time: "HH:MM", date: "YYYY-MM-DD", displayTime: "HH:MM AM/PM"}
+	 */
+	function convertTimeToUserTimezone(timeString, dateString) {
+		try {
+			// Parse time components
+			const [hours, minutes] = timeString.split(':').map(Number);
+
+			// Create date in business timezone
+			const businessDate = new Date(`${dateString}T${timeString}:00`);
+
+			// Apply timezone offset
+			const userDate = new Date(businessDate.getTime() + (bookingState.timezoneOffset * 60 * 1000));
+
+			// Format time
+			const userHours = userDate.getHours();
+			const userMinutes = userDate.getMinutes();
+			const userTime = `${String(userHours).padStart(2, '0')}:${String(userMinutes).padStart(2, '0')}`;
+
+			// Format display time (12-hour format)
+			const displayHours = userHours % 12 || 12;
+			const ampm = userHours < 12 ? 'AM' : 'PM';
+			const displayTime = `${displayHours}:${String(userMinutes).padStart(2, '0')} ${ampm}`;
+
+			// Format date
+			const userDateString = userDate.toISOString().split('T')[0];
+
+			return {
+				time: userTime,
+				date: userDateString,
+				displayTime: displayTime,
+				originalTime: timeString,
+				originalDate: dateString
+			};
+		} catch (error) {
+			console.error('Error converting time:', error);
+			return {
+				time: timeString,
+				date: dateString,
+				displayTime: timeString,
+				originalTime: timeString,
+				originalDate: dateString
+			};
+		}
 	}
 
 	// Initialize on document ready

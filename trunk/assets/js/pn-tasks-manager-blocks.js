@@ -1,13 +1,28 @@
-( function( blocks, i18n, element ) {
+( function( blocks, i18n, element, blockEditor ) {
   var el = element.createElement;
+  var useBlockProps = blockEditor && blockEditor.useBlockProps ? blockEditor.useBlockProps : null;
 
-  function ctaPreview( icon, title, description ) {
-    return el( 'div', { className: 'pn-tasks-manager-call-to-action pn-tasks-manager-text-align-center pn-tasks-manager-pt-30 pn-tasks-manager-pb-50' },
-      el( 'div', { className: 'pn-tasks-manager-call-to-action-icon' },
-        el( 'i', { className: 'material-icons-outlined pn-tasks-manager-font-size-75 pn-tasks-manager-color-main-0' }, icon || 'info' )
-      ),
-      el( 'h4', { className: 'pn-tasks-manager-call-to-action-title pn-tasks-manager-text-align-center pn-tasks-manager-mt-10 pn-tasks-manager-mb-20' }, title ),
-      description ? el( 'p', { className: 'pn-tasks-manager-text-align-center' }, description ) : null
+  function ctaPreview( icon, title, description, blockProps ) {
+    // Use blockProps if available (WordPress 5.9+), otherwise use className directly
+    var wrapperProps = blockProps || {
+      className: 'pn-tasks-manager-block-wrapper',
+      style: {
+        padding: '20px',
+        border: '2px dashed #ccc',
+        borderRadius: '4px',
+        backgroundColor: '#f9f9f9',
+        cursor: 'pointer'
+      }
+    };
+
+    return el( 'div', wrapperProps,
+      el( 'div', { className: 'pn-tasks-manager-call-to-action pn-tasks-manager-text-align-center pn-tasks-manager-pt-30 pn-tasks-manager-pb-50' },
+        el( 'div', { className: 'pn-tasks-manager-call-to-action-icon' },
+          el( 'i', { className: 'material-icons-outlined pn-tasks-manager-font-size-75 pn-tasks-manager-color-main-0' }, icon || 'info' )
+        ),
+        el( 'h4', { className: 'pn-tasks-manager-call-to-action-title pn-tasks-manager-text-align-center pn-tasks-manager-mt-10 pn-tasks-manager-mb-20' }, title ),
+        description ? el( 'p', { className: 'pn-tasks-manager-text-align-center' }, description ) : null
+      )
     );
   }
 
@@ -21,18 +36,34 @@
   ];
 
   defs.forEach( function( def ) {
-    if ( ! blocks.getBlockType( def.name ) ) {
-      blocks.registerBlockType( def.name, {
-        apiVersion: 2,
-        title: def.title,
-        category: 'pn-tasks-manager',
-        icon: 'excerpt-view',
-        edit: function(){ return ctaPreview( def.icon, def.title, def.desc ); },
-        save: function(){ return null; },
-      } );
-    }
+    // Register all blocks in JavaScript
+    blocks.registerBlockType( def.name, {
+      apiVersion: 2,
+      title: def.title,
+      category: 'pn-tasks-manager',
+      icon: 'excerpt-view',
+      description: def.desc,
+      keywords: ['tasks', 'manager', 'pn'],
+      attributes: {},
+      supports: {
+        html: false,
+        customClassName: true,
+        className: true
+      },
+      edit: function( props ) {
+        var blockProps = useBlockProps ? useBlockProps({
+          className: 'pn-tasks-manager-block-wrapper'
+        }) : {
+          className: 'pn-tasks-manager-block-wrapper'
+        };
+        return ctaPreview( def.icon, def.title, def.desc, blockProps );
+      },
+      save: function(){
+        return null; // Dynamic block, rendered server-side via PHP hook
+      },
+    } );
   } );
 
-} )( window.wp.blocks, window.wp.i18n, window.wp.element );
+} )( window.wp.blocks, window.wp.i18n, window.wp.element, window.wp.blockEditor );
 
 

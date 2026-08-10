@@ -28,6 +28,9 @@ class PN_TASKS_MANAGER_Shortcode_Config
         'description' => '',
         'image_id' => 0,
         'image_url' => '',
+        'welcome_message' => '',
+        'success_message' => '',
+        'timezone' => '',
       ]);
     }
 
@@ -36,6 +39,9 @@ class PN_TASKS_MANAGER_Shortcode_Config
       'description' => '',
       'image_id' => 0,
       'image_url' => '',
+      'welcome_message' => '',
+      'success_message' => '',
+      'timezone' => '',
     ];
   }
 
@@ -59,6 +65,9 @@ class PN_TASKS_MANAGER_Shortcode_Config
       'description' => wp_kses_post($config['description'] ?? ''),
       'image_id' => absint($config['image_id'] ?? 0),
       'image_url' => esc_url($config['image_url'] ?? ''),
+      'welcome_message' => wp_kses_post($config['welcome_message'] ?? ''),
+      'success_message' => wp_kses_post($config['success_message'] ?? ''),
+      'timezone' => sanitize_text_field($config['timezone'] ?? ''),
     ];
 
     return update_option('pn_tasks_manager_shortcode_configs', $configs);
@@ -128,7 +137,7 @@ class PN_TASKS_MANAGER_Shortcode_Config
     }
 
     ?>
-    <div id="pn-tasks-manager-shortcode-config-popup" class="pn-tasks-manager-popup pn-tasks-manager-display-none-soft">
+    <div id="pn-tasks-manager-shortcode-config-popup" class="pn-tasks-manager-popup pn-tasks-manager-popup-size-medium">
       <div class="pn-tasks-manager-popup-overlay"></div>
       <div class="pn-tasks-manager-popup-content pn-tasks-manager-shortcode-config-popup-content">
         <button type="button" class="pn-tasks-manager-popup-close-wrapper">
@@ -137,7 +146,7 @@ class PN_TASKS_MANAGER_Shortcode_Config
 
         <div class="pn-tasks-manager-shortcode-config-popup-header">
           <h2><?php esc_html_e('Configure Shortcode', 'pn-tasks-manager'); ?></h2>
-          <p class="pn-tasks-manager-shortcode-config-popup-subtitle"><?php esc_html_e('Customize the title, description, and image for this shortcode instance.', 'pn-tasks-manager'); ?></p>
+          <p class="pn-tasks-manager-shortcode-config-popup-subtitle"><?php esc_html_e('Customize all settings for this shortcode instance.', 'pn-tasks-manager'); ?></p>
         </div>
 
         <div class="pn-tasks-manager-shortcode-config-popup-body">
@@ -196,6 +205,66 @@ class PN_TASKS_MANAGER_Shortcode_Config
                 </div>
               </div>
             </div>
+
+            <!-- Welcome Message (for booking shortcode) -->
+            <div class="pn-tasks-manager-form-group pn-tasks-manager-shortcode-config-booking-field" style="display: none;">
+              <label for="pn-tasks-manager-shortcode-config-welcome-message" class="pn-tasks-manager-form-label">
+                <?php esc_html_e('Welcome Message', 'pn-tasks-manager'); ?>
+              </label>
+              <textarea id="pn-tasks-manager-shortcode-config-welcome-message"
+                        name="welcome_message"
+                        class="pn-tasks-manager-field pn-tasks-manager-width-100-percent pn-tasks-manager-wysiwyg"
+                        rows="6"
+                        placeholder="<?php esc_attr_e('Enter welcome message for step 1', 'pn-tasks-manager'); ?>"></textarea>
+            </div>
+
+            <!-- Success Message (for booking shortcode) -->
+            <div class="pn-tasks-manager-form-group pn-tasks-manager-shortcode-config-booking-field" style="display: none;">
+              <label for="pn-tasks-manager-shortcode-config-success-message" class="pn-tasks-manager-form-label">
+                <?php esc_html_e('Success Message', 'pn-tasks-manager'); ?>
+              </label>
+              <textarea id="pn-tasks-manager-shortcode-config-success-message"
+                        name="success_message"
+                        class="pn-tasks-manager-field pn-tasks-manager-width-100-percent pn-tasks-manager-wysiwyg"
+                        rows="6"
+                        placeholder="<?php esc_attr_e('Enter success message for final step', 'pn-tasks-manager'); ?>"></textarea>
+            </div>
+
+            <!-- Timezone (for booking shortcode) -->
+            <div class="pn-tasks-manager-form-group pn-tasks-manager-shortcode-config-booking-field" style="display: none;">
+              <label for="pn-tasks-manager-shortcode-config-timezone" class="pn-tasks-manager-form-label">
+                <?php esc_html_e('Business Timezone', 'pn-tasks-manager'); ?>
+              </label>
+              <select id="pn-tasks-manager-shortcode-config-timezone"
+                      name="timezone"
+                      class="pn-tasks-manager-field pn-tasks-manager-width-100-percent">
+                <option value=""><?php esc_html_e('Select timezone', 'pn-tasks-manager'); ?></option>
+                <?php
+                $timezones = timezone_identifiers_list();
+                $timezone_by_continent = [];
+
+                foreach ($timezones as $timezone) {
+                  $parts = explode('/', $timezone);
+                  if (count($parts) > 1) {
+                    $continent = $parts[0];
+                    if (!isset($timezone_by_continent[$continent])) {
+                      $timezone_by_continent[$continent] = [];
+                    }
+                    $timezone_by_continent[$continent][] = $timezone;
+                  }
+                }
+
+                foreach ($timezone_by_continent as $continent => $continent_timezones) {
+                  echo '<optgroup label="' . esc_attr($continent) . '">';
+                  foreach ($continent_timezones as $tz) {
+                    echo '<option value="' . esc_attr($tz) . '">' . esc_html(str_replace('_', ' ', $tz)) . '</option>';
+                  }
+                  echo '</optgroup>';
+                }
+                ?>
+              </select>
+              <p class="description"><?php esc_html_e('Set the timezone where your business operates. All availability times are based on this timezone.', 'pn-tasks-manager'); ?></p>
+            </div>
           </form>
         </div>
 
@@ -226,17 +295,29 @@ class PN_TASKS_MANAGER_Shortcode_Config
 
     wp_enqueue_media();
 
+    // Enqueue wp-editor for WYSIWYG functionality (needed for frontend)
+    wp_enqueue_editor();
+
+    // Enqueue additional dependencies for TinyMCE
+    wp_enqueue_script('wp-tinymce');
+    wp_enqueue_script('editor');
+
+    // Enqueue popups base CSS (provides display:none for .pn-tasks-manager-popup)
+    if (!wp_style_is('pn-tasks-manager-popups', 'enqueued')) {
+      wp_enqueue_style('pn-tasks-manager-popups', PN_TASKS_MANAGER_URL . 'assets/css/pn-tasks-manager-popups.css', [], PN_TASKS_MANAGER_VERSION);
+    }
+
     wp_enqueue_style(
       'pn-tasks-manager-shortcode-config',
       PN_TASKS_MANAGER_URL . 'assets/css/pn-tasks-manager-shortcode-config.css',
-      [],
+      ['pn-tasks-manager-popups'],
       PN_TASKS_MANAGER_VERSION
     );
 
     wp_enqueue_script(
       'pn-tasks-manager-shortcode-config',
       PN_TASKS_MANAGER_URL . 'assets/js/pn-tasks-manager-shortcode-config.js',
-      ['jquery', 'media-upload', 'media-views'],
+      ['jquery', 'media-upload', 'media-views', 'wp-tinymce', 'editor'],
       PN_TASKS_MANAGER_VERSION,
       true
     );

@@ -272,13 +272,13 @@ class PN_TASKS_MANAGER_Tutorial
   }
 
   /**
-   * Mark tutorial as completed
+   * Mark tutorial as completed or skipped
    *
-   * @param bool $completed Whether tutorial was completed or skipped
+   * @param bool $completed Whether tutorial was completed (true) or skipped (false)
    */
   public static function mark_completed($completed = true)
   {
-    update_option('pn_tasks_manager_tutorial_completed', $completed);
+    update_option('pn_tasks_manager_tutorial_completed', $completed ? 'completed' : 'skipped');
   }
 
   /**
