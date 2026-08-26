@@ -55,12 +55,25 @@ class PN_TASKS_MANAGER_Appointment_Manager {
 		update_post_meta($appointment_id, 'pn_tasks_manager_appointment_user_email', $validated['user_email']);
 		update_post_meta($appointment_id, 'pn_tasks_manager_appointment_user_name', $validated['user_name']);
 		update_post_meta($appointment_id, 'pn_tasks_manager_appointment_user_phone', $validated['user_phone']);
-		update_post_meta($appointment_id, 'pn_tasks_manager_appointment_status', 'confirmed');
+		// Determine appointment status based on require_approval config
+		$status = (!empty($args['require_approval']) && $args['require_approval'] === '1') ? 'pending' : 'confirmed';
+		update_post_meta($appointment_id, 'pn_tasks_manager_appointment_status', $status);
 
 		// Save WordPress user ID if logged in
 		$current_user_id = get_current_user_id();
 		if ($current_user_id > 0) {
 			update_post_meta($appointment_id, 'pn_tasks_manager_appointment_user_id', $current_user_id);
+		}
+
+		// Store shortcode config metadata
+		if (!empty($args['shortcode_id'])) {
+			update_post_meta($appointment_id, 'pn_tasks_manager_appointment_shortcode_id', sanitize_text_field($args['shortcode_id']));
+		}
+		if (!empty($args['admin_email_override'])) {
+			update_post_meta($appointment_id, 'pn_tasks_manager_appointment_admin_email_override', sanitize_email($args['admin_email_override']));
+		}
+		if (!empty($args['page_url'])) {
+			update_post_meta($appointment_id, 'pn_tasks_manager_appointment_page_url', esc_url_raw($args['page_url']));
 		}
 
 		// Initialize email status tracking
@@ -71,13 +84,19 @@ class PN_TASKS_MANAGER_Appointment_Manager {
 		];
 		update_post_meta($appointment_id, 'pn_tasks_manager_appointment_email_status', json_encode($email_status));
 
-		// Send confirmation email to admin
+		// Send emails based on appointment status
 		if (class_exists('PN_TASKS_MANAGER_Email_Service')) {
-			PN_TASKS_MANAGER_Email_Service::pn_tasks_manager_send_request_email($appointment_id);
+			if ($status === 'pending') {
+				// Only send admin notification for pending appointments
+				PN_TASKS_MANAGER_Email_Service::pn_tasks_manager_send_pending_notification($appointment_id);
+			} else {
+				// Send both admin and user emails for confirmed appointments
+				PN_TASKS_MANAGER_Email_Service::pn_tasks_manager_send_request_email($appointment_id);
+			}
 		}
 
-		// Schedule reminder email (24h before)
-		if (class_exists('PN_TASKS_MANAGER_Appointment_Reminders')) {
+		// Schedule reminder email only for confirmed appointments
+		if ($status === 'confirmed' && class_exists('PN_TASKS_MANAGER_Appointment_Reminders')) {
 			PN_TASKS_MANAGER_Appointment_Reminders::pn_tasks_manager_schedule_reminder_24h($appointment_id);
 		}
 

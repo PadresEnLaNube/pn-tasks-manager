@@ -119,11 +119,9 @@
     var windowWidth = $(window).width();
     var target = $step.data('target');
 
-    console.log('Positioning tutorial for target:', target);
 
     // On medium and small screens (< 1200px), always center the tutorial box
     if (windowWidth < 1200) {
-      console.log('Small screen, centering');
       $spotlight.hide();
       $tutorialBox.css({
         position: 'fixed',
@@ -138,7 +136,6 @@
 
     if (!target) {
       // No specific target, center the tutorial box
-      console.log('No target, centering');
       $spotlight.hide();
       $tutorialBox.css({
         position: 'fixed',
@@ -152,10 +149,8 @@
     }
 
     var $target = $(target);
-    console.log('Target element:', $target, 'Length:', $target.length, 'Visible:', $target.is(':visible'));
 
     if ($target.length === 0) {
-      console.log('Target not found');
       $spotlight.hide();
       $tutorialBox.css({
         position: 'fixed',
@@ -170,7 +165,6 @@
 
     // Wait a bit more to ensure section is fully expanded and visible
     if (!$target.is(':visible')) {
-      console.log('Target not visible yet, waiting...');
       setTimeout(function() {
         positionTutorial($step);
       }, 200);
@@ -185,17 +179,9 @@
     var scrollTop = $(window).scrollTop();
     var scrollLeft = $(window).scrollLeft();
 
-    console.log('Target dimensions:', {
-      rect: targetRect,
-      width: targetWidth,
-      height: targetHeight,
-      scrollTop: scrollTop,
-      scrollLeft: scrollLeft
-    });
 
     // Ensure we have valid dimensions
     if (!targetRect || targetWidth === 0 || targetHeight === 0) {
-      console.log('Invalid dimensions, retrying...');
       setTimeout(function() {
         positionTutorial($step);
       }, 200);
@@ -203,7 +189,6 @@
     }
 
     // Position spotlight using fixed positioning (relative to viewport)
-    console.log('Showing spotlight at:', targetRect.top - 10, targetRect.left - 10);
     $spotlight.css({
       display: 'block',
       top: (targetRect.top - 10) + 'px',

@@ -17,7 +17,7 @@ class PN_TASKS_MANAGER_Appointment_Availability {
 	 * @param string $date Date in YYYY-MM-DD format.
 	 * @return array Array of available time slots with their status.
 	 */
-	public static function pn_tasks_manager_get_available_slots($date) {
+	public static function pn_tasks_manager_get_available_slots($date, $shortcode_id = '') {
 		// Validate date format
 		if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $date)) {
 			return [];
@@ -56,8 +56,31 @@ class PN_TASKS_MANAGER_Appointment_Availability {
 			return [];
 		}
 
-		// Get appointment duration
-		$duration = intval(get_option('pn_tasks_manager_booking_duration', 60));
+		// Check for per-instance custom slot configuration
+		$custom_config = null;
+		if (!empty($shortcode_id)) {
+			$config = PN_TASKS_MANAGER_Shortcode_Config::get_config($shortcode_id);
+			if (!empty($config['custom_slots_enabled']) && $config['custom_slots_enabled'] === '1') {
+				$custom_config = $config;
+			}
+		}
+
+		// Use custom duration or global
+		$duration = ($custom_config && !empty($custom_config['custom_duration']))
+			? intval($custom_config['custom_duration'])
+			: intval(get_option('pn_tasks_manager_booking_duration', 60));
+
+		// Override timeslots if custom config has them
+		if ($custom_config && !empty($custom_config['custom_timeslots'])) {
+			$custom_timeslots = json_decode($custom_config['custom_timeslots'], true);
+			if (is_array($custom_timeslots) && isset($custom_timeslots[$day_of_week])) {
+				$day_config = $custom_timeslots[$day_of_week];
+				// Re-check if day is enabled in custom config
+				if (!isset($day_config['enabled']) || !$day_config['enabled']) {
+					return [];
+				}
+			}
+		}
 
 		// Generate time slots from all configured time slots for the day
 		$all_slots = [];
@@ -70,7 +93,9 @@ class PN_TASKS_MANAGER_Appointment_Availability {
 					$slots = self::pn_tasks_manager_generate_time_slots(
 						$time_slot['start'],
 						$time_slot['end'],
-						$duration
+						$duration,
+						[],
+						$custom_config
 					);
 					$all_slots = array_merge($all_slots, $slots);
 				}
@@ -81,7 +106,8 @@ class PN_TASKS_MANAGER_Appointment_Availability {
 				$day_config['start'],
 				$day_config['end'],
 				$duration,
-				isset($day_config['breaks']) ? $day_config['breaks'] : []
+				isset($day_config['breaks']) ? $day_config['breaks'] : [],
+				$custom_config
 			);
 		}
 
@@ -124,8 +150,8 @@ class PN_TASKS_MANAGER_Appointment_Availability {
 	 * @param string $time Time in HH:MM format.
 	 * @return bool True if slot is available, false otherwise.
 	 */
-	public static function pn_tasks_manager_is_slot_available($date, $time) {
-		$slots = self::pn_tasks_manager_get_available_slots($date);
+	public static function pn_tasks_manager_is_slot_available($date, $time, $shortcode_id = '') {
+		$slots = self::pn_tasks_manager_get_available_slots($date, $shortcode_id);
 
 		foreach ($slots as $slot) {
 			if ($slot['time'] === $time && $slot['available']) {
@@ -158,15 +184,20 @@ class PN_TASKS_MANAGER_Appointment_Availability {
 	 * @param array $breaks Array of break periods with 'start' and 'end' times.
 	 * @return array Array of time slots (HH:MM format).
 	 */
-	private static function pn_tasks_manager_generate_time_slots($start, $end, $duration, $breaks = []) {
+	private static function pn_tasks_manager_generate_time_slots($start, $end, $duration, $breaks = [], $custom_config = null) {
 		$slots = [];
 		$start_time = strtotime($start);
 		$end_time = strtotime($end);
 		$duration_seconds = $duration * 60;
 
 		// Check if breaks between appointments are enabled
-		$breaks_enabled = get_option('pn_tasks_manager_booking_breaks_enabled') === 'on';
-		$break_duration = $breaks_enabled ? intval(get_option('pn_tasks_manager_booking_break_duration', 15)) : 0;
+		if ($custom_config) {
+			$breaks_enabled = !empty($custom_config['custom_breaks_enabled']) && $custom_config['custom_breaks_enabled'] === '1';
+			$break_duration = $breaks_enabled ? intval($custom_config['custom_break_duration'] ?? 15) : 0;
+		} else {
+			$breaks_enabled = get_option('pn_tasks_manager_booking_breaks_enabled') === 'on';
+			$break_duration = $breaks_enabled ? intval(get_option('pn_tasks_manager_booking_break_duration', 15)) : 0;
+		}
 		$break_duration_seconds = $break_duration * 60;
 
 		while ($start_time + $duration_seconds <= $end_time) {
@@ -214,8 +245,8 @@ class PN_TASKS_MANAGER_Appointment_Availability {
 				],
 				[
 					'key'     => 'pn_tasks_manager_appointment_status',
-					'value'   => 'confirmed',
-					'compare' => '=',
+					'value'   => ['confirmed', 'pending'],
+					'compare' => 'IN',
 				],
 			],
 		];
@@ -278,7 +309,8 @@ class PN_TASKS_MANAGER_Appointment_Availability {
 
 		// Check if slot is available
 		if (!empty($data['date']) && !empty($data['start_time'])) {
-			if (!self::pn_tasks_manager_is_slot_available($data['date'], $data['start_time'])) {
+			$shortcode_id = isset($data['shortcode_id']) ? $data['shortcode_id'] : '';
+			if (!self::pn_tasks_manager_is_slot_available($data['date'], $data['start_time'], $shortcode_id)) {
 				$errors[] = __('The selected time slot is not available.', 'pn-tasks-manager');
 			}
 		}
@@ -314,14 +346,14 @@ class PN_TASKS_MANAGER_Appointment_Availability {
 	 * @param string $end_date End date in YYYY-MM-DD format.
 	 * @return array Associative array with dates as keys and status as values.
 	 */
-	public static function pn_tasks_manager_get_date_availability($start_date, $end_date) {
+	public static function pn_tasks_manager_get_date_availability($start_date, $end_date, $shortcode_id = '') {
 		$availability = [];
 		$current = strtotime($start_date);
 		$end = strtotime($end_date);
 
 		while ($current <= $end) {
 			$date = date('Y-m-d', $current);
-			$slots = self::pn_tasks_manager_get_available_slots($date);
+			$slots = self::pn_tasks_manager_get_available_slots($date, $shortcode_id);
 
 			if (empty($slots)) {
 				$availability[$date] = 'unavailable';

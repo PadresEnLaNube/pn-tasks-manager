@@ -79,7 +79,7 @@ class PN_TASKS_MANAGER_Post_Type_Appointment {
 			'menu_position'       => null,
 			'menu_icon'           => 'dashicons-calendar',
 			'supports'            => ['title', 'editor'],
-			'show_in_rest'        => true,
+			'show_in_rest'        => false,
 		];
 
 		register_post_type('pn_tasks_appointment', $args);
@@ -157,6 +157,7 @@ class PN_TASKS_MANAGER_Post_Type_Appointment {
 			<p>
 				<label for="pn_tasks_manager_appointment_status"><strong><?php esc_html_e('Status:', 'pn-tasks-manager'); ?></strong></label><br>
 				<select id="pn_tasks_manager_appointment_status" name="pn_tasks_manager_appointment_status" class="widefat">
+					<option value="pending" <?php selected($status, 'pending'); ?>><?php esc_html_e('Pending', 'pn-tasks-manager'); ?></option>
 					<option value="confirmed" <?php selected($status, 'confirmed'); ?>><?php esc_html_e('Confirmed', 'pn-tasks-manager'); ?></option>
 					<option value="cancelled" <?php selected($status, 'cancelled'); ?>><?php esc_html_e('Cancelled', 'pn-tasks-manager'); ?></option>
 				</select>
@@ -219,6 +220,19 @@ class PN_TASKS_MANAGER_Post_Type_Appointment {
 			// Unschedule reminder
 			if (class_exists('PN_TASKS_MANAGER_Appointment_Reminders')) {
 				PN_TASKS_MANAGER_Appointment_Reminders::pn_tasks_manager_unschedule_reminder($post_id);
+			}
+		}
+
+		// Handle status change from pending to confirmed (approval)
+		if ($old_status === 'pending' && $new_status === 'confirmed') {
+			// Send user confirmation email on approval
+			if (class_exists('PN_TASKS_MANAGER_Email_Service')) {
+				PN_TASKS_MANAGER_Email_Service::pn_tasks_manager_send_approval_email($post_id);
+			}
+
+			// Schedule reminder
+			if (class_exists('PN_TASKS_MANAGER_Appointment_Reminders')) {
+				PN_TASKS_MANAGER_Appointment_Reminders::pn_tasks_manager_schedule_reminder_24h($post_id);
 			}
 		}
 	}
@@ -388,7 +402,10 @@ class PN_TASKS_MANAGER_Post_Type_Appointment {
 
 			case 'appointment_status':
 				$status = get_post_meta($post_id, 'pn_tasks_manager_appointment_status', true);
-				if ($status === 'confirmed') {
+				if ($status === 'pending') {
+					echo '<span class="dashicons dashicons-clock" style="color: #dba617;"></span> ';
+					echo '<strong style="color: #dba617;">' . esc_html__('Pending', 'pn-tasks-manager') . '</strong>';
+				} elseif ($status === 'confirmed') {
 					echo '<span class="dashicons dashicons-yes-alt" style="color: #00a32a;"></span> ';
 					echo '<strong style="color: #00a32a;">' . esc_html__('Confirmed', 'pn-tasks-manager') . '</strong>';
 				} elseif ($status === 'cancelled') {
@@ -467,6 +484,7 @@ class PN_TASKS_MANAGER_Post_Type_Appointment {
 		?>
 		<select name="appointment_status">
 			<option value=""><?php esc_html_e('All Statuses', 'pn-tasks-manager'); ?></option>
+			<option value="pending" <?php selected($status, 'pending'); ?>><?php esc_html_e('Pending', 'pn-tasks-manager'); ?></option>
 			<option value="confirmed" <?php selected($status, 'confirmed'); ?>><?php esc_html_e('Confirmed', 'pn-tasks-manager'); ?></option>
 			<option value="cancelled" <?php selected($status, 'cancelled'); ?>><?php esc_html_e('Cancelled', 'pn-tasks-manager'); ?></option>
 		</select>

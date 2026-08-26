@@ -295,4 +295,88 @@ class PN_TASKS_MANAGER_Email_Service {
 
 		return ($sent_user && $sent_admin);
 	}
+
+	/**
+	 * Send pending appointment notification to admin only.
+	 *
+	 * @param int $appointment_id Appointment ID.
+	 * @return bool True on success, false on failure.
+	 */
+	public static function pn_tasks_manager_send_pending_notification($appointment_id) {
+		$appointment = PN_TASKS_MANAGER_Appointment_Manager::pn_tasks_manager_get_appointment($appointment_id);
+
+		if (is_wp_error($appointment)) {
+			return false;
+		}
+
+		// Use custom admin email if set, otherwise default
+		$admin_email_override = get_post_meta($appointment_id, 'pn_tasks_manager_appointment_admin_email_override', true);
+		$admin_email = !empty($admin_email_override) ? $admin_email_override : get_option('pn_tasks_manager_appointment_admin_email', get_option('admin_email'));
+
+		$admin_subject = sprintf(
+			/* translators: %s: User name */
+			__('New Appointment Request (Pending Approval) from %s', 'pn-tasks-manager'),
+			$appointment['user_name']
+		);
+
+		$admin_content = PN_TASKS_MANAGER_Email_Templates::pn_tasks_manager_render_template('appointment-pending', $appointment);
+
+		$sent = self::pn_tasks_manager_send_email_with_fallback($admin_email, $admin_subject, $admin_content, 'appointment_pending');
+
+		if ($sent) {
+			self::pn_tasks_manager_track_email($appointment_id, 'pending');
+		}
+
+		return $sent;
+	}
+
+	/**
+	 * Send approval confirmation email to user.
+	 *
+	 * @param int $appointment_id Appointment ID.
+	 * @return bool True on success, false on failure.
+	 */
+	public static function pn_tasks_manager_send_approval_email($appointment_id) {
+		$appointment = PN_TASKS_MANAGER_Appointment_Manager::pn_tasks_manager_get_appointment($appointment_id);
+
+		if (is_wp_error($appointment)) {
+			return false;
+		}
+
+		$subject = __('Your Appointment Has Been Approved', 'pn-tasks-manager');
+		$content = PN_TASKS_MANAGER_Email_Templates::pn_tasks_manager_render_template('appointment-approved', $appointment);
+
+		$sent = self::pn_tasks_manager_send_email_with_fallback($appointment['user_email'], $subject, $content, 'appointment_approved');
+
+		if ($sent) {
+			self::pn_tasks_manager_track_email($appointment_id, 'approved');
+		}
+
+		return $sent;
+	}
+
+	/**
+	 * Send rejection notification email to user.
+	 *
+	 * @param int $appointment_id Appointment ID.
+	 * @return bool True on success, false on failure.
+	 */
+	public static function pn_tasks_manager_send_rejection_email($appointment_id) {
+		$appointment = PN_TASKS_MANAGER_Appointment_Manager::pn_tasks_manager_get_appointment($appointment_id);
+
+		if (is_wp_error($appointment)) {
+			return false;
+		}
+
+		$subject = __('Appointment Not Approved', 'pn-tasks-manager');
+		$content = PN_TASKS_MANAGER_Email_Templates::pn_tasks_manager_render_template('appointment-rejected', $appointment);
+
+		$sent = self::pn_tasks_manager_send_email_with_fallback($appointment['user_email'], $subject, $content, 'appointment_rejected');
+
+		if ($sent) {
+			self::pn_tasks_manager_track_email($appointment_id, 'rejected');
+		}
+
+		return $sent;
+	}
 }

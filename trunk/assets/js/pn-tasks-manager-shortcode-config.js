@@ -10,16 +10,8 @@
 (function($) {
   'use strict';
 
-  let mediaUploader = null;
-  let welcomeMessageEditor = null;
-  let successMessageEditor = null;
-
-  // Debug: Log when script loads
-  console.log('PN Tasks Manager Shortcode Config JS loaded');
-
   // Open configuration popup
   $(document).on('click', '.pn-tasks-manager-shortcode-config-edit-btn', function(e) {
-    console.log('Configure button clicked', e.target);
     e.preventDefault();
     e.stopPropagation();
 
@@ -27,8 +19,6 @@
     const shortcodeId = $btn.data('shortcode-id');
     const shortcodeType = $btn.data('shortcode-type');
     const config = $btn.data('config');
-
-    console.log('Config data:', {shortcodeId, shortcodeType, config});
 
     openConfigPopup(shortcodeId, shortcodeType, config);
   });
@@ -56,7 +46,7 @@
   // Select image button
   $(document).on('click', '.pn-tasks-manager-shortcode-config-select-image', function(e) {
     e.preventDefault();
-    openMediaUploader();
+    openImagePicker();
   });
 
   // Remove image button
@@ -71,16 +61,45 @@
     saveConfiguration();
   });
 
+  // Toggle admin email field visibility
+  $(document).on('change', '#pn-tasks-manager-shortcode-config-notify-admin-email', function() {
+    if ($(this).is(':checked')) {
+      $('.pn-tasks-manager-shortcode-config-admin-email-field').show();
+    } else {
+      $('.pn-tasks-manager-shortcode-config-admin-email-field').hide();
+    }
+  });
+
+  /**
+   * Set content on a Trumbowyg editor or fallback to textarea
+   */
+  function setEditorContent(id, content) {
+    var $el = $('#' + id);
+    if ($el.data('trumbowyg')) {
+      $el.trumbowyg('html', content || '');
+    } else {
+      $el.val(content || '');
+    }
+  }
+
+  /**
+   * Get content from a Trumbowyg editor or fallback to textarea
+   */
+  function getEditorContent(id) {
+    var $el = $('#' + id);
+    if ($el.data('trumbowyg')) {
+      return $el.trumbowyg('html');
+    }
+    return $el.val();
+  }
+
   /**
    * Open configuration popup
    */
   function openConfigPopup(shortcodeId, shortcodeType, config) {
-    console.log('Opening config popup:', {shortcodeId, shortcodeType, config});
-
     const $popup = $('#pn-tasks-manager-shortcode-config-popup');
 
     if ($popup.length === 0) {
-      console.error('Popup element not found!');
       return;
     }
 
@@ -88,26 +107,55 @@
     $('#pn-tasks-manager-shortcode-config-id').val(shortcodeId);
     $('#pn-tasks-manager-shortcode-config-type').val(shortcodeType);
     $('#pn-tasks-manager-shortcode-config-title').val(config.title || '');
-    $('#pn-tasks-manager-shortcode-config-description').val(config.description || '');
+    setEditorContent('pn-tasks-manager-shortcode-config-description', config.description);
     $('#pn-tasks-manager-shortcode-config-image-id').val(config.image_id || 0);
     $('#pn-tasks-manager-shortcode-config-image-url').val(config.image_url || '');
 
     // Show/hide booking-specific fields
     if (shortcodeType === 'booking') {
-      console.log('Showing booking-specific fields');
       $('.pn-tasks-manager-shortcode-config-booking-field').show();
 
       // Set booking-specific values
-      $('#pn-tasks-manager-shortcode-config-welcome-message').val(config.welcome_message || '');
-      $('#pn-tasks-manager-shortcode-config-success-message').val(config.success_message || '');
+      setEditorContent('pn-tasks-manager-shortcode-config-welcome-message', config.welcome_message);
+      setEditorContent('pn-tasks-manager-shortcode-config-success-message', config.success_message);
       $('#pn-tasks-manager-shortcode-config-timezone').val(config.timezone || '');
 
-      // Initialize WYSIWYG editors
-      setTimeout(function() {
-        initWysiwygEditors();
-      }, 100);
+      // Set checkbox values for new fields
+      $('#pn-tasks-manager-shortcode-config-show-timezone').prop('checked', config.show_timezone_selector === '1' || config.show_timezone_selector === 1 || config.show_timezone_selector === true);
+      $('#pn-tasks-manager-shortcode-config-require-approval').prop('checked', config.require_approval === '1' || config.require_approval === 1 || config.require_approval === true);
+      $('#pn-tasks-manager-shortcode-config-notify-admin-email').prop('checked', config.notify_admin_email === '1' || config.notify_admin_email === 1 || config.notify_admin_email === true);
+      $('#pn-tasks-manager-shortcode-config-admin-email').val(config.admin_email || '');
+
+      // Show/hide admin email field based on checkbox
+      if (config.notify_admin_email === '1' || config.notify_admin_email === 1 || config.notify_admin_email === true) {
+        $('.pn-tasks-manager-shortcode-config-admin-email-field').show();
+      } else {
+        $('.pn-tasks-manager-shortcode-config-admin-email-field').hide();
+      }
+
+      // Set custom slots values
+      $('#pn-tasks-manager-shortcode-config-custom-slots').prop('checked', config.custom_slots_enabled === '1' || config.custom_slots_enabled === 1 || config.custom_slots_enabled === true);
+      $('#pn-tasks-manager-shortcode-config-custom-duration').val(config.custom_duration || 60);
+      $('#pn-tasks-manager-shortcode-config-custom-breaks').prop('checked', config.custom_breaks_enabled === '1' || config.custom_breaks_enabled === 1 || config.custom_breaks_enabled === true);
+      $('#pn-tasks-manager-shortcode-config-custom-break-duration').val(config.custom_break_duration || 15);
+
+      // Show/hide custom slots fields
+      if (config.custom_slots_enabled === '1' || config.custom_slots_enabled === 1 || config.custom_slots_enabled === true) {
+        $('.pn-tasks-manager-shortcode-config-custom-slots-fields').show();
+      } else {
+        $('.pn-tasks-manager-shortcode-config-custom-slots-fields').hide();
+      }
+
+      // Show/hide break duration field
+      if (config.custom_breaks_enabled === '1' || config.custom_breaks_enabled === 1 || config.custom_breaks_enabled === true) {
+        $('.pn-tasks-manager-shortcode-config-custom-break-duration-field').show();
+      } else {
+        $('.pn-tasks-manager-shortcode-config-custom-break-duration-field').hide();
+      }
+
+      // Load custom timeslots schedule
+      loadCustomSchedule(config.custom_timeslots);
     } else {
-      console.log('Hiding booking-specific fields');
       $('.pn-tasks-manager-shortcode-config-booking-field').hide();
     }
 
@@ -119,7 +167,6 @@
     }
 
     // Show popup using the global popup system classes
-    console.log('Showing popup');
     $popup.addClass('pn-tasks-manager-popup-active');
     $popup.find('.pn-tasks-manager-popup-overlay').addClass('pn-tasks-manager-popup-overlay-active');
     $('body').css('overflow', 'hidden');
@@ -134,52 +181,82 @@
   function closeConfigPopup() {
     const $popup = $('#pn-tasks-manager-shortcode-config-popup');
 
-    // Destroy WYSIWYG editors
-    destroyWysiwygEditors();
-
     // Hide popup using the global popup system classes
     $popup.removeClass('pn-tasks-manager-popup-active');
     $popup.find('.pn-tasks-manager-popup-overlay').removeClass('pn-tasks-manager-popup-overlay-active');
     $('body').css('overflow', '');
 
-    // Reset form
+    // Reset form and editors
+    setEditorContent('pn-tasks-manager-shortcode-config-description', '');
+    setEditorContent('pn-tasks-manager-shortcode-config-welcome-message', '');
+    setEditorContent('pn-tasks-manager-shortcode-config-success-message', '');
+
+    // Reset checkboxes
+    $('#pn-tasks-manager-shortcode-config-show-timezone').prop('checked', false);
+    $('#pn-tasks-manager-shortcode-config-require-approval').prop('checked', false);
+    $('#pn-tasks-manager-shortcode-config-notify-admin-email').prop('checked', false);
+    $('#pn-tasks-manager-shortcode-config-admin-email').val('');
+    $('.pn-tasks-manager-shortcode-config-admin-email-field').hide();
+
+    // Reset custom slots fields
+    $('#pn-tasks-manager-shortcode-config-custom-slots').prop('checked', false);
+    $('#pn-tasks-manager-shortcode-config-custom-breaks').prop('checked', false);
+    $('.pn-tasks-manager-shortcode-config-custom-slots-fields').hide();
+    $('.pn-tasks-manager-shortcode-config-custom-break-duration-field').hide();
+    $('#pn-tasks-manager-shortcode-config-custom-timeslots').val('');
+
     $('#pn-tasks-manager-shortcode-config-form')[0].reset();
     removeImage();
   }
 
   /**
-   * Open WordPress media uploader
+   * Open image picker using a native file input and AJAX upload
    */
-  function openMediaUploader() {
-    // If the uploader object has already been created, reopen the dialog
-    if (mediaUploader) {
-      mediaUploader.open();
-      return;
+  function openImagePicker() {
+    var $fileInput = $('#pn-tasks-manager-shortcode-config-file-input');
+
+    if (!$fileInput.length) {
+      $fileInput = $('<input type="file" id="pn-tasks-manager-shortcode-config-file-input" accept="image/*" style="display:none;">');
+      $('body').append($fileInput);
+
+      $fileInput.on('change', function() {
+        var file = this.files[0];
+        if (!file) return;
+
+        var formData = new FormData();
+        formData.append('action', 'pn_tasks_manager_ajax');
+        formData.append('pn_tasks_manager_ajax_type', 'upload_shortcode_image');
+        formData.append('pn_tasks_manager_ajax_nonce', pnTasksManagerShortcodeConfig.nonce);
+        formData.append('file', file);
+
+        var $btn = $('.pn-tasks-manager-shortcode-config-select-image');
+        $btn.prop('disabled', true);
+
+        $.ajax({
+          url: pnTasksManagerShortcodeConfig.ajaxUrl,
+          type: 'POST',
+          data: formData,
+          processData: false,
+          contentType: false,
+          dataType: 'json',
+          success: function(response) {
+            if (response && response.success) {
+              $('#pn-tasks-manager-shortcode-config-image-id').val(response.attachment_id);
+              $('#pn-tasks-manager-shortcode-config-image-url').val(response.url);
+              updateImagePreview(response.url);
+            }
+          },
+          complete: function() {
+            $btn.prop('disabled', false);
+          }
+        });
+
+        // Reset so the same file can be selected again
+        $fileInput.val('');
+      });
     }
 
-    // Extend the wp.media object
-    mediaUploader = wp.media({
-      title: pnTasksManagerShortcodeConfig.i18n.selectImage,
-      button: {
-        text: pnTasksManagerShortcodeConfig.i18n.useImage
-      },
-      multiple: false
-    });
-
-    // When a file is selected, grab the URL and set it as the text field's value
-    mediaUploader.on('select', function() {
-      const attachment = mediaUploader.state().get('selection').first().toJSON();
-      const imageUrl = attachment.url;
-      const imageId = attachment.id;
-
-      $('#pn-tasks-manager-shortcode-config-image-id').val(imageId);
-      $('#pn-tasks-manager-shortcode-config-image-url').val(imageUrl);
-
-      updateImagePreview(imageUrl);
-    });
-
-    // Open the uploader dialog
-    mediaUploader.open();
+    $fileInput.trigger('click');
   }
 
   /**
@@ -212,129 +289,6 @@
   }
 
   /**
-   * Initialize WYSIWYG editors
-   */
-  function initWysiwygEditors() {
-    console.log('Attempting to initialize WYSIWYG editors...');
-    console.log('wp available:', typeof wp !== 'undefined');
-    console.log('wp.editor available:', typeof wp !== 'undefined' && typeof wp.editor !== 'undefined');
-
-    // Check if wp.editor is available
-    if (typeof wp === 'undefined' || typeof wp.editor === 'undefined') {
-      console.warn('wp.editor not available. Editors will be plain textareas.');
-      console.log('Note: This is normal if viewing from frontend. Textareas will work without WYSIWYG formatting.');
-      return;
-    }
-
-    try {
-      // Initialize welcome message editor
-      const welcomeMessageId = 'pn-tasks-manager-shortcode-config-welcome-message';
-      if ($('#' + welcomeMessageId).length) {
-        console.log('Initializing welcome message editor...');
-
-        // Remove existing editor if any
-        if (wp.editor.getEditor && wp.editor.getEditor(welcomeMessageId)) {
-          wp.editor.remove(welcomeMessageId);
-        }
-
-        wp.editor.initialize(welcomeMessageId, {
-          tinymce: {
-            wpautop: true,
-            plugins: 'lists link textcolor colorpicker',
-            toolbar1: 'formatselect | bold italic underline | bullist numlist | link | forecolor backcolor | undo redo',
-            height: 200
-          },
-          quicktags: true,
-          mediaButtons: false
-        });
-        welcomeMessageEditor = welcomeMessageId;
-        console.log('Welcome message editor initialized successfully');
-      }
-
-      // Initialize success message editor
-      const successMessageId = 'pn-tasks-manager-shortcode-config-success-message';
-      if ($('#' + successMessageId).length) {
-        console.log('Initializing success message editor...');
-
-        // Remove existing editor if any
-        if (wp.editor.getEditor && wp.editor.getEditor(successMessageId)) {
-          wp.editor.remove(successMessageId);
-        }
-
-        wp.editor.initialize(successMessageId, {
-          tinymce: {
-            wpautop: true,
-            plugins: 'lists link textcolor colorpicker',
-            toolbar1: 'formatselect | bold italic underline | bullist numlist | link | forecolor backcolor | undo redo',
-            height: 200
-          },
-          quicktags: true,
-          mediaButtons: false
-        });
-        successMessageEditor = successMessageId;
-        console.log('Success message editor initialized successfully');
-      }
-
-      console.log('WYSIWYG editors initialized successfully');
-    } catch (error) {
-      console.error('Error initializing WYSIWYG editors:', error);
-      console.log('Falling back to plain textareas');
-    }
-  }
-
-  /**
-   * Destroy WYSIWYG editors
-   */
-  function destroyWysiwygEditors() {
-    if (typeof wp === 'undefined' || typeof wp.editor === 'undefined') {
-      return;
-    }
-
-    try {
-      if (welcomeMessageEditor) {
-        wp.editor.remove(welcomeMessageEditor);
-        welcomeMessageEditor = null;
-      }
-
-      if (successMessageEditor) {
-        wp.editor.remove(successMessageEditor);
-        successMessageEditor = null;
-      }
-    } catch (error) {
-      console.error('Error destroying WYSIWYG editors:', error);
-      // Reset editor references even if removal failed
-      welcomeMessageEditor = null;
-      successMessageEditor = null;
-    }
-  }
-
-  /**
-   * Get editor content
-   */
-  function getEditorContent(editorId) {
-    try {
-      if (typeof wp === 'undefined' || typeof wp.editor === 'undefined') {
-        return $('#' + editorId).val();
-      }
-
-      // Try to get content from TinyMCE if active
-      if (typeof tinymce !== 'undefined') {
-        const editor = tinymce.get(editorId);
-        if (editor && !editor.isHidden()) {
-          return editor.getContent();
-        }
-      }
-
-      // Fallback to textarea value
-      return $('#' + editorId).val();
-    } catch (error) {
-      console.error('Error getting editor content:', error);
-      // Fallback to textarea value
-      return $('#' + editorId).val();
-    }
-  }
-
-  /**
    * Save configuration
    */
   function saveConfiguration() {
@@ -348,12 +302,21 @@
       shortcode_id: $('#pn-tasks-manager-shortcode-config-id').val(),
       shortcode_type: $('#pn-tasks-manager-shortcode-config-type').val(),
       title: $('#pn-tasks-manager-shortcode-config-title').val(),
-      description: $('#pn-tasks-manager-shortcode-config-description').val(),
+      description: getEditorContent('pn-tasks-manager-shortcode-config-description'),
       image_id: $('#pn-tasks-manager-shortcode-config-image-id').val(),
       image_url: $('#pn-tasks-manager-shortcode-config-image-url').val(),
       welcome_message: getEditorContent('pn-tasks-manager-shortcode-config-welcome-message'),
       success_message: getEditorContent('pn-tasks-manager-shortcode-config-success-message'),
-      timezone: $('#pn-tasks-manager-shortcode-config-timezone').val()
+      timezone: $('#pn-tasks-manager-shortcode-config-timezone').val(),
+      show_timezone_selector: $('#pn-tasks-manager-shortcode-config-show-timezone').is(':checked') ? '1' : '',
+      require_approval: $('#pn-tasks-manager-shortcode-config-require-approval').is(':checked') ? '1' : '',
+      notify_admin_email: $('#pn-tasks-manager-shortcode-config-notify-admin-email').is(':checked') ? '1' : '',
+      admin_email: $('#pn-tasks-manager-shortcode-config-admin-email').val(),
+      custom_slots_enabled: $('#pn-tasks-manager-shortcode-config-custom-slots').is(':checked') ? '1' : '',
+      custom_duration: $('#pn-tasks-manager-shortcode-config-custom-duration').val(),
+      custom_breaks_enabled: $('#pn-tasks-manager-shortcode-config-custom-breaks').is(':checked') ? '1' : '',
+      custom_break_duration: $('#pn-tasks-manager-shortcode-config-custom-break-duration').val(),
+      custom_timeslots: collectCustomSchedule()
     };
 
     $btn.prop('disabled', true);
@@ -382,7 +345,16 @@
               image_url: formData.image_url,
               welcome_message: formData.welcome_message,
               success_message: formData.success_message,
-              timezone: formData.timezone
+              timezone: formData.timezone,
+              show_timezone_selector: formData.show_timezone_selector,
+              require_approval: formData.require_approval,
+              notify_admin_email: formData.notify_admin_email,
+              admin_email: formData.admin_email,
+              custom_slots_enabled: formData.custom_slots_enabled,
+              custom_duration: formData.custom_duration,
+              custom_breaks_enabled: formData.custom_breaks_enabled,
+              custom_break_duration: formData.custom_break_duration,
+              custom_timeslots: formData.custom_timeslots
             });
           }
 
@@ -411,23 +383,129 @@
     });
   }
 
-  // Debug: Check if popup exists on page load
-  $(document).ready(function() {
-    console.log('Document ready - checking for popup');
-    const $popup = $('#pn-tasks-manager-shortcode-config-popup');
-    console.log('Popup found:', $popup.length > 0);
-
-    const $buttons = $('.pn-tasks-manager-shortcode-config-edit-btn');
-    console.log('Configure buttons found:', $buttons.length);
-
-    // Log button data
-    $buttons.each(function() {
-      console.log('Button data:', {
-        id: $(this).data('shortcode-id'),
-        type: $(this).data('shortcode-type'),
-        config: $(this).data('config')
-      });
-    });
+  // Toggle custom slots fields visibility
+  $(document).on('change', '#pn-tasks-manager-shortcode-config-custom-slots', function() {
+    if ($(this).is(':checked')) {
+      $('.pn-tasks-manager-shortcode-config-custom-slots-fields').show();
+    } else {
+      $('.pn-tasks-manager-shortcode-config-custom-slots-fields').hide();
+    }
   });
+
+  // Toggle break duration field
+  $(document).on('change', '#pn-tasks-manager-shortcode-config-custom-breaks', function() {
+    if ($(this).is(':checked')) {
+      $('.pn-tasks-manager-shortcode-config-custom-break-duration-field').show();
+    } else {
+      $('.pn-tasks-manager-shortcode-config-custom-break-duration-field').hide();
+    }
+  });
+
+  // Toggle day slots visibility
+  $(document).on('change', '.pn-tasks-manager-custom-schedule-day-enabled', function() {
+    var $day = $(this).closest('.pn-tasks-manager-custom-schedule-day');
+    var $slots = $day.find('.pn-tasks-manager-custom-schedule-day-slots');
+    if ($(this).is(':checked')) {
+      $slots.show();
+      // Add a default slot if empty
+      if ($day.find('.pn-tasks-manager-custom-schedule-slot').length === 0) {
+        addScheduleSlot($day.data('day'), '09:00', '17:00');
+      }
+    } else {
+      $slots.hide();
+    }
+    updateCustomTimeslotsField();
+  });
+
+  // Add time slot
+  $(document).on('click', '.pn-tasks-manager-custom-schedule-add-slot', function() {
+    var day = $(this).data('day');
+    addScheduleSlot(day, '09:00', '17:00');
+    updateCustomTimeslotsField();
+  });
+
+  // Remove time slot
+  $(document).on('click', '.pn-tasks-manager-custom-schedule-remove-slot', function() {
+    $(this).closest('.pn-tasks-manager-custom-schedule-slot').remove();
+    updateCustomTimeslotsField();
+  });
+
+  // Update hidden field on time change
+  $(document).on('change', '.pn-tasks-manager-custom-schedule-start, .pn-tasks-manager-custom-schedule-end', function() {
+    updateCustomTimeslotsField();
+  });
+
+  function addScheduleSlot(day, startTime, endTime) {
+    var $slotList = $('.pn-tasks-manager-custom-schedule-slot-list[data-day="' + day + '"]');
+    var html = '<div class="pn-tasks-manager-custom-schedule-slot" style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">';
+    html += '<input type="time" class="pn-tasks-manager-custom-schedule-start pn-tasks-manager-field" value="' + startTime + '" style="width: auto;">';
+    html += '<span>-</span>';
+    html += '<input type="time" class="pn-tasks-manager-custom-schedule-end pn-tasks-manager-field" value="' + endTime + '" style="width: auto;">';
+    html += '<button type="button" class="pn-tasks-manager-custom-schedule-remove-slot" style="border: none; background: none; cursor: pointer; color: #999; padding: 4px;"><i class="material-icons-outlined" style="font-size: 18px;">close</i></button>';
+    html += '</div>';
+    $slotList.append(html);
+  }
+
+  function loadCustomSchedule(timeslotsJson) {
+    // Reset all days
+    $('.pn-tasks-manager-custom-schedule-day-enabled').prop('checked', false);
+    $('.pn-tasks-manager-custom-schedule-day-slots').hide();
+    $('.pn-tasks-manager-custom-schedule-slot-list').empty();
+
+    if (!timeslotsJson) return;
+
+    var timeslots;
+    try {
+      timeslots = typeof timeslotsJson === 'string' ? JSON.parse(timeslotsJson) : timeslotsJson;
+    } catch (e) {
+      return;
+    }
+
+    for (var day in timeslots) {
+      if (!timeslots.hasOwnProperty(day)) continue;
+      var dayConfig = timeslots[day];
+
+      if (dayConfig.enabled) {
+        var $day = $('.pn-tasks-manager-custom-schedule-day[data-day="' + day + '"]');
+        $day.find('.pn-tasks-manager-custom-schedule-day-enabled').prop('checked', true);
+        $day.find('.pn-tasks-manager-custom-schedule-day-slots').show();
+
+        if (dayConfig.time_slots && dayConfig.time_slots.length) {
+          for (var i = 0; i < dayConfig.time_slots.length; i++) {
+            addScheduleSlot(day, dayConfig.time_slots[i].start, dayConfig.time_slots[i].end);
+          }
+        }
+      }
+    }
+
+    updateCustomTimeslotsField();
+  }
+
+  function collectCustomSchedule() {
+    var schedule = {};
+    $('.pn-tasks-manager-custom-schedule-day').each(function() {
+      var day = $(this).data('day');
+      var enabled = $(this).find('.pn-tasks-manager-custom-schedule-day-enabled').is(':checked');
+      var timeSlots = [];
+
+      $(this).find('.pn-tasks-manager-custom-schedule-slot').each(function() {
+        var start = $(this).find('.pn-tasks-manager-custom-schedule-start').val();
+        var end = $(this).find('.pn-tasks-manager-custom-schedule-end').val();
+        if (start && end) {
+          timeSlots.push({ start: start, end: end });
+        }
+      });
+
+      schedule[day] = {
+        enabled: enabled,
+        time_slots: timeSlots
+      };
+    });
+    return JSON.stringify(schedule);
+  }
+
+  function updateCustomTimeslotsField() {
+    $('#pn-tasks-manager-shortcode-config-custom-timeslots').val(collectCustomSchedule());
+  }
 
 })(jQuery);

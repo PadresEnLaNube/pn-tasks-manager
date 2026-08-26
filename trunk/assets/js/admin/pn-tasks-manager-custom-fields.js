@@ -39,10 +39,10 @@
 			url: pnTasksManagerCustomFields.ajaxUrl,
 			method: 'POST',
 			data: {
-				action: 'pn_tasks_manager_ajax',
-				pn_tasks_manager_ajax_type: 'get_booking_custom_fields',
+				action: 'pn_tasks_manager_ajax_nopriv',
+				pn_tasks_manager_ajax_nopriv_type: 'pn_tasks_manager_booking_get_custom_fields',
 				booking_instance: bookingInstanceId,
-				pn_tasks_manager_ajax_nonce: pnTasksManagerCustomFields.nonce
+				pn_tasks_manager_ajax_nopriv_nonce: pnTasksManagerCustomFields.nonce
 			},
 			success: function(response) {
 				if (response && response.success && response.fields) {
@@ -529,7 +529,7 @@
 	 * Close the modal
 	 */
 	function closeModal() {
-		$('.pn-tasks-manager-modal-overlay').remove();
+		$('.pn-tasks-manager-modal-overlay').last().remove();
 	}
 
 	/**

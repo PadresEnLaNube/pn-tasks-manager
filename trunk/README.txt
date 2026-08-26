@@ -4,7 +4,7 @@ Donate link: https://padresenlanube.com/
 Tags: task, time manager, tasking, time tracking, performance
 Requires at least: 3.0
 Tested up to: 7.0
-Stable tag: 1.0.72
+Stable tag: 1.0.80
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Manage your tasks and time tracking with this plugin. Create tasks, assign them to users, and track the time spent on each task.
@@ -102,6 +102,13 @@ PN Tasks Manager is a comprehensive WordPress plugin designed to help you manage
   * Support for break periods during work hours
   * Custom appointment duration settings
   * Email fallback system (MailPN → wp_mail)
+  * Timezone selector with auto-detection and business-to-user timezone conversion (NEW in 1.0.80)
+  * Appointment approval workflow with pending/approved/rejected statuses (NEW in 1.0.80)
+  * Per-instance custom slot configuration (duration, breaks, weekly schedule) (NEW in 1.0.80)
+  * Custom notification email per booking instance (NEW in 1.0.80)
+  * Frontend admin appointment management panel with approve/reject/set-pending actions (NEW in 1.0.80)
+  * Custom booking fields per instance (text, email, phone, number, date, textarea, select, checkbox) (NEW in 1.0.80)
+  * WYSIWYG welcome and success messages per booking instance (NEW in 1.0.80)
 
 = Use Cases =
 
@@ -206,6 +213,90 @@ To uninstall the plugin, go to the 'Plugins' screen in WordPress, find the PN Ta
 
 
 == Changelog ==
+
+= 1.0.80 =
+
+- Add timezone selector to the booking interface with auto-detection from the browser and a list of common timezones
+- Add timezone initialization, offset calculation, and time conversion functions in the booking JS
+- Convert displayed time slots from business timezone to user's selected timezone
+- Show timezone info message above time slots when a timezone offset exists
+- Store original business time and converted user time as separate data attributes on time slot elements
+- Display converted time with timezone label in the booking summary step
+- Send user_timezone and business_timezone fields in the booking AJAX submission
+- Re-fetch availability and time slots when the user changes their timezone
+- Add hidden field for business timezone in the booking template, populated from shortcode config
+- Add welcome_message, success_message, and timezone fields to the shortcode config data model (get, save, defaults)
+- Add WYSIWYG editor fields (Welcome Message, Success Message) and a timezone select to the shortcode config popup
+- Show/hide booking-specific fields in the config popup based on shortcode type
+- Replace the booking welcome screen and success message with custom WYSIWYG content from shortcode config when available, falling back to legacy values
+- Change the shortcode config popup size from medium to large
+- Switch popup open/close logic to the global popup system classes (pn-tasks-manager-popup-active and pn-tasks-manager-popup-overlay-active)
+- Remove console.log debug statements from shortcode config JS, tutorial JS, booking settings JS, forms JS, and AJAX JS
+- Change Gutenberg block registration from dual PHP+JS to JS-only registration with a render_block filter callback
+- Add useBlockProps support from wp-block-editor for WordPress 5.9+ compatibility in block editor previews
+- Add wrapper div with dashed border styling around block previews in the editor, with hover and selected states
+- Change block editor script dependency from wp-editor to wp-block-editor
+- Add description, keywords, attributes, and supports properties to block registration
+- Add a new section type label in the forms system for colored section labels
+- Add section_color support for colored collapsible sections with a custom CSS variable and a redesigned compact header
+- Add pn-tasks-manager-mb-10 class to input wrappers and section wrappers for consistent bottom margins
+- Exclude button input type (alongside submit) from the 40%/60% label-field width split in half format
+- Add file upload input rendering mode when upload key is set on file-type inputs, with accept attribute support
+- Add accept attribute output in the generic input builder for all input types
+- Skip outputting value attribute for file-type inputs in the generic input builder
+- Change tutorial completion status from boolean true/false to string 'completed'/'skipped'
+- Add show_timezone_selector config field to control timezone selector visibility on the frontend
+- Add require_approval config field to enable appointment approval workflow
+- Add notify_admin_email and admin_email config fields for custom admin notification email per booking instance
+- Add custom_slots_enabled, custom_duration, custom_breaks_enabled, custom_break_duration, and custom_timeslots config fields for per-instance appointment slot configuration
+- Add all new config fields to get_config(), save_config(), and default values in the shortcode config PHP class
+- Add toggle switch styled checkboxes for all booking config options in the shortcode config popup
+- Add custom weekly schedule builder UI in the config popup with per-day enable/disable, dynamic time slot rows, and add/remove controls
+- Add hidden field for custom_timeslots that stores the JSON schedule data
+- Add JS logic to load, collect, and save custom schedule data in the shortcode config JS
+- Add show/hide logic for admin_email field and custom slots fields based on their toggle state
+- Add CSS styles for the custom schedule UI and toggle switch checkbox layout in the shortcode config stylesheet
+- Remove wp-editor, wp-tinymce, and editor script dependencies from shortcode config asset enqueuing
+- Enqueue main plugin CSS as dependency for shortcode config styles
+- Add pending status to the appointment post type alongside confirmed and cancelled
+- Add pending status option to the appointment meta box in the admin editor
+- Add pending status display in custom columns (clock dashicon, amber color)
+- Add Pending option to the admin appointment filter dropdown
+- Handle status change from pending to confirmed in save_post (triggers approval email and reminder scheduling)
+- Pass shortcode_id, require_approval, notify_admin_email, admin_email_override, and page_url in the booking AJAX submission
+- Add hidden fields in the booking form template for shortcode_id, require_approval, notify_admin_email, admin_email, and show_timezone_selector
+- Extract and store config fields from the AJAX POST in the nopriv booking create handler
+- Store shortcode_id, admin_email_override, and page_url as appointment post meta
+- Create appointment with pending status when require_approval is enabled, confirmed otherwise
+- Send only admin pending notification for pending appointments; send both admin and user emails for confirmed appointments
+- Add pn_tasks_manager_send_pending_notification() method to the email service for admin-only pending appointment emails
+- Add pn_tasks_manager_send_approval_email() method to the email service for user confirmation on approval
+- Add pn_tasks_manager_send_rejection_email() method to the email service for user notification on rejection
+- Use custom admin_email from appointment meta when available in the pending notification
+- Add appointment-pending, appointment-approved, and appointment-rejected fallback email templates
+- Link the "Review & Approve" button in the pending email to the frontend booking page URL instead of the WordPress admin dashboard
+- Add approve_appointment AJAX handler that changes status to confirmed, sends approval email, and schedules reminder
+- Add reject_appointment AJAX handler that changes status to cancelled, unschedules reminder, and sends rejection email
+- Add set_appointment_pending AJAX handler that reverts confirmed or cancelled appointments back to pending status
+- Add get_appointments_list AJAX handler for admin frontend listing with shortcode_id and status filtering
+- Accept shortcode_id parameter in the booking get_slots and get_date_availability nopriv AJAX handlers
+- Load custom slot configuration (duration, breaks, schedule) from shortcode config when shortcode_id is provided in the availability system
+- Treat both confirmed and pending appointments as booked when calculating available slots
+- Add collapsible admin appointment management panel at the top of the booking interface (visible only to manage_options users)
+- Add filter tabs (All, Pending, Confirmed, Cancelled) in the admin appointment listing panel
+- Add appointment table with columns: Date, Time, Client, Email, Status, Actions
+- Render action icon buttons per status: approve (check_circle), reject/cancel (cancel), set pending (hourglass_top) with tooltip on hover
+- Add AJAX-powered approve, reject, and set-pending actions in the admin listing without page reload
+- Add CSS styles for the admin appointment listing panel, filters, table, status badges, and icon action buttons
+- Hide the timezone selector dropdown and timezone info banner when show_timezone_selector is disabled
+- Remove the phone field from the booking form, summary, and AJAX submission data
+- Move the additional notes textarea after the custom fields container in the booking form
+- Enqueue custom fields JS for all users so custom fields render on the frontend for non-logged-in visitors
+- Change custom fields loadCustomFields() AJAX to use the nopriv action route instead of admin-only route
+- Add pn_tasks_manager_booking_get_custom_fields to the nopriv handler public_types list for public read-only access to field definitions
+- Fix custom fields modal closing behavior: only remove the topmost modal overlay instead of all overlays
+- Add i18n strings for appointment management actions (approve, reject, cancel, setPending, noAppointments, appointmentApproved, appointmentRejected)
+- Set appointment custom post type show_in_rest to false to prevent REST API exposure
 
 = 1.0.65 =
 

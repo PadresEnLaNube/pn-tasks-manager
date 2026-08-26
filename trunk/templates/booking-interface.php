@@ -56,6 +56,43 @@ if (!isset($pn_tasks_manager_shortcode_config)) {
 			</button>
 		</div>
 	<?php endif; ?>
+
+	<?php if (current_user_can('manage_options')): ?>
+	<!-- Admin Appointment Listing Panel -->
+	<div class="pn-tasks-manager-booking-admin-panel-listing">
+		<div class="pn-tasks-manager-booking-admin-panel-header" id="pn-tasks-manager-booking-admin-toggle">
+			<i class="material-icons-outlined">event_note</i>
+			<span><?php esc_html_e('Appointment Management', 'pn-tasks-manager'); ?></span>
+			<i class="material-icons-outlined pn-tasks-manager-booking-admin-toggle-icon">expand_more</i>
+		</div>
+		<div class="pn-tasks-manager-booking-admin-panel-body" style="display: none;">
+			<div class="pn-tasks-manager-booking-admin-filters">
+				<button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-booking-admin-filter active" data-filter="all"><?php esc_html_e('All', 'pn-tasks-manager'); ?></button>
+				<button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-btn-transparent pn-tasks-manager-booking-admin-filter" data-filter="pending"><?php esc_html_e('Pending', 'pn-tasks-manager'); ?></button>
+				<button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-btn-transparent pn-tasks-manager-booking-admin-filter" data-filter="confirmed"><?php esc_html_e('Confirmed', 'pn-tasks-manager'); ?></button>
+				<button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-btn-transparent pn-tasks-manager-booking-admin-filter" data-filter="cancelled"><?php esc_html_e('Cancelled', 'pn-tasks-manager'); ?></button>
+			</div>
+			<div class="pn-tasks-manager-booking-admin-table-wrapper">
+				<table class="pn-tasks-manager-booking-admin-table">
+					<thead>
+						<tr>
+							<th><?php esc_html_e('Date', 'pn-tasks-manager'); ?></th>
+							<th><?php esc_html_e('Time', 'pn-tasks-manager'); ?></th>
+							<th><?php esc_html_e('Client', 'pn-tasks-manager'); ?></th>
+							<th><?php esc_html_e('Email', 'pn-tasks-manager'); ?></th>
+							<th><?php esc_html_e('Status', 'pn-tasks-manager'); ?></th>
+							<th><?php esc_html_e('Actions', 'pn-tasks-manager'); ?></th>
+						</tr>
+					</thead>
+					<tbody id="pn-tasks-manager-booking-admin-appointments">
+						<tr><td colspan="6" class="pn-tasks-manager-text-align-center"><?php esc_html_e('Loading...', 'pn-tasks-manager'); ?></td></tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</div>
+	<?php endif; ?>
+
 	<!-- Steps Navigation -->
 	<div class="pn-tasks-manager-booking-steps">
 		<div class="pn-tasks-manager-booking-step active" data-step="1">
@@ -134,6 +171,7 @@ if (!isset($pn_tasks_manager_shortcode_config)) {
 				</div>
 			<?php } ?>
 
+			<?php if (!empty($pn_tasks_manager_shortcode_config['show_timezone_selector']) && $pn_tasks_manager_shortcode_config['show_timezone_selector'] === '1'): ?>
 			<!-- Timezone Selector -->
 			<div class="pn-tasks-manager-booking-timezone-selector" style="margin-top: 30px;">
 				<label for="pn-tasks-manager-booking-user-timezone" class="pn-tasks-manager-booking-form-label">
@@ -146,6 +184,7 @@ if (!isset($pn_tasks_manager_shortcode_config)) {
 					<?php esc_html_e('All appointment times will be shown in your selected timezone.', 'pn-tasks-manager'); ?>
 				</p>
 			</div>
+			<?php endif; ?>
 
 			<div class="pn-tasks-manager-booking-actions">
 				<button type="button" class="pn-tasks-manager-booking-btn pn-tasks-manager-booking-btn-primary" data-step-next>
@@ -155,6 +194,11 @@ if (!isset($pn_tasks_manager_shortcode_config)) {
 
 			<!-- Hidden field to store business timezone -->
 			<input type="hidden" id="pn-tasks-manager-booking-business-timezone" value="<?php echo esc_attr($pn_tasks_manager_shortcode_config['timezone'] ?? ''); ?>">
+			<input type="hidden" id="pn-tasks-manager-booking-show-timezone" value="<?php echo esc_attr($pn_tasks_manager_shortcode_config['show_timezone_selector'] ?? '1'); ?>">
+			<input type="hidden" id="pn-tasks-manager-booking-shortcode-id" value="<?php echo esc_attr($shortcode_id); ?>">
+			<input type="hidden" id="pn-tasks-manager-booking-require-approval" value="<?php echo esc_attr($pn_tasks_manager_shortcode_config['require_approval'] ?? ''); ?>">
+			<input type="hidden" id="pn-tasks-manager-booking-notify-admin-email" value="<?php echo esc_attr($pn_tasks_manager_shortcode_config['notify_admin_email'] ?? ''); ?>">
+			<input type="hidden" id="pn-tasks-manager-booking-admin-email" value="<?php echo esc_attr($pn_tasks_manager_shortcode_config['admin_email'] ?? ''); ?>">
 		</div>
 
 		<!-- Step 2: Select Date -->
@@ -218,12 +262,8 @@ if (!isset($pn_tasks_manager_shortcode_config)) {
 					<input type="email" id="pn-tasks-manager-booking-email" class="pn-tasks-manager-booking-form-input" autocomplete="email" required>
 				</div>
 
-				<div class="pn-tasks-manager-booking-form-group">
-					<label for="pn-tasks-manager-booking-phone" class="pn-tasks-manager-booking-form-label">
-						<?php esc_html_e('Phone', 'pn-tasks-manager'); ?>
-					</label>
-					<input type="tel" id="pn-tasks-manager-booking-phone" class="pn-tasks-manager-booking-form-input" autocomplete="tel">
-				</div>
+				<!-- Custom Fields Container -->
+				<div id="pn-tasks-manager-booking-custom-fields"></div>
 
 				<div class="pn-tasks-manager-booking-form-group">
 					<label for="pn-tasks-manager-booking-notes" class="pn-tasks-manager-booking-form-label">
@@ -231,9 +271,6 @@ if (!isset($pn_tasks_manager_shortcode_config)) {
 					</label>
 					<textarea id="pn-tasks-manager-booking-notes" class="pn-tasks-manager-booking-form-textarea"></textarea>
 				</div>
-
-				<!-- Custom Fields Container -->
-				<div id="pn-tasks-manager-booking-custom-fields"></div>
 
 				<div class="pn-tasks-manager-booking-actions">
 					<button type="button" class="pn-tasks-manager-booking-btn pn-tasks-manager-booking-btn-secondary" data-step-prev>
@@ -268,10 +305,6 @@ if (!isset($pn_tasks_manager_shortcode_config)) {
 				<div class="pn-tasks-manager-booking-summary-item">
 					<span class="pn-tasks-manager-booking-summary-label"><?php esc_html_e('Email', 'pn-tasks-manager'); ?></span>
 					<span class="pn-tasks-manager-booking-summary-value" id="pn-tasks-manager-booking-summary-email"></span>
-				</div>
-				<div class="pn-tasks-manager-booking-summary-item">
-					<span class="pn-tasks-manager-booking-summary-label"><?php esc_html_e('Phone', 'pn-tasks-manager'); ?></span>
-					<span class="pn-tasks-manager-booking-summary-value" id="pn-tasks-manager-booking-summary-phone"></span>
 				</div>
 				<div class="pn-tasks-manager-booking-summary-item" id="pn-tasks-manager-booking-summary-notes-container">
 					<span class="pn-tasks-manager-booking-summary-label"><?php esc_html_e('Notes', 'pn-tasks-manager'); ?></span>

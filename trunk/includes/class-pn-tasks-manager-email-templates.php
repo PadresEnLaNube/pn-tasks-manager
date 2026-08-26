@@ -168,6 +168,15 @@ class PN_TASKS_MANAGER_Email_Templates {
 			case 'cancellation':
 				return self::pn_tasks_manager_cancellation_template($context);
 
+			case 'appointment-pending':
+				return self::pn_tasks_manager_appointment_pending_template($context);
+
+			case 'appointment-approved':
+				return self::pn_tasks_manager_appointment_approved_template($context);
+
+			case 'appointment-rejected':
+				return self::pn_tasks_manager_appointment_rejected_template($context);
+
 			default:
 				return '<p>' . esc_html__('Email template not found.', 'pn-tasks-manager') . '</p>';
 		}
@@ -293,6 +302,111 @@ class PN_TASKS_MANAGER_Email_Templates {
 		$content .= '</div>';
 
 		$content .= '<p>' . esc_html__('If you did not request this cancellation or would like to reschedule, please contact us.', 'pn-tasks-manager') . '</p>';
+
+		return $content;
+	}
+
+	/**
+	 * Pending appointment email template (to admin).
+	 *
+	 * @param array $context Appointment data.
+	 * @return string HTML content.
+	 */
+	private static function pn_tasks_manager_appointment_pending_template($context) {
+		$formatted_date = date_i18n(get_option('date_format'), strtotime($context['date']));
+
+		$content = '<h2>' . esc_html__('New Appointment Request (Pending Approval)', 'pn-tasks-manager') . '</h2>';
+		$content .= '<p>' . esc_html__('A new appointment request requires your approval:', 'pn-tasks-manager') . '</p>';
+
+		$content .= '<div class="appointment-details">';
+		$content .= '<p><strong>' . esc_html__('Name:', 'pn-tasks-manager') . '</strong> ' . esc_html($context['user_name']) . '</p>';
+		$content .= '<p><strong>' . esc_html__('Email:', 'pn-tasks-manager') . '</strong> ' . esc_html($context['user_email']) . '</p>';
+
+		if (!empty($context['user_phone'])) {
+			$content .= '<p><strong>' . esc_html__('Phone:', 'pn-tasks-manager') . '</strong> ' . esc_html($context['user_phone']) . '</p>';
+		}
+
+		$content .= '<p><strong>' . esc_html__('Date:', 'pn-tasks-manager') . '</strong> ' . esc_html($formatted_date) . '</p>';
+		$content .= '<p><strong>' . esc_html__('Time:', 'pn-tasks-manager') . '</strong> ' . esc_html($context['start_time']) . ' - ' . esc_html($context['end_time']) . '</p>';
+
+		if (!empty($context['description'])) {
+			$content .= '<p><strong>' . esc_html__('Notes:', 'pn-tasks-manager') . '</strong><br>' . nl2br(esc_html($context['description'])) . '</p>';
+		}
+
+		$content .= '</div>';
+
+		// Link to the frontend booking page where the admin panel is
+		$page_url = get_post_meta($context['id'], 'pn_tasks_manager_appointment_page_url', true);
+		if (!empty($page_url)) {
+			$review_url = $page_url;
+		} else {
+			// Fallback to admin dashboard
+			$review_url = admin_url('post.php?post=' . $context['id'] . '&action=edit');
+		}
+
+		$content .= '<p><a href="' . esc_url($review_url) . '" class="button">' . esc_html__('Review & Approve', 'pn-tasks-manager') . '</a></p>';
+
+		return $content;
+	}
+
+	/**
+	 * Appointment approved email template (to user).
+	 *
+	 * @param array $context Appointment data.
+	 * @return string HTML content.
+	 */
+	private static function pn_tasks_manager_appointment_approved_template($context) {
+		$formatted_date = date_i18n(get_option('date_format'), strtotime($context['date']));
+
+		$content = '<h2>' . esc_html__('Your Appointment Has Been Approved!', 'pn-tasks-manager') . '</h2>';
+		$content .= '<p>' . sprintf(
+			/* translators: %s: User name */
+			esc_html__('Hello %s,', 'pn-tasks-manager'),
+			esc_html($context['user_name'])
+		) . '</p>';
+
+		$content .= '<p>' . esc_html__('Great news! Your appointment has been approved and confirmed with the following details:', 'pn-tasks-manager') . '</p>';
+
+		$content .= '<div class="appointment-details">';
+		$content .= '<p><strong>' . esc_html__('Date:', 'pn-tasks-manager') . '</strong> ' . esc_html($formatted_date) . '</p>';
+		$content .= '<p><strong>' . esc_html__('Time:', 'pn-tasks-manager') . '</strong> ' . esc_html($context['start_time']) . ' - ' . esc_html($context['end_time']) . '</p>';
+
+		if (!empty($context['description'])) {
+			$content .= '<p><strong>' . esc_html__('Notes:', 'pn-tasks-manager') . '</strong><br>' . nl2br(esc_html($context['description'])) . '</p>';
+		}
+
+		$content .= '</div>';
+
+		$content .= '<p>' . esc_html__('You will receive a reminder 24 hours before your appointment.', 'pn-tasks-manager') . '</p>';
+		$content .= '<p>' . esc_html__('If you need to cancel or reschedule, please contact us as soon as possible.', 'pn-tasks-manager') . '</p>';
+
+		return $content;
+	}
+
+	/**
+	 * Appointment rejected email template (to user).
+	 *
+	 * @param array $context Appointment data.
+	 * @return string HTML content.
+	 */
+	private static function pn_tasks_manager_appointment_rejected_template($context) {
+		$formatted_date = date_i18n(get_option('date_format'), strtotime($context['date']));
+
+		$content = '<h2>' . esc_html__('Appointment Not Approved', 'pn-tasks-manager') . '</h2>';
+		$content .= '<p>' . sprintf(
+			/* translators: %s: User name */
+			esc_html__('Hello %s,', 'pn-tasks-manager'),
+			esc_html($context['user_name'])
+		) . '</p>';
+
+		$content .= '<p>' . esc_html__('Unfortunately, your appointment request could not be approved at this time:', 'pn-tasks-manager') . '</p>';
+
+		$content .= '<div class="appointment-details">';
+		$content .= '<p><strong>' . esc_html__('Date:', 'pn-tasks-manager') . '</strong> ' . esc_html($formatted_date) . '</p>';
+		$content .= '<p><strong>' . esc_html__('Time:', 'pn-tasks-manager') . '</strong> ' . esc_html($context['start_time']) . ' - ' . esc_html($context['end_time']) . '</p>';
+		$content .= '</div>';
+
+		$content .= '<p>' . esc_html__('Please feel free to book a new appointment at a different time, or contact us for more information.', 'pn-tasks-manager') . '</p>';
 
 		return $content;
 	}

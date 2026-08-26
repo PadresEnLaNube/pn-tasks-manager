@@ -178,14 +178,9 @@
       
       var pn_tasks_manager_popup_element = $('#' + pn_tasks_manager_btn.attr('data-pn-tasks-manager-popup-id'));
 
-      // Debug: Log what we found
-      if (!pn_tasks_manager_task_id && (pn_tasks_manager_ajax_type === 'pn_tasks_manager_task_view' || 
+      if (!pn_tasks_manager_task_id && (pn_tasks_manager_ajax_type === 'pn_tasks_manager_task_view' ||
           pn_tasks_manager_ajax_type === 'pn_tasks_manager_task_edit' || 
           pn_tasks_manager_ajax_type === 'pn_tasks_manager_task_check')) {
-        console.log('Debug: Button element:', pn_tasks_manager_btn);
-        console.log('Debug: Parent li:', pn_tasks_manager_btn.closest('li'));
-        console.log('Debug: All parents with data attribute:', pn_tasks_manager_btn.parents('[data-pn_tasks_manager_task-id]'));
-        console.error('Task ID is required for ' + pn_tasks_manager_ajax_type + '. Button HTML:', pn_tasks_manager_btn[0].outerHTML);
         
         // Try one more time with a broader search
         var allParents = pn_tasks_manager_btn.parents();
@@ -193,7 +188,6 @@
           var parentId = $(allParents[i]).attr('data-pn_tasks_manager_task-id');
           if (parentId) {
             pn_tasks_manager_task_id = parentId;
-            console.log('Found task ID in parent:', parentId);
             break;
           }
         }
@@ -203,7 +197,6 @@
       if (!pn_tasks_manager_task_id && (pn_tasks_manager_ajax_type === 'pn_tasks_manager_task_view' || 
           pn_tasks_manager_ajax_type === 'pn_tasks_manager_task_edit' || 
           pn_tasks_manager_ajax_type === 'pn_tasks_manager_task_check')) {
-        console.error('Task ID is required for ' + pn_tasks_manager_ajax_type);
         if (typeof pn_tasks_manager_get_main_message === 'function') {
           pn_tasks_manager_get_main_message('Se requiere el ID de la tarea. Por favor, recarga la página.');
         } else {
@@ -438,7 +431,6 @@
 
           PN_TASKS_MANAGER_Popups.close();
         } catch (e) {
-          console.error('Error parsing response:', e, response);
           var errorMsg = (pn_tasks_manager_i18n && pn_tasks_manager_i18n.an_error_has_occurred) || 'An error occurred';
           if (typeof pn_tasks_manager_get_main_message === 'function') {
             pn_tasks_manager_get_main_message(errorMsg);
@@ -449,7 +441,6 @@
           PN_TASKS_MANAGER_Popups.close();
         }
       }).fail(function(xhr, status, error) {
-        console.error('AJAX error:', status, error, xhr);
         var errorMsg = (pn_tasks_manager_i18n && pn_tasks_manager_i18n.an_error_has_occurred) || 'An error occurred';
         if (typeof pn_tasks_manager_get_main_message === 'function') {
           pn_tasks_manager_get_main_message(errorMsg);

@@ -384,17 +384,10 @@
 
 					alert(response.message || pnTasksManagerBookingSettings.i18n.importSuccess);
 				} else {
-					console.error('API returned error:', response.message);
 					alert(response.message || pnTasksManagerBookingSettings.i18n.importError);
 				}
 			},
 			error: function (xhr, status, error) {
-				console.error('Import holidays AJAX error:', {
-					status: status,
-					error: error,
-					responseText: xhr.responseText,
-					xhr: xhr
-				});
 				alert(pnTasksManagerBookingSettings.i18n.importError + '\n\nDetails: ' + error);
 			},
 			complete: function () {

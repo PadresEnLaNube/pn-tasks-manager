@@ -50,6 +50,9 @@
     z-index: 9999;
     display: none !important;
 }
+.pn-tasks-manager-popup > .pn-tasks-manager-popup-overlay {
+    z-index: 0;
+}
 .pn-tasks-manager-popup-overlay-active {
     display: block !important;
 }

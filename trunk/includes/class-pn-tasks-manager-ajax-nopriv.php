@@ -37,7 +37,8 @@ class PN_TASKS_MANAGER_Ajax_Nopriv {
       'pn_tasks_manager_booking_get_date_availability',
       'pn_tasks_manager_booking_get_slots',
       'pn_tasks_manager_booking_get_appointment',
-      'pn_tasks_manager_booking_cancel'
+      'pn_tasks_manager_booking_cancel',
+      'pn_tasks_manager_booking_get_custom_fields'
     ];
 
     $is_public_view = in_array($ajax_type, $public_types);
@@ -499,8 +500,9 @@ class PN_TASKS_MANAGER_Ajax_Nopriv {
 
           $start_date = isset($_POST['start_date']) ? sanitize_text_field(wp_unslash($_POST['start_date'])) : '';
           $end_date = isset($_POST['end_date']) ? sanitize_text_field(wp_unslash($_POST['end_date'])) : '';
+          $shortcode_id = isset($_POST['shortcode_id']) ? sanitize_text_field(wp_unslash($_POST['shortcode_id'])) : '';
 
-          $availability = PN_TASKS_MANAGER_Appointment_Availability::pn_tasks_manager_get_date_availability($start_date, $end_date);
+          $availability = PN_TASKS_MANAGER_Appointment_Availability::pn_tasks_manager_get_date_availability($start_date, $end_date, $shortcode_id);
 
           echo wp_json_encode(['success' => true, 'data' => $availability]);
           exit;
@@ -511,7 +513,8 @@ class PN_TASKS_MANAGER_Ajax_Nopriv {
           status_header(200);
 
           $date = isset($_POST['date']) ? sanitize_text_field(wp_unslash($_POST['date'])) : '';
-          $slots = PN_TASKS_MANAGER_Appointment_Availability::pn_tasks_manager_get_available_slots($date);
+          $shortcode_id = isset($_POST['shortcode_id']) ? sanitize_text_field(wp_unslash($_POST['shortcode_id'])) : '';
+          $slots = PN_TASKS_MANAGER_Appointment_Availability::pn_tasks_manager_get_available_slots($date, $shortcode_id);
 
           echo wp_json_encode(['success' => true, 'data' => $slots]);
           exit;
@@ -644,6 +647,21 @@ class PN_TASKS_MANAGER_Ajax_Nopriv {
             'user_phone' => isset($_POST['phone']) ? sanitize_text_field(wp_unslash($_POST['phone'])) : '',
             'description' => isset($_POST['notes']) ? sanitize_textarea_field(wp_unslash($_POST['notes'])) : '',
           ];
+
+          // Get shortcode config settings
+          $shortcode_id = isset($_POST['shortcode_id']) ? sanitize_text_field(wp_unslash($_POST['shortcode_id'])) : '';
+          $require_approval = isset($_POST['require_approval']) ? sanitize_text_field(wp_unslash($_POST['require_approval'])) : '';
+          $notify_admin_email = isset($_POST['notify_admin_email']) ? sanitize_text_field(wp_unslash($_POST['notify_admin_email'])) : '';
+          $admin_email_override = isset($_POST['admin_email_override']) ? sanitize_email(wp_unslash($_POST['admin_email_override'])) : '';
+
+          $page_url = isset($_POST['page_url']) ? esc_url_raw(wp_unslash($_POST['page_url'])) : '';
+
+          // Pass config options to appointment creation
+          $appointment_data['shortcode_id'] = $shortcode_id;
+          $appointment_data['require_approval'] = $require_approval;
+          $appointment_data['notify_admin_email'] = $notify_admin_email;
+          $appointment_data['admin_email_override'] = $admin_email_override;
+          $appointment_data['page_url'] = $page_url;
 
           $appointment_id = PN_TASKS_MANAGER_Appointment_Manager::pn_tasks_manager_create_appointment($appointment_data);
 
@@ -808,6 +826,28 @@ class PN_TASKS_MANAGER_Ajax_Nopriv {
           update_option('pn_tasks_manager_booking_holidays', json_encode($merged_holidays));
 
           echo wp_json_encode(['success' => true, 'holidays' => $merged_holidays]);
+          exit;
+          break;
+
+        case 'pn_tasks_manager_booking_get_custom_fields':
+          header('Content-Type: application/json; charset=utf-8');
+          status_header(200);
+
+          $booking_instance = isset($_POST['booking_instance']) ? sanitize_text_field(wp_unslash($_POST['booking_instance'])) : '';
+
+          if (empty($booking_instance)) {
+            echo wp_json_encode(['success' => false, 'message' => __('Invalid booking instance.', 'pn-tasks-manager')]);
+            exit;
+          }
+
+          $fields_json = get_option('pn_tasks_manager_booking_fields_' . $booking_instance, '[]');
+          $fields = json_decode($fields_json, true);
+
+          if (!is_array($fields)) {
+            $fields = [];
+          }
+
+          echo wp_json_encode(['success' => true, 'fields' => $fields]);
           exit;
           break;
       }

@@ -163,6 +163,58 @@
   font-size: 20px;
 }
 
+/* Checkbox Form Group */
+.pn-tasks-manager-form-group-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pn-tasks-manager-form-group-checkbox .pn-tasks-manager-switch {
+  flex-shrink: 0;
+}
+
+.pn-tasks-manager-form-group-checkbox label.pn-tasks-manager-form-label {
+  margin: 0;
+  cursor: pointer;
+}
+
+/* Config popup select sizing */
+.pn-tasks-manager-shortcode-config-popup-body select {
+  max-width: 100%;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Custom Schedule Styles */
+.pn-tasks-manager-custom-schedule {
+	border: 1px solid #e0e0e0;
+	border-radius: 6px;
+	overflow: hidden;
+}
+
+.pn-tasks-manager-custom-schedule-day {
+	border-bottom: 1px solid #e0e0e0;
+}
+
+.pn-tasks-manager-custom-schedule-day:last-child {
+	border-bottom: none;
+}
+
+.pn-tasks-manager-custom-schedule-day-header {
+	padding: 10px 14px;
+	background-color: #f8f8f8;
+}
+
+.pn-tasks-manager-custom-schedule-day-header .pn-tasks-manager-form-group-checkbox span {
+	font-weight: 600;
+	font-size: 13px;
+}
+
+.pn-tasks-manager-custom-schedule-day-slots {
+	padding: 10px 14px;
+}
+
 /* Responsive */
 @media (max-width: 768px) {
   .pn-tasks-manager-shortcode-config-btn-wrapper {

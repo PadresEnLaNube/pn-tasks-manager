@@ -115,18 +115,11 @@
     });
 
     if ($('.pn-tasks-manager-field[data-pn-tasks-manager-parent]').length) {
-      console.log('PN Tasks Manager: Found fields with parent attribute, initializing parent/child visibility');
-      console.log('Parent fields found:', $('.pn-tasks-manager-field[data-pn-tasks-manager-parent~="this"]').length);
-      console.log('Child fields found:', $('.pn-tasks-manager-field[data-pn-tasks-manager-parent]:not([data-pn-tasks-manager-parent~="this"])').length);
-
       pn_tasks_manager_form_update();
 
       $(document).on('change', '.pn-tasks-manager-field[data-pn-tasks-manager-parent~="this"]', function(e) {
-        console.log('Parent field changed:', $(this).attr('id'), 'checked:', $(this).is(':checked'));
         pn_tasks_manager_form_update();
       });
-    } else {
-      console.log('PN Tasks Manager: No fields with parent attribute found');
     }
 
     if ($('.pn-tasks-manager-html-multi-group').length) {

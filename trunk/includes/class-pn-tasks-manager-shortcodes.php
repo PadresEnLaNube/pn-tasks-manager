@@ -231,7 +231,73 @@ class PN_TASKS_MANAGER_Shortcodes {
       true
     );
 
-    // Enqueue custom fields manager for admins
+    // Enqueue custom fields script for all users (renders custom fields in the form)
+    wp_enqueue_script(
+      'pn-tasks-manager-custom-fields',
+      PN_TASKS_MANAGER_URL . 'assets/js/admin/pn-tasks-manager-custom-fields.js',
+      ['jquery', 'pn-tasks-manager-booking'],
+      PN_TASKS_MANAGER_VERSION,
+      true
+    );
+
+    // Localize custom fields script
+    wp_localize_script('pn-tasks-manager-custom-fields', 'pnTasksManagerCustomFields', [
+      'ajaxUrl' => admin_url('admin-ajax.php'),
+      'nonce' => wp_create_nonce('pn-tasks-manager-nonce'),
+      'isAdmin' => current_user_can('manage_options'),
+      'i18n' => [
+        'manageCustomFields' => __('Manage Custom Fields', 'pn-tasks-manager'),
+        'addCustomField' => __('Add Custom Field', 'pn-tasks-manager'),
+        'noCustomFields' => __('No custom fields configured. Click "Add Custom Field" to get started.', 'pn-tasks-manager'),
+        'addField' => __('Add Field', 'pn-tasks-manager'),
+        'editField' => __('Edit Field', 'pn-tasks-manager'),
+        'fieldLabel' => __('Field Label', 'pn-tasks-manager'),
+        'fieldLabelPlaceholder' => __('Enter field label', 'pn-tasks-manager'),
+        'fieldLabelDesc' => __('The label displayed to users above the field.', 'pn-tasks-manager'),
+        'fieldId' => __('Field ID', 'pn-tasks-manager'),
+        'fieldIdPlaceholder' => __('field_id', 'pn-tasks-manager'),
+        'fieldIdDesc' => __('Unique identifier for this field (lowercase, numbers, and underscores only).', 'pn-tasks-manager'),
+        'fieldType' => __('Field Type', 'pn-tasks-manager'),
+        'fieldTypeDesc' => __('The type of input field to display.', 'pn-tasks-manager'),
+        'fieldPlaceholder' => __('Placeholder Text', 'pn-tasks-manager'),
+        'fieldPlaceholderPlaceholder' => __('Enter placeholder text', 'pn-tasks-manager'),
+        'fieldPlaceholderDesc' => __('Optional placeholder text shown inside the field.', 'pn-tasks-manager'),
+        'fieldOptions' => __('Options (for select fields)', 'pn-tasks-manager'),
+        'fieldOptionsPlaceholder' => __('Option 1' . "\n" . 'Option 2' . "\n" . 'Option 3', 'pn-tasks-manager'),
+        'fieldOptionsDesc' => __('Enter one option per line for select dropdowns.', 'pn-tasks-manager'),
+        'addOption' => __('Add Option', 'pn-tasks-manager'),
+        'enterOptionLabel' => __('Enter option label:', 'pn-tasks-manager'),
+        'fieldRequired' => __('Required Field', 'pn-tasks-manager'),
+        'fieldRequiredDesc' => __('Users must fill this field to submit the form.', 'pn-tasks-manager'),
+        'typeText' => __('Text', 'pn-tasks-manager'),
+        'typeEmail' => __('Email', 'pn-tasks-manager'),
+        'typeTel' => __('Phone', 'pn-tasks-manager'),
+        'typeNumber' => __('Number', 'pn-tasks-manager'),
+        'typeDate' => __('Date', 'pn-tasks-manager'),
+        'typeTextarea' => __('Textarea', 'pn-tasks-manager'),
+        'typeSelect' => __('Select Dropdown', 'pn-tasks-manager'),
+        'typeCheckbox' => __('Checkbox', 'pn-tasks-manager'),
+        'edit' => __('Edit', 'pn-tasks-manager'),
+        'delete' => __('Delete', 'pn-tasks-manager'),
+        'moveUp' => __('Move Up', 'pn-tasks-manager'),
+        'moveDown' => __('Move Down', 'pn-tasks-manager'),
+        'cancel' => __('Cancel', 'pn-tasks-manager'),
+        'add' => __('Add', 'pn-tasks-manager'),
+        'update' => __('Update', 'pn-tasks-manager'),
+        'close' => __('Close', 'pn-tasks-manager'),
+        'saveChanges' => __('Save Changes', 'pn-tasks-manager'),
+        'saving' => __('Saving...', 'pn-tasks-manager'),
+        'changesSaved' => __('Changes saved successfully!', 'pn-tasks-manager'),
+        'errorSaving' => __('Error saving changes. Please try again.', 'pn-tasks-manager'),
+        'errorLabelRequired' => __('Field label is required.', 'pn-tasks-manager'),
+        'errorIdRequired' => __('Field ID is required.', 'pn-tasks-manager'),
+        'errorIdDuplicate' => __('This field ID already exists. Please use a unique ID.', 'pn-tasks-manager'),
+        'errorIdInvalid' => __('Field ID can only contain lowercase letters, numbers, and underscores.', 'pn-tasks-manager'),
+        'confirmDelete' => __('Are you sure you want to delete this field?', 'pn-tasks-manager'),
+      ],
+    ]);
+
+    // Enqueue custom fields admin CSS only for admins
     if (current_user_can('manage_options')) {
       wp_enqueue_style(
         'pn-tasks-manager-custom-fields',
@@ -239,70 +305,6 @@ class PN_TASKS_MANAGER_Shortcodes {
         [],
         PN_TASKS_MANAGER_VERSION
       );
-
-      wp_enqueue_script(
-        'pn-tasks-manager-custom-fields',
-        PN_TASKS_MANAGER_URL . 'assets/js/admin/pn-tasks-manager-custom-fields.js',
-        ['jquery', 'pn-tasks-manager-booking'],
-        PN_TASKS_MANAGER_VERSION,
-        true
-      );
-
-      // Localize custom fields script
-      wp_localize_script('pn-tasks-manager-custom-fields', 'pnTasksManagerCustomFields', [
-        'ajaxUrl' => admin_url('admin-ajax.php'),
-        'nonce' => wp_create_nonce('pn-tasks-manager-nonce'),
-        'i18n' => [
-          'manageCustomFields' => __('Manage Custom Fields', 'pn-tasks-manager'),
-          'addCustomField' => __('Add Custom Field', 'pn-tasks-manager'),
-          'noCustomFields' => __('No custom fields configured. Click "Add Custom Field" to get started.', 'pn-tasks-manager'),
-          'addField' => __('Add Field', 'pn-tasks-manager'),
-          'editField' => __('Edit Field', 'pn-tasks-manager'),
-          'fieldLabel' => __('Field Label', 'pn-tasks-manager'),
-          'fieldLabelPlaceholder' => __('Enter field label', 'pn-tasks-manager'),
-          'fieldLabelDesc' => __('The label displayed to users above the field.', 'pn-tasks-manager'),
-          'fieldId' => __('Field ID', 'pn-tasks-manager'),
-          'fieldIdPlaceholder' => __('field_id', 'pn-tasks-manager'),
-          'fieldIdDesc' => __('Unique identifier for this field (lowercase, numbers, and underscores only).', 'pn-tasks-manager'),
-          'fieldType' => __('Field Type', 'pn-tasks-manager'),
-          'fieldTypeDesc' => __('The type of input field to display.', 'pn-tasks-manager'),
-          'fieldPlaceholder' => __('Placeholder Text', 'pn-tasks-manager'),
-          'fieldPlaceholderPlaceholder' => __('Enter placeholder text', 'pn-tasks-manager'),
-          'fieldPlaceholderDesc' => __('Optional placeholder text shown inside the field.', 'pn-tasks-manager'),
-          'fieldOptions' => __('Options (for select fields)', 'pn-tasks-manager'),
-          'fieldOptionsPlaceholder' => __('Option 1' . "\n" . 'Option 2' . "\n" . 'Option 3', 'pn-tasks-manager'),
-          'fieldOptionsDesc' => __('Enter one option per line for select dropdowns.', 'pn-tasks-manager'),
-          'addOption' => __('Add Option', 'pn-tasks-manager'),
-          'enterOptionLabel' => __('Enter option label:', 'pn-tasks-manager'),
-          'fieldRequired' => __('Required Field', 'pn-tasks-manager'),
-          'fieldRequiredDesc' => __('Users must fill this field to submit the form.', 'pn-tasks-manager'),
-          'typeText' => __('Text', 'pn-tasks-manager'),
-          'typeEmail' => __('Email', 'pn-tasks-manager'),
-          'typeTel' => __('Phone', 'pn-tasks-manager'),
-          'typeNumber' => __('Number', 'pn-tasks-manager'),
-          'typeDate' => __('Date', 'pn-tasks-manager'),
-          'typeTextarea' => __('Textarea', 'pn-tasks-manager'),
-          'typeSelect' => __('Select Dropdown', 'pn-tasks-manager'),
-          'typeCheckbox' => __('Checkbox', 'pn-tasks-manager'),
-          'edit' => __('Edit', 'pn-tasks-manager'),
-          'delete' => __('Delete', 'pn-tasks-manager'),
-          'moveUp' => __('Move Up', 'pn-tasks-manager'),
-          'moveDown' => __('Move Down', 'pn-tasks-manager'),
-          'cancel' => __('Cancel', 'pn-tasks-manager'),
-          'add' => __('Add', 'pn-tasks-manager'),
-          'update' => __('Update', 'pn-tasks-manager'),
-          'close' => __('Close', 'pn-tasks-manager'),
-          'saveChanges' => __('Save Changes', 'pn-tasks-manager'),
-          'saving' => __('Saving...', 'pn-tasks-manager'),
-          'changesSaved' => __('Changes saved successfully!', 'pn-tasks-manager'),
-          'errorSaving' => __('Error saving changes. Please try again.', 'pn-tasks-manager'),
-          'errorLabelRequired' => __('Field label is required.', 'pn-tasks-manager'),
-          'errorIdRequired' => __('Field ID is required.', 'pn-tasks-manager'),
-          'errorIdDuplicate' => __('This field ID already exists. Please use a unique ID.', 'pn-tasks-manager'),
-          'errorIdInvalid' => __('Field ID can only contain lowercase letters, numbers, and underscores.', 'pn-tasks-manager'),
-          'confirmDelete' => __('Are you sure you want to delete this field?', 'pn-tasks-manager'),
-        ],
-      ]);
     }
 
     // Get holidays data
@@ -382,6 +384,13 @@ class PN_TASKS_MANAGER_Shortcodes {
           __('FRI', 'pn-tasks-manager'),
           __('SAT', 'pn-tasks-manager'),
         ],
+        'approve' => __('Approve', 'pn-tasks-manager'),
+        'reject' => __('Reject', 'pn-tasks-manager'),
+        'cancel' => __('Cancel', 'pn-tasks-manager'),
+        'setPending' => __('Set Pending', 'pn-tasks-manager'),
+        'noAppointments' => __('No appointments found.', 'pn-tasks-manager'),
+        'appointmentApproved' => __('Appointment approved successfully.', 'pn-tasks-manager'),
+        'appointmentRejected' => __('Appointment rejected.', 'pn-tasks-manager'),
       ],
     ]);
 

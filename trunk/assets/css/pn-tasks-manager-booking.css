@@ -301,6 +301,10 @@
 	color: #374151;
 }
 
+.pn-tasks-manager-booking-form-input{
+	height: auto;
+}
+
 .pn-tasks-manager-booking-form-input,
 .pn-tasks-manager-booking-form-textarea {
 	width: 100%;
@@ -350,6 +354,12 @@
 	font-weight: 500;
 	margin-bottom: 8px;
 	color: #374151;
+}
+
+.pn-tasks-manager-booking-timezone-selector select {
+	max-width: 100%;
+	width: 100%;
+	box-sizing: border-box;
 }
 
 .pn-tasks-manager-booking-timezone-note {
@@ -564,6 +574,151 @@
 	color: #6b7280;
 	font-size: 16px;
 	margin-bottom: 30px;
+}
+
+/* Admin Appointment Listing Panel */
+.pn-tasks-manager-booking-admin-panel-listing {
+	margin-bottom: 30px;
+	border: 1px solid #e0e0e0;
+	border-radius: 8px;
+	overflow: hidden;
+}
+
+.pn-tasks-manager-booking-admin-panel-header {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 12px 16px;
+	background-color: #f8f8f8;
+	cursor: pointer;
+	user-select: none;
+	border-bottom: 1px solid #e0e0e0;
+}
+
+.pn-tasks-manager-booking-admin-panel-header:hover {
+	background-color: #f0f0f0;
+}
+
+.pn-tasks-manager-booking-admin-panel-header span {
+	flex: 1;
+	font-weight: 600;
+	font-size: 14px;
+}
+
+.pn-tasks-manager-booking-admin-toggle-icon {
+	transition: transform 0.3s ease;
+}
+
+.pn-tasks-manager-booking-admin-panel-listing.open .pn-tasks-manager-booking-admin-toggle-icon {
+	transform: rotate(180deg);
+}
+
+.pn-tasks-manager-booking-admin-panel-body {
+	padding: 16px;
+}
+
+.pn-tasks-manager-booking-admin-filters {
+	display: flex;
+	gap: 8px;
+	margin-bottom: 16px;
+	flex-wrap: wrap;
+}
+
+.pn-tasks-manager-booking-admin-filter.active {
+	opacity: 1;
+}
+
+.pn-tasks-manager-booking-admin-table-wrapper {
+	overflow-x: auto;
+}
+
+.pn-tasks-manager-booking-admin-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 13px;
+}
+
+.pn-tasks-manager-booking-admin-table th,
+.pn-tasks-manager-booking-admin-table td {
+	padding: 10px 12px;
+	text-align: left;
+	border-bottom: 1px solid #e0e0e0;
+}
+
+.pn-tasks-manager-booking-admin-table th {
+	font-weight: 600;
+	background-color: #f8f8f8;
+	font-size: 12px;
+	text-transform: uppercase;
+	color: #666;
+}
+
+.pn-tasks-manager-booking-admin-table tbody tr:hover {
+	background-color: #f9f9f9;
+}
+
+.pn-tasks-manager-booking-admin-status {
+	display: inline-block;
+	padding: 3px 8px;
+	border-radius: 4px;
+	font-size: 11px;
+	font-weight: 600;
+	text-transform: uppercase;
+}
+
+.pn-tasks-manager-booking-admin-status-pending {
+	background-color: #fff3cd;
+	color: #856404;
+}
+
+.pn-tasks-manager-booking-admin-status-confirmed {
+	background-color: #d4edda;
+	color: #155724;
+}
+
+.pn-tasks-manager-booking-admin-status-cancelled {
+	background-color: #f8d7da;
+	color: #721c24;
+}
+
+.pn-tasks-manager-booking-admin-actions {
+	display: flex;
+	gap: 4px;
+	align-items: center;
+}
+
+.pn-tasks-manager-booking-admin-icon-btn {
+	background: none;
+	border: none;
+	cursor: pointer;
+	padding: 4px;
+	border-radius: 4px;
+	color: var(--pn-tasks-manager-color-main, #4a90d9);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	transition: background 0.2s, color 0.2s;
+}
+
+.pn-tasks-manager-booking-admin-icon-btn i {
+	font-size: 20px;
+}
+
+.pn-tasks-manager-booking-admin-icon-btn:hover {
+	background: var(--pn-tasks-manager-bg-color-main, rgba(74, 144, 217, 0.1));
+}
+
+.pn-tasks-manager-booking-admin-icon-btn-danger {
+	color: #d32f2f;
+}
+
+.pn-tasks-manager-booking-admin-icon-btn-danger:hover {
+	background: rgba(211, 47, 47, 0.1);
+}
+
+.pn-tasks-manager-booking-admin-icon-btn:disabled {
+	opacity: 0.4;
+	cursor: not-allowed;
 }
 
 /* === Responsive === */

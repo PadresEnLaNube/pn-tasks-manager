@@ -1017,6 +1017,18 @@ class PN_TASKS_MANAGER_Ajax
             'description' => !empty($_POST['description']) ? wp_kses_post(wp_unslash($_POST['description'])) : '',
             'image_id' => !empty($_POST['image_id']) ? absint($_POST['image_id']) : 0,
             'image_url' => !empty($_POST['image_url']) ? esc_url_raw(wp_unslash($_POST['image_url'])) : '',
+            'welcome_message' => !empty($_POST['welcome_message']) ? wp_kses_post(wp_unslash($_POST['welcome_message'])) : '',
+            'success_message' => !empty($_POST['success_message']) ? wp_kses_post(wp_unslash($_POST['success_message'])) : '',
+            'timezone' => !empty($_POST['timezone']) ? sanitize_text_field(wp_unslash($_POST['timezone'])) : '',
+            'show_timezone_selector' => !empty($_POST['show_timezone_selector']) ? '1' : '',
+            'require_approval' => !empty($_POST['require_approval']) ? '1' : '',
+            'notify_admin_email' => !empty($_POST['notify_admin_email']) ? '1' : '',
+            'admin_email' => !empty($_POST['admin_email']) ? sanitize_email(wp_unslash($_POST['admin_email'])) : '',
+            'custom_slots_enabled' => !empty($_POST['custom_slots_enabled']) ? '1' : '',
+            'custom_duration' => !empty($_POST['custom_duration']) ? absint($_POST['custom_duration']) : 0,
+            'custom_breaks_enabled' => !empty($_POST['custom_breaks_enabled']) ? '1' : '',
+            'custom_break_duration' => !empty($_POST['custom_break_duration']) ? absint($_POST['custom_break_duration']) : 0,
+            'custom_timeslots' => !empty($_POST['custom_timeslots']) ? sanitize_text_field(wp_unslash($_POST['custom_timeslots'])) : '',
           ];
 
           if (empty($shortcode_id)) {
@@ -1040,6 +1052,228 @@ class PN_TASKS_MANAGER_Ajax
               'message' => esc_html__('Error saving configuration.', 'pn-tasks-manager'),
             ]);
           }
+          exit;
+          break;
+
+        case 'approve_appointment':
+          if (!current_user_can('manage_options')) {
+            echo wp_json_encode([
+              'success' => false,
+              'message' => esc_html__('You do not have permission to approve appointments.', 'pn-tasks-manager'),
+            ]);
+            exit;
+          }
+
+          $appointment_id = !empty($_POST['appointment_id']) ? absint(wp_unslash($_POST['appointment_id'])) : 0;
+
+          if (empty($appointment_id)) {
+            echo wp_json_encode(['success' => false, 'message' => esc_html__('Invalid appointment ID.', 'pn-tasks-manager')]);
+            exit;
+          }
+
+          $appointment = get_post($appointment_id);
+          if (!$appointment || $appointment->post_type !== 'pn_tasks_appointment') {
+            echo wp_json_encode(['success' => false, 'message' => esc_html__('Appointment not found.', 'pn-tasks-manager')]);
+            exit;
+          }
+
+          $current_status = get_post_meta($appointment_id, 'pn_tasks_manager_appointment_status', true);
+          if ($current_status === 'confirmed') {
+            echo wp_json_encode(['success' => false, 'message' => esc_html__('This appointment is already confirmed.', 'pn-tasks-manager')]);
+            exit;
+          }
+
+          // Update status to confirmed
+          update_post_meta($appointment_id, 'pn_tasks_manager_appointment_status', 'confirmed');
+
+          // Send approval email to user
+          if (class_exists('PN_TASKS_MANAGER_Email_Service')) {
+            PN_TASKS_MANAGER_Email_Service::pn_tasks_manager_send_approval_email($appointment_id);
+          }
+
+          // Schedule reminder
+          if (class_exists('PN_TASKS_MANAGER_Appointment_Reminders')) {
+            PN_TASKS_MANAGER_Appointment_Reminders::pn_tasks_manager_schedule_reminder_24h($appointment_id);
+          }
+
+          do_action('pn_tasks_manager_appointment_approved', $appointment_id);
+
+          echo wp_json_encode(['success' => true, 'message' => esc_html__('Appointment approved successfully.', 'pn-tasks-manager')]);
+          exit;
+          break;
+
+        case 'reject_appointment':
+          if (!current_user_can('manage_options')) {
+            echo wp_json_encode([
+              'success' => false,
+              'message' => esc_html__('You do not have permission to reject appointments.', 'pn-tasks-manager'),
+            ]);
+            exit;
+          }
+
+          $appointment_id = !empty($_POST['appointment_id']) ? absint(wp_unslash($_POST['appointment_id'])) : 0;
+
+          if (empty($appointment_id)) {
+            echo wp_json_encode(['success' => false, 'message' => esc_html__('Invalid appointment ID.', 'pn-tasks-manager')]);
+            exit;
+          }
+
+          $appointment = get_post($appointment_id);
+          if (!$appointment || $appointment->post_type !== 'pn_tasks_appointment') {
+            echo wp_json_encode(['success' => false, 'message' => esc_html__('Appointment not found.', 'pn-tasks-manager')]);
+            exit;
+          }
+
+          $current_status = get_post_meta($appointment_id, 'pn_tasks_manager_appointment_status', true);
+          if ($current_status === 'cancelled') {
+            echo wp_json_encode(['success' => false, 'message' => esc_html__('This appointment is already cancelled.', 'pn-tasks-manager')]);
+            exit;
+          }
+
+          // Update status to cancelled
+          update_post_meta($appointment_id, 'pn_tasks_manager_appointment_status', 'cancelled');
+
+          // Unschedule reminder if exists
+          if (class_exists('PN_TASKS_MANAGER_Appointment_Reminders')) {
+            PN_TASKS_MANAGER_Appointment_Reminders::pn_tasks_manager_unschedule_reminder($appointment_id);
+          }
+
+          // Send rejection email to user
+          if (class_exists('PN_TASKS_MANAGER_Email_Service')) {
+            PN_TASKS_MANAGER_Email_Service::pn_tasks_manager_send_rejection_email($appointment_id);
+          }
+
+          do_action('pn_tasks_manager_appointment_rejected', $appointment_id);
+
+          echo wp_json_encode(['success' => true, 'message' => esc_html__('Appointment rejected.', 'pn-tasks-manager')]);
+          exit;
+          break;
+
+        case 'set_appointment_pending':
+          if (!current_user_can('manage_options')) {
+            echo wp_json_encode([
+              'success' => false,
+              'message' => esc_html__('You do not have permission to modify appointments.', 'pn-tasks-manager'),
+            ]);
+            exit;
+          }
+
+          $appointment_id = !empty($_POST['appointment_id']) ? absint(wp_unslash($_POST['appointment_id'])) : 0;
+
+          if (empty($appointment_id)) {
+            echo wp_json_encode(['success' => false, 'message' => esc_html__('Invalid appointment ID.', 'pn-tasks-manager')]);
+            exit;
+          }
+
+          $appointment = get_post($appointment_id);
+          if (!$appointment || $appointment->post_type !== 'pn_tasks_appointment') {
+            echo wp_json_encode(['success' => false, 'message' => esc_html__('Appointment not found.', 'pn-tasks-manager')]);
+            exit;
+          }
+
+          $current_status = get_post_meta($appointment_id, 'pn_tasks_manager_appointment_status', true);
+          if ($current_status === 'pending') {
+            echo wp_json_encode(['success' => false, 'message' => esc_html__('This appointment is already pending.', 'pn-tasks-manager')]);
+            exit;
+          }
+
+          // Unschedule existing reminder if was confirmed
+          if ($current_status === 'confirmed' && class_exists('PN_TASKS_MANAGER_Appointment_Reminders')) {
+            PN_TASKS_MANAGER_Appointment_Reminders::pn_tasks_manager_unschedule_reminder($appointment_id);
+          }
+
+          // Update status to pending
+          update_post_meta($appointment_id, 'pn_tasks_manager_appointment_status', 'pending');
+
+          do_action('pn_tasks_manager_appointment_set_pending', $appointment_id);
+
+          echo wp_json_encode(['success' => true, 'message' => esc_html__('Appointment set to pending.', 'pn-tasks-manager')]);
+          exit;
+          break;
+
+        case 'get_appointments_list':
+          if (!current_user_can('manage_options')) {
+            echo wp_json_encode([
+              'success' => false,
+              'message' => esc_html__('You do not have permission to view appointments.', 'pn-tasks-manager'),
+            ]);
+            exit;
+          }
+
+          $shortcode_id = !empty($_POST['shortcode_id']) ? sanitize_text_field(wp_unslash($_POST['shortcode_id'])) : '';
+          $status_filter = !empty($_POST['status_filter']) ? sanitize_text_field(wp_unslash($_POST['status_filter'])) : 'all';
+
+          $meta_query = [];
+
+          if (!empty($shortcode_id)) {
+            $meta_query[] = [
+              'key' => 'pn_tasks_manager_appointment_shortcode_id',
+              'value' => $shortcode_id,
+              'compare' => '=',
+            ];
+          }
+
+          if ($status_filter !== 'all') {
+            $meta_query[] = [
+              'key' => 'pn_tasks_manager_appointment_status',
+              'value' => $status_filter,
+              'compare' => '=',
+            ];
+          }
+
+          $args = [
+            'post_type' => 'pn_tasks_appointment',
+            'post_status' => 'publish',
+            'posts_per_page' => 50,
+            'fields' => 'ids',
+            'meta_query' => $meta_query,
+            'orderby' => 'meta_value',
+            'meta_key' => 'pn_tasks_manager_appointment_date',
+            'order' => 'DESC',
+          ];
+
+          $appointment_ids = get_posts($args);
+          $appointments = [];
+
+          foreach ($appointment_ids as $aid) {
+            $appointment = PN_TASKS_MANAGER_Appointment_Manager::pn_tasks_manager_get_appointment($aid);
+            if (!is_wp_error($appointment)) {
+              $appointments[] = $appointment;
+            }
+          }
+
+          echo wp_json_encode(['success' => true, 'appointments' => $appointments]);
+          exit;
+          break;
+
+        case 'upload_shortcode_image':
+          if (!current_user_can('manage_options') || empty($_FILES['file'])) {
+            echo wp_json_encode([
+              'success' => false,
+              'message' => esc_html__('Permission denied or no file provided.', 'pn-tasks-manager'),
+            ]);
+            exit;
+          }
+
+          require_once ABSPATH . 'wp-admin/includes/file.php';
+          require_once ABSPATH . 'wp-admin/includes/image.php';
+          require_once ABSPATH . 'wp-admin/includes/media.php';
+
+          $attachment_id = media_handle_upload('file', 0);
+
+          if (is_wp_error($attachment_id)) {
+            echo wp_json_encode([
+              'success' => false,
+              'message' => $attachment_id->get_error_message(),
+            ]);
+            exit;
+          }
+
+          echo wp_json_encode([
+            'success' => true,
+            'attachment_id' => $attachment_id,
+            'url' => wp_get_attachment_url($attachment_id),
+          ]);
           exit;
           break;
 
