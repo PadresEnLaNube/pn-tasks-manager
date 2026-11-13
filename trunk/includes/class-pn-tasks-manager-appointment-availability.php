@@ -24,7 +24,7 @@ class PN_TASKS_MANAGER_Appointment_Availability {
 		}
 
 		// Check if date is in the past
-		if (strtotime($date) < strtotime(date('Y-m-d'))) {
+		if (strtotime($date) < strtotime(gmdate('Y-m-d'))) {
 			return [];
 		}
 
@@ -34,7 +34,7 @@ class PN_TASKS_MANAGER_Appointment_Availability {
 		}
 
 		// Get day of week (lowercase, e.g., 'monday')
-		$day_of_week = strtolower(date('l', strtotime($date)));
+		$day_of_week = strtolower(gmdate('l', strtotime($date)));
 
 		// Get timeslots configuration
 		$timeslots_json = get_option('pn_tasks_manager_booking_timeslots', '{}');
@@ -123,7 +123,7 @@ class PN_TASKS_MANAGER_Appointment_Availability {
 		$booked_slots = self::pn_tasks_manager_get_booked_slots($date);
 
 		// Check if it's today to filter past time slots
-		$is_today = ($date === date('Y-m-d'));
+		$is_today = ($date === gmdate('Y-m-d'));
 		$current_time = $is_today ? current_time('H:i') : null;
 
 		// Mark slots as available or booked
@@ -201,7 +201,7 @@ class PN_TASKS_MANAGER_Appointment_Availability {
 		$break_duration_seconds = $break_duration * 60;
 
 		while ($start_time + $duration_seconds <= $end_time) {
-			$slot_time = date('H:i', $start_time);
+			$slot_time = gmdate('H:i', $start_time);
 
 			// Check if slot falls within a break period
 			$in_break = false;
@@ -303,7 +303,7 @@ class PN_TASKS_MANAGER_Appointment_Availability {
 		}
 
 		// Check if date is in the past
-		if (!empty($data['date']) && strtotime($data['date']) < strtotime(date('Y-m-d'))) {
+		if (!empty($data['date']) && strtotime($data['date']) < strtotime(gmdate('Y-m-d'))) {
 			$errors[] = __('Cannot book appointments in the past.', 'pn-tasks-manager');
 		}
 
@@ -333,7 +333,7 @@ class PN_TASKS_MANAGER_Appointment_Availability {
 		$duration = intval(get_option('pn_tasks_manager_booking_duration', 60));
 		$start_timestamp = strtotime($data['date'] . ' ' . $data['start_time']);
 		$end_timestamp = $start_timestamp + ($duration * 60);
-		$validated['end_time'] = date('H:i', $end_timestamp);
+		$validated['end_time'] = gmdate('H:i', $end_timestamp);
 		$validated['duration'] = $duration;
 
 		return $validated;
@@ -352,7 +352,7 @@ class PN_TASKS_MANAGER_Appointment_Availability {
 		$end = strtotime($end_date);
 
 		while ($current <= $end) {
-			$date = date('Y-m-d', $current);
+			$date = gmdate('Y-m-d', $current);
 			$slots = self::pn_tasks_manager_get_available_slots($date, $shortcode_id);
 
 			if (empty($slots)) {

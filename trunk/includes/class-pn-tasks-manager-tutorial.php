@@ -245,7 +245,9 @@ class PN_TASKS_MANAGER_Tutorial
     ?>
     <div class="pn-tasks-manager-tutorial-progress">
       <span class="pn-tasks-manager-tutorial-progress-text">
-        <?php echo esc_html(sprintf(__('Step %d of %d', 'pn-tasks-manager'), $current, $total)); ?>
+        <?php
+        /* translators: %1$d: the current step number, %2$d: the total number of steps */
+        echo esc_html(sprintf(__('Step %1$d of %2$d', 'pn-tasks-manager'), $current, $total)); ?>
       </span>
       <div class="pn-tasks-manager-tutorial-progress-bar">
         <div class="pn-tasks-manager-tutorial-progress-fill" style="width: <?php echo esc_attr($percentage); ?>%;"></div>

@@ -716,6 +716,7 @@ class PN_TASKS_MANAGER_Calendar {
               $tasks_count = count($day_tasks);
 
               // Mobile counter badge - shows count, hidden on desktop
+              /* translators: %d: the number of events on a calendar day */
               echo '<div class="pn-tasks-manager-calendar-day-count" data-calendar-year="' . esc_attr($day_year) . '" data-calendar-month="' . esc_attr($day_month) . '" data-calendar-day="' . esc_attr($day_day) . '" title="' . esc_attr(sprintf(_n('%d event', '%d events', $tasks_count, 'pn-tasks-manager'), $tasks_count)) . '">' . esc_html($tasks_count) . '</div>';
 
               // Desktop task icons - hidden on mobile
@@ -731,7 +732,7 @@ class PN_TASKS_MANAGER_Calendar {
                   $tooltip_text = $task_time . ' - ' . $tooltip_text;
                 }
 
-                echo '<div class="pn-tasks-manager-calendar-task-icon pn-tasks-manager-tooltip" data-task-id="' . esc_attr($task['id']) . '" data-type="' . $task_type . '" title="' . esc_attr($tooltip_text) . '" style="color: ' . esc_attr($task_color) . ';">';
+                echo '<div class="pn-tasks-manager-calendar-task-icon pn-tasks-manager-tooltip" data-task-id="' . esc_attr($task['id']) . '" data-type="' . esc_attr($task_type) . '" title="' . esc_attr($tooltip_text) . '" style="color: ' . esc_attr($task_color) . ';">';
                 echo '<i class="material-icons-outlined">' . esc_html($task_icon) . '</i>';
                 echo '</div>';
               }
@@ -810,7 +811,7 @@ class PN_TASKS_MANAGER_Calendar {
               $task_icon = isset($task['icon']) ? $task['icon'] : 'event';
               $task_color = isset($task['color']) ? $task['color'] : (get_option('pn_tasks_manager_color_main') ?: '#b84a00');
               $task_type = isset($task['type']) ? esc_attr($task['type']) : 'task';
-              echo '<div class="pn-tasks-manager-calendar-task-item pn-tasks-manager-calendar-task-item-week" data-task-id="' . esc_attr($task['id']) . '" data-type="' . $task_type . '">';
+              echo '<div class="pn-tasks-manager-calendar-task-item pn-tasks-manager-calendar-task-item-week" data-task-id="' . esc_attr($task['id']) . '" data-type="' . esc_attr($task_type) . '">';
               echo '<span class="pn-tasks-manager-calendar-task-icon-week" style="color: ' . esc_attr($task_color) . ';">';
               echo '<i class="material-icons-outlined">' . esc_html($task_icon) . '</i>';
               echo '</span>';
@@ -865,7 +866,7 @@ class PN_TASKS_MANAGER_Calendar {
               $task_color = isset($task['color']) ? $task['color'] : (get_option('pn_tasks_manager_color_main') ?: '#b84a00');
               $task_type = isset($task['type']) ? esc_attr($task['type']) : 'task';
             ?>
-              <div class="pn-tasks-manager-calendar-task-item pn-tasks-manager-calendar-task-item-day" data-task-id="<?php echo esc_attr($task['id']); ?>" data-type="<?php echo $task_type; ?>">
+              <div class="pn-tasks-manager-calendar-task-item pn-tasks-manager-calendar-task-item-day" data-task-id="<?php echo esc_attr($task['id']); ?>" data-type="<?php echo esc_attr($task_type); ?>">
                 <div class="pn-tasks-manager-calendar-task-icon-day" style="color: <?php echo esc_attr($task_color); ?>;">
                   <i class="material-icons-outlined"><?php echo esc_html($task_icon); ?></i>
                 </div>
@@ -996,7 +997,7 @@ class PN_TASKS_MANAGER_Calendar {
                   $tooltip_text = $task_time . ' - ' . $tooltip_text;
                 }
 
-                echo '<span class="pn-tasks-manager-calendar-year-task-icon pn-tasks-manager-tooltip" data-task-id="' . esc_attr($task['id']) . '" data-type="' . $task_type . '" title="' . esc_attr($tooltip_text) . '" style="color: ' . esc_attr($task_color) . ';">';
+                echo '<span class="pn-tasks-manager-calendar-year-task-icon pn-tasks-manager-tooltip" data-task-id="' . esc_attr($task['id']) . '" data-type="' . esc_attr($task_type) . '" title="' . esc_attr($tooltip_text) . '" style="color: ' . esc_attr($task_color) . ';">';
                 echo '<i class="material-icons-outlined">' . esc_html($task_icon) . '</i>';
                 echo '</span>';
               }
@@ -1081,7 +1082,7 @@ class PN_TASKS_MANAGER_Calendar {
         }
         
         // Generate unique ID
-        $uid = md5($task_id . $datetime . $site_url) . '@' . parse_url($site_url, PHP_URL_HOST);
+        $uid = md5($task_id . $datetime . $site_url) . '@' . wp_parse_url($site_url, PHP_URL_HOST);
         
         // Get task URL if available
         $task_url = '';
@@ -1203,7 +1204,7 @@ class PN_TASKS_MANAGER_Calendar {
                 }
                 
                 // Generate unique ID for this instance
-                $instance_uid = md5($task_id . $next_datetime . $site_url) . '@' . parse_url($site_url, PHP_URL_HOST);
+                $instance_uid = md5($task_id . $next_datetime . $site_url) . '@' . wp_parse_url($site_url, PHP_URL_HOST);
                 
                 // Add repeated event
                 $ics_content .= "BEGIN:VEVENT\r\n";

@@ -979,7 +979,7 @@ class PN_TASKS_MANAGER_Post_Type_Task {
   public function pn_tasks_manager_task_list_wrapper() {
     ob_start();
     ?>
-      <div class="pn-tasks-manager-cpt-list pn-tasks-manager-pn_tasks_task-list pn-tasks-manager-mb-100 pn-tasks-manager-max-width-700 pn-tasks-manager-margin-auto">
+      <div class="pn-tasks-manager-cpt-list pn-tasks-manager-pn_tasks_task-list pn-tasks-manager-mb-100 pn-tasks-manager-pb-100 pn-tasks-manager-max-width-700 pn-tasks-manager-margin-auto">
         <?php if (!is_user_logged_in()): ?>
           <?php echo do_shortcode('[pn-tasks-manager-call-to-action pn_tasks_manager_call_to_action_icon="error_outline" pn_tasks_manager_call_to_action_title="' . esc_html__('Access denied', 'pn-tasks-manager') . '" pn_tasks_manager_call_to_action_content="' . esc_html__('Log in or create an account to create and manage tasks.', 'pn-tasks-manager') . '" pn_tasks_manager_call_to_action_button_text="' . esc_html__('Create account', 'pn-tasks-manager') . '" pn_tasks_manager_call_to_action_button_link="' . esc_url(wp_registration_url()) . '"]'); ?>
         <?php else: ?>

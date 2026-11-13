@@ -37,14 +37,22 @@ if (class_exists('PN_TASKS_MANAGER_Appointment_Manager')) {
 
 		<?php if (!empty($old_date) && $old_date !== $date) : ?>
 			<p><strong><?php esc_html_e('Date changed:', 'pn-tasks-manager'); ?></strong><br>
-			<?php echo esc_html(sprintf(__('From: %s', 'pn-tasks-manager'), $formatted_old_date)); ?><br>
-			<?php echo esc_html(sprintf(__('To: %s', 'pn-tasks-manager'), $formatted_date)); ?></p>
+			<?php
+			/* translators: %s: the previous appointment date */
+			echo esc_html(sprintf(__('From: %s', 'pn-tasks-manager'), $formatted_old_date)); ?><br>
+			<?php
+			/* translators: %s: the new appointment date */
+			echo esc_html(sprintf(__('To: %s', 'pn-tasks-manager'), $formatted_date)); ?></p>
 		<?php endif; ?>
 
 		<?php if (!empty($old_start_time) && $old_start_time !== $start_time) : ?>
 			<p><strong><?php esc_html_e('Time changed:', 'pn-tasks-manager'); ?></strong><br>
-			<?php echo esc_html(sprintf(__('From: %s', 'pn-tasks-manager'), $old_start_time)); ?><br>
-			<?php echo esc_html(sprintf(__('To: %s', 'pn-tasks-manager'), $start_time)); ?></p>
+			<?php
+			/* translators: %s: the previous appointment time */
+			echo esc_html(sprintf(__('From: %s', 'pn-tasks-manager'), $old_start_time)); ?><br>
+			<?php
+			/* translators: %s: the new appointment time */
+			echo esc_html(sprintf(__('To: %s', 'pn-tasks-manager'), $start_time)); ?></p>
 		<?php endif; ?>
 	</div>
 <?php endif; ?>

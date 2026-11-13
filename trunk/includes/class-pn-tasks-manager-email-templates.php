@@ -137,7 +137,7 @@ class PN_TASKS_MANAGER_Email_Templates {
 			' . $content . '
 		</div>
 		<div class="email-footer">
-			<p>&copy; ' . date('Y') . ' ' . esc_html($site_name) . '</p>
+			<p>&copy; ' . gmdate('Y') . ' ' . esc_html($site_name) . '</p>
 			<p><a href="' . esc_url($site_url) . '">' . esc_html__('Visit our website', 'pn-tasks-manager') . '</a></p>
 		</div>
 	</div>

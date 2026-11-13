@@ -89,6 +89,22 @@ if (!isset($pn_tasks_manager_shortcode_config)) {
 					</tbody>
 				</table>
 			</div>
+			<!-- Calendar Sync Buttons -->
+			<div class="pn-tasks-manager-booking-admin-sync-actions">
+				<span class="pn-tasks-manager-booking-admin-sync-label"><?php esc_html_e('Export / Sync:', 'pn-tasks-manager'); ?></span>
+				<button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-btn-transparent pn-tasks-manager-booking-admin-export-ics" title="<?php esc_attr_e('Download ICS (Apple Calendar)', 'pn-tasks-manager'); ?>">
+					<i class="material-icons-outlined" style="vertical-align: middle; font-size: 16px;">download</i>
+					<?php esc_html_e('ICS / Apple', 'pn-tasks-manager'); ?>
+				</button>
+				<button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-btn-transparent pn-tasks-manager-booking-admin-sync-google" title="<?php esc_attr_e('Add to Google Calendar', 'pn-tasks-manager'); ?>">
+					<i class="material-icons-outlined" style="vertical-align: middle; font-size: 16px;">event</i>
+					<?php esc_html_e('Google', 'pn-tasks-manager'); ?>
+				</button>
+				<button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-btn-transparent pn-tasks-manager-booking-admin-sync-outlook" title="<?php esc_attr_e('Add to Outlook Calendar', 'pn-tasks-manager'); ?>">
+					<i class="material-icons-outlined" style="vertical-align: middle; font-size: 16px;">event</i>
+					<?php esc_html_e('Outlook', 'pn-tasks-manager'); ?>
+				</button>
+			</div>
 		</div>
 	</div>
 	<?php endif; ?>
@@ -205,6 +221,15 @@ if (!isset($pn_tasks_manager_shortcode_config)) {
 		<div id="pn-tasks-manager-booking-step-2" class="pn-tasks-manager-booking-step-content pn-tasks-manager-booking-hidden">
 			<h2><?php esc_html_e('Select a Date', 'pn-tasks-manager'); ?></h2>
 			<p class="subtitle"><?php esc_html_e('Choose a date for your appointment.', 'pn-tasks-manager'); ?></p>
+
+			<?php if ($is_admin): ?>
+			<div class="pn-tasks-manager-booking-admin-mode-wrapper">
+				<button type="button" id="pn-tasks-manager-booking-admin-mode-toggle" class="pn-tasks-manager-booking-admin-mode-btn">
+					<i class="material-icons-outlined">admin_panel_settings</i>
+					<span class="pn-tasks-manager-booking-admin-mode-label"><?php esc_html_e('Admin Mode: OFF', 'pn-tasks-manager'); ?></span>
+				</button>
+			</div>
+			<?php endif; ?>
 
 			<div id="pn-tasks-manager-booking-calendar" class="pn-tasks-manager-booking-calendar"></div>
 

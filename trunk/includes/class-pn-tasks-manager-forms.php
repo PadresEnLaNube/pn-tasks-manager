@@ -68,7 +68,7 @@ class PN_TASKS_MANAGER_Forms {
 
     // If no value is found and there's a default value in the input config, use it
     // BUT NOT for checkboxes in multiple fields, as empty string and 'off' are valid states (unchecked)
-    if (empty($current_value) && !empty($pn_tasks_manager_input['value'])) {
+    if ($current_value === false && !empty($pn_tasks_manager_input['value'])) {
       // For checkboxes in multiple fields, don't override empty values or 'off' with default
       if (!($pn_tasks_manager_meta_array && isset($pn_tasks_manager_input['type']) && $pn_tasks_manager_input['type'] === 'checkbox')) {
         $current_value = $pn_tasks_manager_input['value'];
@@ -824,6 +824,7 @@ class PN_TASKS_MANAGER_Forms {
         <div class="pn-tasks-manager-user-role-selector-wrapper" <?php echo wp_kses_post($pn_tasks_manager_parent_block); ?>>
           <?php if (!empty($users_with_role)): ?>
             <div class="pn-tasks-manager-mb-20 pn-tasks-manager-p-15 pn-tasks-manager-users-with-role-box">
+              <?php /* translators: %s: the role label name */ ?>
               <h4 class="pn-tasks-manager-mb-10"><?php echo esc_html(sprintf(__('Users with %s Role', 'pn-tasks-manager'), $role_label)); ?> <span class="pn-tasks-manager-role-badge"><?php echo count($users_with_role); ?></span></h4>
               <div class="pn-tasks-manager-users-with-role-list">
                 <?php foreach ($users_with_role as $user): ?>
@@ -832,6 +833,7 @@ class PN_TASKS_MANAGER_Forms {
               </div>
             </div>
           <?php else: ?>
+            <?php /* translators: %s: the role label name */ ?>
             <div class="pn-tasks-manager-mb-20 pn-tasks-manager-p-15 pn-tasks-manager-alert-warning"><p><i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">info</i> <?php echo esc_html(sprintf(__('No users currently have the %s role.', 'pn-tasks-manager'), $role_label)); ?></p></div>
           <?php endif; ?>
           <div class="pn-tasks-manager-mb-20">
@@ -844,7 +846,9 @@ class PN_TASKS_MANAGER_Forms {
           </div>
           <div class="pn-tasks-manager-role-actions pn-tasks-manager-mb-20">
             <input type="hidden" class="pn-tasks-manager-role-nonce" value="<?php echo esc_attr(wp_create_nonce('pn-tasks-manager-role-assignment')); ?>">
+            <?php /* translators: %s: the role label name */ ?>
             <div class="pn-tasks-manager-display-inline-block pn-tasks-manager-mr-10"><button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-assign-role-btn" data-input-id="<?php echo esc_attr($pn_tasks_manager_input['id']); ?>"><i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">person_add</i> <?php echo esc_html(sprintf(__('Assign %s Role', 'pn-tasks-manager'), $role_label)); ?></button></div>
+            <?php /* translators: %s: the role label name */ ?>
             <div class="pn-tasks-manager-display-inline-block"><button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-remove-role-btn" data-input-id="<?php echo esc_attr($pn_tasks_manager_input['id']); ?>"><i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">person_remove</i> <?php echo esc_html(sprintf(__('Remove %s Role', 'pn-tasks-manager'), $role_label)); ?></button></div>
           </div>
           <div class="pn-tasks-manager-role-message pn-tasks-manager-mt-20 pn-tasks-manager-display-none-soft"></div>

@@ -373,6 +373,16 @@ class PN_TASKS_MANAGER_Settings
       'label' => __('System', 'pn-tasks-manager'),
     ];
 
+    $pn_tasks_manager_options['pn_tasks_manager_show_banner'] = [
+      'id' => 'pn_tasks_manager_show_banner',
+      'class' => 'pn-tasks-manager-input pn-tasks-manager-width-100-percent',
+      'input' => 'input',
+      'type' => 'checkbox',
+      'label' => __('Show settings banner image', 'pn-tasks-manager'),
+      'description' => __('Show the banner image at the top of the settings page.', 'pn-tasks-manager'),
+      'default' => 'on',
+    ];
+
     // Colors subsection
     $pn_tasks_manager_options['pn_tasks_manager_colors_section_start'] = [
       'id' => 'pn_tasks_manager_colors_section_start',
@@ -553,8 +563,7 @@ class PN_TASKS_MANAGER_Settings
       'administrator',
       'pn_tasks_manager_options',
       [$this, 'pn_tasks_manager_options'],
-      esc_url(PN_TASKS_MANAGER_URL . 'assets/media/pn-tasks-manager-menu-icon.svg'),
-      58
+      esc_url(PN_TASKS_MANAGER_URL . 'assets/media/pn-tasks-manager-menu-icon.svg')
     );
 
     // Add Settings submenu at position 0 to appear first
@@ -574,10 +583,17 @@ class PN_TASKS_MANAGER_Settings
     ?>
     <div
       class="pn-tasks-manager-options pn-tasks-manager-max-width-1000 pn-tasks-manager-margin-auto pn-tasks-manager-mt-50 pn-tasks-manager-mb-50">
-      <img src="<?php echo esc_url(PN_TASKS_MANAGER_URL . 'assets/media/banner-1544x500.png'); ?>"
-        alt="<?php esc_html_e('Plugin main Banner', 'pn-tasks-manager'); ?>"
-        title="<?php esc_html_e('Plugin main Banner', 'pn-tasks-manager'); ?>"
-        class="pn-tasks-manager-width-100-percent pn-tasks-manager-border-radius-20 pn-tasks-manager-mb-30">
+      <?php if (get_option('pn_tasks_manager_show_banner', 'on') === 'on'): ?>
+      <div class="pn-tasks-manager-banner-wrapper">
+        <img src="<?php echo esc_url(PN_TASKS_MANAGER_URL . 'assets/media/banner-1544x500.png'); ?>"
+          alt="<?php esc_html_e('Plugin main Banner', 'pn-tasks-manager'); ?>"
+          title="<?php esc_html_e('Plugin main Banner', 'pn-tasks-manager'); ?>"
+          class="pn-tasks-manager-width-100-percent pn-tasks-manager-border-radius-20 pn-tasks-manager-mb-30">
+        <button type="button" id="pn-tasks-manager-banner-hide-btn" class="pn-tasks-manager-banner-hide-btn pn-tasks-manager-tooltip" title="<?php esc_attr_e('Hide image', 'pn-tasks-manager'); ?>">
+          <i class="material-icons-outlined">close</i>
+        </button>
+      </div>
+      <?php endif; ?>
       <h1 class="pn-tasks-manager-mb-30"><?php esc_html_e('PN Tasks Manager Settings', 'pn-tasks-manager'); ?></h1>
       <div class="pn-tasks-manager-options-fields pn-tasks-manager-mb-30 pn-tasks-manager-settings-pb-80">
         <form action="" method="post" id="pn-tasks-manager-form-setting"
@@ -696,7 +712,7 @@ class PN_TASKS_MANAGER_Settings
             $pn_is_rec = in_array($pn_slug, $pn_recommended, true);
             ?>
             <div class="pn-tasks-manager-rp-card" data-slug="<?php echo esc_attr($pn_slug); ?>">
-              <div class="pn-tasks-manager-rp-icon"><?php echo $pn_pl['icon']; ?></div>
+              <div class="pn-tasks-manager-rp-icon"><?php echo wp_kses_post($pn_pl['icon']); ?></div>
               <div class="pn-tasks-manager-rp-info">
                 <div class="pn-tasks-manager-rp-name">
                   <?php echo esc_html($pn_pl['name']); ?>
@@ -754,6 +770,7 @@ class PN_TASKS_MANAGER_Settings
       'nonce' => wp_create_nonce('pn-tasks-manager-nonce'),
       'settingsPages' => $pn_rp_settings,
       'i18n' => [
+        'confirmHideBanner' => __('Are you sure you want to hide the banner image? You can re-enable it in System settings.', 'pn-tasks-manager'),
         'confirmImport' => __('This will overwrite your current settings. Continue?', 'pn-tasks-manager'),
         'importSuccess' => __('Settings imported successfully. Reloading...', 'pn-tasks-manager'),
         'importError' => __('Error importing settings.', 'pn-tasks-manager'),

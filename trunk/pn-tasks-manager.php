@@ -12,10 +12,9 @@
  * @wordpress-plugin
  * Plugin Name:       PN Tasks Manager
  * Plugin URI:        https://padresenlanube.com/plugins/pn-tasks-manager/
- * Description:       Comprehensive task and appointment management plugin with smart page detection and interactive onboarding. Features include: Calendly-style appointment booking system with timezone support, approval workflow, per-instance custom slots and custom fields (v1.0.80), interactive calendar views (day, week, month, year), recurring tasks, task categories, public joinable tasks, ICS export, user rankings, Gutenberg blocks, email notifications, shortcodes, multilingual support, and role-based permissions.
- * Version:           1.0.80
- * Requires at least: 3.0
- * Tested up to:      7.0
+ * Description:       Comprehensive task and appointment management plugin with smart page detection and interactive onboarding. Features include: Calendly-style appointment booking system with timezone support, approval workflow, per-instance custom slots and custom fields (v1.0.81), interactive calendar views (day, week, month, year), recurring tasks, task categories, public joinable tasks, ICS export, user rankings, Gutenberg blocks, email notifications, shortcodes, multilingual support, and role-based permissions.
+ * Version:           1.0.81
+ * Requires at least: 5.9
  * Requires PHP:      7.2
  * Author:            Padres en la Nube
  * Author URI:        https://padresenlanube.com/
@@ -35,7 +34,7 @@ if (!defined('WPINC')) {
  * Start at version 1.0.0 and use SemVer - https://semver.org
  * Rename this for your plugin and update it as you release new versions.
  */
-define('PN_TASKS_MANAGER_VERSION', '1.0.80');
+define('PN_TASKS_MANAGER_VERSION', '1.0.81');
 define('PN_TASKS_MANAGER_DIR', plugin_dir_path(__FILE__));
 define('PN_TASKS_MANAGER_URL', plugin_dir_url(__FILE__));
 define('PN_TASKS_MANAGER_CPTS', [

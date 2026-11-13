@@ -2,9 +2,9 @@
 Contributors: felixmartinez, hamlet237
 Donate link: https://padresenlanube.com/
 Tags: task, time manager, tasking, time tracking, performance
-Requires at least: 3.0
-Tested up to: 7.0
-Stable tag: 1.0.80
+Requires at least: 5.9
+Tested up to: 7.1
+Stable tag: 1.0.81
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Manage your tasks and time tracking with this plugin. Create tasks, assign them to users, and track the time spent on each task.
@@ -102,13 +102,13 @@ PN Tasks Manager is a comprehensive WordPress plugin designed to help you manage
   * Support for break periods during work hours
   * Custom appointment duration settings
   * Email fallback system (MailPN → wp_mail)
-  * Timezone selector with auto-detection and business-to-user timezone conversion (NEW in 1.0.80)
-  * Appointment approval workflow with pending/approved/rejected statuses (NEW in 1.0.80)
-  * Per-instance custom slot configuration (duration, breaks, weekly schedule) (NEW in 1.0.80)
-  * Custom notification email per booking instance (NEW in 1.0.80)
-  * Frontend admin appointment management panel with approve/reject/set-pending actions (NEW in 1.0.80)
-  * Custom booking fields per instance (text, email, phone, number, date, textarea, select, checkbox) (NEW in 1.0.80)
-  * WYSIWYG welcome and success messages per booking instance (NEW in 1.0.80)
+  * Timezone selector with auto-detection and business-to-user timezone conversion (NEW in 1.0.81)
+  * Appointment approval workflow with pending/approved/rejected statuses (NEW in 1.0.81)
+  * Per-instance custom slot configuration (duration, breaks, weekly schedule) (NEW in 1.0.81)
+  * Custom notification email per booking instance (NEW in 1.0.81)
+  * Frontend admin appointment management panel with approve/reject/set-pending actions (NEW in 1.0.81)
+  * Custom booking fields per instance (text, email, phone, number, date, textarea, select, checkbox) (NEW in 1.0.81)
+  * WYSIWYG welcome and success messages per booking instance (NEW in 1.0.81)
 
 = Use Cases =
 
@@ -214,7 +214,7 @@ To uninstall the plugin, go to the 'Plugins' screen in WordPress, find the PN Ta
 
 == Changelog ==
 
-= 1.0.80 =
+= 1.0.81 =
 
 - Add timezone selector to the booking interface with auto-detection from the browser and a list of common timezones
 - Add timezone initialization, offset calculation, and time conversion functions in the booking JS

@@ -333,8 +333,8 @@ class PN_TASKS_MANAGER_Post_Type_Appointment {
 				$date = get_post_meta($post_id, 'pn_tasks_manager_appointment_date', true);
 				if ($date) {
 					$formatted_date = date_i18n(get_option('date_format'), strtotime($date));
-					$today = date('Y-m-d');
-					$tomorrow = date('Y-m-d', strtotime('+1 day'));
+					$today = gmdate('Y-m-d');
+					$tomorrow = gmdate('Y-m-d', strtotime('+1 day'));
 
 					// Add visual indicator for today/tomorrow
 					if ($date === $today) {
@@ -532,7 +532,7 @@ class PN_TASKS_MANAGER_Post_Type_Appointment {
 		// Date filter
 		if (isset($_GET['appointment_date_filter']) && !empty($_GET['appointment_date_filter'])) {
 			$date_filter = sanitize_text_field($_GET['appointment_date_filter']);
-			$today = date('Y-m-d');
+			$today = gmdate('Y-m-d');
 
 			switch ($date_filter) {
 				case 'today':
@@ -544,7 +544,7 @@ class PN_TASKS_MANAGER_Post_Type_Appointment {
 					break;
 
 				case 'tomorrow':
-					$tomorrow = date('Y-m-d', strtotime('+1 day'));
+					$tomorrow = gmdate('Y-m-d', strtotime('+1 day'));
 					$meta_query[] = [
 						'key' => 'pn_tasks_manager_appointment_date',
 						'value' => $tomorrow,
@@ -553,8 +553,8 @@ class PN_TASKS_MANAGER_Post_Type_Appointment {
 					break;
 
 				case 'this_week':
-					$start_of_week = date('Y-m-d', strtotime('monday this week'));
-					$end_of_week = date('Y-m-d', strtotime('sunday this week'));
+					$start_of_week = gmdate('Y-m-d', strtotime('monday this week'));
+					$end_of_week = gmdate('Y-m-d', strtotime('sunday this week'));
 					$meta_query[] = [
 						'key' => 'pn_tasks_manager_appointment_date',
 						'value' => [$start_of_week, $end_of_week],
@@ -564,8 +564,8 @@ class PN_TASKS_MANAGER_Post_Type_Appointment {
 					break;
 
 				case 'next_week':
-					$start_of_next_week = date('Y-m-d', strtotime('monday next week'));
-					$end_of_next_week = date('Y-m-d', strtotime('sunday next week'));
+					$start_of_next_week = gmdate('Y-m-d', strtotime('monday next week'));
+					$end_of_next_week = gmdate('Y-m-d', strtotime('sunday next week'));
 					$meta_query[] = [
 						'key' => 'pn_tasks_manager_appointment_date',
 						'value' => [$start_of_next_week, $end_of_next_week],
@@ -575,8 +575,8 @@ class PN_TASKS_MANAGER_Post_Type_Appointment {
 					break;
 
 				case 'this_month':
-					$start_of_month = date('Y-m-01');
-					$end_of_month = date('Y-m-t');
+					$start_of_month = gmdate('Y-m-01');
+					$end_of_month = gmdate('Y-m-t');
 					$meta_query[] = [
 						'key' => 'pn_tasks_manager_appointment_date',
 						'value' => [$start_of_month, $end_of_month],
