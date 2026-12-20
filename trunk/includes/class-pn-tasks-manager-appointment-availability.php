@@ -17,15 +17,31 @@ class PN_TASKS_MANAGER_Appointment_Availability {
 	 * @param string $date Date in YYYY-MM-DD format.
 	 * @return array Array of available time slots with their status.
 	 */
-	public static function pn_tasks_manager_get_available_slots($date, $shortcode_id = '') {
+	public static function pn_tasks_manager_get_available_slots($date, $shortcode_id = '', $exclude_appointment_id = 0, $exclude_waitlist_id = 0) {
 		// Validate date format
 		if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $date)) {
 			return [];
 		}
-
-		// Check if date is in the past
-		if (strtotime($date) < strtotime(gmdate('Y-m-d'))) {
+		list($year, $month, $day) = array_map('intval', explode('-', $date));
+		if (!checkdate($month, $day, $year)) {
 			return [];
+		}
+
+		// Check if date is in the past (site timezone)
+		$today = current_time('Y-m-d');
+		if ($date < $today) {
+			return [];
+		}
+
+		// Booking rules (buffers / minimum notice / maximum
+		// advance), resolved server-side from the saved settings
+		// and the saved booking-instance config.
+		$rules = PN_TASKS_MANAGER_Features::resolve_booking_rules($shortcode_id);
+		if ($rules['max_advance_days'] > 0) {
+			$last_bookable = gmdate('Y-m-d', strtotime($today . ' +' . $rules['max_advance_days'] . ' days'));
+			if ($date > $last_bookable) {
+				return [];
+			}
 		}
 
 		// Check if booking is enabled
@@ -34,6 +50,7 @@ class PN_TASKS_MANAGER_Appointment_Availability {
 		}
 
 		// Get day of week (lowercase, e.g., 'monday')
+		// gmdate(): English weekday key, must not be localized by wp_date().
 		$day_of_week = strtolower(gmdate('l', strtotime($date)));
 
 		// Get timeslots configuration
@@ -119,24 +136,57 @@ class PN_TASKS_MANAGER_Appointment_Availability {
 		// Sort slots chronologically
 		sort($all_slots);
 
-		// Get booked appointments for this date
-		$booked_slots = self::pn_tasks_manager_get_booked_slots($date);
+		// Booked appointment intervals around this date (the day
+		// before/after too, so buffers crossing midnight count).
+		$booked_intervals = self::pn_tasks_manager_get_booked_intervals($date, $exclude_appointment_id);
 
-		// Check if it's today to filter past time slots
-		$is_today = ($date === gmdate('Y-m-d'));
-		$current_time = $is_today ? current_time('H:i') : null;
+		// External calendar busy times (read-only sync, timestamps
+		// only) and active waitlist offers block slots exactly
+		// like booked appointments. The waitlist offer holder's own
+		// entry is excluded when they book with their token.
+		if (class_exists('PN_TASKS_MANAGER_Phase2')) {
+			$booked_intervals = array_merge(
+				$booked_intervals,
+				PN_TASKS_MANAGER_Phase2::external_busy_intervals($date),
+				PN_TASKS_MANAGER_Phase2::waitlist_hold_intervals($date, $exclude_waitlist_id)
+			);
+		}
 
-		// Mark slots as available or booked
+		// Earliest bookable start: now + minimum notice. This also
+		// covers slots that have already passed today.
+		// A waitlist offer holder (exclude_waitlist_id > 0) may book
+		// inside the minimum-notice window; past slots stay hidden.
+		$earliest_start = time() + ($exclude_waitlist_id > 0 ? 0 : $rules['min_notice_hours'] * HOUR_IN_SECONDS);
+
+		// Mark slots as available or booked. A slot is unavailable
+		// when the appointment plus its buffers would overlap an
+		// existing appointment plus its buffers, so the gap kept
+		// between two appointments is buffer_after of the earlier
+		// one plus buffer_before of the later one.
 		$result = [];
 		foreach ($all_slots as $slot) {
-			// Skip slots that have already passed today
-			if ($is_today && $current_time && $slot < $current_time) {
+			$slot_start = PN_TASKS_MANAGER_Features::datetime_from_parts($date, $slot);
+			if ($slot_start === null) {
 				continue;
+			}
+			$start_ts = $slot_start->getTimestamp();
+			if ($start_ts < $earliest_start) {
+				continue;
+			}
+			$expanded_start = $start_ts - $rules['buffer_before'] * MINUTE_IN_SECONDS;
+			$expanded_end = $start_ts + $duration * MINUTE_IN_SECONDS + $rules['buffer_after'] * MINUTE_IN_SECONDS;
+
+			$available = true;
+			foreach ($booked_intervals as $interval) {
+				if ($expanded_start < $interval['expanded_end'] && $interval['expanded_start'] < $expanded_end) {
+					$available = false;
+					break;
+				}
 			}
 
 			$result[] = [
 				'time'      => $slot,
-				'available' => !in_array($slot, $booked_slots),
+				'available' => $available,
 			];
 		}
 
@@ -150,8 +200,8 @@ class PN_TASKS_MANAGER_Appointment_Availability {
 	 * @param string $time Time in HH:MM format.
 	 * @return bool True if slot is available, false otherwise.
 	 */
-	public static function pn_tasks_manager_is_slot_available($date, $time, $shortcode_id = '') {
-		$slots = self::pn_tasks_manager_get_available_slots($date, $shortcode_id);
+	public static function pn_tasks_manager_is_slot_available($date, $time, $shortcode_id = '', $exclude_appointment_id = 0, $exclude_waitlist_id = 0) {
+		$slots = self::pn_tasks_manager_get_available_slots($date, $shortcode_id, $exclude_appointment_id, $exclude_waitlist_id);
 
 		foreach ($slots as $slot) {
 			if ($slot['time'] === $time && $slot['available']) {
@@ -201,7 +251,7 @@ class PN_TASKS_MANAGER_Appointment_Availability {
 		$break_duration_seconds = $break_duration * 60;
 
 		while ($start_time + $duration_seconds <= $end_time) {
-			$slot_time = gmdate('H:i', $start_time);
+			$slot_time = gmdate('H:i', $start_time); // Naive local time; wp_date() would shift it.
 
 			// Check if slot falls within a break period
 			$in_break = false;
@@ -227,41 +277,83 @@ class PN_TASKS_MANAGER_Appointment_Availability {
 	}
 
 	/**
-	 * Get booked time slots for a specific date.
+	 * Get booked appointment intervals around a date, expanded by
+	 * each appointment's own buffers.
 	 *
 	 * @param string $date Date in YYYY-MM-DD format.
-	 * @return array Array of booked time slots (HH:MM format).
+	 * @param int $exclude_appointment_id Appointment to ignore (when
+	 *                                    rescheduling it).
+	 * @return array List of ['expanded_start' => int, 'expanded_end' => int].
 	 */
-	private static function pn_tasks_manager_get_booked_slots($date) {
+	private static function pn_tasks_manager_get_booked_intervals($date, $exclude_appointment_id = 0) {
+		$from = gmdate('Y-m-d', strtotime($date . ' -1 day'));
+		$to = gmdate('Y-m-d', strtotime($date . ' +1 day'));
+
 		$args = [
 			'post_type'      => 'pn_tasks_appointment',
 			'post_status'    => 'publish',
 			'posts_per_page' => -1,
+			'fields'         => 'ids',
 			'meta_query'     => [
 				[
 					'key'     => 'pn_tasks_manager_appointment_date',
-					'value'   => $date,
-					'compare' => '=',
+					'value'   => [$from, $to],
+					'compare' => 'BETWEEN',
+					'type'    => 'DATE',
 				],
 				[
 					'key'     => 'pn_tasks_manager_appointment_status',
-					'value'   => ['confirmed', 'pending'],
+					'value'   => ['confirmed', 'pending', 'payment_pending'],
 					'compare' => 'IN',
 				],
 			],
 		];
 
-		$appointments = get_posts($args);
-		$booked_slots = [];
-
-		foreach ($appointments as $appointment) {
-			$start_time = get_post_meta($appointment->ID, 'pn_tasks_manager_appointment_start_time', true);
-			if ($start_time) {
-				$booked_slots[] = $start_time;
+		$intervals = [];
+		$rules_cache = [];
+		foreach (get_posts($args) as $appointment_id) {
+			if ((int) $appointment_id === (int) $exclude_appointment_id) {
+				continue;
 			}
+			// An expired payment hold no longer blocks the slot,
+			// even before the hourly release cron runs.
+			if (get_post_meta($appointment_id, 'pn_tasks_manager_appointment_status', true) === 'payment_pending') {
+				$hold_expires = (int) get_post_meta($appointment_id, 'pn_tasks_manager_appointment_payment_hold_expires', true);
+				if ($hold_expires > 0 && $hold_expires < time()) {
+					continue;
+				}
+			}
+			$appt_date = get_post_meta($appointment_id, 'pn_tasks_manager_appointment_date', true);
+			$start_time = get_post_meta($appointment_id, 'pn_tasks_manager_appointment_start_time', true);
+			$start = PN_TASKS_MANAGER_Features::datetime_from_parts($appt_date, $start_time);
+			if ($start === null) {
+				continue;
+			}
+			$end_time = get_post_meta($appointment_id, 'pn_tasks_manager_appointment_end_time', true);
+			$end = PN_TASKS_MANAGER_Features::datetime_from_parts($appt_date, $end_time);
+			if ($end === null) {
+				$duration = (int) get_post_meta($appointment_id, 'pn_tasks_manager_appointment_duration', true);
+				$end = $start->modify('+' . max(15, $duration) . ' minutes');
+			} elseif ($end <= $start) {
+				// End time after midnight.
+				$end = $end->modify('+1 day');
+			}
+
+			// Buffers of the instance this appointment was booked
+			// through (global rules when unknown).
+			$appt_shortcode_id = (string) get_post_meta($appointment_id, 'pn_tasks_manager_appointment_shortcode_id', true);
+			if (!isset($rules_cache[$appt_shortcode_id])) {
+				$rules_cache[$appt_shortcode_id] = PN_TASKS_MANAGER_Features::resolve_booking_rules($appt_shortcode_id);
+			}
+			$appt_rules = $rules_cache[$appt_shortcode_id];
+
+			$intervals[] = [
+				'expanded_start' => $start->getTimestamp() - $appt_rules['buffer_before'] * MINUTE_IN_SECONDS,
+				'expanded_end'   => $end->getTimestamp() + $appt_rules['buffer_after'] * MINUTE_IN_SECONDS,
+			];
 		}
 
-		return $booked_slots;
+		return $intervals;
 	}
 
 	/**
@@ -303,14 +395,58 @@ class PN_TASKS_MANAGER_Appointment_Availability {
 		}
 
 		// Check if date is in the past
-		if (!empty($data['date']) && strtotime($data['date']) < strtotime(gmdate('Y-m-d'))) {
+		if (!empty($data['date']) && $data['date'] < current_time('Y-m-d')) {
 			$errors[] = __('Cannot book appointments in the past.', 'pn-tasks-manager');
 		}
 
-		// Check if slot is available
-		if (!empty($data['date']) && !empty($data['start_time'])) {
-			$shortcode_id = isset($data['shortcode_id']) ? $data['shortcode_id'] : '';
-			if (!self::pn_tasks_manager_is_slot_available($data['date'], $data['start_time'], $shortcode_id)) {
+		// Booking rules are resolved server-side from the saved
+		// settings / booking-instance config, never from the
+		// request: buffers are enforced through slot availability
+		// below, minimum notice and maximum advance get explicit
+		// messages here.
+		$shortcode_id = isset($data['shortcode_id']) ? sanitize_key($data['shortcode_id']) : '';
+		$rules = PN_TASKS_MANAGER_Features::resolve_booking_rules($shortcode_id);
+		$slot_datetime = (!empty($data['date']) && !empty($data['start_time']))
+			? PN_TASKS_MANAGER_Features::datetime_from_parts($data['date'], $data['start_time'])
+			: null;
+
+		// A valid waitlist offer token for this exact slot excludes
+		// the holder's own hold below and waives the minimum
+		// notice (the slot may have freed up at short notice).
+		$waitlist_entry_id = 0;
+		if (!empty($data['waitlist_token']) && !empty($data['date']) && !empty($data['start_time'])
+			&& class_exists('PN_TASKS_MANAGER_Phase2')) {
+			$waitlist_entry_id = PN_TASKS_MANAGER_Phase2::validate_waitlist_token(
+				sanitize_text_field($data['waitlist_token']),
+				sanitize_text_field($data['date']),
+				sanitize_text_field($data['start_time']),
+				$shortcode_id
+			);
+		}
+
+		if ($waitlist_entry_id === 0 && $slot_datetime !== null && $rules['min_notice_hours'] > 0
+			&& $slot_datetime->getTimestamp() < time() + $rules['min_notice_hours'] * HOUR_IN_SECONDS) {
+			$errors[] = sprintf(
+				/* translators: %d: Hours */
+				__('Appointments must be booked at least %d hours in advance.', 'pn-tasks-manager'),
+				$rules['min_notice_hours']
+			);
+		}
+
+		if (!empty($data['date']) && $rules['max_advance_days'] > 0) {
+			$last_bookable = gmdate('Y-m-d', strtotime(current_time('Y-m-d') . ' +' . $rules['max_advance_days'] . ' days'));
+			if ($data['date'] > $last_bookable) {
+				$errors[] = sprintf(
+					/* translators: %d: Days */
+					__('Appointments can be booked at most %d days in advance.', 'pn-tasks-manager'),
+					$rules['max_advance_days']
+				);
+			}
+		}
+
+		// Check if slot is available (includes buffers)
+		if (empty($errors) && !empty($data['date']) && !empty($data['start_time'])) {
+			if (!self::pn_tasks_manager_is_slot_available($data['date'], $data['start_time'], $shortcode_id, 0, $waitlist_entry_id)) {
 				$errors[] = __('The selected time slot is not available.', 'pn-tasks-manager');
 			}
 		}
@@ -326,14 +462,27 @@ class PN_TASKS_MANAGER_Appointment_Availability {
 			'user_email'  => sanitize_email($data['user_email']),
 			'user_name'   => sanitize_text_field($data['user_name']),
 			'user_phone'  => isset($data['user_phone']) ? sanitize_text_field($data['user_phone']) : '',
+			'whatsapp_opt_in' => (isset($data['whatsapp_opt_in']) && $data['whatsapp_opt_in'] === 'yes') ? 'yes' : '',
 			'description' => isset($data['description']) ? sanitize_textarea_field($data['description']) : '',
 		];
 
-		// Calculate end time based on duration
+		// Calculate end time based on duration. A booking instance
+		// with custom slots uses its own duration (same resolution
+		// as slot availability, from the saved config only).
 		$duration = intval(get_option('pn_tasks_manager_booking_duration', 60));
+		if ($shortcode_id !== '') {
+			$configs = get_option('pn_tasks_manager_shortcode_configs', []);
+			if (is_array($configs) && isset($configs[$shortcode_id])) {
+				$config = PN_TASKS_MANAGER_Shortcode_Config::get_config($shortcode_id);
+				if (!empty($config['custom_slots_enabled']) && $config['custom_slots_enabled'] === '1'
+					&& !empty($config['custom_duration'])) {
+					$duration = intval($config['custom_duration']);
+				}
+			}
+		}
 		$start_timestamp = strtotime($data['date'] . ' ' . $data['start_time']);
 		$end_timestamp = $start_timestamp + ($duration * 60);
-		$validated['end_time'] = gmdate('H:i', $end_timestamp);
+		$validated['end_time'] = gmdate('H:i', $end_timestamp); // Naive local time; wp_date() would shift it.
 		$validated['duration'] = $duration;
 
 		return $validated;
@@ -350,6 +499,13 @@ class PN_TASKS_MANAGER_Appointment_Availability {
 		$availability = [];
 		$current = strtotime($start_date);
 		$end = strtotime($end_date);
+
+		// Bound the range: this endpoint is public and each day
+		// costs an availability calculation.
+		if ($current === false || $end === false || $end < $current
+			|| $end - $current > 400 * DAY_IN_SECONDS) {
+			return [];
+		}
 
 		while ($current <= $end) {
 			$date = gmdate('Y-m-d', $current);

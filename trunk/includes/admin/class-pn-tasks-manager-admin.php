@@ -48,6 +48,9 @@ class PN_TASKS_MANAGER_Admin {
 	 * @since    1.0.0
 	 */
 	public function pn_tasks_manager_enqueue_styles() {
+		if (!$this->pn_tasks_manager_is_plugin_admin_page() && !(class_exists('PN_TASKS_MANAGER_Common') && PN_TASKS_MANAGER_Common::pn_tasks_manager_is_own_admin_screen())) {
+			return;
+		}
 		wp_enqueue_style($this->plugin_name . '-admin', PN_TASKS_MANAGER_URL . 'assets/css/admin/pn-tasks-manager-admin.css', [], $this->version, 'all');
 	}
 
@@ -57,8 +60,38 @@ class PN_TASKS_MANAGER_Admin {
 	 * @since    1.0.0
 	 */
 	public function pn_tasks_manager_enqueue_scripts() {
+		if (!$this->pn_tasks_manager_is_plugin_admin_page() && !(class_exists('PN_TASKS_MANAGER_Common') && PN_TASKS_MANAGER_Common::pn_tasks_manager_is_own_admin_screen())) {
+			return;
+		}
 		wp_enqueue_media();
 		wp_enqueue_script($this->plugin_name . '-admin', PN_TASKS_MANAGER_URL . 'assets/js/admin/pn-tasks-manager-admin.js', ['jquery'], $this->version, false);
+	}
+
+	/**
+	 * Check if the current admin page belongs to this plugin.
+	 *
+	 * @return bool
+	 */
+	private function pn_tasks_manager_is_plugin_admin_page() {
+		$screen = function_exists('get_current_screen') ? get_current_screen() : null;
+		if (!$screen) {
+			return false;
+		}
+		$plugin_screens = [
+			'toplevel_page_pn_tasks_manager_options',
+			'pn_tasks_task',
+			'edit-pn_tasks_task',
+			'pn_tasks_appointment',
+			'edit-pn_tasks_appointment',
+		];
+		if (in_array($screen->id, $plugin_screens, true)) {
+			return true;
+		}
+		// Also match any page that starts with pn_tasks_manager or pn-tasks-manager
+		if (strpos($screen->id, 'pn_tasks_manager') !== false || strpos($screen->id, 'pn-tasks-manager') !== false) {
+			return true;
+		}
+		return false;
 	}
 
 	/**

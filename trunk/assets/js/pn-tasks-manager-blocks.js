@@ -38,7 +38,7 @@
   defs.forEach( function( def ) {
     // Register all blocks in JavaScript
     blocks.registerBlockType( def.name, {
-      apiVersion: 2,
+      apiVersion: 3,
       title: def.title,
       category: 'pn-tasks-manager',
       icon: 'excerpt-view',

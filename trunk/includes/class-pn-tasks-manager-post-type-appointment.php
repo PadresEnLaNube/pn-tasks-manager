@@ -158,6 +158,7 @@ class PN_TASKS_MANAGER_Post_Type_Appointment {
 				<label for="pn_tasks_manager_appointment_status"><strong><?php esc_html_e('Status:', 'pn-tasks-manager'); ?></strong></label><br>
 				<select id="pn_tasks_manager_appointment_status" name="pn_tasks_manager_appointment_status" class="widefat">
 					<option value="pending" <?php selected($status, 'pending'); ?>><?php esc_html_e('Pending', 'pn-tasks-manager'); ?></option>
+					<option value="payment_pending" <?php selected($status, 'payment_pending'); ?>><?php esc_html_e('Pending payment', 'pn-tasks-manager'); ?></option>
 					<option value="confirmed" <?php selected($status, 'confirmed'); ?>><?php esc_html_e('Confirmed', 'pn-tasks-manager'); ?></option>
 					<option value="cancelled" <?php selected($status, 'cancelled'); ?>><?php esc_html_e('Cancelled', 'pn-tasks-manager'); ?></option>
 				</select>
@@ -177,7 +178,7 @@ class PN_TASKS_MANAGER_Post_Type_Appointment {
 			return;
 		}
 
-		if (!wp_verify_nonce($_POST['pn_tasks_manager_appointment_nonce'], 'pn_tasks_manager_appointment_save')) {
+		if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['pn_tasks_manager_appointment_nonce'])), 'pn_tasks_manager_appointment_save')) {
 			return;
 		}
 
@@ -188,6 +189,11 @@ class PN_TASKS_MANAGER_Post_Type_Appointment {
 		if (!current_user_can('edit_post', $post_id)) {
 			return;
 		}
+
+		// Read the previous status before overwriting it, otherwise
+		// the pending -> confirmed / -> cancelled transitions below
+		// can never be detected.
+		$old_status = get_post_meta($post_id, 'pn_tasks_manager_appointment_status', true);
 
 		// Save metadata
 		$fields = [
@@ -203,13 +209,12 @@ class PN_TASKS_MANAGER_Post_Type_Appointment {
 
 		foreach ($fields as $field) {
 			if (isset($_POST[$field])) {
-				update_post_meta($post_id, $field, sanitize_text_field($_POST[$field]));
+				update_post_meta($post_id, $field, sanitize_text_field(wp_unslash($_POST[$field])));
 			}
 		}
 
 		// Handle status change to cancelled
-		$old_status = get_post_meta($post_id, 'pn_tasks_manager_appointment_status', true);
-		$new_status = isset($_POST['pn_tasks_manager_appointment_status']) ? sanitize_text_field($_POST['pn_tasks_manager_appointment_status']) : '';
+		$new_status = isset($_POST['pn_tasks_manager_appointment_status']) ? sanitize_text_field(wp_unslash($_POST['pn_tasks_manager_appointment_status'])) : '';
 
 		if ($old_status !== 'cancelled' && $new_status === 'cancelled') {
 			// Trigger cancellation email
@@ -333,8 +338,8 @@ class PN_TASKS_MANAGER_Post_Type_Appointment {
 				$date = get_post_meta($post_id, 'pn_tasks_manager_appointment_date', true);
 				if ($date) {
 					$formatted_date = date_i18n(get_option('date_format'), strtotime($date));
-					$today = gmdate('Y-m-d');
-					$tomorrow = gmdate('Y-m-d', strtotime('+1 day'));
+					$today = wp_date('Y-m-d');
+					$tomorrow = gmdate('Y-m-d', strtotime(wp_date('Y-m-d') . ' +1 day'));
 
 					// Add visual indicator for today/tomorrow
 					if ($date === $today) {
@@ -405,6 +410,9 @@ class PN_TASKS_MANAGER_Post_Type_Appointment {
 				if ($status === 'pending') {
 					echo '<span class="dashicons dashicons-clock" style="color: #dba617;"></span> ';
 					echo '<strong style="color: #dba617;">' . esc_html__('Pending', 'pn-tasks-manager') . '</strong>';
+				} elseif ($status === 'payment_pending') {
+					echo '<span class="dashicons dashicons-cart" style="color: #dba617;"></span> ';
+					echo '<strong style="color: #dba617;">' . esc_html__('Pending payment', 'pn-tasks-manager') . '</strong>';
 				} elseif ($status === 'confirmed') {
 					echo '<span class="dashicons dashicons-yes-alt" style="color: #00a32a;"></span> ';
 					echo '<strong style="color: #00a32a;">' . esc_html__('Confirmed', 'pn-tasks-manager') . '</strong>';
@@ -480,7 +488,7 @@ class PN_TASKS_MANAGER_Post_Type_Appointment {
 		}
 
 		// Status filter
-		$status = isset($_GET['appointment_status']) ? sanitize_text_field($_GET['appointment_status']) : '';
+		$status = isset($_GET['appointment_status']) ? sanitize_text_field(wp_unslash($_GET['appointment_status'])) : '';
 		?>
 		<select name="appointment_status">
 			<option value=""><?php esc_html_e('All Statuses', 'pn-tasks-manager'); ?></option>
@@ -491,7 +499,7 @@ class PN_TASKS_MANAGER_Post_Type_Appointment {
 		<?php
 
 		// Date filter
-		$date_filter = isset($_GET['appointment_date_filter']) ? sanitize_text_field($_GET['appointment_date_filter']) : '';
+		$date_filter = isset($_GET['appointment_date_filter']) ? sanitize_text_field(wp_unslash($_GET['appointment_date_filter'])) : '';
 		?>
 		<select name="appointment_date_filter">
 			<option value=""><?php esc_html_e('All Dates', 'pn-tasks-manager'); ?></option>
@@ -524,15 +532,15 @@ class PN_TASKS_MANAGER_Post_Type_Appointment {
 		if (isset($_GET['appointment_status']) && !empty($_GET['appointment_status'])) {
 			$meta_query[] = [
 				'key' => 'pn_tasks_manager_appointment_status',
-				'value' => sanitize_text_field($_GET['appointment_status']),
+				'value' => sanitize_text_field(wp_unslash($_GET['appointment_status'])),
 				'compare' => '=',
 			];
 		}
 
 		// Date filter
 		if (isset($_GET['appointment_date_filter']) && !empty($_GET['appointment_date_filter'])) {
-			$date_filter = sanitize_text_field($_GET['appointment_date_filter']);
-			$today = gmdate('Y-m-d');
+			$date_filter = sanitize_text_field(wp_unslash($_GET['appointment_date_filter']));
+			$today = wp_date('Y-m-d');
 
 			switch ($date_filter) {
 				case 'today':
@@ -544,7 +552,7 @@ class PN_TASKS_MANAGER_Post_Type_Appointment {
 					break;
 
 				case 'tomorrow':
-					$tomorrow = gmdate('Y-m-d', strtotime('+1 day'));
+					$tomorrow = gmdate('Y-m-d', strtotime(wp_date('Y-m-d') . ' +1 day'));
 					$meta_query[] = [
 						'key' => 'pn_tasks_manager_appointment_date',
 						'value' => $tomorrow,
@@ -553,8 +561,8 @@ class PN_TASKS_MANAGER_Post_Type_Appointment {
 					break;
 
 				case 'this_week':
-					$start_of_week = gmdate('Y-m-d', strtotime('monday this week'));
-					$end_of_week = gmdate('Y-m-d', strtotime('sunday this week'));
+					$start_of_week = gmdate('Y-m-d', strtotime('monday this week', strtotime(wp_date('Y-m-d'))));
+					$end_of_week = gmdate('Y-m-d', strtotime('sunday this week', strtotime(wp_date('Y-m-d'))));
 					$meta_query[] = [
 						'key' => 'pn_tasks_manager_appointment_date',
 						'value' => [$start_of_week, $end_of_week],
@@ -564,8 +572,8 @@ class PN_TASKS_MANAGER_Post_Type_Appointment {
 					break;
 
 				case 'next_week':
-					$start_of_next_week = gmdate('Y-m-d', strtotime('monday next week'));
-					$end_of_next_week = gmdate('Y-m-d', strtotime('sunday next week'));
+					$start_of_next_week = gmdate('Y-m-d', strtotime('monday next week', strtotime(wp_date('Y-m-d'))));
+					$end_of_next_week = gmdate('Y-m-d', strtotime('sunday next week', strtotime(wp_date('Y-m-d'))));
 					$meta_query[] = [
 						'key' => 'pn_tasks_manager_appointment_date',
 						'value' => [$start_of_next_week, $end_of_next_week],
@@ -575,8 +583,8 @@ class PN_TASKS_MANAGER_Post_Type_Appointment {
 					break;
 
 				case 'this_month':
-					$start_of_month = gmdate('Y-m-01');
-					$end_of_month = gmdate('Y-m-t');
+					$start_of_month = wp_date('Y-m-01');
+					$end_of_month = wp_date('Y-m-t');
 					$meta_query[] = [
 						'key' => 'pn_tasks_manager_appointment_date',
 						'value' => [$start_of_month, $end_of_month],

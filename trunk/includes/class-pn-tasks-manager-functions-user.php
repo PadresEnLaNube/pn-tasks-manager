@@ -120,10 +120,10 @@ class PN_TASKS_MANAGER_Functions_User {
 
     if(!empty($current_login_time)){
       update_user_meta($user_id, 'pn_tasks_manager_user_last_login', $current_login_time);
-      update_user_meta($user_id, 'pn_tasks_manager_user_current_login', current_time('timestamp'));
+      update_user_meta($user_id, 'pn_tasks_manager_user_current_login', time());
     }else {
-      update_user_meta($user_id, 'pn_tasks_manager_user_current_login', current_time('timestamp'));
-      update_user_meta($user_id, 'pn_tasks_manager_user_last_login', current_time('timestamp'));
+      update_user_meta($user_id, 'pn_tasks_manager_user_current_login', time());
+      update_user_meta($user_id, 'pn_tasks_manager_user_last_login', time());
     }
   }
 

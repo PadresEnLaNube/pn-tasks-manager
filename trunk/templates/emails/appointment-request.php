@@ -37,6 +37,10 @@ $formatted_date = date_i18n(get_option('date_format'), strtotime($date));
 	<?php endif; ?>
 </div>
 
+<?php if (class_exists('PN_TASKS_MANAGER_Features')) : ?>
+	<?php echo PN_TASKS_MANAGER_Features::email_video_html($id); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the builder. ?>
+<?php endif; ?>
+
 <p><a href="<?php echo esc_url(admin_url('post.php?post=' . $id . '&action=edit')); ?>" class="button">
 	<?php esc_html_e('View Appointment in Admin', 'pn-tasks-manager'); ?>
 </a></p>

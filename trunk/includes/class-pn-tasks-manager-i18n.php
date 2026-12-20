@@ -36,7 +36,7 @@ class PN_TASKS_MANAGER_i18n {
 
   public function pn_tasks_manager_timestamp_server_gap() {
     $time = new DateTime(gmdate('Y-m-d H:i:s', time()));
-    $current_time = new DateTime(gmdate('Y-m-d H:i:s', current_time('timestamp')));
+    $current_time = new DateTime(gmdate('Y-m-d H:i:s', time()));
 
     $interval = $current_time->diff($time);
     return ((($interval->invert) ? '-' : '+') . $interval->d . ' days ') . ((($interval->invert) ? '-' : '+') . $interval->h . ' hours ') . ((($interval->invert) ? '-' : '+') . $interval->i . ' minutes ') . ((($interval->invert) ? '-' : '+') . $interval->s . ' seconds');

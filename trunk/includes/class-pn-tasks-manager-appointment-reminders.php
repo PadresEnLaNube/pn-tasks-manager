@@ -33,12 +33,19 @@ class PN_TASKS_MANAGER_Appointment_Reminders {
 		$reminder_hours = intval(get_option('pn_tasks_manager_booking_reminder_hours', 24));
 		$reminder_seconds = $reminder_hours * HOUR_IN_SECONDS;
 
-		// Get appointment datetime
-		$appointment_datetime = strtotime($appointment['date'] . ' ' . $appointment['start_time']);
-		$reminder_time = $appointment_datetime - $reminder_seconds;
+		// Get appointment datetime in the site timezone, as a true
+		// Unix timestamp for WP Cron (strtotime() + current_time()
+		// mixed server/site offsets and shifted the reminder).
+		$appointment_datetime = class_exists('PN_TASKS_MANAGER_Features')
+			? PN_TASKS_MANAGER_Features::datetime_from_parts($appointment['date'], $appointment['start_time'])
+			: null;
+		if ($appointment_datetime === null) {
+			return false;
+		}
+		$reminder_time = $appointment_datetime->getTimestamp() - $reminder_seconds;
 
 		// Don't schedule if reminder time is in the past
-		if ($reminder_time < current_time('timestamp')) {
+		if ($reminder_time < time()) {
 			return false;
 		}
 

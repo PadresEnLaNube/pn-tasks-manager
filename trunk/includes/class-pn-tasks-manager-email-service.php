@@ -104,9 +104,9 @@ class PN_TASKS_MANAGER_Email_Service {
 		$email_status = !empty($email_status_json) ? json_decode($email_status_json, true) : [];
 
 		$email_status[$email_type . '_sent'] = true;
-		$email_status[$email_type . '_timestamp'] = current_time('timestamp');
+		$email_status[$email_type . '_timestamp'] = time();
 
-		update_post_meta($appointment_id, 'pn_tasks_manager_appointment_email_status', json_encode($email_status));
+		update_post_meta($appointment_id, 'pn_tasks_manager_appointment_email_status', wp_json_encode($email_status));
 
 		return true;
 	}
@@ -218,7 +218,7 @@ class PN_TASKS_MANAGER_Email_Service {
 
 		if ($sent) {
 			self::pn_tasks_manager_track_email($appointment_id, 'reminder');
-			update_post_meta($appointment_id, 'pn_tasks_manager_appointment_reminder_sent', current_time('timestamp'));
+			update_post_meta($appointment_id, 'pn_tasks_manager_appointment_reminder_sent', time());
 		}
 
 		return $sent;

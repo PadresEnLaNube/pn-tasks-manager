@@ -16,11 +16,23 @@
 
 /* PAGE MANAGER */
 .pn-tasks-manager-page-manager-wrapper { padding: 5px 0; }
-.pn-tasks-manager-page-manager-status { display: flex; align-items: center; gap: 5px; }
-.pn-tasks-manager-page-manager-badge { background: var(--pn-tasks-manager-bg-color-main); color: white; padding: 2px 8px; border-radius: 3px; font-size: 12px; }
-.pn-tasks-manager-page-manager-actions { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
-.pn-tasks-manager-page-manager-create-form { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-.pn-tasks-manager-page-manager-create-form .pn-tasks-manager-page-manager-title-input { max-width: 300px; }
+.pn-tasks-manager-page-manager-info { padding: 10px 0; }
+.pn-tasks-manager-page-manager-status { min-width: 0; }
+.pn-tasks-manager-page-manager-status strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pn-tasks-manager-page-manager-badge { display: inline-block; padding: 2px 8px; background: #e8e8e8; border-radius: 3px; font-size: 11px; text-transform: uppercase; font-weight: 500; white-space: nowrap; }
+.pn-tasks-manager-page-manager-actions { flex-shrink: 0; }
+.pn-tasks-manager-page-manager-actions a,
+.pn-tasks-manager-page-manager-actions button { color: #787c82; text-decoration: none; padding: 4px; display: inline-flex; align-items: center; background: none; border: none; cursor: pointer; }
+.pn-tasks-manager-page-manager-actions a:hover,
+.pn-tasks-manager-page-manager-actions button:hover { color: var(--pn-tasks-manager-color-main, #b84a00); }
+.pn-tasks-manager-page-manager-create-form { width: 100%; }
+.pn-tasks-manager-page-manager-create-form .pn-tasks-manager-btn { margin-top: 0; }
+.pn-tasks-manager-page-manager-suggestions { position: absolute; top: 100%; left: 0; right: 0; background: #fff; border: 1px solid #c3c4c7; border-top: none; border-radius: 0 0 4px 4px; box-shadow: 0 4px 12px rgba(0,0,0,.1); z-index: 100; max-height: 200px; overflow-y: auto; }
+.pn-tasks-manager-page-manager-suggestion-item { display: flex; align-items: center; gap: 8px; padding: 8px 12px; cursor: pointer; font-size: 13px; color: #1d2327; border-bottom: 1px solid #f0f0f1; }
+.pn-tasks-manager-page-manager-suggestion-item:last-child { border-bottom: none; }
+.pn-tasks-manager-page-manager-suggestion-item:hover { background: #f0f6fc; color: #2271b1; }
+.pn-tasks-manager-page-manager-suggestion-item i { font-size: 18px; color: #787c82; }
+.pn-tasks-manager-page-manager-suggestion-item small { margin-left: auto; color: #a7aaad; font-size: 11px; text-transform: capitalize; }
 
 /* Alert styles */
 .pn-tasks-manager-alert-info { background: #e5f5fa; border: 1px solid #87ceeb; border-radius: 4px; color: #0c5460; }
@@ -49,7 +61,9 @@ body.folded .pn-tasks-manager-settings-footer{left:36px}
 .pn-tasks-manager-settings-footer-plugin-name{color:#1d2327;font-size:12px;font-weight:600}
 .pn-tasks-manager-settings-footer-version{color:#787c82;font-size:12px;font-family:monospace}
 .pn-tasks-manager-settings-footer-right{display:flex;align-items:center;gap:8px}
-.pn-tasks-manager-settings-footer-icon-btn{background:none;border:1px solid #dcdcde;border-radius:6px;color:#787c82;cursor:pointer;width:34px;height:34px;display:flex;align-items:center;justify-content:center;padding:0;transition:all .2s ease}
+.pn-tasks-manager-settings-footer-icon-btn{background:none;border:1px solid #dcdcde;border-radius:6px;color:#787c82;cursor:pointer;min-width:34px;height:34px;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 10px;font-size:12px;transition:all .2s ease}
+.pn-tasks-manager-settings-footer-link{font-size:12px;text-decoration:none;white-space:nowrap}
+@media screen and (max-width:1100px){.pn-tasks-manager-settings-footer-btn-label{display:none}}
 .pn-tasks-manager-settings-footer-icon-btn:hover{background:#f0f0f1;border-color:#8c8f94;color:#1d2327}
 .pn-tasks-manager-settings-footer-icon-btn .material-icons-outlined{font-size:20px}
 .pn-tasks-manager-settings-footer .pn-tasks-manager-btn{margin:0}
@@ -71,8 +85,286 @@ body.folded .pn-tasks-manager-settings-footer{left:36px}
 .pn-tasks-manager-rp-recommended{display:inline-block;padding:2px 8px;background:#fef3cd;color:#856404;border-radius:4px;font-size:11px;font-weight:600;margin-left:8px;vertical-align:middle}
 @media screen and (max-width:600px){.pn-tasks-manager-rp-card{flex-wrap:wrap;gap:10px}.pn-tasks-manager-rp-action{width:100%;text-align:right}}
 /* Banner hide button */
-.pn-tasks-manager-banner-wrapper{position:relative}
-.pn-tasks-manager-banner-hide-btn{position:absolute;top:12px;right:12px;background:none;border:none;color:#333;cursor:pointer;padding:0;line-height:1;opacity:.7;transition:opacity .2s}
-.pn-tasks-manager-banner-hide-btn:hover{opacity:1}
-.pn-tasks-manager-banner-hide-btn i{font-size:22px}
-.pn-tasks-manager-banner-loader-overlay{position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(255,255,255,.7);border-radius:20px;display:flex;align-items:center;justify-content:center}
+.pn-tasks-manager-banner-wrapper{position:relative;display:inline-block;width:100%}
+.pn-tasks-manager-banner-hide-btn{position:absolute;top:16px;right:16px;background:rgba(0,0,0,.45);border:none;color:#fff;cursor:pointer;padding:4px;line-height:1;opacity:.85;transition:opacity .2s,background .2s;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:2;width:32px;height:32px}
+.pn-tasks-manager-banner-hide-btn:hover{opacity:1;background:rgba(0,0,0,.7)}
+.pn-tasks-manager-banner-hide-btn:focus{outline:2px solid #2271b1;outline-offset:2px}
+.pn-tasks-manager-banner-hide-btn i{font-size:20px;color:#fff}
+.pn-tasks-manager-banner-loader-overlay{position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(255,255,255,.7);border-radius:20px;display:flex;align-items:center;justify-content:center;z-index:3}
+
+/* Config summary blocks */
+.pntm-config-blocks{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-bottom:24px;align-items:start}
+.pntm-config-block{background:#fff;padding:10px;border-radius:8px;border:1px solid #ddd;box-shadow:0 2px 8px rgba(0,0,0,.1);transition:all .3s ease;position:relative;overflow:visible}
+.pntm-config-block:hover{box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.pntm-config-block-active::before,.pntm-config-block-inactive::before{content:'';position:absolute;top:-5px;right:5px;width:15px;height:15px;border-radius:50%;z-index:1}
+.pntm-config-block-active::before{background-color:#00a32a;box-shadow:0 0 0 2px rgba(0,163,42,.2)}
+.pntm-config-block-inactive::before{background-color:#d63638;box-shadow:0 0 0 2px rgba(214,54,56,.2)}
+.pntm-config-block-header{display:flex;align-items:center;justify-content:space-between;cursor:pointer;user-select:none;padding:6px 4px}
+.pntm-config-block-header:hover .pntm-config-block-title{color:#2271b1}
+.pntm-config-block-title{font-size:14px;font-weight:600;color:#1d2327;margin:0;display:flex;align-items:center;gap:6px}
+.pntm-config-block-title i{font-size:20px;color:#787c82}
+.pntm-config-block-arrow{font-size:20px;color:#a7aaad;transition:transform .2s}
+.pntm-config-block-body{padding:10px 4px 4px}
+.pntm-config-block-item{display:flex;justify-content:space-between;align-items:flex-start;padding:6px 0;border-bottom:1px solid #f0f0f1}
+.pntm-config-block-item:last-child{border-bottom:none}
+.pntm-config-block-label{font-size:13px;color:#50575e;font-weight:500}
+.pntm-config-block-value{font-size:13px;color:#1d2327;text-align:right;font-weight:400}
+.pntm-config-block-value-muted{color:#a7aaad;font-style:italic}
+@media(max-width:600px){.pntm-config-blocks{grid-template-columns:1fr}}
+
+/* ===== Settings page – explicit light-theme (dark admin theme support) ===== */
+.pn-tasks-manager-options {
+  color: #1d2327;
+}
+
+.pn-tasks-manager-options h1 {
+  color: #1d2327;
+}
+
+.pn-tasks-manager-options-fields {
+  border-radius: 8px;
+}
+
+/* ===== Minimalist style (old white-card look) ===== */
+.pn-tasks-manager-style-minimalist .pn-tasks-manager-options-fields {
+  background: #fff;
+  border: 1px solid #dcdcde;
+  box-shadow: 0 1px 4px rgba(0,0,0,.04);
+}
+
+.pn-tasks-manager-options-fields .pn-tasks-manager-form {
+  color: #1d2327;
+}
+
+/* Section toggle headers */
+.pn-tasks-manager-options-fields .pn-tasks-manager-toggle-wrapper > a {
+  color: inherit;
+}
+
+.pn-tasks-manager-options-fields .pn-tasks-manager-section-wrapper label {
+  color: var(--pn-tasks-manager-color-main, #b84a00);
+}
+
+.pn-tasks-manager-options-fields .pn-tasks-manager-toggle-wrapper .material-icons-outlined {
+  color: var(--pn-tasks-manager-color-main, #b84a00);
+}
+
+/* Input wrappers & labels */
+.pn-tasks-manager-options-fields .pn-tasks-manager-input-wrapper label {
+  color: #1d2327;
+}
+
+.pn-tasks-manager-options-fields small,
+.pn-tasks-manager-options-fields .description {
+  color: #646970;
+}
+
+/* Text inputs, selects, textareas */
+.pn-tasks-manager-options-fields input.pn-tasks-manager-input,
+.pn-tasks-manager-options-fields textarea.pn-tasks-manager-input,
+.pn-tasks-manager-options-fields select.pn-tasks-manager-input {
+  background-color: #fff;
+  border: 1px solid #8c8f94;
+  color: #1d2327;
+}
+
+.pn-tasks-manager-options-fields input.pn-tasks-manager-input:focus,
+.pn-tasks-manager-options-fields textarea.pn-tasks-manager-input:focus,
+.pn-tasks-manager-options-fields select.pn-tasks-manager-input:focus {
+  border-color: var(--pn-tasks-manager-color-main, #b84a00);
+  box-shadow: 0 0 0 1px var(--pn-tasks-manager-color-main, #b84a00);
+  outline: 0;
+}
+
+/* Switch / slider */
+.pn-tasks-manager-options-fields .pn-tasks-manager-slider {
+  background-color: #c3c4c7;
+}
+
+.pn-tasks-manager-options-fields .pn-tasks-manager-slider:before {
+  background-color: #fff;
+}
+
+.pn-tasks-manager-options-fields input:checked + .pn-tasks-manager-slider {
+  background-color: var(--pn-tasks-manager-bg-color-main, #b84a00);
+}
+
+/* Info blocks inside sections */
+.pn-tasks-manager-options-fields .pn-tasks-manager-section-info-block {
+  background: #f0f6fc;
+  border: 1px solid #c3c4c7;
+  border-radius: 4px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.pn-tasks-manager-options-fields .pn-tasks-manager-section-info-icon {
+  color: #2271b1;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.pn-tasks-manager-options-fields .pn-tasks-manager-section-info-block small {
+  color: #1d2327;
+  font-size: 13px;
+}
+
+/* Availability schedule inside settings */
+.pn-tasks-manager-options-fields .pn-tasks-manager-availability-schedule {
+  background: #fff;
+  border: 1px solid #dcdcde;
+  border-radius: 6px;
+}
+
+.pn-tasks-manager-options-fields .pn-tasks-manager-availability-day-header {
+  background: #f0f0f1;
+  color: #1d2327;
+}
+
+.pn-tasks-manager-options-fields .pn-tasks-manager-availability-day {
+  border-color: #dcdcde;
+}
+
+/* Section colored header */
+.pn-tasks-manager-section-colored > a > .pn-tasks-manager-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: var(--pn-tasks-manager-section-color, #f0f0f1);
+}
+
+.pn-tasks-manager-section-colored > a > .pn-tasks-manager-section-header label {
+  color: #fff;
+  font-weight: 600;
+}
+
+.pn-tasks-manager-section-colored > a > .pn-tasks-manager-section-header .material-icons-outlined {
+  color: #fff;
+}
+
+/* Divider inside settings */
+.pn-tasks-manager-options-fields .pn-tasks-manager-divider span {
+  background: #fff;
+}
+
+/* Holidays manager */
+.pn-tasks-manager-options-fields .pn-tasks-manager-holidays-list {
+  background: #fff;
+  border: 1px solid #dcdcde;
+  border-radius: 4px;
+}
+
+.pn-tasks-manager-options-fields .pn-tasks-manager-holiday-item {
+  color: #1d2327;
+  border-color: #f0f0f1;
+}
+
+/* ===== Modern style – ai-toolkits inspired purple accent ===== */
+.pn-tasks-manager-style-modern .pn-tasks-manager-options-fields {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+/* Section wrappers as elevated cards */
+.pn-tasks-manager-style-modern .pn-tasks-manager-options-fields .pn-tasks-manager-section-wrapper {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.06);
+  transition: box-shadow .2s ease;
+  overflow: hidden;
+}
+
+.pn-tasks-manager-style-modern .pn-tasks-manager-options-fields .pn-tasks-manager-section-wrapper:hover {
+  box-shadow: 0 4px 12px rgba(139,92,246,.10), 0 1px 3px rgba(0,0,0,.06);
+}
+
+/* Section toggle headers – gradient background */
+.pn-tasks-manager-style-modern .pn-tasks-manager-options-fields .pn-tasks-manager-toggle-wrapper > a {
+  background: linear-gradient(to right, #f8f9fa, #fff);
+  border-bottom: 1px solid #eee;
+  transition: background .2s ease;
+}
+
+/* Section toggle labels – purple accent */
+.pn-tasks-manager-style-modern .pn-tasks-manager-options-fields .pn-tasks-manager-section-wrapper label {
+  color: #8b5cf6;
+}
+
+/* Toggle icons – purple */
+.pn-tasks-manager-style-modern .pn-tasks-manager-options-fields .pn-tasks-manager-toggle-wrapper .material-icons-outlined {
+  color: #8b5cf6;
+}
+
+/* Icon containers with colored background */
+.pn-tasks-manager-style-modern .pn-tasks-manager-options-fields .pn-tasks-manager-section-icon {
+  background: rgba(139,92,246,.1);
+  border-radius: 8px;
+  padding: 6px;
+}
+
+/* Input focus states – purple */
+.pn-tasks-manager-style-modern .pn-tasks-manager-options-fields input.pn-tasks-manager-input:focus,
+.pn-tasks-manager-style-modern .pn-tasks-manager-options-fields textarea.pn-tasks-manager-input:focus,
+.pn-tasks-manager-style-modern .pn-tasks-manager-options-fields select.pn-tasks-manager-input:focus {
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 1px #8b5cf6;
+  outline: 0;
+}
+
+/* Checked slider – purple */
+.pn-tasks-manager-style-modern .pn-tasks-manager-options-fields input:checked + .pn-tasks-manager-slider {
+  background-color: #8b5cf6;
+}
+
+/* Section colored headers – purple gradient */
+.pn-tasks-manager-style-modern .pn-tasks-manager-section-colored > a > .pn-tasks-manager-section-header {
+  background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+}
+
+/* Config blocks – enhanced styling */
+.pn-tasks-manager-style-modern .pntm-config-block {
+  border-radius: 10px;
+  border-left: 3px solid #8b5cf6;
+  transition: box-shadow .2s ease, transform .15s ease;
+}
+
+.pn-tasks-manager-style-modern .pntm-config-block:hover {
+  box-shadow: 0 4px 12px rgba(139,92,246,.12);
+  transform: translateY(-1px);
+}
+
+/* Info blocks – purple tint */
+.pn-tasks-manager-style-modern .pn-tasks-manager-options-fields .pn-tasks-manager-section-info-block {
+  background: rgba(139,92,246,.05);
+  border-color: rgba(139,92,246,.2);
+}
+
+.pn-tasks-manager-style-modern .pn-tasks-manager-options-fields .pn-tasks-manager-section-info-icon {
+  color: #8b5cf6;
+}
+
+/* Divider line – subtle purple tint */
+.pn-tasks-manager-style-modern .pn-tasks-manager-options-fields .pn-tasks-manager-divider {
+  border-color: rgba(139,92,246,.12);
+}
+
+/* Availability schedule – modern borders */
+.pn-tasks-manager-style-modern .pn-tasks-manager-options-fields .pn-tasks-manager-availability-schedule {
+  border-radius: 10px;
+  border-color: #eee;
+}
+
+.pn-tasks-manager-style-modern .pn-tasks-manager-options-fields .pn-tasks-manager-availability-day-header {
+  background: linear-gradient(to right, #f8f9fa, #fff);
+}
+
+/* Holidays list – modern borders */
+.pn-tasks-manager-style-modern .pn-tasks-manager-options-fields .pn-tasks-manager-holidays-list {
+  border-radius: 10px;
+  border-color: #eee;
+}

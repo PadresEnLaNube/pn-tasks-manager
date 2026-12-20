@@ -72,14 +72,14 @@
 			          <?php if (!empty($pn_tasks_manager_images)): ?>
 			          	<?php if (has_post_thumbnail($post_id)): ?>
 				          	<div class="pn-tasks-manager-image pn-tasks-manager-cursor-grab">
-			                <a href="#" data-fancybox="gallery" data-src="<?php echo esc_url(get_the_post_thumbnail_url($post_id, 'full', ['class' => 'pn-tasks-manager-border-radius-10'])); ?>"><?php echo esc_html(get_the_post_thumbnail($post_id, 'thumbnail', ['class' => 'pn-tasks-manager-border-radius-10'])); ?></a>  
+			                <a href="#" data-fancybox="gallery" data-src="<?php echo esc_url(get_the_post_thumbnail_url($post_id, 'full', ['class' => 'pn-tasks-manager-border-radius-10'])); ?>"><?php echo wp_kses_post(get_the_post_thumbnail($post_id, 'thumbnail', ['class' => 'pn-tasks-manager-border-radius-10'])); ?></a>  
 			              </div>
 								  <?php endif ?>
 
 			            <?php foreach ($pn_tasks_manager_images as $pn_tasks_manager_image_id): ?>
 		              	<?php if (!empty($pn_tasks_manager_image_id)): ?>
 			              	<div class="pn-tasks-manager-image pn-tasks-manager-cursor-grab">
-			                	<a href="#" data-fancybox="gallery" data-src="<?php echo esc_url(wp_get_attachment_image_src($pn_tasks_manager_image_id, 'full')[0]); ?>"><?php echo esc_html(wp_get_attachment_image($pn_tasks_manager_image_id, 'thumbnail', false, ['class' => 'pn-tasks-manager-border-radius-10'])); ?></a>  
+			                	<a href="#" data-fancybox="gallery" data-src="<?php echo esc_url(wp_get_attachment_image_src($pn_tasks_manager_image_id, 'full')[0]); ?>"><?php echo wp_kses_post(wp_get_attachment_image($pn_tasks_manager_image_id, 'thumbnail', false, ['class' => 'pn-tasks-manager-border-radius-10'])); ?></a>  
 			              	</div>
 		              	<?php endif ?>
 			            <?php endforeach ?>
@@ -167,7 +167,7 @@
 							<div id="pn-tasks-manager-popup-player" class="pn-tasks-manager-display-none-soft">
 								<div id="pn-tasks-manager-popup-steps" class="pn-tasks-manager-mb-30" data-pn-tasks-manager-current-step="1">
 									<?php foreach ($pn_tasks_manager_steps as $pn_tasks_manager_index => $pn_tasks_manager_step): ?>
-										<div class="pn-tasks-manager-player-step <?php echo $pn_tasks_manager_index != 0 ? 'pn-tasks-manager-display-none-soft' : ''; ?>" data-pn-tasks-manager-step="<?php echo number_format($pn_tasks_manager_index + 1); ?>">
+										<div class="pn-tasks-manager-player-step <?php echo $pn_tasks_manager_index != 0 ? 'pn-tasks-manager-display-none-soft' : ''; ?>" data-pn-tasks-manager-step="<?php echo esc_attr(number_format($pn_tasks_manager_index + 1)); ?>">
 											<div class="pn-tasks-manager-display-table pn-tasks-manager-width-100-percent">
 												<div class="pn-tasks-manager-display-inline-table pn-tasks-manager-width-80-percent pn-tasks-manager-vertical-align-top">
 													<?php if (!empty($pn_tasks_manager_step)): ?>
@@ -177,7 +177,7 @@
 												<div class="pn-tasks-manager-display-inline-table pn-tasks-manager-width-20-percent pn-tasks-manager-vertical-align-top  pn-tasks-manager-text-align-right">
 													<h3>
 														<i class="material-icons-outlined pn-tasks-manager-display-inline pn-tasks-manager-player-timer-icon pn-tasks-manager-mr-10 pn-tasks-manager-font-size-30 pn-tasks-manager-vertical-align-middle">timer</i> 
-														<span class="pn-tasks-manager-player-timer pn-tasks-manager-display-inline"><?php echo number_format(pn_tasks_manager_minutes($pn_tasks_manager_steps_time[$pn_tasks_manager_index])); ?></span>'
+														<span class="pn-tasks-manager-player-timer pn-tasks-manager-display-inline"><?php echo esc_html(number_format(pn_tasks_manager_minutes($pn_tasks_manager_steps_time[$pn_tasks_manager_index]))); ?></span>'
 													</h3>
 												</div>
 											</div>

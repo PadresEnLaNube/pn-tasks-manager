@@ -261,6 +261,71 @@
         btn.data('loading', 0);
       });
     });
+    // Subtask checklist (task view): toggle + quick-add, with
+    // progress updated from the server response.
+    function pnUpdateSubtaskProgress(box, progress) {
+      if (!box.length || !progress) return;
+      box.find('.pn-tasks-manager-subtasks-progress-bar').css('width', progress.percent + '%');
+      box.find('.pn-tasks-manager-subtasks-progress-text').text(
+        progress.done + '/' + progress.total + ' done (' + progress.percent + '%)'
+      );
+    }
+    function pnSubtaskAjax(action, fields) {
+      var data = new FormData();
+      data.append('action', action);
+      data.append('nonce', (window.pn_tasks_manager_ajax && pn_tasks_manager_ajax.pn_tasks_manager_ajax_nonce) ? pn_tasks_manager_ajax.pn_tasks_manager_ajax_nonce : '');
+      Object.keys(fields).forEach(function(key) { data.append(key, fields[key]); });
+      return fetch((window.pn_tasks_manager_ajax && pn_tasks_manager_ajax.ajax_url) ? pn_tasks_manager_ajax.ajax_url : '/wp-admin/admin-ajax.php', {
+        method: 'POST',
+        credentials: 'same-origin',
+        body: data
+      }).then(function(r) { return r.json(); });
+    }
+    $(document).on('change', '.pn-tasks-manager-subtask-toggle', function() {
+      var checkbox = $(this);
+      var item = checkbox.closest('.pn-tasks-manager-subtask');
+      var box = checkbox.closest('.pn-tasks-manager-subtasks');
+      pnSubtaskAjax('pn_tasks_manager_subtask_toggle', {
+        subtask_id: item.attr('data-pn-tasks-manager-subtask-id'),
+        done: checkbox.is(':checked') ? '1' : '0'
+      }).then(function(resp) {
+        if (!resp || !resp.success) {
+          checkbox.prop('checked', !checkbox.is(':checked'));
+          alert((window.pn_tasks_manager_i18n && pn_tasks_manager_i18n.an_error_has_occurred) ? pn_tasks_manager_i18n.an_error_has_occurred : 'Error');
+          return;
+        }
+        item.find('span').css('text-decoration', resp.data.done ? 'line-through' : '');
+        pnUpdateSubtaskProgress(box, resp.data.progress);
+      }).catch(function() {
+        checkbox.prop('checked', !checkbox.is(':checked'));
+      });
+    });
+    $(document).on('click', '.pn-tasks-manager-subtask-add-btn', function() {
+      var box = $(this).closest('.pn-tasks-manager-subtasks');
+      var input = box.find('.pn-tasks-manager-subtask-title');
+      var title = (input.val() || '').trim();
+      if (!title) return;
+      pnSubtaskAjax('pn_tasks_manager_subtask_add', {
+        parent_id: box.attr('data-pn-tasks-manager-parent-id'),
+        title: title
+      }).then(function(resp) {
+        if (!resp || !resp.success) {
+          alert((window.pn_tasks_manager_i18n && pn_tasks_manager_i18n.an_error_has_occurred) ? pn_tasks_manager_i18n.an_error_has_occurred : 'Error');
+          return;
+        }
+        var item = $('<li class="pn-tasks-manager-subtask"></li>');
+        item.attr('data-pn-tasks-manager-subtask-id', resp.data.id);
+        var label = $('<label></label>');
+        label.append($('<input type="checkbox" class="pn-tasks-manager-subtask-toggle">'));
+        label.append($('<span></span>').text(' ' + resp.data.title));
+        item.append(label);
+        box.find('.pn-tasks-manager-subtasks-list').append(item);
+        input.val('');
+        pnUpdateSubtaskProgress(box, resp.data.progress);
+      }).catch(function() {
+        alert((window.pn_tasks_manager_i18n && pn_tasks_manager_i18n.an_error_has_occurred) ? pn_tasks_manager_i18n.an_error_has_occurred : 'Error');
+      });
+    });
     if ($('.pn-tasks-manager-countdown').length) {
       $('.pn-tasks-manager-countdown').each(function() {
         var pn_tasks_manager_countdown = $(this);

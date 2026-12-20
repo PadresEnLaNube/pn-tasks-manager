@@ -18,6 +18,18 @@ class PN_TASKS_MANAGER_Appointment_Manager {
 	 * @return int|WP_Error Appointment ID on success, WP_Error on failure.
 	 */
 	public static function pn_tasks_manager_create_appointment($args) {
+		// Booking configuration is resolved server-side from the saved
+		// shortcode config, never trusted from the caller/request.
+		$shortcode_id = !empty($args['shortcode_id']) ? sanitize_key($args['shortcode_id']) : '';
+		$configs = get_option('pn_tasks_manager_shortcode_configs', []);
+		$config = ($shortcode_id && is_array($configs) && isset($configs[$shortcode_id]))
+			? PN_TASKS_MANAGER_Shortcode_Config::get_config($shortcode_id)
+			: null;
+		$args['shortcode_id'] = $config ? $shortcode_id : '';
+		$args['require_approval'] = $config['require_approval'] ?? '';
+		$args['notify_admin_email'] = $config['notify_admin_email'] ?? '';
+		$args['admin_email_override'] = $config['admin_email'] ?? '';
+
 		// Validate data
 		$validated = PN_TASKS_MANAGER_Appointment_Availability::pn_tasks_manager_validate_appointment($args);
 
@@ -55,8 +67,16 @@ class PN_TASKS_MANAGER_Appointment_Manager {
 		update_post_meta($appointment_id, 'pn_tasks_manager_appointment_user_email', $validated['user_email']);
 		update_post_meta($appointment_id, 'pn_tasks_manager_appointment_user_name', $validated['user_name']);
 		update_post_meta($appointment_id, 'pn_tasks_manager_appointment_user_phone', $validated['user_phone']);
-		// Determine appointment status based on require_approval config
-		$status = (!empty($args['require_approval']) && $args['require_approval'] === '1') ? 'pending' : 'confirmed';
+		update_post_meta($appointment_id, 'pn_tasks_manager_appointment_whatsapp_opt_in', $validated['whatsapp_opt_in']);
+		// Determine appointment status based on require_approval config.
+		// A paid booking starts as payment_pending: the slot is held
+		// while the visitor pays in WooCommerce, and confirmation
+		// (emails, reminders, video link) waits for the paid order.
+		if (!empty($args['payment_required'])) {
+			$status = 'payment_pending';
+		} else {
+			$status = (!empty($args['require_approval']) && $args['require_approval'] === '1') ? 'pending' : 'confirmed';
+		}
 		update_post_meta($appointment_id, 'pn_tasks_manager_appointment_status', $status);
 
 		// Save WordPress user ID if logged in
@@ -84,8 +104,15 @@ class PN_TASKS_MANAGER_Appointment_Manager {
 		];
 		update_post_meta($appointment_id, 'pn_tasks_manager_appointment_email_status', json_encode($email_status));
 
-		// Send emails based on appointment status
-		if (class_exists('PN_TASKS_MANAGER_Email_Service')) {
+		// Generate the video-call link at confirmation time, before
+		// the confirmation email goes out.
+		if ($status === 'confirmed' && class_exists('PN_TASKS_MANAGER_Features')) {
+			PN_TASKS_MANAGER_Features::ensure_video_link($appointment_id);
+		}
+
+		// Send emails based on appointment status (payment_pending
+		// gets its own payment email from the WooCommerce layer)
+		if ($status !== 'payment_pending' && class_exists('PN_TASKS_MANAGER_Email_Service')) {
 			if ($status === 'pending') {
 				// Only send admin notification for pending appointments
 				PN_TASKS_MANAGER_Email_Service::pn_tasks_manager_send_pending_notification($appointment_id);
@@ -98,6 +125,17 @@ class PN_TASKS_MANAGER_Appointment_Manager {
 		// Schedule reminder email only for confirmed appointments
 		if ($status === 'confirmed' && class_exists('PN_TASKS_MANAGER_Appointment_Reminders')) {
 			PN_TASKS_MANAGER_Appointment_Reminders::pn_tasks_manager_schedule_reminder_24h($appointment_id);
+		}
+
+		// Schedule the WhatsApp reminder (no-op unless the Cloud
+		// API is configured and the client opted in).
+		if ($status === 'confirmed' && class_exists('PN_TASKS_MANAGER_Features')) {
+			PN_TASKS_MANAGER_Features::schedule_whatsapp_reminder($appointment_id);
+		}
+
+		// If this booking used a waitlist offer, mark it as used.
+		if (!empty($args['waitlist_token']) && class_exists('PN_TASKS_MANAGER_Phase2')) {
+			PN_TASKS_MANAGER_Phase2::consume_waitlist_offer($appointment_id, sanitize_text_field($args['waitlist_token']));
 		}
 
 		do_action('pn_tasks_manager_appointment_created', $appointment_id, $validated);
@@ -132,6 +170,13 @@ class PN_TASKS_MANAGER_Appointment_Manager {
 			'user_phone'  => get_post_meta($appointment_id, 'pn_tasks_manager_appointment_user_phone', true),
 			'user_id'     => get_post_meta($appointment_id, 'pn_tasks_manager_appointment_user_id', true),
 			'status'      => get_post_meta($appointment_id, 'pn_tasks_manager_appointment_status', true),
+			'whatsapp_opt_in' => get_post_meta($appointment_id, 'pn_tasks_manager_appointment_whatsapp_opt_in', true),
+			// Video link, wa.me fallback and token-protected ICS.
+			// This array is only returned to authorized callers
+			// (management token, owner, admin) and email templates.
+			'video_url'   => class_exists('PN_TASKS_MANAGER_Features') ? PN_TASKS_MANAGER_Features::get_video_url($appointment_id) : '',
+			'whatsapp_url' => class_exists('PN_TASKS_MANAGER_Features') ? PN_TASKS_MANAGER_Features::get_whatsapp_fallback_url($appointment_id) : '',
+			'ics_url'     => class_exists('PN_TASKS_MANAGER_Features') ? PN_TASKS_MANAGER_Features::get_appointment_ics_url($appointment_id) : '',
 		];
 
 		return $data;
@@ -155,6 +200,52 @@ class PN_TASKS_MANAGER_Appointment_Manager {
 		$old_date = get_post_meta($appointment_id, 'pn_tasks_manager_appointment_date', true);
 		$old_start_time = get_post_meta($appointment_id, 'pn_tasks_manager_appointment_start_time', true);
 		$date_time_changed = false;
+
+		// A reschedule must land on a bookable slot: same server-side
+		// rules as a new booking (buffers, minimum notice, maximum
+		// advance), resolved from the instance this appointment was
+		// booked through, ignoring the appointment itself. Editing
+		// only contact details never re-validates the slot.
+		$new_date = isset($args['date']) ? sanitize_text_field($args['date']) : $old_date;
+		$new_start_time = isset($args['start_time']) ? sanitize_text_field($args['start_time']) : $old_start_time;
+		if ($new_date !== $old_date || $new_start_time !== $old_start_time) {
+			$shortcode_id = (string) get_post_meta($appointment_id, 'pn_tasks_manager_appointment_shortcode_id', true);
+			$rules = PN_TASKS_MANAGER_Features::resolve_booking_rules($shortcode_id);
+			$slot_datetime = PN_TASKS_MANAGER_Features::datetime_from_parts($new_date, $new_start_time);
+			if ($slot_datetime === null) {
+				return new WP_Error('validation_error', __('Invalid date or time.', 'pn-tasks-manager'));
+			}
+			if ($rules['min_notice_hours'] > 0
+				&& $slot_datetime->getTimestamp() < time() + $rules['min_notice_hours'] * HOUR_IN_SECONDS) {
+				return new WP_Error('validation_error', sprintf(
+					/* translators: %d: Hours */
+					__('Appointments must be booked at least %d hours in advance.', 'pn-tasks-manager'),
+					$rules['min_notice_hours']
+				));
+			}
+			if ($rules['max_advance_days'] > 0) {
+				$last_bookable = gmdate('Y-m-d', strtotime(current_time('Y-m-d') . ' +' . $rules['max_advance_days'] . ' days'));
+				if ($new_date > $last_bookable) {
+					return new WP_Error('validation_error', sprintf(
+						/* translators: %d: Days */
+						__('Appointments can be booked at most %d days in advance.', 'pn-tasks-manager'),
+						$rules['max_advance_days']
+					));
+				}
+			}
+			if (!PN_TASKS_MANAGER_Appointment_Availability::pn_tasks_manager_is_slot_available($new_date, $new_start_time, $shortcode_id, $appointment_id)) {
+				return new WP_Error('validation_error', __('The selected time slot is not available.', 'pn-tasks-manager'));
+			}
+
+			// Keep the end time in sync with the new start time.
+			if (!isset($args['end_time'])) {
+				$duration = (int) get_post_meta($appointment_id, 'pn_tasks_manager_appointment_duration', true);
+				if ($duration <= 0) {
+					$duration = intval(get_option('pn_tasks_manager_booking_duration', 60));
+				}
+				$args['end_time'] = $slot_datetime->modify('+' . $duration . ' minutes')->format('H:i');
+			}
+		}
 
 		// Update post if title or description changed
 		if (isset($args['title']) || isset($args['description'])) {
@@ -180,12 +271,17 @@ class PN_TASKS_MANAGER_Appointment_Manager {
 			'user_email',
 			'user_name',
 			'user_phone',
+			'whatsapp_opt_in',
 			'status',
 		];
 
 		foreach ($meta_fields as $field) {
 			if (isset($args[$field])) {
-				update_post_meta($appointment_id, 'pn_tasks_manager_appointment_' . $field, sanitize_text_field($args[$field]));
+				$value = sanitize_text_field($args[$field]);
+				if ($field === 'whatsapp_opt_in') {
+					$value = $value === 'yes' ? 'yes' : '';
+				}
+				update_post_meta($appointment_id, 'pn_tasks_manager_appointment_' . $field, $value);
 
 				// Check if date or time changed
 				if ($field === 'date' && $args[$field] !== $old_date) {
@@ -205,7 +301,7 @@ class PN_TASKS_MANAGER_Appointment_Manager {
 		// Reschedule reminder if date/time changed
 		if ($date_time_changed && class_exists('PN_TASKS_MANAGER_Appointment_Reminders')) {
 			PN_TASKS_MANAGER_Appointment_Reminders::pn_tasks_manager_unschedule_reminder($appointment_id);
-			PN_TASKS_MANAGER_Appointment_Reminders::pn_tasks_manager_schedule_reminder($appointment_id);
+			PN_TASKS_MANAGER_Appointment_Reminders::pn_tasks_manager_reschedule_reminder($appointment_id);
 		}
 
 		do_action('pn_tasks_manager_appointment_updated', $appointment_id, $args);
@@ -438,11 +534,21 @@ class PN_TASKS_MANAGER_Appointment_Manager {
 
 		$expected_token = self::pn_tasks_manager_generate_appointment_token($appointment_id);
 
-		if (empty($expected_token)) {
+		if (empty($expected_token) || !hash_equals($expected_token, $token)) {
 			return false;
 		}
 
-		return hash_equals($expected_token, $token);
+		// Management links expire 7 days after the appointment date.
+		// The date is part of the signed token payload, so the expiry
+		// cannot be extended by tampering with the link. Rescheduling
+		// sends a fresh link in the modification email.
+		$date = get_post_meta($appointment_id, 'pn_tasks_manager_appointment_date', true);
+		$expiry = $date ? strtotime($date . ' 23:59:59 +7 days') : false;
+		if (!$expiry || time() > $expiry) {
+			return false;
+		}
+
+		return true;
 	}
 
 	/**

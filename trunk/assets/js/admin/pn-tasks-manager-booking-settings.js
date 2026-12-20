@@ -277,10 +277,51 @@
 	 * Render a holiday row
 	 */
 	function renderHolidayRow(date, holiday) {
+		const isRecurring = holiday.recurring || false;
+		let monthVal = '';
+		let dayVal = '';
+		let fullDate = date;
+
+		if (isRecurring && date.match(/^\d{2}-\d{2}$/)) {
+			monthVal = date.split('-')[0];
+			dayVal = date.split('-')[1];
+			fullDate = '';
+		} else if (date.match(/^\d{4}-\d{2}-\d{2}$/)) {
+			monthVal = date.split('-')[1];
+			dayVal = date.split('-')[2];
+		}
+
 		let html = '<div class="pn-tasks-manager-holiday-row" data-date="' + date + '">';
-		html += '<div class="pn-tasks-manager-holiday-date">';
-		html += '<input type="date" class="holiday-date" value="' + date + '">';
+
+		// Recurring toggle
+		html += '<div class="pn-tasks-manager-holiday-recurring">';
+		html += '<label class="pn-tasks-manager-holiday-recurring-label" title="' + pnTasksManagerBookingSettings.i18n.everyYear + '">';
+		html += '<input type="checkbox" class="holiday-recurring" ' + (isRecurring ? 'checked' : '') + '>';
+		html += '<span class="pn-tasks-manager-holiday-recurring-text">' + pnTasksManagerBookingSettings.i18n.everyYear + '</span>';
+		html += '</label>';
 		html += '</div>';
+
+		// Date input (full date) - shown when NOT recurring
+		html += '<div class="pn-tasks-manager-holiday-date pn-tasks-manager-holiday-date-full" style="' + (isRecurring ? 'display:none' : '') + '">';
+		html += '<input type="date" class="holiday-date-full" value="' + (isRecurring ? '' : fullDate) + '">';
+		html += '</div>';
+
+		// Month + Day selectors - shown when recurring
+		html += '<div class="pn-tasks-manager-holiday-date pn-tasks-manager-holiday-date-recurring" style="' + (isRecurring ? '' : 'display:none') + '">';
+		html += '<select class="holiday-month">';
+		for (let m = 1; m <= 12; m++) {
+			const mStr = String(m).padStart(2, '0');
+			html += '<option value="' + mStr + '" ' + (mStr === monthVal ? 'selected' : '') + '>' + pnTasksManagerBookingSettings.i18n.monthNames[m - 1] + '</option>';
+		}
+		html += '</select>';
+		html += '<select class="holiday-day">';
+		for (let d = 1; d <= 31; d++) {
+			const dStr = String(d).padStart(2, '0');
+			html += '<option value="' + dStr + '" ' + (dStr === dayVal ? 'selected' : '') + '>' + d + '</option>';
+		}
+		html += '</select>';
+		html += '</div>';
+
 		html += '<div class="pn-tasks-manager-holiday-name">';
 		html += '<input type="text" class="holiday-name" value="' + (holiday.name || '') + '" placeholder="' + pnTasksManagerBookingSettings.i18n.holidayName + '">';
 		html += '</div>';
@@ -305,7 +346,7 @@
 		// Add new holiday
 		container.on('click', '#add-holiday-btn', function () {
 			const today = new Date().toISOString().split('T')[0];
-			const newRow = renderHolidayRow(today, { name: '', all_day: true, custom: true });
+			const newRow = renderHolidayRow(today, { name: '', all_day: true, custom: true, recurring: false });
 			container.find('.pn-tasks-manager-holidays-list').append(newRow);
 			container.find('.pn-tasks-manager-no-holidays').remove();
 			container.trigger('change');
@@ -324,8 +365,36 @@
 			container.trigger('change');
 		});
 
+		// Toggle recurring mode
+		container.on('change', '.holiday-recurring', function () {
+			const row = $(this).closest('.pn-tasks-manager-holiday-row');
+			const isRecurring = $(this).is(':checked');
+
+			if (isRecurring) {
+				// Copy month/day from full date to selectors
+				const fullDate = row.find('.holiday-date-full').val();
+				if (fullDate) {
+					const parts = fullDate.split('-');
+					row.find('.holiday-month').val(parts[1]);
+					row.find('.holiday-day').val(parts[2]);
+				}
+				row.find('.pn-tasks-manager-holiday-date-full').hide();
+				row.find('.pn-tasks-manager-holiday-date-recurring').show();
+			} else {
+				// Build a full date from month/day selectors
+				const month = row.find('.holiday-month').val();
+				const day = row.find('.holiday-day').val();
+				const year = new Date().getFullYear();
+				row.find('.holiday-date-full').val(year + '-' + month + '-' + day);
+				row.find('.pn-tasks-manager-holiday-date-recurring').hide();
+				row.find('.pn-tasks-manager-holiday-date-full').show();
+			}
+
+			container.trigger('change');
+		});
+
 		// Update holiday date or name
-		container.on('change', '.holiday-date, .holiday-name', function () {
+		container.on('change', '.holiday-date-full, .holiday-month, .holiday-day, .holiday-name', function () {
 			container.trigger('change');
 		});
 	}
@@ -337,15 +406,25 @@
 		const holidays = {};
 
 		container.find('.pn-tasks-manager-holiday-row').each(function () {
-			const date = $(this).find('.holiday-date').val();
+			const isRecurring = $(this).find('.holiday-recurring').is(':checked');
 			const name = $(this).find('.holiday-name').val();
 			const isCustom = !$(this).find('.pn-tasks-manager-holiday-badge').length;
+			let dateKey;
 
-			if (date) {
-				holidays[date] = {
+			if (isRecurring) {
+				const month = $(this).find('.holiday-month').val();
+				const day = $(this).find('.holiday-day').val();
+				dateKey = month + '-' + day;
+			} else {
+				dateKey = $(this).find('.holiday-date-full').val();
+			}
+
+			if (dateKey) {
+				holidays[dateKey] = {
 					name: name,
 					all_day: true,
-					custom: isCustom
+					custom: isCustom,
+					recurring: isRecurring
 				};
 			}
 		});

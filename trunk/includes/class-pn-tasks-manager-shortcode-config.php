@@ -40,6 +40,13 @@ class PN_TASKS_MANAGER_Shortcode_Config
         'custom_breaks_enabled' => '',
         'custom_break_duration' => '',
         'custom_timeslots' => '',
+        'custom_buffer_before' => '',
+        'custom_buffer_after' => '',
+        'custom_min_notice_hours' => '',
+        'custom_max_advance_days' => '',
+        'payment_enabled' => '',
+        'payment_price' => '',
+        'payment_product_id' => 0,
       ]);
     }
 
@@ -60,6 +67,13 @@ class PN_TASKS_MANAGER_Shortcode_Config
       'custom_breaks_enabled' => '',
       'custom_break_duration' => '',
       'custom_timeslots' => '',
+      'custom_buffer_before' => '',
+      'custom_buffer_after' => '',
+      'custom_min_notice_hours' => '',
+      'custom_max_advance_days' => '',
+      'payment_enabled' => '',
+      'payment_price' => '',
+      'payment_product_id' => 0,
     ];
   }
 
@@ -95,12 +109,33 @@ class PN_TASKS_MANAGER_Shortcode_Config
       'custom_break_duration' => absint($config['custom_break_duration'] ?? 0),
       'custom_breaks_enabled' => sanitize_text_field($config['custom_breaks_enabled'] ?? ''),
       'custom_timeslots' => sanitize_text_field($config['custom_timeslots'] ?? ''),
+      // Booking-rule overrides: '' inherits the global setting,
+      // '0' is an explicit zero for this instance.
+      'custom_buffer_before' => self::sanitize_rule_override($config['custom_buffer_before'] ?? '', 240),
+      'custom_buffer_after' => self::sanitize_rule_override($config['custom_buffer_after'] ?? '', 240),
+      'custom_min_notice_hours' => self::sanitize_rule_override($config['custom_min_notice_hours'] ?? '', 720),
+      'custom_max_advance_days' => self::sanitize_rule_override($config['custom_max_advance_days'] ?? '', 730),
     ];
 
     return update_option('pn_tasks_manager_shortcode_configs', $configs);
   }
 
   /**
+   * Sanitize a booking-rule override: empty stays empty (inherit
+   * the global setting), anything else is capped to a number.
+   */
+  private static function sanitize_rule_override($value, $max)
+  {
+    if ($value === '' || $value === null || !is_numeric($value)) {
+      return '';
+    }
+    return (string) max(0, min($max, (int) $value));
+  }
+
+  /**
+   * Delete configuration for a shortcode instance
+   *
+   * @param string $shortcode_id Unique ID for the shortcode instance
    * Delete configuration for a shortcode instance
    *
    * @param string $shortcode_id Unique ID for the shortcode instance
@@ -139,17 +174,14 @@ class PN_TASKS_MANAGER_Shortcode_Config
 
     ob_start();
     ?>
-    <div class="pn-tasks-manager-shortcode-config-btn-wrapper">
-      <button type="button"
-              class="pn-tasks-manager-shortcode-config-edit-btn"
-              data-shortcode-id="<?php echo esc_attr($shortcode_id); ?>"
-              data-shortcode-type="<?php echo esc_attr($shortcode_type); ?>"
-              data-config="<?php echo esc_attr(wp_json_encode($config)); ?>"
-              title="<?php esc_attr_e('Edit shortcode configuration', 'pn-tasks-manager'); ?>">
-        <i class="material-icons-outlined">settings</i>
-        <span><?php esc_html_e('Configure', 'pn-tasks-manager'); ?></span>
-      </button>
-    </div>
+    <button type="button"
+            class="pn-tasks-manager-shortcode-config-edit-btn pn-tasks-manager-tooltip"
+            data-shortcode-id="<?php echo esc_attr($shortcode_id); ?>"
+            data-shortcode-type="<?php echo esc_attr($shortcode_type); ?>"
+            data-config="<?php echo esc_attr(wp_json_encode($config)); ?>"
+            title="<?php esc_attr_e('Configure', 'pn-tasks-manager'); ?>" aria-label="<?php esc_attr_e('Edit shortcode configuration', 'pn-tasks-manager'); ?>">
+      <i class="material-icons-outlined">settings</i>
+    </button>
     <?php
     return ob_get_clean();
   }
@@ -160,6 +192,9 @@ class PN_TASKS_MANAGER_Shortcode_Config
   public static function render_popup()
   {
     if (!current_user_can('manage_options')) {
+      return;
+    }
+    if (!PN_TASKS_MANAGER_Common::pn_tasks_manager_should_enqueue()) {
       return;
     }
 
@@ -189,7 +224,7 @@ class PN_TASKS_MANAGER_Shortcode_Config
               <input type="text"
                      id="pn-tasks-manager-shortcode-config-title"
                      name="title"
-                     class="pn-tasks-manager-field pn-tasks-manager-width-100-percent"
+                     class="pn-tasks-manager-input pn-tasks-manager-width-100-percent"
                      placeholder="<?php esc_attr_e('Enter custom title', 'pn-tasks-manager'); ?>">
             </div>
 
@@ -200,7 +235,7 @@ class PN_TASKS_MANAGER_Shortcode_Config
               </label>
               <textarea id="pn-tasks-manager-shortcode-config-description"
                         name="description"
-                        class="pn-tasks-manager-field pn-tasks-manager-width-100-percent pn-tasks-manager-wysiwyg"
+                        class="pn-tasks-manager-input pn-tasks-manager-width-100-percent pn-tasks-manager-wysiwyg"
                         rows="4"
                         placeholder="<?php esc_attr_e('Enter custom description', 'pn-tasks-manager'); ?>"></textarea>
             </div>
@@ -240,7 +275,7 @@ class PN_TASKS_MANAGER_Shortcode_Config
               </label>
               <textarea id="pn-tasks-manager-shortcode-config-welcome-message"
                         name="welcome_message"
-                        class="pn-tasks-manager-field pn-tasks-manager-width-100-percent pn-tasks-manager-wysiwyg"
+                        class="pn-tasks-manager-input pn-tasks-manager-width-100-percent pn-tasks-manager-wysiwyg"
                         rows="6"
                         placeholder="<?php esc_attr_e('Enter welcome message for step 1', 'pn-tasks-manager'); ?>"></textarea>
             </div>
@@ -252,7 +287,7 @@ class PN_TASKS_MANAGER_Shortcode_Config
               </label>
               <textarea id="pn-tasks-manager-shortcode-config-success-message"
                         name="success_message"
-                        class="pn-tasks-manager-field pn-tasks-manager-width-100-percent pn-tasks-manager-wysiwyg"
+                        class="pn-tasks-manager-input pn-tasks-manager-width-100-percent pn-tasks-manager-wysiwyg"
                         rows="6"
                         placeholder="<?php esc_attr_e('Enter success message for final step', 'pn-tasks-manager'); ?>"></textarea>
             </div>
@@ -264,7 +299,7 @@ class PN_TASKS_MANAGER_Shortcode_Config
               </label>
               <select id="pn-tasks-manager-shortcode-config-timezone"
                       name="timezone"
-                      class="pn-tasks-manager-field pn-tasks-manager-width-100-percent">
+                      class="pn-tasks-manager-input pn-tasks-manager-width-100-percent">
                 <option value=""><?php esc_html_e('Select timezone', 'pn-tasks-manager'); ?></option>
                 <?php
                 $timezones = timezone_identifiers_list();
@@ -352,9 +387,77 @@ class PN_TASKS_MANAGER_Shortcode_Config
               <input type="email"
                      id="pn-tasks-manager-shortcode-config-admin-email"
                      name="admin_email"
-                     class="pn-tasks-manager-field pn-tasks-manager-width-100-percent"
+                     class="pn-tasks-manager-input pn-tasks-manager-width-100-percent"
                      placeholder="<?php esc_attr_e('admin@example.com', 'pn-tasks-manager'); ?>">
               <p class="description"><?php esc_html_e('Email address to receive appointment notifications.', 'pn-tasks-manager'); ?></p>
+            </div>
+
+            <!-- Booking Rules Overrides (for booking shortcode) -->
+            <div class="pn-tasks-manager-form-group pn-tasks-manager-shortcode-config-booking-field" style="display: none;">
+              <label class="pn-tasks-manager-form-label">
+                <?php esc_html_e('Booking Rules for This Instance', 'pn-tasks-manager'); ?>
+              </label>
+              <p class="description"><?php esc_html_e('Leave a field empty to inherit the global setting, or enter 0 to disable that rule for this booking instance only.', 'pn-tasks-manager'); ?></p>
+            </div>
+
+            <div class="pn-tasks-manager-form-group pn-tasks-manager-shortcode-config-booking-field" style="display: none;">
+              <label for="pn-tasks-manager-shortcode-config-buffer-before" class="pn-tasks-manager-form-label">
+                <?php esc_html_e('Buffer Before Appointment (minutes)', 'pn-tasks-manager'); ?>
+              </label>
+              <input type="number"
+                     id="pn-tasks-manager-shortcode-config-buffer-before"
+                     name="custom_buffer_before"
+                     class="pn-tasks-manager-field"
+                     min="0"
+                     max="240"
+                     step="5"
+                     placeholder="<?php esc_attr_e('Inherit global', 'pn-tasks-manager'); ?>"
+                     style="width: 160px;">
+            </div>
+
+            <div class="pn-tasks-manager-form-group pn-tasks-manager-shortcode-config-booking-field" style="display: none;">
+              <label for="pn-tasks-manager-shortcode-config-buffer-after" class="pn-tasks-manager-form-label">
+                <?php esc_html_e('Buffer After Appointment (minutes)', 'pn-tasks-manager'); ?>
+              </label>
+              <input type="number"
+                     id="pn-tasks-manager-shortcode-config-buffer-after"
+                     name="custom_buffer_after"
+                     class="pn-tasks-manager-field"
+                     min="0"
+                     max="240"
+                     step="5"
+                     placeholder="<?php esc_attr_e('Inherit global', 'pn-tasks-manager'); ?>"
+                     style="width: 160px;">
+            </div>
+
+            <div class="pn-tasks-manager-form-group pn-tasks-manager-shortcode-config-booking-field" style="display: none;">
+              <label for="pn-tasks-manager-shortcode-config-min-notice" class="pn-tasks-manager-form-label">
+                <?php esc_html_e('Minimum Booking Notice (hours)', 'pn-tasks-manager'); ?>
+              </label>
+              <input type="number"
+                     id="pn-tasks-manager-shortcode-config-min-notice"
+                     name="custom_min_notice_hours"
+                     class="pn-tasks-manager-field"
+                     min="0"
+                     max="720"
+                     step="1"
+                     placeholder="<?php esc_attr_e('Inherit global', 'pn-tasks-manager'); ?>"
+                     style="width: 160px;">
+            </div>
+
+            <div class="pn-tasks-manager-form-group pn-tasks-manager-shortcode-config-booking-field" style="display: none;">
+              <label for="pn-tasks-manager-shortcode-config-max-advance" class="pn-tasks-manager-form-label">
+                <?php esc_html_e('Maximum Booking Advance (days)', 'pn-tasks-manager'); ?>
+              </label>
+              <input type="number"
+                     id="pn-tasks-manager-shortcode-config-max-advance"
+                     name="custom_max_advance_days"
+                     class="pn-tasks-manager-field"
+                     min="0"
+                     max="730"
+                     step="1"
+                     placeholder="<?php esc_attr_e('Inherit global', 'pn-tasks-manager'); ?>"
+                     style="width: 160px;">
             </div>
 
             <!-- Custom Appointment Slots (for booking shortcode) -->
@@ -384,7 +487,7 @@ class PN_TASKS_MANAGER_Shortcode_Config
                 <input type="number"
                        id="pn-tasks-manager-shortcode-config-custom-duration"
                        name="custom_duration"
-                       class="pn-tasks-manager-field"
+                       class="pn-tasks-manager-input"
                        min="15"
                        max="480"
                        step="5"
@@ -416,7 +519,7 @@ class PN_TASKS_MANAGER_Shortcode_Config
                 <input type="number"
                        id="pn-tasks-manager-shortcode-config-custom-break-duration"
                        name="custom_break_duration"
-                       class="pn-tasks-manager-field"
+                       class="pn-tasks-manager-input"
                        min="5"
                        max="60"
                        step="5"
@@ -463,13 +566,58 @@ class PN_TASKS_MANAGER_Shortcode_Config
                 <input type="hidden" id="pn-tasks-manager-shortcode-config-custom-timeslots" name="custom_timeslots" value="">
               </div>
             </div>
+
+            <!-- Payment Settings (for booking shortcode) -->
+            <div class="pn-tasks-manager-form-group pn-tasks-manager-shortcode-config-booking-field" style="display: none;">
+              <div class="pn-tasks-manager-form-group-checkbox">
+                <label class="pn-tasks-manager-switch">
+                  <input type="checkbox"
+                         id="pn-tasks-manager-shortcode-config-payment-enabled"
+                         name="payment_enabled"
+                         value="1">
+                  <span class="pn-tasks-manager-slider pn-tasks-manager-round"></span>
+                </label>
+                <label for="pn-tasks-manager-shortcode-config-payment-enabled" class="pn-tasks-manager-form-label">
+                  <?php esc_html_e('Enable Payment', 'pn-tasks-manager'); ?>
+                </label>
+              </div>
+              <p class="description"><?php esc_html_e('Require payment via WooCommerce before confirming the appointment.', 'pn-tasks-manager'); ?></p>
+            </div>
+
+            <!-- Payment Price -->
+            <div class="pn-tasks-manager-form-group pn-tasks-manager-shortcode-config-booking-field pn-tasks-manager-shortcode-config-payment-fields" style="display: none;">
+              <label for="pn-tasks-manager-shortcode-config-payment-price" class="pn-tasks-manager-form-label">
+                <?php esc_html_e('Appointment Price', 'pn-tasks-manager'); ?>
+              </label>
+              <input type="number"
+                     id="pn-tasks-manager-shortcode-config-payment-price"
+                     name="payment_price"
+                     class="pn-tasks-manager-input"
+                     min="0"
+                     step="0.01"
+                     placeholder="0.00"
+                     style="width: 150px;">
+              <p class="description"><?php esc_html_e('Price for this booking instance. Overrides the global setting.', 'pn-tasks-manager'); ?></p>
+            </div>
+
+            <!-- Payment Product ID -->
+            <div class="pn-tasks-manager-form-group pn-tasks-manager-shortcode-config-booking-field pn-tasks-manager-shortcode-config-payment-fields" style="display: none;">
+              <label for="pn-tasks-manager-shortcode-config-payment-product-id" class="pn-tasks-manager-form-label">
+                <?php esc_html_e('WooCommerce Product ID (optional)', 'pn-tasks-manager'); ?>
+              </label>
+              <input type="number"
+                     id="pn-tasks-manager-shortcode-config-payment-product-id"
+                     name="payment_product_id"
+                     class="pn-tasks-manager-input"
+                     min="0"
+                     placeholder="0"
+                     style="width: 150px;">
+              <p class="description"><?php esc_html_e('Optional. If set, this WC product will be added to the order. Leave 0 for a fee-based order.', 'pn-tasks-manager'); ?></p>
+            </div>
           </form>
         </div>
 
         <div class="pn-tasks-manager-shortcode-config-popup-footer">
-          <button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-transparent pn-tasks-manager-popup-close-wrapper">
-            <?php esc_html_e('Cancel', 'pn-tasks-manager'); ?>
-          </button>
           <button type="button" class="pn-tasks-manager-btn pn-tasks-manager-shortcode-config-save-btn">
             <i class="material-icons-outlined">save</i>
             <?php esc_html_e('Save Configuration', 'pn-tasks-manager'); ?>
@@ -488,6 +636,11 @@ class PN_TASKS_MANAGER_Shortcode_Config
   public static function enqueue_assets()
   {
     if (!current_user_can('manage_options')) {
+      return;
+    }
+    // Frontend: only where a Tasks shortcode/block can be configured.
+    // Admin: only on this plugin's own screens.
+    if (!PN_TASKS_MANAGER_Common::pn_tasks_manager_should_enqueue()) {
       return;
     }
 
@@ -516,14 +669,35 @@ class PN_TASKS_MANAGER_Shortcode_Config
       true
     );
 
+    // Build global defaults for booking fields so the popup can show them as placeholders
+    $global_defaults = [
+      'timezone' => get_option('pn_tasks_manager_booking_timezone', ''),
+      'show_timezone_selector' => '1',
+      'require_approval' => '',
+      'notify_admin_email' => '',
+      'admin_email' => get_option('pn_tasks_manager_appointment_admin_email', get_option('admin_email')),
+      'custom_duration' => get_option('pn_tasks_manager_booking_duration', 60),
+      'custom_breaks_enabled' => get_option('pn_tasks_manager_booking_breaks_enabled', ''),
+      'custom_break_duration' => get_option('pn_tasks_manager_booking_break_duration', 15),
+      'custom_timeslots' => get_option('pn_tasks_manager_booking_timeslots', ''),
+      'payment_enabled' => get_option('pn_tasks_manager_payment_enabled', ''),
+      'payment_price' => get_option('pn_tasks_manager_payment_price', ''),
+      'payment_product_id' => absint(get_option('pn_tasks_manager_payment_product_id', 0)),
+    ];
+
     wp_localize_script('pn-tasks-manager-shortcode-config', 'pnTasksManagerShortcodeConfig', [
       'ajaxUrl' => admin_url('admin-ajax.php'),
       'nonce' => wp_create_nonce('pn-tasks-manager-nonce'),
+      'globalDefaults' => $global_defaults,
       'i18n' => [
         'saved' => __('Configuration saved successfully', 'pn-tasks-manager'),
         'error' => __('Error saving configuration', 'pn-tasks-manager'),
         'selectImage' => __('Select Image', 'pn-tasks-manager'),
         'useImage' => __('Use this image', 'pn-tasks-manager'),
+        /* translators: %s: global default value */
+        'globalDefault' => __('Global: %s', 'pn-tasks-manager'),
+        'globalEnabled' => __('Global: enabled', 'pn-tasks-manager'),
+        'globalDisabled' => __('Global: disabled', 'pn-tasks-manager'),
       ],
     ]);
   }

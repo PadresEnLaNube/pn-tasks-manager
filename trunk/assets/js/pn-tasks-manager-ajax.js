@@ -93,9 +93,9 @@
           pn_tasks_manager_get_main_message(pn_tasks_manager_i18n.an_error_has_occurred);
         }else {
           pn_tasks_manager_get_main_message(pn_tasks_manager_i18n.saved_successfully);
-          
+
           // Dispatch event when a task is saved successfully
-          if (data.pn_tasks_manager_form_post_type == 'pn_tasks_task' && 
+          if (data.pn_tasks_manager_form_post_type == 'pn_tasks_task' &&
               (data.pn_tasks_manager_form_subtype == 'post_new' || data.pn_tasks_manager_form_subtype == 'post_edit')) {
             var taskId = data.pn_tasks_manager_form_post_id || (response_json['task_id'] ? response_json['task_id'] : 0);
             $(document).trigger('pn_tasks_manager_task_saved', [taskId]);

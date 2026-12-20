@@ -989,3 +989,43 @@
 .pn-tasks-manager-calendar-week-day-tasks::-webkit-scrollbar-thumb:hover {
   background: var(--pn-tasks-manager-color-main, #b84a00);
 }
+
+/* PN mobile/tablet usability pass (360/768/1024) */
+.pn-tasks-manager-calendar-nav-btn:focus-visible, .pn-tasks-manager-calendar-view-btn:focus-visible,
+.pn-tasks-manager-calendar-filter-btn:focus-visible, .pn-tasks-manager-calendar-day-number-clickable:focus-visible,
+.pn-tasks-manager-calendar-year-day-clickable:focus-visible {
+  outline: 3px solid #8a3400; outline-offset: 2px;
+}
+@media (max-width: 1024px) {
+  .pn-tasks-manager-calendar-wrapper, .pn-tasks-manager-calendar-content { max-width: 100%; box-sizing: border-box; }
+  .pn-tasks-manager-calendar-nav-btn { min-width: 44px; min-height: 44px; justify-content: center; touch-action: manipulation; }
+  .pn-tasks-manager-calendar-view-btn, .pn-tasks-manager-calendar-filter-btn {
+    min-height: 44px; display: inline-flex; align-items: center; justify-content: center; touch-action: manipulation;
+  }
+  .pn-tasks-manager-calendar-header { flex-wrap: wrap; gap: 10px; }
+  .pn-tasks-manager-calendar-task-title, .pn-tasks-manager-calendar-task-title-day,
+  .pn-tasks-manager-calendar-task-description { overflow-wrap: anywhere; }
+  .pn-tasks-manager-calendar-year-grid { grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); }
+}
+@media (max-width: 768px) {
+  /* Week view: keep 7 readable columns and scroll sideways instead of crushing. */
+  .pn-tasks-manager-calendar-week-grid {
+    grid-template-columns: repeat(7, minmax(96px, 1fr));
+    overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 6px;
+  }
+  .pn-tasks-manager-calendar-weekday::before { font-size: 11px !important; }
+  .pn-tasks-manager-calendar-view-selector { display: flex; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .pn-tasks-manager-calendar-view-btn { flex: 1 0 auto; }
+  .pn-tasks-manager-calendar-task-item-day { min-height: 44px; }
+}
+@media (max-width: 480px) {
+  .pn-tasks-manager-calendar-month-title, .pn-tasks-manager-calendar-week-title,
+  .pn-tasks-manager-calendar-year-title { font-size: 20px; line-height: 1.3; overflow-wrap: anywhere; }
+  .pn-tasks-manager-calendar-year-grid { grid-template-columns: 1fr; }
+  .pn-tasks-manager-calendar-footer-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pn-tasks-manager-calendar-footer-buttons > * { flex: 1 1 140px; min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pn-tasks-manager-calendar-nav-btn, .pn-tasks-manager-calendar-view-btn,
+  .pn-tasks-manager-calendar-day-count { transition: none !important; animation: none !important; }
+}

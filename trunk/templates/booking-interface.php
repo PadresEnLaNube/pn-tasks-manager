@@ -89,22 +89,6 @@ if (!isset($pn_tasks_manager_shortcode_config)) {
 					</tbody>
 				</table>
 			</div>
-			<!-- Calendar Sync Buttons -->
-			<div class="pn-tasks-manager-booking-admin-sync-actions">
-				<span class="pn-tasks-manager-booking-admin-sync-label"><?php esc_html_e('Export / Sync:', 'pn-tasks-manager'); ?></span>
-				<button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-btn-transparent pn-tasks-manager-booking-admin-export-ics" title="<?php esc_attr_e('Download ICS (Apple Calendar)', 'pn-tasks-manager'); ?>">
-					<i class="material-icons-outlined" style="vertical-align: middle; font-size: 16px;">download</i>
-					<?php esc_html_e('ICS / Apple', 'pn-tasks-manager'); ?>
-				</button>
-				<button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-btn-transparent pn-tasks-manager-booking-admin-sync-google" title="<?php esc_attr_e('Add to Google Calendar', 'pn-tasks-manager'); ?>">
-					<i class="material-icons-outlined" style="vertical-align: middle; font-size: 16px;">event</i>
-					<?php esc_html_e('Google', 'pn-tasks-manager'); ?>
-				</button>
-				<button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-btn-transparent pn-tasks-manager-booking-admin-sync-outlook" title="<?php esc_attr_e('Add to Outlook Calendar', 'pn-tasks-manager'); ?>">
-					<i class="material-icons-outlined" style="vertical-align: middle; font-size: 16px;">event</i>
-					<?php esc_html_e('Outlook', 'pn-tasks-manager'); ?>
-				</button>
-			</div>
 		</div>
 	</div>
 	<?php endif; ?>
@@ -175,7 +159,6 @@ if (!isset($pn_tasks_manager_shortcode_config)) {
 				<?php endif; ?>
 
 				<h2><?php echo esc_html($welcome_title); ?></h2>
-				<p class="subtitle"><?php esc_html_e('Choose a convenient time for your appointment.', 'pn-tasks-manager'); ?></p>
 
 				<div class="pn-tasks-manager-booking-welcome-content">
 					<?php echo wp_kses_post($welcome_description); ?>
@@ -202,6 +185,21 @@ if (!isset($pn_tasks_manager_shortcode_config)) {
 			</div>
 			<?php endif; ?>
 
+			<?php $pn_payment_options = class_exists('PN_TASKS_MANAGER_WooCommerce') ? PN_TASKS_MANAGER_WooCommerce::payment_options($shortcode_id) : null; ?>
+			<?php if ($pn_payment_options): ?>
+				<p class="pn-tasks-manager-booking-price">
+					<strong><?php echo esc_html($pn_payment_options['product_name']); ?>:</strong>
+					<?php echo esc_html($pn_payment_options['price_html']); ?>
+					<?php if ($pn_payment_options['credits_balance'] > 0): ?>
+						<br><?php echo esc_html(sprintf(
+							/* translators: %d: session credits */
+							_n('You have %d session credit.', 'You have %d session credits.', $pn_payment_options['credits_balance'], 'pn-tasks-manager'),
+							$pn_payment_options['credits_balance']
+						)); ?>
+					<?php endif; ?>
+				</p>
+			<?php endif; ?>
+
 			<div class="pn-tasks-manager-booking-actions">
 				<button type="button" class="pn-tasks-manager-booking-btn pn-tasks-manager-booking-btn-primary" data-step-next>
 					<?php esc_html_e('Get Started', 'pn-tasks-manager'); ?>
@@ -212,24 +210,13 @@ if (!isset($pn_tasks_manager_shortcode_config)) {
 			<input type="hidden" id="pn-tasks-manager-booking-business-timezone" value="<?php echo esc_attr($pn_tasks_manager_shortcode_config['timezone'] ?? ''); ?>">
 			<input type="hidden" id="pn-tasks-manager-booking-show-timezone" value="<?php echo esc_attr($pn_tasks_manager_shortcode_config['show_timezone_selector'] ?? '1'); ?>">
 			<input type="hidden" id="pn-tasks-manager-booking-shortcode-id" value="<?php echo esc_attr($shortcode_id); ?>">
-			<input type="hidden" id="pn-tasks-manager-booking-require-approval" value="<?php echo esc_attr($pn_tasks_manager_shortcode_config['require_approval'] ?? ''); ?>">
-			<input type="hidden" id="pn-tasks-manager-booking-notify-admin-email" value="<?php echo esc_attr($pn_tasks_manager_shortcode_config['notify_admin_email'] ?? ''); ?>">
-			<input type="hidden" id="pn-tasks-manager-booking-admin-email" value="<?php echo esc_attr($pn_tasks_manager_shortcode_config['admin_email'] ?? ''); ?>">
+			<?php // Approval/notification config is resolved server-side from the saved shortcode config; it is not sent by the browser. ?>
 		</div>
 
 		<!-- Step 2: Select Date -->
 		<div id="pn-tasks-manager-booking-step-2" class="pn-tasks-manager-booking-step-content pn-tasks-manager-booking-hidden">
 			<h2><?php esc_html_e('Select a Date', 'pn-tasks-manager'); ?></h2>
 			<p class="subtitle"><?php esc_html_e('Choose a date for your appointment.', 'pn-tasks-manager'); ?></p>
-
-			<?php if ($is_admin): ?>
-			<div class="pn-tasks-manager-booking-admin-mode-wrapper">
-				<button type="button" id="pn-tasks-manager-booking-admin-mode-toggle" class="pn-tasks-manager-booking-admin-mode-btn">
-					<i class="material-icons-outlined">admin_panel_settings</i>
-					<span class="pn-tasks-manager-booking-admin-mode-label"><?php esc_html_e('Admin Mode: OFF', 'pn-tasks-manager'); ?></span>
-				</button>
-			</div>
-			<?php endif; ?>
 
 			<div id="pn-tasks-manager-booking-calendar" class="pn-tasks-manager-booking-calendar"></div>
 
@@ -270,7 +257,16 @@ if (!isset($pn_tasks_manager_shortcode_config)) {
 			<!-- Existing appointments notification -->
 			<div id="pn-tasks-manager-existing-appointments" class="pn-tasks-manager-booking-hidden"></div>
 
+			<!-- Waitlist offer notice (filled by JS when arriving from an offer email) -->
+			<div id="pn-tasks-manager-waitlist-offer-notice" class="pn-tasks-manager-booking-hidden" role="status"></div>
+
 			<form id="pn-tasks-manager-booking-form" class="pn-tasks-manager-booking-form">
+				<?php // Honeypot: hidden from humans, bots that fill it are silently dropped server-side. ?>
+				<div style="position:absolute;left:-9999px;" aria-hidden="true">
+					<label><?php esc_html_e('Leave this field empty', 'pn-tasks-manager'); ?>
+					<input type="text" id="pn-tasks-manager-booking-website" name="pn_tasks_website" value="" tabindex="-1" autocomplete="off">
+					</label>
+				</div>
 				<div class="pn-tasks-manager-booking-form-group">
 					<label for="pn-tasks-manager-booking-name" class="pn-tasks-manager-booking-form-label">
 						<?php esc_html_e('Full Name', 'pn-tasks-manager'); ?>
@@ -285,6 +281,20 @@ if (!isset($pn_tasks_manager_shortcode_config)) {
 						<span class="pn-tasks-manager-booking-form-required">*</span>
 					</label>
 					<input type="email" id="pn-tasks-manager-booking-email" class="pn-tasks-manager-booking-form-input" autocomplete="email" required>
+				</div>
+
+				<div class="pn-tasks-manager-booking-form-group">
+					<label for="pn-tasks-manager-booking-phone" class="pn-tasks-manager-booking-form-label">
+						<?php esc_html_e('Phone (WhatsApp)', 'pn-tasks-manager'); ?>
+					</label>
+					<input type="tel" id="pn-tasks-manager-booking-phone" class="pn-tasks-manager-booking-form-input" autocomplete="tel" placeholder="+34 612 345 678">
+					<p class="pn-tasks-manager-booking-form-note">
+						<?php esc_html_e('Optional. Use international format with country code (for example +34 612 345 678) if you want a WhatsApp reminder.', 'pn-tasks-manager'); ?>
+					</p>
+					<label class="pn-tasks-manager-booking-form-checkbox">
+						<input type="checkbox" id="pn-tasks-manager-booking-whatsapp-opt-in" value="yes">
+						<?php esc_html_e('Send me a WhatsApp reminder about this appointment.', 'pn-tasks-manager'); ?>
+					</label>
 				</div>
 
 				<!-- Custom Fields Container -->
@@ -331,10 +341,21 @@ if (!isset($pn_tasks_manager_shortcode_config)) {
 					<span class="pn-tasks-manager-booking-summary-label"><?php esc_html_e('Email', 'pn-tasks-manager'); ?></span>
 					<span class="pn-tasks-manager-booking-summary-value" id="pn-tasks-manager-booking-summary-email"></span>
 				</div>
+				<div class="pn-tasks-manager-booking-summary-item" id="pn-tasks-manager-booking-summary-phone-container" style="display: none;">
+					<span class="pn-tasks-manager-booking-summary-label"><?php esc_html_e('Phone', 'pn-tasks-manager'); ?></span>
+					<span class="pn-tasks-manager-booking-summary-value" id="pn-tasks-manager-booking-summary-phone"></span>
+				</div>
 				<div class="pn-tasks-manager-booking-summary-item" id="pn-tasks-manager-booking-summary-notes-container">
 					<span class="pn-tasks-manager-booking-summary-label"><?php esc_html_e('Notes', 'pn-tasks-manager'); ?></span>
 					<span class="pn-tasks-manager-booking-summary-value" id="pn-tasks-manager-booking-summary-notes"></span>
 				</div>
+			</div>
+
+			<!-- Payment choice (WooCommerce): filled by JS from server data -->
+			<div id="pn-tasks-manager-booking-payment" class="pn-tasks-manager-booking-payment" style="display: none;">
+				<h3><?php esc_html_e('Payment', 'pn-tasks-manager'); ?></h3>
+				<div id="pn-tasks-manager-booking-payment-options"></div>
+				<p class="pn-tasks-manager-booking-form-note"><?php esc_html_e('Your slot is held while you pay. You will be taken to the cart to complete the payment; the appointment is confirmed once the order is paid.', 'pn-tasks-manager'); ?></p>
 			</div>
 
 			<div class="pn-tasks-manager-booking-actions">

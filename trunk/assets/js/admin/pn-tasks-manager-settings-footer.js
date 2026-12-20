@@ -1,30 +1,13 @@
 (function () {
   'use strict';
-  var saveBtn = document.getElementById('pn-tasks-manager-settings-save');
-  var exportBtn = document.getElementById('pn-tasks-manager-settings-export');
-  var importBtn = document.getElementById('pn-tasks-manager-settings-import');
-  var fileInput = document.getElementById('pn-tasks-manager-settings-import-file');
-  if (!saveBtn) return;
 
-  var menuToggle = document.getElementById('wp-admin-bar-menu-toggle');
-  var footer = document.getElementById('pn-tasks-manager-settings-footer');
-  if (menuToggle && footer) {
-    menuToggle.addEventListener('click', function () {
-      setTimeout(function () {
-        footer.style.display = document.body.classList.contains('wp-responsive-open') ? 'none' : '';
-      }, 0);
-    });
-  }
-
-  saveBtn.addEventListener('click', function () {
-    var form = document.getElementById('pn-tasks-manager-form-setting');
-    if (form) form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
-  });
-
-  // Hide banner image
+  // Hide banner image — registered independently so it works even if footer buttons are absent
   var bannerHideBtn = document.getElementById('pn-tasks-manager-banner-hide-btn');
   if (bannerHideBtn) {
-    bannerHideBtn.addEventListener('click', function () {
+    bannerHideBtn.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (typeof pnTasksManagerSettingsFooter === 'undefined') return;
       if (!confirm(pnTasksManagerSettingsFooter.i18n.confirmHideBanner)) return;
 
       var wrapper = bannerHideBtn.closest('.pn-tasks-manager-banner-wrapper');
@@ -65,6 +48,50 @@
         });
     });
   }
+
+  var saveBtn = document.getElementById('pn-tasks-manager-settings-save');
+  var exportBtn = document.getElementById('pn-tasks-manager-settings-export');
+  var importBtn = document.getElementById('pn-tasks-manager-settings-import');
+  var fileInput = document.getElementById('pn-tasks-manager-settings-import-file');
+  if (!saveBtn) return;
+
+  var menuToggle = document.getElementById('wp-admin-bar-menu-toggle');
+  var footer = document.getElementById('pn-tasks-manager-settings-footer');
+  if (menuToggle && footer) {
+    menuToggle.addEventListener('click', function () {
+      setTimeout(function () {
+        footer.style.display = document.body.classList.contains('wp-responsive-open') ? 'none' : '';
+      }, 0);
+    });
+  }
+
+  /* Inject save-spinner keyframes */
+  var spinStyle = document.createElement('style');
+  spinStyle.textContent = '@keyframes pn-tm-save-spin{to{transform:rotate(360deg)}}';
+  document.head.appendChild(spinStyle);
+
+  /* Save — dispatch submit on the form */
+  saveBtn.addEventListener('click', function () {
+    var form = document.getElementById('pn-tasks-manager-form-setting');
+    if (!form) return;
+
+    /* Show loader next to button */
+    saveBtn.disabled = true;
+    var prev = saveBtn.parentNode.querySelector('.pn-tm-save-loader');
+    if (prev) prev.remove();
+    var loader = document.createElement('span');
+    loader.className = 'pn-tm-save-loader';
+    loader.style.cssText = 'display:inline-block;width:18px;height:18px;margin-left:8px;vertical-align:middle;border:2px solid rgba(0,0,0,.15);border-top-color:currentColor;border-radius:50%;animation:pn-tm-save-spin .6s linear infinite;';
+    saveBtn.parentNode.insertBefore(loader, saveBtn.nextSibling);
+
+    /* Hide loader when AJAX completes */
+    jQuery(document).one('ajaxComplete', function () {
+      saveBtn.disabled = false;
+      if (loader.parentNode) loader.remove();
+    });
+
+    jQuery(form).trigger('submit');
+  });
 
   exportBtn.addEventListener('click', function () {
     var fd = new FormData();

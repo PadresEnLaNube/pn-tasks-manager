@@ -47,6 +47,14 @@ if (class_exists('PN_TASKS_MANAGER_Appointment_Manager')) {
 	<?php endif; ?>
 </div>
 
+<?php if (class_exists('PN_TASKS_MANAGER_Features')) : ?>
+	<?php echo PN_TASKS_MANAGER_Features::email_video_html($id); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the builder. ?>
+<?php endif; ?>
+<?php if (class_exists('PN_TASKS_MANAGER_Features')) : ?>
+	<?php echo PN_TASKS_MANAGER_Features::email_whatsapp_html($id); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the builder. ?>
+	<?php echo PN_TASKS_MANAGER_Features::email_ics_html($id); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the builder. ?>
+<?php endif; ?>
+
 <p><?php esc_html_e('We look forward to seeing you!', 'pn-tasks-manager'); ?></p>
 
 <?php if (!empty($manage_url)) : ?>

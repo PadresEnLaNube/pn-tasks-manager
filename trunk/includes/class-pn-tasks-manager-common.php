@@ -48,59 +48,37 @@ class PN_TASKS_MANAGER_Common {
 	 * @since    1.0.0
 	 */
 	public function pn_tasks_manager_enqueue_styles() {
-		if (!wp_style_is($this->plugin_name . '-material-icons-outlined', 'enqueued')) {
-			wp_enqueue_style($this->plugin_name . '-material-icons-outlined', PN_TASKS_MANAGER_URL . 'assets/css/material-icons-outlined.min.css', [], $this->version, 'all');
+		if (!self::pn_tasks_manager_should_enqueue()) {
+			return;
 		}
 
-		$enqueue_front_assets = is_admin();
-
-		if (!$enqueue_front_assets) {
-			if (is_singular('pn_tasks_task') || is_post_type_archive('pn_tasks_task')) {
-				$enqueue_front_assets = true;
-			} else if (is_singular()) {
-				$post = get_post();
-				if ($post) {
-					$content = $post->post_content;
-					$has_shortcode = false;
-					$shortcodes = ['pn-tasks-manager-joinable-tasks','pn-tasks-manager-users-ranking','pn-tasks-manager-calendar','pn-tasks-manager-task','pn-tasks-manager-task-list'];
-					foreach ($shortcodes as $sc) {
-						if (has_shortcode($content, $sc)) { $has_shortcode = true; break; }
-					}
-					$has_block = function_exists('has_block') && (
-						has_block('pn-tasks-manager/joinable-tasks', $post) ||
-						has_block('pn-tasks-manager/users-ranking', $post) ||
-						has_block('pn-tasks-manager/calendar', $post) ||
-						has_block('pn-tasks-manager/task', $post) ||
-						has_block('pn-tasks-manager/task-list', $post)
-					);
-					$enqueue_front_assets = $has_shortcode || $has_block;
-				}
-			}
+		// Shared WPH libraries — use global 'wph-' handles so that when multiple
+		// WPH plugins are active, WordPress only loads each library once.
+		if (!wp_style_is('wph-material-icons-outlined', 'enqueued')) {
+			wp_enqueue_style('wph-material-icons-outlined', PN_TASKS_MANAGER_URL . 'assets/css/material-icons-outlined.min.css', [], $this->version, 'all');
 		}
 
-		if ($enqueue_front_assets) {
-			if (!wp_style_is($this->plugin_name . '-popups', 'enqueued')) {
-					wp_enqueue_style($this->plugin_name . '-popups', PN_TASKS_MANAGER_URL . 'assets/css/pn-tasks-manager-popups.css', [], $this->version, 'all');
-			}
-
-			if (!wp_style_is($this->plugin_name . '-selector', 'enqueued')) {
-					wp_enqueue_style($this->plugin_name . '-selector', PN_TASKS_MANAGER_URL . 'assets/css/pn-tasks-manager-selector.css', [], $this->version, 'all');
-			}
-
-			if (!wp_style_is($this->plugin_name . '-trumbowyg', 'enqueued')) {
-					wp_enqueue_style($this->plugin_name . '-trumbowyg', PN_TASKS_MANAGER_URL . 'assets/css/trumbowyg.min.css', [], $this->version, 'all');
-			}
-
-			if (!wp_style_is($this->plugin_name . '-tooltips', 'enqueued')) {
-					wp_enqueue_style($this->plugin_name . '-tooltips', PN_TASKS_MANAGER_URL . 'assets/css/pn-tasks-manager-tooltips.css', [], $this->version, 'all');
-			}
-
-			if (!wp_style_is($this->plugin_name . '-owl', 'enqueued')) {
-					wp_enqueue_style($this->plugin_name . '-owl', PN_TASKS_MANAGER_URL . 'assets/css/owl.min.css', [], $this->version, 'all');
-			}
-
-			wp_enqueue_style($this->plugin_name, PN_TASKS_MANAGER_URL . 'assets/css/pn-tasks-manager.css', [], $this->version, 'all');
+		if (!wp_style_is($this->plugin_name . '-popups', 'enqueued')) {
+			wp_enqueue_style($this->plugin_name . '-popups', PN_TASKS_MANAGER_URL . 'assets/css/pn-tasks-manager-popups.css', [], $this->version, 'all');
 		}
+
+		if (!wp_style_is($this->plugin_name . '-selector', 'enqueued')) {
+			wp_enqueue_style($this->plugin_name . '-selector', PN_TASKS_MANAGER_URL . 'assets/css/pn-tasks-manager-selector.css', [], $this->version, 'all');
+		}
+
+		if (!wp_style_is($this->plugin_name . '-trumbowyg', 'enqueued')) {
+			wp_enqueue_style($this->plugin_name . '-trumbowyg', PN_TASKS_MANAGER_URL . 'assets/css/trumbowyg.min.css', [], $this->version, 'all');
+		}
+
+		if (!wp_style_is($this->plugin_name . '-tooltips', 'enqueued')) {
+			wp_enqueue_style($this->plugin_name . '-tooltips', PN_TASKS_MANAGER_URL . 'assets/css/pn-tasks-manager-tooltips.css', [], $this->version, 'all');
+		}
+
+		if (!wp_style_is($this->plugin_name . '-owl', 'enqueued')) {
+			wp_enqueue_style($this->plugin_name . '-owl', PN_TASKS_MANAGER_URL . 'assets/css/owl.min.css', [], $this->version, 'all');
+		}
+
+		wp_enqueue_style($this->plugin_name, PN_TASKS_MANAGER_URL . 'assets/css/pn-tasks-manager.css', [], $this->version, 'all');
 
 		// Inject dynamic color variables from options into :root
 		$colors_map = [
@@ -132,6 +110,10 @@ class PN_TASKS_MANAGER_Common {
 	 * @since    1.0.0
 	 */
 	public function pn_tasks_manager_enqueue_scripts() {
+		if (!self::pn_tasks_manager_should_enqueue()) {
+			return;
+		}
+
     if(!wp_script_is('jquery-ui-sortable', 'enqueued')) {
 			wp_enqueue_script('jquery-ui-sortable');
     }
@@ -266,7 +248,7 @@ class PN_TASKS_MANAGER_Common {
 			'connection_error_server' => esc_html(__('Connection error: Could not connect to server', 'pn-tasks-manager')),
 			'permission_error' => esc_html(__('Permission error: Security verification failed', 'pn-tasks-manager')),
 			'server_error' => esc_html(__('Server error: Internal server problem', 'pn-tasks-manager')),
-			'unknown_error' => esc_html(__('Unknown error', 'pn-tasks-manager')),
+			'unknown_error' => esc_html(__('An error has occurred. Please try again in a few minutes.', 'pn-tasks-manager')),
 			'processing_error' => esc_html(__('Error processing audio', 'pn-tasks-manager')),
 		]);
 
@@ -275,6 +257,127 @@ class PN_TASKS_MANAGER_Common {
 
 		// Initialize selectors
 		PN_TASKS_MANAGER_Selector::instance();
+	}
+
+	/**
+	 * Whether the common assets should load on this request.
+	 *
+	 * In wp-admin the assets only load on this plugin's own screens
+	 * (see pn_tasks_manager_is_own_admin_screen()). On the frontend the assets only load
+	 * on booking/shortcode/block pages (see
+	 * pn_tasks_manager_is_tasks_page()). Sites that render Tasks markup
+	 * outside the queried post content (widgets, page builders, reusable
+	 * blocks) can force loading with:
+	 * add_filter( 'pn_tasks_manager_force_enqueue_assets', '__return_true' );
+	 *
+	 * @return bool
+	 */
+	public static function pn_tasks_manager_should_enqueue() {
+		if (is_admin()) {
+			return self::pn_tasks_manager_is_own_admin_screen();
+		}
+		if (apply_filters('pn_tasks_manager_force_enqueue_assets', false)) {
+			return true;
+		}
+		return self::pn_tasks_manager_is_tasks_page();
+	}
+
+	/**
+	 * Whether the current wp-admin screen belongs to this plugin:
+	 * its settings page (pn_tasks_manager_options) and its post types
+	 * (pn_tasks_task, pn_tasks_appointment, pn_tasks_waitlist).
+	 * Everything else in wp-admin no longer downloads the Tasks
+	 * CSS/JS bundle.
+	 *
+	 * @return bool
+	 */
+	public static function pn_tasks_manager_is_own_admin_screen() {
+		if (!is_admin()) {
+			return false;
+		}
+		if (apply_filters('pn_tasks_manager_force_enqueue_assets', false)) {
+			return true;
+		}
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Display-only routing check.
+		$page = isset($_GET['page']) ? sanitize_text_field(wp_unslash($_GET['page'])) : '';
+		if (0 === strpos($page, 'pn_tasks_manager')) {
+			return true;
+		}
+		$screen = function_exists('get_current_screen') ? get_current_screen() : null;
+		if (!$screen) {
+			return false;
+		}
+		if (!empty($screen->post_type) && 0 === strpos($screen->post_type, 'pn_tasks_')) {
+			return true;
+		}
+		return false !== strpos($screen->id, 'pn_tasks_manager');
+	}
+
+	/**
+	 * Detect whether the current frontend page uses any Tasks feature:
+	 * the booking page, a Tasks shortcode/block, or a task/appointment
+	 * singular or archive view.
+	 *
+	 * @return bool
+	 */
+	public static function pn_tasks_manager_is_tasks_page() {
+		static $result = null;
+
+		if (null !== $result) {
+			return $result;
+		}
+
+		if (is_singular(['pn_tasks_task', 'pn_tasks_appointment']) || is_post_type_archive(['pn_tasks_task', 'pn_tasks_appointment'])) {
+			$result = apply_filters('pn_tasks_manager_is_tasks_page', true);
+			return $result;
+		}
+
+		$booking_page = (int) get_option('pn_tasks_manager_booking_page');
+		if ($booking_page && is_page($booking_page)) {
+			$result = apply_filters('pn_tasks_manager_is_tasks_page', true);
+			return $result;
+		}
+
+		$post = get_queried_object();
+		if (!($post instanceof WP_Post)) {
+			$result = apply_filters('pn_tasks_manager_is_tasks_page', false);
+			return $result;
+		}
+
+		$shortcodes = [
+			'pn-tasks-manager-booking',
+			'pn-tasks-manager-joinable-tasks',
+			'pn-tasks-manager-users-ranking',
+			'pn-tasks-manager-calendar',
+			'pn-tasks-manager-task',
+			'pn-tasks-manager-task-list',
+			'pn-tasks-manager-test',
+			'pn-tasks-manager-call-to-action',
+		];
+		foreach ($shortcodes as $shortcode) {
+			if (has_shortcode($post->post_content, $shortcode)) {
+				$result = apply_filters('pn_tasks_manager_is_tasks_page', true);
+				return $result;
+			}
+		}
+
+		$blocks = [
+			'pn-tasks-manager/booking',
+			'pn-tasks-manager/joinable-tasks',
+			'pn-tasks-manager/users-ranking',
+			'pn-tasks-manager/calendar',
+			'pn-tasks-manager/task',
+			'pn-tasks-manager/task-list',
+		];
+		foreach ($blocks as $block) {
+			if (has_block($block, $post)) {
+				$result = apply_filters('pn_tasks_manager_is_tasks_page', true);
+				return $result;
+			}
+		}
+
+		$result = apply_filters('pn_tasks_manager_is_tasks_page', false);
+		return $result;
 	}
 
   public function pn_tasks_manager_body_classes($classes) {

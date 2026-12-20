@@ -10,6 +10,10 @@
 
   var currentStep = 1;
   var totalSteps = 5;
+  // Incremented on every step change so delayed callbacks queued by a
+  // previous step can never reposition the spotlight onto its old target
+  // (that stale-timer race made the highlight lag one step behind).
+  var stepToken = 0;
   var $overlay = $('#pn-tasks-manager-tutorial-overlay');
   var $spotlight = $('.pn-tasks-manager-tutorial-spotlight');
   var $tutorialBox = $('.pn-tasks-manager-tutorial-box');
@@ -21,16 +25,16 @@
     // Allow scrolling on body when tutorial is active
     $('body').css('overflow', 'auto');
 
-    // Update spotlight position on scroll
+    // Update spotlight position on scroll, always for the current step
+    // (not whichever step happens to be fading in/out).
     $(window).on('scroll.tutorial', function() {
-      var $currentStep = $('.pn-tasks-manager-tutorial-step:visible');
-      if ($currentStep.length > 0) {
-        // Debounce the positioning to avoid too many calls
-        clearTimeout(window.tutorialScrollTimeout);
-        window.tutorialScrollTimeout = setTimeout(function() {
-          positionTutorial($currentStep);
-        }, 50);
-      }
+      if (!$overlay.is(':visible')) return;
+      var token = stepToken;
+      clearTimeout(window.tutorialScrollTimeout);
+      window.tutorialScrollTimeout = setTimeout(function() {
+        if (token !== stepToken) return;
+        positionTutorial($('.pn-tasks-manager-tutorial-step[data-step="' + currentStep + '"]'));
+      }, 50);
     });
 
     // Show the tutorial overlay
@@ -42,76 +46,50 @@
     });
   }
 
-  // Show specific step
+  // Show specific step. Synchronous on purpose: the step, its section and
+  // the spotlight must all refer to the same target at the same time.
   function showStep(step) {
     currentStep = step;
+    var token = ++stepToken;
 
-    // Hide all steps
     $('.pn-tasks-manager-tutorial-step').hide();
-
-    // Show current step
     var $currentStep = $('.pn-tasks-manager-tutorial-step[data-step="' + step + '"]');
-    $currentStep.fadeIn(300, function() {
-      // After fadeIn completes, ensure positioning happens
-      setTimeout(function() {
-        processStepPositioning($currentStep);
-      }, 50);
-    });
+    $currentStep.show();
+
+    // Hide the spotlight until it is positioned on this step's target,
+    // so it never sits over the previous step's section.
+    $spotlight.hide();
+    processStepPositioning($currentStep, token);
   }
 
-  // Process positioning for a step (separated for clarity)
-  function processStepPositioning($currentStep) {
-    // Open the target section if it's collapsed FIRST, then position
+  // Expand the target section (if collapsed), scroll to it, and only then
+  // position the spotlight — measured after layout and scroll settle.
+  function processStepPositioning($currentStep, token) {
     var target = $currentStep.data('target');
-    if (target) {
-      var $target = $(target);
-      if ($target.length > 0) {
-        // If it's a section, expand it BEFORE positioning
-        if ($target.hasClass('pn-tasks-manager-section-wrapper')) {
-          var $toggleContent = $target.find('.pn-tasks-manager-toggle-content');
-          if ($toggleContent.hasClass('pn-tasks-manager-display-none-soft')) {
-            // Expand the section first
-            $target.find('.pn-tasks-manager-toggle').click();
+    var $target = target ? $(target) : $();
 
-            // Wait for animation to complete, then position and scroll
-            setTimeout(function () {
-              // Now position with the expanded section
-              positionTutorial($currentStep);
-
-              // Force a second positioning after a delay to ensure everything is loaded
-              setTimeout(function() {
-                positionTutorial($currentStep);
-              }, 100);
-
-              // Scroll to target with offset for better visibility
-              var targetOffset = $target.offset().top - 100;
-              $('html, body').animate({ scrollTop: targetOffset }, 400);
-            }, 450);
-            return; // Exit here, everything will happen after animation
-          }
-        }
-
-        // Section is already expanded, position immediately
-        positionTutorial($currentStep);
-
-        // Force a second positioning to ensure dimensions are correct
-        setTimeout(function() {
-          positionTutorial($currentStep);
-        }, 100);
-
-        // Scroll to target with offset for better visibility
-        setTimeout(function () {
-          var targetOffset = $target.offset().top - 100;
-          $('html, body').animate({ scrollTop: targetOffset }, 400);
-        }, 100);
-      } else {
-        // Target not found, just position centered
-        positionTutorial($currentStep);
-      }
-    } else {
-      // No target specified, just position centered
+    if ($target.length === 0) {
       positionTutorial($currentStep);
+      return;
     }
+
+    var needsExpand = $target.hasClass('pn-tasks-manager-section-wrapper') &&
+      $target.find('.pn-tasks-manager-toggle-content').first().hasClass('pn-tasks-manager-display-none-soft');
+
+    if (needsExpand) {
+      $target.find('.pn-tasks-manager-toggle').first().click();
+    }
+
+    // fadeToggle() on the section takes ~400ms; wait it out before
+    // measuring, otherwise the rect belongs to the collapsed layout.
+    setTimeout(function () {
+      if (token !== stepToken) return;
+      var targetOffset = Math.max(0, $target.offset().top - 100);
+      $('html, body').stop(true).animate({ scrollTop: targetOffset }, 250, function () {
+        if (token !== stepToken) return;
+        positionTutorial($currentStep);
+      });
+    }, needsExpand ? 430 : 0);
   }
 
   // Position tutorial elements around target
@@ -165,8 +143,9 @@
 
     // Wait a bit more to ensure section is fully expanded and visible
     if (!$target.is(':visible')) {
+      var retryToken = stepToken;
       setTimeout(function() {
-        positionTutorial($step);
+        if (retryToken === stepToken) positionTutorial($step);
       }, 200);
       return;
     }
@@ -182,8 +161,9 @@
 
     // Ensure we have valid dimensions
     if (!targetRect || targetWidth === 0 || targetHeight === 0) {
+      var retryToken2 = stepToken;
       setTimeout(function() {
-        positionTutorial($step);
+        if (retryToken2 === stepToken) positionTutorial($step);
       }, 200);
       return;
     }
@@ -257,7 +237,7 @@
   // Skip tutorial
   $(document).on('click', '.pn-tasks-manager-tutorial-skip', function (e) {
     e.preventDefault();
-    if (confirm('Are you sure you want to skip the tutorial? You can always view it again from the help section.')) {
+    if (confirm((window.pnTasksManagerTutorial && pnTasksManagerTutorial.i18n && pnTasksManagerTutorial.i18n.skipConfirm) || 'Are you sure you want to skip the tutorial? You can replay it any time from the settings footer.')) {
       closeTutorial(false);
     }
   });
@@ -273,7 +253,7 @@
     if (e.key === 'Escape' || e.keyCode === 27) {
       if ($overlay.is(':visible')) {
         e.preventDefault();
-        if (confirm('Are you sure you want to skip the tutorial? You can always view it again from the help section.')) {
+        if (confirm((window.pnTasksManagerTutorial && pnTasksManagerTutorial.i18n && pnTasksManagerTutorial.i18n.skipConfirm) || 'Are you sure you want to skip the tutorial? You can replay it any time from the settings footer.')) {
           closeTutorial(false);
         }
       }
@@ -285,11 +265,13 @@
     // Collapse all expanded sections before closing
     $('.pn-tasks-manager-section-wrapper').each(function() {
       var $section = $(this);
-      var $content = $section.find('.pn-tasks-manager-toggle-content');
+      var $content = $section.find('.pn-tasks-manager-toggle-content').first();
 
       // If section is expanded, collapse it
-      if (!$content.hasClass('pn-tasks-manager-display-none-soft')) {
-        $section.find('.pn-tasks-manager-toggle').click();
+      // Use :visible instead of class check — fadeToggle() overrides
+      // the class via inline style="display:block" without removing it
+      if ($content.is(':visible')) {
+        $section.find('.pn-tasks-manager-toggle').first().click();
       }
     });
 
@@ -314,6 +296,13 @@
         completed: completed ? 1 : 0
       }
     });
+
+    // Uncheck the tutorial checkbox in System settings in real-time
+    var tutorialCheckbox = document.getElementById('pn_tasks_manager_show_tutorial');
+    if (tutorialCheckbox) {
+      tutorialCheckbox.checked = false;
+      tutorialCheckbox.dispatchEvent(new Event('change', { bubbles: true }));
+    }
 
     // Clean up event listeners
     $(window).off('resize.tutorial');

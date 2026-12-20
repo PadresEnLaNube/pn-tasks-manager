@@ -42,6 +42,19 @@ class PN_TASKS_MANAGER_Deactivator {
 			wp_unschedule_event($timestamp_cleanup, 'pn_tasks_manager_daily_cleanup');
 		}
 
+		// Clear phase 2 crons (external calendar sync + waitlist)
+		foreach (['pn_tasks_manager_external_calendar_sync', 'pn_tasks_manager_waitlist_process'] as $hook) {
+			$timestamp = wp_next_scheduled($hook);
+			while ($timestamp) {
+				wp_unschedule_event($timestamp, $hook);
+				$timestamp = wp_next_scheduled($hook);
+			}
+			$timestamp = wp_next_scheduled($hook, ['once']);
+			if ($timestamp) {
+				wp_unschedule_event($timestamp, $hook, ['once']);
+			}
+		}
+
 		// Clear all appointment reminder crons
 		$appointments = get_posts([
 			'post_type' => 'pn_tasks_appointment',
@@ -55,6 +68,10 @@ class PN_TASKS_MANAGER_Deactivator {
 				$reminder_timestamp = wp_next_scheduled('pn_tasks_manager_send_appointment_reminder', [$appointment_id]);
 				if ($reminder_timestamp) {
 					wp_unschedule_event($reminder_timestamp, 'pn_tasks_manager_send_appointment_reminder', [$appointment_id]);
+				}
+				$whatsapp_timestamp = wp_next_scheduled('pn_tasks_manager_send_whatsapp_reminder', [$appointment_id]);
+				if ($whatsapp_timestamp) {
+					wp_unschedule_event($whatsapp_timestamp, 'pn_tasks_manager_send_whatsapp_reminder', [$appointment_id]);
 				}
 			}
 		}

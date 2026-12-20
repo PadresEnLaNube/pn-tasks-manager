@@ -33,7 +33,7 @@ class PN_TASKS_MANAGER_Blocks {
    */
   public function render_block_callback($block_content, $block) {
     // Check if this is one of our blocks
-    if (strpos($block['blockName'], 'pn-tasks-manager/') !== 0) {
+    if (empty($block['blockName']) || strpos($block['blockName'], 'pn-tasks-manager/') !== 0) {
       return $block_content;
     }
 

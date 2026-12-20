@@ -44,6 +44,13 @@ if (class_exists('PN_TASKS_MANAGER_Appointment_Manager')) {
 	<?php endif; ?>
 </div>
 
+<?php if (class_exists('PN_TASKS_MANAGER_Features')) : ?>
+	<?php echo PN_TASKS_MANAGER_Features::email_video_html($id); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the builder. ?>
+<?php endif; ?>
+<?php if (class_exists('PN_TASKS_MANAGER_Features')) : ?>
+	<?php echo PN_TASKS_MANAGER_Features::email_ics_html($id); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the builder. ?>
+<?php endif; ?>
+
 <?php if (!empty($manage_url)) : ?>
 <div class="appointment-actions" style="margin: 30px 0; text-align: center;">
 	<p style="margin-bottom: 15px;"><?php esc_html_e('Need to make changes to your appointment?', 'pn-tasks-manager'); ?></p>

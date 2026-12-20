@@ -1,17 +1,17 @@
-=== PN Tasks Manager ===
+=== PN Tasks Manager – Booking & Appointments ===
 Contributors: felixmartinez, hamlet237
 Donate link: https://padresenlanube.com/
-Tags: task, time manager, tasking, time tracking, performance
+Tags: booking, appointments, calendar, to-do list, project management
 Requires at least: 5.9
-Tested up to: 7.1
-Stable tag: 1.0.81
+Tested up to: 7.2
+Stable tag: 1.0.100
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
-Manage your tasks and time tracking with this plugin. Create tasks, assign them to users, and track the time spent on each task.
+Bookings, appointments and tasks for WordPress: online scheduling, calendar sync, reminders and team task management.
 
 == Description ==
 
-PN Tasks Manager is a comprehensive WordPress plugin designed to help you manage tasks, track time, and organize your team's workflow efficiently. Whether you're managing personal tasks, team projects, or community events, this plugin provides all the tools you need to stay organized and productive.
+PN Tasks Manager adds online booking and appointments to WordPress, together with team task management: visitors book a time slot from your site, you approve or reschedule, and everyone gets email reminders. It also helps you manage tasks, track time, and organize your team's workflow efficiently. Whether you're managing personal tasks, team projects, or community events, this plugin provides all the tools you need to stay organized and productive.
 
 = Core Features =
 
@@ -27,10 +27,13 @@ PN Tasks Manager is a comprehensive WordPress plugin designed to help you manage
   * Month view: Complete monthly calendar with task indicators
   * Year view: Annual overview with task distribution
 
+* **Paid Bookings (WooCommerce)**: Charge for sessions individually or sell session packs with credits; the slot is held while the client pays and confirmed when the order is paid.
 * **Recurring Tasks**: Set up tasks that repeat automatically with customizable periodicity:
-  * Repeat every X days, weeks, or months
-  * Set an end date for recurring tasks
-  * Tasks are automatically generated based on your schedule
+  * Repeat every X days, weeks, or months (daily, weekly or monthly)
+  * Completing a repeating task creates the next occurrence with the same settings, owners and category
+  * Optional repeat-until date and maximum number of occurrences
+
+* **Subtasks**: Make any task a subtask of another task you can edit. The parent task shows a checklist with completion progress and quick-add, and the task list shows subtask progress at a glance.
 
 * **Task Categories**: Organize tasks using hierarchical categories with custom icons and colors for easy visual identification.
 
@@ -102,13 +105,19 @@ PN Tasks Manager is a comprehensive WordPress plugin designed to help you manage
   * Support for break periods during work hours
   * Custom appointment duration settings
   * Email fallback system (MailPN → wp_mail)
-  * Timezone selector with auto-detection and business-to-user timezone conversion (NEW in 1.0.81)
-  * Appointment approval workflow with pending/approved/rejected statuses (NEW in 1.0.81)
-  * Per-instance custom slot configuration (duration, breaks, weekly schedule) (NEW in 1.0.81)
-  * Custom notification email per booking instance (NEW in 1.0.81)
-  * Frontend admin appointment management panel with approve/reject/set-pending actions (NEW in 1.0.81)
-  * Custom booking fields per instance (text, email, phone, number, date, textarea, select, checkbox) (NEW in 1.0.81)
-  * WYSIWYG welcome and success messages per booking instance (NEW in 1.0.81)
+  * Timezone selector with auto-detection and business-to-user timezone conversion (NEW in 1.0.80)
+  * Appointment approval workflow with pending/approved/rejected statuses (NEW in 1.0.80)
+  * Per-instance custom slot configuration (duration, breaks, weekly schedule) (NEW in 1.0.80)
+  * Custom notification email per booking instance (NEW in 1.0.80)
+  * Frontend admin appointment management panel with approve/reject/set-pending actions (NEW in 1.0.80)
+  * Custom booking fields per instance (text, email, phone, number, date, textarea, select, checkbox) (NEW in 1.0.80)
+  * WYSIWYG welcome and success messages per booking instance (NEW in 1.0.80)
+  * WhatsApp appointment reminders via the official WhatsApp Cloud API with an approved template (off by default; needs your Meta credentials), plus a pre-filled wa.me fallback link in the reminder email and management page when no API is configured (NEW in 1.0.84)
+  * Automatic video-call link per confirmed appointment: unique Jitsi room with a random token by default (no keys needed), or a manual Zoom / Google Meet / custom link; included in confirmation and reminder emails, the .ics calendar file and the management page (NEW in 1.0.84)
+  * Booking rules: buffer before/after each appointment, minimum booking notice (hours) and maximum booking advance (days), globally and per booking instance, enforced in availability and again on the server when booking or rescheduling (NEW in 1.0.84)
+  * External calendar sync, read-only (NEW in 1.0.88): paste your private iCal URL (Google Calendar secret address / Outlook published ICS link) and/or a CalDAV calendar URL with an app password, and your busy times block booking slots. Syncs hourly by WP Cron with SSRF guards; only busy start/end times are stored, never event titles or attendees. The URL/password are stored encrypted, masked and excluded from settings export/import, and the last sync result or error is shown in Settings. CalDAV is limited to a direct calendar collection URL with basic auth (Nextcloud, ownCloud, Fastmail, ...): no discovery and no OAuth, so Google/Outlook/iCloud must use the private iCal URL. Nothing is ever written back to your calendar
+  * Booking waitlist (NEW in 1.0.88): visitors can join the waitlist for a full slot with their email and explicit consent (honeypot + rate limit). When a cancellation frees the slot, the first person is emailed an offer link and the slot is held for them until the offer expires (configurable, default 12 hours), then the next person is offered. Entries are admin-only and deleted 30 days after the slot
+  * PN automation trigger (NEW in 1.0.88): every created booking fires do_action('pn_automation_trigger', 'booking.created', $context) with the appointment and customer details, so PN Customers Manager / MailPN automations can react
 
 = Use Cases =
 
@@ -129,11 +138,41 @@ PN Tasks Manager is a comprehensive WordPress plugin designed to help you manage
 * WordPress coding standards compliant
 * Optimized database queries
 * Security-focused with nonce verification and capability checks
-* Compatible with WordPress 3.0 and higher
+* Compatible with WordPress 5.9 and higher
 * PHP 7.2+ required
 
 This plugin is perfect for WordPress sites that need a robust task management system without the complexity of external services. It integrates seamlessly with WordPress's native features and works with any WordPress theme.
 
+= Key Developer Files =
+
+* `includes/class-pn-tasks-manager-ai.php` - AI layer (abilities, REST, OpenAPI, webhooks, llms.txt, schema.org JSON-LD)
+* `includes/class-pn-tasks-manager-notifications.php` - Suite notification integration
+* `includes/class-pn-tasks-manager-features.php` - WhatsApp reminders, video calls, booking rules
+* `includes/class-pn-tasks-manager-phase2.php` - External calendar sync, waitlist, subtasks, recurring tasks
+* `includes/class-pn-tasks-manager-woocommerce.php` - WooCommerce paid bookings with session credits
+
+= Public Helper Methods =
+
+* `PN_TASKS_MANAGER_AI::register()` - Register AI layer hooks
+* `PN_TASKS_MANAGER_AI::is_enabled()` - Check AI integrations setting
+* `PN_TASKS_MANAGER_Features::resolve_booking_rules()` - Get combined global/per-instance booking rules
+* `PN_TASKS_MANAGER_Phase2::external_busy_intervals()` - Get external calendar busy times
+* `PN_TASKS_MANAGER_Phase2::subtask_progress()` - Get subtask completion progress
+* `PN_TASKS_MANAGER_WooCommerce::enabled()` - Check if paid bookings are enabled
+
+
+= AI & automation =
+
+PN Tasks Manager exposes a safe, documented surface for AI agents and automation tools (Settings > AI integrations; on by default, public read can be restricted to authenticated users, and the whole layer can be switched off):
+
+* **WordPress Abilities API** (WordPress 6.9+, category `pn-suite`): `pn/task-create` (create a task and notify assignees), `pn/booking-availability` (free slots only, never personal data, rate-limited) and `pn/booking-create` (book an appointment; approval and notification settings are resolved server-side, confirmation emails follow your email settings).
+* **REST API** under the shared PN namespace, reusing the same operations: `POST /wp-json/pn/v1/tasks`, `GET /wp-json/pn/v1/booking/availability?date=YYYY-MM-DD` and `POST /wp-json/pn/v1/booking`. Discovery index at `GET /wp-json/pn/v1/abilities` and an OpenAPI 3.0 document at `GET /wp-json/pn/v1/openapi.json`. Authenticate with a WordPress Application Password for a user with the matching capability (create tasks / create appointments); availability is public-safe unless you turn public read off.
+* **Signed webhook**: set a webhook URL and secret in Settings > AI integrations to receive a `booking.created` POST signed with HMAC SHA-256 (`X-PN-Signature: sha256=<hex>` over the raw JSON body, versioned payload). The payload contains no personal data. The secret is stored encrypted, shown masked and never included in settings export/import.
+* **AI search**: a virtual `/llms.txt` describing the site and its PN capabilities (shared across PN plugins), and schema.org `Service` structured data with opening hours and a ReserveAction on the public booking page. AI crawlers are not blocked by default; to opt out, disallow them in your robots.txt and switch public read off.
+
+= PN Suite Pro (optional add-on) =
+
+PN Suite Pro is a separate, optional add-on for the PN suite, available from https://padresenlanube.com/ (pricing placeholder). Across the suite it adds conditional CRM automations (conditions and trigger-wide gates), branded agency reports (printable HTML, Print to PDF), white-label branding, generic OIDC single sign-on and priority support. There is no Tasks-specific module in 1.0.1. This free plugin is complete on its own: no feature is locked, time-limited or quota-limited, and Pro is installed by you, never by this plugin.
 
 == Credits ==
 This plugin stands on the shoulders of giants
@@ -159,62 +198,181 @@ https://github.com/Alex-D/Trumbowyg/blob/develop/src/trumbowyg.js
 
 == Frequently Asked Questions ==
 
-= How do I install the PN Tasks Manager plugin? =
+= How do I add online booking to my WordPress site? =
 
-To install the PN Tasks Manager plugin, you can either upload the plugin files to the /wp-content/plugins/pn-tasks-manager directory, or install the plugin through the WordPress plugins screen directly. After uploading, activate the plugin through the 'Plugins' screen in WordPress.
+Activate the plugin, open PN Tasks Manager > Settings, enable appointment booking, set your availability hours and holidays, then add the booking block or the `[pn-tasks-manager-booking]` shortcode to a page. Visitors pick a day and time, and you receive the appointment in your dashboard.
 
-= Can I customize the look and feel of my listings? =
+= Can I approve appointments before they are confirmed? =
 
-Yes, you can customize the appearance of your listings by modifying the CSS styles provided in the plugin. Additionally, you can enqueue your own custom styles to override the default plugin styles.
+Yes. Enable the approval workflow and new bookings arrive as pending. You can approve, reject or set them back to pending from the appointment list or the frontend admin panel, and the visitor is notified by email.
 
-= Where can I find the uncompressed source code for the plugin's JavaScript and CSS files? =
+= Does it send appointment reminders? =
 
-You can find the uncompressed source code for the JavaScript and CSS files in the src directory of the plugin. You can also visit our GitHub repository for the complete source code.
+Yes. Confirmation, modification, cancellation and 24-hour reminder emails are sent automatically. If MailPN is active it is used for delivery; otherwise the plugin falls back to wp_mail().
 
-= How do I add a new Custom Post Type to my site? =
+= Can it send WhatsApp reminders? =
 
-To add a new Custom Post Type, go to the 'Task' section in the WordPress dashboard and click on 'Add New'. Fill in the required details for your Task, including any custom fields provided by the plugin. Once you're done, click 'Publish' to make the Task live on your site.
+Yes, with the official WhatsApp Cloud API. In Settings > WhatsApp Reminders & Video Calls, enable WhatsApp reminders and save your phone number ID, a permanent access token (stored encrypted) and the name/language of an approved template whose body has four variables: {{1}} client name, {{2}} date, {{3}} time, {{4}} video-call or management link. Reminders are scheduled by WP Cron the configured number of hours before the appointment, only for clients who opted in on the booking form and gave their number in international format (+country code). Without Cloud API credentials nothing can be sent automatically: set your business WhatsApp number instead and clients get a pre-filled wa.me link in the reminder email and on their management page, which they tap to message you.
 
-= Can I use this plugin with any WordPress theme? =
+= Does it add a video-call link to appointments? =
 
-Yes, the PN Tasks Manager plugin is designed to be compatible with any WordPress theme. However, some themes may require additional customization to ensure the plugin's styles integrate seamlessly.
+Yes. When an appointment is confirmed, a video-call link is generated and included in the confirmation and reminder emails, the .ics calendar file and the appointment management page. Jitsi is the default provider and creates a unique room per appointment with a random token, with no account or keys needed (you can point it at your own Jitsi domain). Zoom and Google Meet use a single manual link you configure (for example your Zoom personal meeting room) for every appointment: creating unique Zoom/Meet meetings would need OAuth access to your account, which this plugin does not collect. Video calls can be disabled in settings.
+
+= Can I add buffers or limit how far ahead people can book? =
+
+Yes. Settings include buffer before/after each appointment (minutes), minimum booking notice (hours) and maximum booking advance (days). Each booking instance can override any of them in its own configuration (empty inherits the global value, 0 disables the rule for that instance). The rules shape the availability calendar and are validated again on the server when a booking is created or rescheduled.
+
+= How are time zones handled? =
+
+Visitors can see and change their time zone in the booking form. Slots are converted from your business time zone to theirs, and both times are stored with the appointment.
+
+= Can I manage team tasks as well as bookings? =
+
+Yes. Create tasks, assign them to one or more users, organize them in categories, make them recurring, let users join public tasks, and follow everything in day, week, month and year calendar views.
+
+= Can I sync tasks with Google Calendar or Outlook? =
+
+Yes. Tasks can be exported in ICS format, which Google Calendar, Outlook and Apple Calendar can import.
+
+= Which shortcodes and blocks are available? =
+
+Blocks and shortcodes are available for the calendar, task list, joinable tasks, user rankings, individual tasks and the booking interface (`[pn-tasks-manager-booking]`). Each instance can have its own title, description and booking settings.
+
+= I closed the setup tutorial. Can I see it again? =
+
+Yes. Use the "Replay tutorial" link in the settings footer at any time.
 
 = Is the plugin translation-ready? =
 
-Yes, the PN Tasks Manager plugin is fully translation-ready. You can use translation plugins such as Loco Translate to translate the plugin into your desired language.
+Yes. The base language is English and translations are included (Spanish, Catalan, Basque, Galician, Italian and Portuguese). It is also compatible with Polylang.
 
-= How do I update the plugin? =
+= How do I get support? =
 
-You can update the plugin through the WordPress plugins screen just like any other plugin. When a new version is available, you will see an update notification, and you can click 'Update Now' to install the latest version.
-
-= How do I backup my Task before updating the plugin? =
-
-To backup your Task, you can export your posts and custom post types from the WordPress Tools > Export menu. Choose the 'Task' post type and download the export file. You can import this file later if needed.
-
-= How do I add ratings and reviews to my Task? =
-
-The plugin don't include a built-in ratings and reviews system yet. You can integrate third-party plugins that offer these features or customize the plugin to include them.
-
-= How do I optimize my Task for SEO? =
-
-To optimize your Task for SEO, ensure that you use relevant keywords in your Task titles, descriptions, and content. You can also use SEO plugins like Yoast SEO to further enhance your Task posts' search engine visibility.
-
-= How do I get support for the PN Tasks Manager plugin? =
-
-For support, you can visit the plugin's support forum on the WordPress.org website or contact the plugin author directly through our contact information info@padresenlanube.com.
-
-= Is the plugin compatible with the latest version of WordPress? =
-
-The PN Tasks Manager plugin is tested with the latest version of WordPress. However, it is always a good practice to check for any compatibility issues before updating WordPress or the plugin.
+Use the support forum on WordPress.org or contact us at info@padresenlanube.com. Documentation is at https://padresenlanube.com/plugins/pn-tasks-manager/
 
 = How do I uninstall the plugin? =
 
-To uninstall the plugin, go to the 'Plugins' screen in WordPress, find the PN Tasks Manager plugin, and click 'Deactivate'. After deactivating, you can click 'Delete' to remove the plugin and its files from your site. Note that this will not delete your Task, but you should back up your data before uninstalling any plugin.
+Deactivate and delete it from the Plugins screen. Your tasks and appointments are kept unless you enable the option to remove plugin options on deactivation; back up your data first either way.
 
+== Screenshots ==
+
+1. See every booking and task at a glance in the calendar.
+2. Let visitors book an appointment from your site in a few clicks.
+3. Assign tasks to your team and track who is doing what.
+4. Automatic confirmations and reminders, so nobody misses an appointment.
+5. Set your availability, breaks and holidays once, and forget about double bookings.
+
+== External services ==
+
+This plugin can optionally import public holidays from the Nager.Date API (https://date.nager.at/) when an administrator clicks the holiday import button in the settings. Only the selected country code and year are sent; no personal data is transmitted. See the Nager.Date terms at https://date.nager.at/Api and privacy information at https://date.nager.at/.
+
+If the administrator enables WhatsApp reminders and saves WhatsApp Cloud API credentials, appointment reminders are sent through Meta's WhatsApp Cloud API (https://graph.facebook.com/). For each reminder the plugin sends the client's phone number, first name as entered, appointment date and time, and the video-call or management link, using the administrator's approved template. This only happens for confirmed appointments where the client opted in on the booking form. See Meta's terms at https://www.whatsapp.com/legal/business-terms and privacy policy at https://www.whatsapp.com/legal/privacy-policy.
+
+Video-call links point to the configured provider (meet.jit.si by default, a self-hosted Jitsi domain, or the administrator's manual Zoom/Google Meet/custom link). The plugin itself sends no data to those services; data is only shared when someone opens the link and joins the call, under that provider's terms.
 
 == Changelog ==
 
+= 1.0.99 =
+* Mobile/tablet usability (360/768/1024px): booking calendar days keep a 44px touch target even at 360px (was 36px) with readable 11px weekday headers, time slots and booking/admin buttons are at least 44-48px, booking form fields use 16px text (no iOS zoom) at 48px height, booking actions stack full-width on phones, the admin appointments table and booking steps scroll sideways with touch momentum, and the task calendar gets 44px nav/view/filter controls, a sideways-scrolling week view instead of crushed columns, a single-column year view on phones and visible keyboard focus. Desktop layout is unchanged.
+
+= 1.0.98 =
+* Suite notifications: this plugin now registers its events in the shared PN notification catalog (pn_notification_catalog filter) and fires pn_notification_event when a booking is created (booking_created) and when it is confirmed - immediately, on approval, or on paid-order confirmation (booking_confirmed) - addressed to the booking user. Nothing is sent by this plugin (the existing booking emails are unchanged); MailPN applies the recipient's preferences and decides the channel (email/in-app). Without MailPN nothing changes.
+
+= 1.0.97 =
+* Security: task view (reachable without login) now enforces the calendar visibility rules - administrators and assigned owners, or explicitly public published tasks only; private tasks can no longer be read by enumerating IDs. The public booking check by email returns only whether a future confirmed appointment exists (no name, notes or times) and is rate-limited.
+
+= 1.0.96 =
+* Fix: the AI layer is now registered when the plugin loads instead of from the init constructor, so the wp_abilities_api_init hook is never missed.
+
+= 1.0.95 =
+* Fix: WordPress Abilities API registration now happens only on the dedicated wp_abilities_api_categories_init / wp_abilities_api_init hooks. The previous 'init' fallback ran before wp_abilities_api_init and triggered "registered too early" notices that could dirty REST JSON responses and, in some setups, prevent the abilities from registering at all. The shared pn-suite category is registered only on wp_abilities_api_categories_init (deduplicated across PN plugins), and registration flags are only set after successful registration. The pn/v1 REST discovery, OpenAPI and llms.txt endpoints are unchanged and keep working without the Abilities API.
+
+= 1.0.94 =
+* Paid bookings with WooCommerce: require payment to book, single-session product (generic or per booking instance), session packs with credits (grant on paid order, spend on booking, restore on cancellation, optional expiry, guest purchases claimed on login/registration), payment hold with automatic release, cart/checkout as the last booking step, price and credit balance shown in the calendar, [pn-tasks-manager-session-credits] shortcode. Without WooCommerce bookings work exactly as before.
+
+
+= 1.0.94 =
+* Performance: admin CSS/JS (common bundle, admin bundle incl. media, shortcode-config popup and its assets) now loads only on this plugin's own admin screens (settings page and task/appointment/waitlist post types) instead of every wp-admin page.
+* UX/accessibility: icon buttons and icon links now carry an aria-label matching their tooltip; settings import/export/install/activate errors and the generic error message now explain the next step (check the file / try again).
+
+= 1.0.92 =
+* Translations: complete Italian (it_IT), Portuguese (pt_PT), Catalan (ca), Galician (gl_ES), Asturian (ast) and Basque (eu) translations added, in friendly informal address throughout. Machine-assisted from the Spanish translation; human review recommended, especially for Asturian and Basque.
+
+= 1.0.91 =
+* Performance: common and public frontend CSS/JS only load on booking/shortcode/block pages (including the configured booking page and task/appointment singular/archive views); plain pages no longer download the Tasks scripts. Admin loading is unchanged, and the shortcode-config popup now also stays off plain frontend pages for administrators. Sites rendering Tasks markup outside the queried post content (widgets, page builders) can force loading with the pn_tasks_manager_force_enqueue_assets filter.
+
+= 1.0.90 =
+* Admin menu title harmonised with the PN suite (no PN prefix in the sidebar).
+* Spanish (es_ES) translation revised to informal "tú" address throughout.
+
+
+= 1.0.89 =
+- New: "Suite Pro" section at the bottom of the Settings screen (administrators only) describing the optional PN Suite Pro add-on and linking to padresenlanube.com (pricing placeholder); it shows "Pro active" instead when PN Suite Pro is detected. No locked features, no tracking, and this plugin never installs or updates Pro
+
+= 1.0.88 =
+- External calendar sync (read-only, Settings > External Calendar Sync & Waitlist, off by default): private iCal URL (Google secret address / Outlook published ICS) and/or CalDAV calendar collection URL with username + app password (basic auth only; no discovery, no OAuth, so Google/Outlook/iCloud use the iCal URL). Hourly WP Cron fetch with SSRF guards (HTTPS and port 443 only, every resolved IP must be public, redirects re-validated, 2 MB response cap), basic ICS parsing (DTSTART/DTEND/DURATION, TRANSP/STATUS handling, simple RRULE daily/weekly/monthly/yearly with INTERVAL/COUNT/UNTIL, weekly BYDAY, monthly BYMONTHDAY, EXDATE and RECURRENCE-ID overrides) and a busy-times-only cache: event titles and attendees are never stored or shown. Cached busy intervals block slot/date availability and are enforced again on booking/rescheduling. URL and password are stored encrypted (enc:v1:, masked, excluded from settings export/import); the last sync time, busy-period count and last error are shown on the settings screen with a Sync now button, and the previous busy times keep blocking while a sync fails
+- Booking waitlist (on by default when booking is enabled): full slots (and fully booked days) offer a waitlist form with email + explicit consent, honeypot and the same rate limit as booking. Entries are a private admin-only post type, deduplicated per email/slot and capped per slot. On cancellation, rejection or deletion the first person is emailed a tokenised offer link and the slot is held for them (shown unavailable to everyone else) until the offer expires (setting, default 12 hours, never past the slot start); expiry offers the next person. A valid offer token waives the minimum-notice rule for that slot. Entries are deleted 30 days after the slot
+- Recurring tasks now generate the next occurrence when a repeating task is completed (every X days/weeks/months, owners/category/parent/settings carried over), honouring the repeat-until date and a new optional maximum-occurrences field; the completed occurrence stops repeating instead of being resurrected by the hourly reset cron, which now generates the next occurrence for tasks completed before this version
+- Subtasks: parent-task field (only tasks you can edit, cycle-safe, mirrored to post_parent), checklist with progress and quick-add in the task view (editors only, nonce + edit-rights checked AJAX), and subtask progress in the task list
+- Every created booking fires do_action('pn_automation_trigger', 'booking.created', $context) with appointment and customer details for PN suite automations
+
+= 1.0.87 =
+- Plugin Check (PCP) EscapeOutput regressions fixed: calendar task type is now escaped with esc_attr() at output in the month, week, day and year views (instead of only when the variable was assigned), the access-denied call-to-action shortcode output is wrapped in wp_kses_post(), and the plain-text llms.txt output is documented with a justified phpcs:ignore (site name and tagline are stripped of tags first), matching the rest of the PN suite
+
+= 1.0.86 =
+- No external font request: the Material Symbols Outlined icon font is bundled locally (assets/fonts/, Apache License 2.0) instead of loaded from Google Fonts; the menu already sat at position 80.4 in the PN suite menu block
+
+= 1.0.85 =
+
+- Plugin Check (PCP) compliance pass: realistic "Requires at least: 5.9" (newest unguarded core APIs are wp_is_block_theme()/block_template_part()/sanitize_url() from 5.9; block_categories_all from 5.8 and wp_date()/wp_timezone() from 5.3; the WordPress 6.9 Abilities API stays optional and function_exists()-guarded), removed "Tested up to" from the plugin header (readme only)
+- Removed the PHP session started for unlogged form saves (the stored values were never read back), which also clears the Site Health session warning; the error response is unchanged
+- Replaced date() with wp_date()/gmdate() (gmdate() where the value is a naive local time or an English weekday key, so slot times and schedule keys do not shift with the site timezone or locale)
+- Added missing translators comments and ordered placeholders (%1$s/%2$d) in i18n sprintf() strings, escaped remaining unescaped output, added ABSPATH guards to the admin/public display templates, and unslashed/sanitized appointment nonce, meta and list-filter inputs
+- Task list in wp-admin now shows Due date and Status (Completed/Pending/Overdue) columns, due date sortable, and the unused native Comments column is removed (task comments are stored in post meta, not WP comments)
+
+= 1.0.84 =
+
+- WhatsApp appointment reminders (Settings > WhatsApp Reminders & Video Calls, off by default): official WhatsApp Cloud API template messages scheduled by WP Cron X hours before the appointment, with phone number ID, access token stored encrypted (enc:v1:, masked, excluded from settings export/import) and configurable approved template name/language. Only clients who opted in on the booking form and gave an international-format number (+country code) are messaged; results are recorded without personal data, with one automatic retry on transient failures and a manual "send now" button in the appointment editor
+- WhatsApp fallback without API credentials: a pre-filled wa.me link to the business number in the reminder email and on the appointment management page (the client taps it; nothing can be sent automatically without the Cloud API)
+- Booking form now collects an optional phone number (international format) and a WhatsApp reminder opt-in checkbox
+- Automatic video-call link per confirmed appointment, included in confirmation/reminder/modification and admin notification emails, the single-appointment .ics download (LOCATION/URL, token-protected), the calendar ICS export and the management page. Jitsi by default: unique room with a random token per appointment, no keys needed, optional self-hosted domain. Zoom/Google Meet/custom use one manual HTTPS link copied onto each appointment at confirmation (unique Zoom/Meet meetings would need OAuth, which is not collected); video can be disabled
+- Booking rules: buffer before/after (minutes), minimum booking notice (hours) and maximum booking advance (days) as global settings with per-booking-instance overrides (empty inherits, 0 disables). Applied to slot/date availability (buffer overlap against neighbouring appointments, including across midnight) and validated again on the server when creating or rescheduling a booking; configuration is always resolved server-side
+- Fix: rescheduling an appointment no longer calls a non-existent reminder method (fatal error), keeps the end time in sync with the new start, and validates the new slot
+- Fix: approving/cancelling an appointment in the wp-admin meta box now detects the status transition (previous status was read after saving), so approval/cancellation emails and reminders fire
+- Fix: appointments booked through an instance with custom duration now store that duration/end time instead of the global one
+
+= 1.0.83 =
+
+- AI & automation layer (Settings > AI integrations, on by default): WordPress Abilities API abilities pn/task-create, pn/booking-availability (public-safe, free slots only, rate-limited) and pn/booking-create in the pn-suite category, with JSON schemas and agent-oriented descriptions
+- REST endpoints under /wp-json/pn/v1 (tasks, booking/availability, booking) reusing the ability callbacks, plus discovery index /wp-json/pn/v1/abilities and OpenAPI 3.0 at /wp-json/pn/v1/openapi.json; authentication via WordPress Application Passwords
+- Signed booking.created outgoing webhook (HMAC SHA-256, X-PN-Signature, versioned payload without personal data); URL and secret in settings, secret stored encrypted, masked in the UI and excluded from settings export/import
+- Virtual /llms.txt shared idempotently across PN plugins, and schema.org Service JSON-LD with opening hours on the public booking page
+- Public read (availability, discovery, llms.txt) can be restricted to authenticated users; write abilities always require the matching capability
+
+= 1.0.82 =
+
+- Renamed to "PN Tasks Manager – Booking & Appointments" with updated description, tags and tested-up-to (WordPress 7.2)
+- Settings footer buttons are now labelled (Recommended plugins, Import, Export) and link to the tutorial replay, documentation and support
+- The setup tutorial can be replayed at any time, and its spotlight now stays in sync with the current step
+- Recommended plugins modal now lists the full PN suite, including PN Learning Manager
+- Empty Tasks/Appointments lists show a "create your first" call to action
+- The sample task created on activation is now a draft instead of being published
+- Admin menu moved into the shared PN suite menu block (80.4)
+- Fixed Spanish translations for the Appointments menu and the task slug help text
+
 = 1.0.81 =
+
+- Security: updating an appointment now requires the management token, the owner, or an admin
+- Security: a management token alone can no longer change the appointment contact email
+- Security: booking configuration (approval, admin notification email) is resolved server-side from the saved shortcode config; client-supplied values are ignored
+- Security: rate limiting (5 bookings per hour per IP and email) and honeypot on public bookings
+- Security: ICS download requires login and only includes tasks visible to the user
+- Security: removed debug fields from public appointment responses
+- Security: custom fields are validated against the fields configured for the booking instance, by type and length
+- Security: public holidays fetch validates country and year, caches results for 30 days, and no longer writes the holidays option
+- Security: appointment management links expire 7 days after the appointment date
+
+= 1.0.80 =
 
 - Add timezone selector to the booking interface with auto-detection from the browser and a list of common timezones
 - Add timezone initialization, offset calculation, and time conversion functions in the booking JS

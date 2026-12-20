@@ -1,450 +1,1481 @@
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: PN Tasks Manager\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-07-31 14:21+0000\n"
-"PO-Revision-Date: 2025-11-12 10:47+0000\n"
-"Last-Translator: \n"
-"Language-Team: Catalan\n"
+"POT-Creation-Date: 2024-07-31 14:12+0000\n"
+"PO-Revision-Date: 2026-12-19 19:01+0100\n"
+"Last-Translator: Padres en la Nube (machine-assisted, informal address)\n"
+"Language-Team: Català\n"
 "Language: ca\n"
-"Plural-Forms: nplurals=2; plural=n != 1;\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Loco https://localise.biz/\n"
-"X-Loco-Version: 2.8.0; wp-6.8.3; php-8.2.29\n"
-"X-Domain: pn-tasks-manager"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Domain: pn-tasks-manager\n"
+"X-Generator: PN i18n (machine-assisted from es_ES)\n"
+
+#: includes/class-pn-tasks-manager-calendar.php:719
+msgid "%d event"
+msgid_plural "%d events"
+msgstr[0] "Esdeveniment %d"
+msgstr[1] "%d esdeveniments"
 
 #. %s: Field label
 #: includes/class-pn-tasks-manager-validation.php:48
 #, php-format
 msgid "%s is required."
-msgstr "Cal un camp %s."
+msgstr "%s és obligatori."
 
-#: includes/class-pn-tasks-manager-post-type-task.php:1527
+#: includes/class-pn-tasks-manager-ajax.php:185
+#, php-format
+msgid "%s role assigned to %d user(s) successfully."
+msgstr "%s rol assignat a %d usuari(s) correctament."
+
+#: includes/class-pn-tasks-manager-ajax.php:187
+#, php-format
+msgid "%s role removed from %d user(s) successfully."
+msgstr "El rol %s s'ha eliminat correctament de l'usuari(s) %d."
+
+#: includes/class-pn-tasks-manager-post-type-appointment.php:295
+msgid "+1 234 567 8900"
+msgstr "+1 234 567 8900"
+
+#: includes/class-pn-tasks-manager-email-templates.php:319
+msgid "A new appointment request requires your approval:"
+msgstr "Per sol·licitar una nova cita es requereix la seva aprovació:"
+
+#: includes/class-pn-tasks-manager-post-type-task.php:1565
 msgid "Access Denied"
 msgstr "Accés denegat"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:969
+#: includes/class-pn-tasks-manager-post-type-task.php:984
 msgid "Access denied"
 msgstr "Accés denegat"
 
-#: includes/class-pn-tasks-manager-forms.php:681
-msgid "Add"
-msgstr "Afegeix"
+#: templates/booking-interface.php:84
+msgid "Actions"
+msgstr "Comportament"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:1412
+#: includes/class-pn-tasks-manager-settings.php:715
+#: includes/class-pn-tasks-manager-settings.php:767
+msgid "Activate"
+msgstr "Activa"
+
+#: includes/class-pn-tasks-manager-settings.php:763
+msgid "Activating..."
+msgstr "Activant..."
+
+#: includes/class-pn-tasks-manager-settings.php:711
+#: includes/class-pn-tasks-manager-settings.php:766
+msgid "Active"
+msgstr "Actiu"
+
+#: includes/class-pn-tasks-manager-shortcodes.php:292
+#: includes/class-pn-tasks-manager-forms.php:717
+msgid "Add"
+msgstr "Afegir"
+
+#: includes/class-pn-tasks-manager-settings.php:105
+msgid ""
+"Add a break period between consecutive appointments to allow preparation "
+"time."
+msgstr ""
+"Inclou un període de descans entre cites consecutives per permetre temps de "
+"preparació."
+
+#: includes/class-pn-tasks-manager-post-type-task.php:1433
 msgid "Add a comment about this task execution..."
 msgstr "Afegeix un comentari sobre l'execució d'aquesta tasca..."
 
-#: includes/class-pn-tasks-manager-forms.php:373
+#: includes/class-pn-tasks-manager-forms.php:409
 msgid "Add audio"
-msgstr "Afegeix àudio"
+msgstr "Afegir àudio"
 
-#: includes/class-pn-tasks-manager-forms.php:373
+#: includes/class-pn-tasks-manager-forms.php:409
 msgid "Add audios"
-msgstr "Afegeix àudios"
+msgstr "Afegir àudios"
 
-#: includes/class-pn-tasks-manager-forms.php:468
+#: includes/class-pn-tasks-manager-shortcode-config.php:406
+msgid "Add Break Between Appointments"
+msgstr "Afegir pausa entre cites"
+
+#: includes/class-pn-tasks-manager-shortcodes.php:257
+msgid "Add Custom Field"
+msgstr "Afegir camp personalitzat"
+
+#: includes/class-pn-tasks-manager-forms.php:504
 msgid "Add element"
-msgstr "Afegeix un element"
+msgstr "Afegeix element"
 
-#: includes/class-pn-tasks-manager-forms.php:394
+#: includes/class-pn-tasks-manager-shortcodes.php:259
+msgid "Add Field"
+msgstr "Afegir camp"
+
+#: includes/class-pn-tasks-manager-forms.php:430
 msgid "Add file"
-msgstr "Afegeix un fitxer"
+msgstr "Afegeix fitxer"
 
-#: includes/class-pn-tasks-manager-forms.php:394
+#: includes/class-pn-tasks-manager-forms.php:430
 msgid "Add files"
 msgstr "Afegeix fitxers"
 
-#: includes/class-pn-tasks-manager-forms.php:331
-msgid "Add image"
-msgstr "Afegeix una imatge"
+#: includes/class-pn-tasks-manager-settings.php:787
+msgid "Add Holiday"
+msgstr "Afegir dia festiu"
 
-#: includes/class-pn-tasks-manager-forms.php:331
+#: includes/class-pn-tasks-manager-forms.php:367
+msgid "Add image"
+msgstr "Afegeix imatge"
+
+#: includes/class-pn-tasks-manager-forms.php:367
 msgid "Add images"
 msgstr "Afegeix imatges"
 
-#: includes/class-pn-tasks-manager-calendar.php:391
-#: includes/class-pn-tasks-manager-calendar.php:396
-#: includes/class-pn-tasks-manager-post-type-task.php:391
-#: includes/class-pn-tasks-manager-post-type-task.php:392
-#: includes/class-pn-tasks-manager-post-type-task.php:987
-#: includes/class-pn-tasks-manager-post-type-task.php:1153
-#: includes/class-pn-tasks-manager-post-type-task.php:1537
+#: includes/class-pn-tasks-manager-post-type-appointment.php:38
+msgid "Add New"
+msgstr "Afegir nou"
+
+#: includes/class-pn-tasks-manager-post-type-appointment.php:39
+msgid "Add New Appointment"
+msgstr "Afegeix nova cita"
+
+#: includes/class-pn-tasks-manager-post-type-task.php:422
+#: includes/class-pn-tasks-manager-post-type-task.php:423
+#: includes/class-pn-tasks-manager-post-type-task.php:1002
+#: includes/class-pn-tasks-manager-post-type-task.php:1203
+#: includes/class-pn-tasks-manager-post-type-task.php:1575
+#: includes/class-pn-tasks-manager-calendar.php:608
+#: includes/class-pn-tasks-manager-calendar.php:613
 msgid "Add new Task"
-msgstr "Afegeix una tasca nova"
+msgstr "Afegir nova tasca"
 
 #: includes/class-pn-tasks-manager-taxonomies-task.php:30
 msgid "Add New Task category"
-msgstr "Afegeix una nova categoria de tasca"
+msgstr "Afegir nova categoria de tasques"
 
-#: templates/public/archive-pn_tasks_manager_task.php:64
+#: includes/class-pn-tasks-manager-shortcodes.php:275
+msgid "Add Option"
+msgstr "Afegir opció"
+
+#: templates/public/archive-pn-tasks-manager_task.php:64
 msgid "Add task"
-msgstr "Afegeix una tasca"
+msgstr "Afegir tasca"
 
-#: includes/class-pn-tasks-manager-forms.php:352
+#: includes/class-pn-tasks-manager-shortcode-config.php:457
+#: includes/class-pn-tasks-manager-settings.php:778
+msgid "Add Time Slot"
+msgstr "Afegeix franja horària"
+
+#: includes/class-pn-tasks-manager-forms.php:388
 msgid "Add video"
-msgstr "Afegeix vídeo"
+msgstr "Afegir vídeo"
 
-#: includes/class-pn-tasks-manager-forms.php:352
+#: includes/class-pn-tasks-manager-forms.php:388
 msgid "Add videos"
-msgstr "Afegeix vídeos"
+msgstr "Afegir vídeos"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:237
+#: templates/booking-interface.php:270
+msgid "Additional Notes"
+msgstr "Notes addicionals"
+
+#: includes/class-pn-tasks-manager-tutorial.php:189
+msgid "Adjust primary and alternate colors to match your brand."
+msgstr ""
+"Ajusteu els colors principals i alternatius perquè coincideixin amb la "
+"vostra marca."
+
+#: includes/class-pn-tasks-manager-settings.php:350
+msgid "Admin email for notifications"
+msgstr "Correu electrònic de l'administrador per a notificacions"
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:356
+msgid "admin@example.com"
+msgstr "admin@example.com"
+
+#: includes/class-pn-tasks-manager-post-type-task.php:268
 msgid "Alarm"
 msgstr "Alarma"
 
-#: includes/class-pn-tasks-manager-calendar.php:644
+#: templates/booking-interface.php:70
+msgid "All"
+msgstr "Tot"
+
+#: templates/booking-interface.php:184
+msgid "All appointment times will be shown in your selected timezone."
+msgstr ""
+"Tots els horaris de les cites es mostraran a la zona horària que hagueu "
+"seleccionat."
+
+#: includes/class-pn-tasks-manager-post-type-appointment.php:43
+msgid "All Appointments"
+msgstr "Totes les cites"
+
+#: includes/class-pn-tasks-manager-post-type-appointment.php:497
+msgid "All Dates"
+msgstr "Totes les dates"
+
+#: includes/class-pn-tasks-manager-calendar.php:876
 msgid "All day"
 msgstr "Tot el dia"
+
+#: includes/class-pn-tasks-manager-post-type-appointment.php:486
+msgid "All Statuses"
+msgstr "Tots els estats"
 
 #: includes/class-pn-tasks-manager-taxonomies-task.php:25
 msgid "All Task categories"
 msgstr "Totes les categories de tasques"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:389
+#: includes/class-pn-tasks-manager-post-type-task.php:420
 msgid "All Tasks"
 msgstr "Totes les tasques"
 
-#: includes/class-pn-tasks-manager-settings.php:69
+#: includes/class-pn-tasks-manager-settings.php:512
+msgid "Allow search engine indexing on task pages"
+msgstr "Permetre la indexació de motors de cerca a les pàgines de tasques."
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:310
+msgid "Allow visitors to see and change their timezone for appointment times."
+msgstr ""
+"Permetre als visitants veure i canviar la teva zona horària pels horaris de "
+"les cites."
+
+#: includes/class-pn-tasks-manager-settings.php:429
 msgid "Alternate background"
 msgstr "Fons alternatiu"
 
-#: includes/class-pn-tasks-manager-settings.php:79
+#: includes/class-pn-tasks-manager-settings.php:439
 msgid "Alternate border"
-msgstr "Vora alternativa"
+msgstr "Frontera alternativa"
 
-#: includes/class-pn-tasks-manager-settings.php:59
+#: includes/class-pn-tasks-manager-settings.php:419
 msgid "Alternate color"
-msgstr "Color alternatiu"
+msgstr "color alternatiu"
 
-#: includes/class-pn-tasks-manager-common.php:213
+#: templates/emails/appointment-modified.php:32
+msgid "An appointment has been modified. Here are the updated details:"
+msgstr "S'ha modificat una cita. Aquí hi ha els detalls actualitzats:"
+
+#: includes/class-pn-tasks-manager-common.php:222
 msgid "An error has occurred. Please try again in a few minutes."
-msgstr ""
-"S'ha produït un error. Si us plau, torna-ho a provar d'aquí a uns minuts."
+msgstr "S'ha produït un error. Torneu-ho a intentar en uns minuts."
 
-#: includes/class-pn-tasks-manager-ajax.php:466 includes/class-pn-tasks-manager-ajax.php:475
-#: includes/class-pn-tasks-manager-ajax.php:483
+#: includes/class-pn-tasks-manager-ajax.php:504
+#: includes/class-pn-tasks-manager-ajax.php:513
+#: includes/class-pn-tasks-manager-ajax.php:521
 msgid "An error occurred while checking the Task."
 msgstr "S'ha produït un error en comprovar la tasca."
 
-#: includes/class-pn-tasks-manager-ajax.php:513
+#: includes/class-pn-tasks-manager-ajax.php:551
 msgid "An error occurred while duplicating the Task."
 msgstr "S'ha produït un error en duplicar la tasca."
 
-#: includes/class-pn-tasks-manager-ajax-nopriv.php:225
-#: includes/class-pn-tasks-manager-ajax.php:342 includes/class-pn-tasks-manager-ajax.php:460
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:247
+#: includes/class-pn-tasks-manager-ajax.php:391
+#: includes/class-pn-tasks-manager-ajax.php:498
 msgid "An error occurred while encoding the response."
 msgstr "S'ha produït un error en codificar la resposta."
 
-#: includes/class-pn-tasks-manager-ajax.php:534
+#: includes/class-pn-tasks-manager-ajax.php:572
 msgid "An error occurred while removing the Task."
 msgstr "S'ha produït un error en eliminar la tasca."
 
-#: includes/class-pn-tasks-manager-ajax-nopriv.php:231
-#: includes/class-pn-tasks-manager-ajax-nopriv.php:240
-#: includes/class-pn-tasks-manager-ajax-nopriv.php:248
-#: includes/class-pn-tasks-manager-ajax.php:352 includes/class-pn-tasks-manager-ajax.php:363
-#: includes/class-pn-tasks-manager-ajax.php:373 includes/class-pn-tasks-manager-ajax.php:403
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:253
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:262
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:270
+#: includes/class-pn-tasks-manager-ajax.php:397
+#: includes/class-pn-tasks-manager-ajax.php:407
+#: includes/class-pn-tasks-manager-ajax.php:416
+#: includes/class-pn-tasks-manager-ajax.php:446
 msgid "An error occurred while showing the Task."
 msgstr "S'ha produït un error en mostrar la tasca."
 
-#: includes/class-pn-tasks-manager-post-type-task.php:211
+#: includes/class-pn-tasks-manager-ajax.php:1394
+msgid "API returned error code: %d"
+msgstr "L'API retorna el codi d'error: %d"
+
+#: includes/class-pn-tasks-manager-post-type-appointment.php:35
+#: includes/class-pn-tasks-manager-post-type-appointment.php:37
+msgid "Appointment"
+msgstr "Cita"
+
+#: includes/class-pn-tasks-manager-shortcodes.php:388
+#: includes/class-pn-tasks-manager-ajax.php:1101
+msgid "Appointment approved successfully."
+msgstr "Cita aprovada amb èxit."
+
+#: includes/class-pn-tasks-manager-tutorial.php:149
+msgid "Appointment Booking"
+msgstr "Reserva de cites"
+
+#: includes/class-pn-tasks-manager-shortcodes.php:215
+msgid "Appointment booking is currently disabled."
+msgstr "Actualment, la reserva de cites està deshabilitada."
+
+#: includes/class-pn-tasks-manager-tutorial.php:95
+msgid "Appointment booking system with calendar"
+msgstr "Sistema de reserva de cites amb calendari"
+
+#: includes/class-pn-tasks-manager-shortcodes.php:355
+#: includes/class-pn-tasks-manager-email-templates.php:295
+#: includes/class-pn-tasks-manager-email-service.php:250
+#: templates/emails/cancellation.php:19
+msgid "Appointment Cancelled"
+msgstr "Cita cancel·lada"
+
+#: includes/class-pn-tasks-manager-settings.php:78
+msgid "Appointment Configuration"
+msgstr "Configuració de cites"
+
+#: includes/class-pn-tasks-manager-email-service.php:167
+msgid "Appointment Confirmation"
+msgstr "Confirmació de cita"
+
+#: templates/emails/appointment-confirmation.php:28
+msgid "Appointment Confirmed"
+msgstr "Cita confirmada"
+
+#: templates/booking-interface.php:340
+#: includes/class-pn-tasks-manager-email-templates.php:228
+msgid "Appointment Confirmed!"
+msgstr "Cita confirmada!"
+
+#: includes/class-pn-tasks-manager-post-type-appointment.php:254
+msgid "Appointment Date"
+msgstr "Data de la cita"
+
+#: templates/booking-interface.php:292
+#: includes/class-pn-tasks-manager-post-type-appointment.php:96
+#: includes/class-pn-tasks-manager-ajax.php:663
+msgid "Appointment Details"
+msgstr "Detalls de la cita"
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:382
+msgid "Appointment Duration (minutes)"
+msgstr "Durada de la cita (minuts)"
+
+#: templates/booking-interface.php:65
+msgid "Appointment Management"
+msgstr "Gestió de cites"
+
+#: includes/class-pn-tasks-manager-ajax.php:718
+msgid "Appointment manager class not found."
+msgstr "No s'ha trobat la classe de gestor de cites."
+
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:572
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:632
+msgid "Appointment manager not available."
+msgstr "El gestor de cites no està disponible."
+
+#: includes/class-pn-tasks-manager-email-service.php:286
+#: templates/emails/appointment-modified.php:30
+msgid "Appointment Modified"
+msgstr "Cita modificada"
+
+#: includes/class-pn-tasks-manager-email-templates.php:386
+#: includes/class-pn-tasks-manager-email-service.php:371
+msgid "Appointment Not Approved"
+msgstr "Cita no aprovada"
+
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:596
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:620
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:754
+#: includes/class-pn-tasks-manager-ajax.php:638
+#: includes/class-pn-tasks-manager-ajax.php:1076
+#: includes/class-pn-tasks-manager-ajax.php:1123
+#: includes/class-pn-tasks-manager-appointment-manager.php:115
+#: includes/class-pn-tasks-manager-appointment-manager.php:148
+#: includes/class-pn-tasks-manager-appointment-manager.php:224
+#: includes/class-pn-tasks-manager-appointment-manager.php:260
+msgid "Appointment not found."
+msgstr "No s'ha trobat cita."
+
+#: includes/class-pn-tasks-manager-shortcodes.php:389
+#: includes/class-pn-tasks-manager-ajax.php:1143
+msgid "Appointment rejected."
+msgstr "Cita rebutjada."
+
+#: includes/class-pn-tasks-manager-email-templates.php:262
+#: templates/emails/reminder-24h.php:28
+msgid "Appointment Reminder"
+msgstr "Recordatori de cita"
+
+#: includes/class-pn-tasks-manager-settings.php:60
+msgid "Appointment Scheduling"
+msgstr "Programació de cites"
+
+#: includes/class-pn-tasks-manager-shortcodes.php:345
+msgid "Appointment Updated!"
+msgstr "Cita actualitzada!"
+
+#: includes/class-pn-tasks-manager-calendar.php:92
+msgid "Appointment:"
+msgstr "Cita:"
+
+#. 1: User name, 2: Date, 3: Time
+#: includes/class-pn-tasks-manager-appointment-manager.php:31
+#, php-format
+msgid "Appointment: %1$s - %2$s at %3$s"
+msgstr "Cita: %1$s - %2$s a les %3$s"
+
+#: includes/class-pn-tasks-manager-post-type-appointment.php:34
+#: includes/class-pn-tasks-manager-post-type-appointment.php:36
+msgid "Appointments"
+msgstr "Cites"
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:327
+msgid ""
+"Appointments will be set to \"Pending\" status until an admin approves them."
+msgstr ""
+"Les cites romandran en estat \"Pendent\" fins que un administrador les "
+"aprovi."
+
+#: includes/class-pn-tasks-manager-shortcodes.php:385
+msgid "Approve"
+msgstr "Aprovar"
+
+#: includes/class-pn-tasks-manager-shortcodes.php:366
+msgid "April"
+msgstr "Abril"
+
+#: includes/class-pn-tasks-manager-shortcodes.php:351
+msgid "Are you sure you want to cancel this appointment?"
+msgstr "Estàs segur que vols cancel·lar aquesta cita?"
+
+#: includes/class-pn-tasks-manager-shortcodes.php:303
+msgid "Are you sure you want to delete this field?"
+msgstr "Estàs segur que vols suprimir aquest camp?"
+
+#: includes/class-pn-tasks-manager-settings.php:269
+msgid "Argentina"
+msgstr "Argentina"
+
+#: includes/class-pn-tasks-manager-forms.php:847
+#, php-format
+msgid "Assign %s Role"
+msgstr "Assignar rol a %s"
+
+#: includes/class-pn-tasks-manager-post-type-task.php:242
 msgid "Assigned to"
 msgstr "Assignat a"
 
-#: includes/class-pn-tasks-manager-forms.php:231
+#: includes/class-pn-tasks-manager-forms.php:245
 msgid "Atleast 8 Character"
 msgstr "Almenys 8 caràcters"
 
-#: templates/public/archive-pn_tasks_manager_task.php:31
+#: includes/class-pn-tasks-manager-shortcodes.php:370
+msgid "August"
+msgstr "agost"
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:430
+#: includes/class-pn-tasks-manager-settings.php:210
+#| msgid "Available time slots"
+msgid "Available Time Slots"
+msgstr "Horaris disponibles"
+
+#: templates/booking-interface.php:213 templates/booking-interface.php:232
+#: templates/booking-interface.php:277 templates/booking-interface.php:317
+#: includes/class-pn-tasks-manager-shortcodes.php:354
+#: includes/class-pn-tasks-manager-tutorial.php:225
+#: includes/class-pn-tasks-manager-tutorial.php:265
+msgid "Back"
+msgstr "Enrere"
+
+#: templates/public/archive-pn-tasks-manager_task.php:31
 msgid "Base CPT"
 msgstr "Receptes"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:253
+#: includes/class-pn-tasks-manager-post-type-task.php:284
 msgid "Beach"
 msgstr "Platja"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:275
+#: includes/class-pn-tasks-manager-post-type-task.php:306
 msgid "Bike"
 msgstr "Bicicleta"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:251
+#: includes/class-pn-tasks-manager-post-type-task.php:282
 msgid "Book"
 msgstr "Llibre"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:273
+#: includes/class-pn-tasks-manager-shortcodes.php:350
+msgid "Book New Appointment"
+msgstr "Reservar una nova cita"
+
+#: includes/class-pn-tasks-manager-settings.php:46
+msgid "Booking Page"
+msgstr "Pàgina de reserves"
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:414
+msgid "Break Duration (minutes)"
+msgstr "Durada del descans (minuts)"
+
+#: includes/class-pn-tasks-manager-settings.php:118
+msgid "Break duration (minutes)"
+msgstr "Durada del descans (minuts)"
+
+#: includes/class-pn-tasks-manager-post-type-task.php:304
 msgid "Bus"
 msgstr "Autobús"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:254
+#: includes/class-pn-tasks-manager-shortcode-config.php:263
+msgid "Business Timezone"
+msgstr "Zona horària comercial"
+
+#: includes/class-pn-tasks-manager-settings.php:513
+msgid ""
+"By default, task management pages include a noindex tag to prevent search "
+"engines from indexing them. Enable this option to remove those tags and "
+"allow indexing."
+msgstr ""
+"Per defecte, les pàgines de gestió de tasques inclouen una etiqueta noindex "
+"per evitar que els motors de cerca les indexin. Habilita aquesta opció per "
+"eliminar aquestes etiquetes i permetre la indexació."
+
+#: includes/class-pn-tasks-manager-post-type-task.php:285
 msgid "Cake"
 msgstr "Pastís"
 
-#: includes/class-pn-tasks-manager-blocks.php:29
-msgid "Calendar (PN Tasks Manager)"
-msgstr "Calendari (PN Tasks Manager)"
+#: includes/class-pn-tasks-manager-settings.php:38
+msgid "Calendar"
+msgstr "Calendari"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:239
+#: includes/class-pn-tasks-manager-settings.php:134
+msgid "Calendar display mode"
+msgstr "Mode de visualització del calendari"
+
+#: includes/class-pn-tasks-manager-post-type-task.php:270
 msgid "Calendar Today"
-msgstr "Calendari Avui"
+msgstr "Calendari d'avui"
 
 #: templates/pn-tasks-manager-popups.php:44
+#: includes/class-pn-tasks-manager-shortcodes.php:291
+#: includes/class-pn-tasks-manager-shortcode-config.php:471
 msgid "Cancel"
 msgstr "Cancel·la"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:247
+#: includes/class-pn-tasks-manager-shortcodes.php:349
+#: templates/emails/appointment-confirmation.php:60
+#: templates/emails/reminder-24h.php:65
+#: templates/emails/appointment-modified.php:84
+msgid "Cancel Appointment"
+msgstr "Cancel·lar cita"
+
+#: templates/booking-interface.php:73
+#: includes/class-pn-tasks-manager-post-type-appointment.php:162
+#: includes/class-pn-tasks-manager-post-type-appointment.php:413
+#: includes/class-pn-tasks-manager-post-type-appointment.php:489
+msgid "Cancelled"
+msgstr "Cancel·lat"
+
+#: includes/class-pn-tasks-manager-appointment-availability.php:307
+msgid "Cannot book appointments in the past."
+msgstr "No es poden reservar cites pel passat."
+
+#: includes/class-pn-tasks-manager-post-type-task.php:278
 msgid "Car"
-msgstr "cotxe"
+msgstr "Auto"
 
-#: includes/class-pn-tasks-manager-common.php:242
+#: includes/class-pn-tasks-manager-common.php:251
 msgid "Category already exists"
-msgstr "La categoria ja existeix"
+msgstr "La categoria ja existeix."
 
-#: includes/class-pn-tasks-manager-ajax.php:601 includes/class-pn-tasks-manager-ajax.php:660
+#: includes/class-pn-tasks-manager-ajax.php:746
+#: includes/class-pn-tasks-manager-ajax.php:1475
 msgid "Category already exists."
 msgstr "La categoria ja existeix."
 
-#: includes/class-pn-tasks-manager-common.php:241
+#: includes/class-pn-tasks-manager-common.php:250
 msgid "Category created successfully"
 msgstr "Categoria creada correctament"
 
-#: includes/class-pn-tasks-manager-ajax.php:614 includes/class-pn-tasks-manager-ajax.php:673
+#: includes/class-pn-tasks-manager-ajax.php:759
+#: includes/class-pn-tasks-manager-ajax.php:1488
 msgid "Category created successfully."
 msgstr "Categoria creada correctament."
 
-#: includes/class-pn-tasks-manager-post-type-task.php:281
+#: includes/class-pn-tasks-manager-post-type-task.php:312
 msgid "Celebration"
 msgstr "Celebració"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:259
+#: includes/class-pn-tasks-manager-shortcodes.php:297
+msgid "Changes saved successfully!"
+msgstr "Canvis desats correctament!"
+
+#: templates/emails/appointment-modified.php:36
+msgid "Changes:"
+msgstr "Canvis:"
+
+#: includes/class-pn-tasks-manager-post-type-task.php:290
 msgid "Check Circle"
-msgstr "Cercle de comprovació"
+msgstr "Cercle de verificació"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:255
+#: includes/class-pn-tasks-manager-tutorial.php:217
+msgid ""
+"Check our documentation or use the tooltips throughout the interface for "
+"guidance."
+msgstr ""
+"Consulta la nostra documentació o utilitza els suggeriments emergents "
+"disponibles a tota la interfície per obtenir ajuda."
+
+#: includes/class-pn-tasks-manager-shortcodes.php:286
+msgid "Checkbox"
+msgstr "Caixa"
+
+#: includes/class-pn-tasks-manager-post-type-task.php:286
 msgid "Child Care"
-msgstr "Cura de nens"
+msgstr "Cura dels nens"
 
-#: includes/class-pn-tasks-manager-forms.php:543
+#: templates/booking-interface.php:162
+msgid "Choose a convenient time for your appointment."
+msgstr "Trieu un horari convenient per a la vostra cita."
+
+#: templates/booking-interface.php:151
+msgid ""
+"Choose a convenient time for your appointment. Our team is ready to assist "
+"you. The typical appointment duration is 60 minutes."
+msgstr ""
+"Trieu un horari convenient per a la vostra cita. El nostre equip està llest "
+"per atendre'l. La durada típica de la cita és de 60 minuts."
+
+#: templates/booking-interface.php:207
+msgid "Choose a date for your appointment."
+msgstr "Trieu una data per a la vostra cita."
+
+#: templates/booking-interface.php:224
+msgid "Choose an available time slot."
+msgstr "Trieu un horari disponible."
+
+#: includes/class-pn-tasks-manager-settings.php:135
+msgid ""
+"Choose how to display the booking calendar: by specific days ahead or by "
+"complete months."
+msgstr ""
+"Trieu com visualitzar el calendari de reserves: per dies específics o per "
+"mesos complets."
+
+#: includes/class-pn-tasks-manager-forms.php:579
 msgid "Clear"
-msgstr "Clar"
+msgstr "Netejar"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:268
+#: includes/class-pn-tasks-manager-shortcodes.php:462
 msgid "Click to view completed tasks"
-msgstr "Feu clic per veure les tasques completades"
+msgstr "Fes clic per veure les tasques completades."
 
-#: includes/class-pn-tasks-manager-calendar.php:488
-#: includes/class-pn-tasks-manager-calendar.php:744
+#: includes/class-pn-tasks-manager-calendar.php:713
+#: includes/class-pn-tasks-manager-calendar.php:984
 msgid "Click to view day"
-msgstr "Feu clic per veure el dia"
+msgstr "Fes clic per veure el dia"
 
-#: includes/class-pn-tasks-manager-calendar.php:714
+#: includes/class-pn-tasks-manager-calendar.php:946
 msgid "Click to view month"
-msgstr "Feu clic per veure el mes"
+msgstr "Fes clic per veure el mes"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:1411
+#: templates/booking-interface.php:81
+msgid "Client"
+msgstr "Client"
+
+#: includes/class-pn-tasks-manager-shortcodes.php:294
+msgid "Close"
+msgstr "A prop"
+
+#: includes/class-pn-tasks-manager-settings.php:270
+msgid "Colombia"
+msgstr "Colòmbia"
+
+#: includes/class-pn-tasks-manager-tutorial.php:188
+msgid "Color customization:"
+msgstr "Personalització del color:"
+
+#: includes/class-pn-tasks-manager-settings.php:380
+msgid "Colors"
+msgstr "Colors"
+
+#: includes/class-pn-tasks-manager-post-type-task.php:1432
 msgid "Comments"
 msgstr "Comentaris"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:1093
-msgid "Complete Task"
-msgstr "Tasca completa"
+#: includes/class-pn-tasks-manager-settings.php:132
+msgid "Complete months"
+msgstr "Mesos complets"
 
-#: includes/class-pn-tasks-manager-ajax.php:222
+#: includes/class-pn-tasks-manager-post-type-task.php:1143
+msgid "Complete Task"
+msgstr "Completar tasca"
+
+#: includes/class-pn-tasks-manager-ajax.php:282
 msgid "Completed tasks"
 msgstr "Tasques completades"
 
-#: includes/class-pn-tasks-manager-settings.php:21
+#. Description of the plugin
+msgid ""
+"Comprehensive task and appointment management plugin with smart page "
+"detection and interactive onboarding. Features include: Calendly-style "
+"appointment booking system (v1.0.14), interactive calendar views (day, week,"
+" month, year), recurring tasks, task categories, public joinable tasks, ICS "
+"export, user rankings, Gutenberg blocks, email notifications, shortcodes, "
+"multilingual support, and role-based permissions."
+msgstr ""
+"Plugin integral per a la gestió de tasques i cites amb detecció intel·ligent"
+" de pàgines i incorporació interactiva. Inclou: sistema de reserva de cites "
+"a l'estil Calendly (v1.0.14), vistes de calendari interactives (dia, "
+"setmana, mes, any), tasques recurrents, categories de tasques, tasques "
+"públiques a què es pot unir, exportació a ICS, classificació d'usuaris, "
+"blocs de Gutenberg, notificacions per correu electrònic, codis curts, suport"
+" multi."
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:523
+msgid "Configuration saved successfully"
+msgstr "Configuració desada correctament"
+
+#: includes/class-pn-tasks-manager-ajax.php:1047
+msgid "Configuration saved successfully."
+msgstr "Configuració desada correctament."
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:150
+msgid "Configure"
+msgstr "Configurar"
+
+#: includes/class-pn-tasks-manager-settings.php:61
+msgid ""
+"Configure appointment booking settings, availability hours, and holidays."
+msgstr ""
+"Configura els paràmetres de reserva de cites, els horaris de disponibilitat "
+"i els dies festius."
+
+#: includes/class-pn-tasks-manager-tutorial.php:157
+msgid "Configure availability hours by day"
+msgstr "Configurar les hores de disponibilitat per dia"
+
+#: includes/class-pn-tasks-manager-settings.php:211
+msgid ""
+"Configure available days and time slots for appointment scheduling. You can "
+"add multiple time slots per day (e.g., morning 9:00-13:00 and afternoon "
+"15:00-19:00)."
+msgstr ""
+"Configura els dies i les franges horàries disponibles per programar cites. "
+"Pots afegir diverses franges horàries per dia (per exemple, demà de 9:00 a "
+"13:00 i tarda de 15:00 a 19:00)."
+
+#: templates/booking-interface.php:55
+msgid "Configure Custom Fields"
+msgstr "Configurar camps personalitzats"
+
+#: includes/class-pn-tasks-manager-settings.php:292
+msgid ""
+"Configure email notifications for appointments. Emails are sent via MailPN "
+"if active, otherwise via wp_mail()."
+msgstr ""
+"Configura les notificacions per correu electrònic per a les cites. Els "
+"correus electrònics s'envien mitjançant MailPN si està actiu; altrament, "
+"s'envien a través de wp_mail()."
+
+#: includes/class-pn-tasks-manager-settings.php:79
+msgid ""
+"Configure general appointment settings including duration, breaks, calendar "
+"display, and welcome screen."
+msgstr ""
+"Configura els paràmetres generals de la cita, incloent-hi la durada, els "
+"descansos, la visualització del calendari i la pantalla de benvinguda."
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:175
+msgid "Configure Shortcode"
+msgstr "Configura codi curt"
+
+#: includes/class-pn-tasks-manager-settings.php:381
 msgid "Configure the colors used in the main CSS :root."
 msgstr "Configura els colors utilitzats al CSS principal :root."
 
-#: includes/class-pn-tasks-manager-common.php:256
+#: includes/class-pn-tasks-manager-tutorial.php:118
+msgid "Configure Your Pages"
+msgstr "Configura les teves pàgines"
+
+#: templates/booking-interface.php:120
+msgid "Confirm"
+msgstr "Confirma"
+
+#: templates/booking-interface.php:320
+#: includes/class-pn-tasks-manager-shortcodes.php:331
+msgid "Confirm Appointment"
+msgstr "Confirmar cita"
+
+#: includes/class-pn-tasks-manager-shortcodes.php:353
+msgid "Confirm Cancellation"
+msgstr "Confirmar cancel·lació"
+
+#: templates/booking-interface.php:72
+#: includes/class-pn-tasks-manager-post-type-appointment.php:161
+#: includes/class-pn-tasks-manager-post-type-appointment.php:410
+#: includes/class-pn-tasks-manager-post-type-appointment.php:488
+msgid "Confirmed"
+msgstr "Confirmat"
+
+#: includes/class-pn-tasks-manager-common.php:265
 msgid "Connection error"
 msgstr "Error de connexió"
 
-#: includes/class-pn-tasks-manager-common.php:257
+#: includes/class-pn-tasks-manager-common.php:266
 msgid "Connection error: Could not connect to server"
-msgstr "Error de connexió: No s'ha pogut connectar al servidor"
+msgstr "Error de connexió: No s'ha pogut connectar amb el servidor"
 
-#: includes/class-pn-tasks-manager-common.php:237
+#: includes/class-pn-tasks-manager-post-type-appointment.php:317
+msgid "Contact"
+msgstr "Contacte"
+
+#: templates/booking-interface.php:216 templates/booking-interface.php:235
+msgid "Continue"
+msgstr "Continuar"
+
+#: includes/class-pn-tasks-manager-settings.php:631
+msgid "Cookie consent and GDPR compliance."
+msgstr "Consentiment de galetes i compliment del RGPD."
+
+#: includes/class-pn-tasks-manager-common.php:246
 msgid "Copied"
 msgstr "Copiat"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:969
+#: includes/class-pn-tasks-manager-settings.php:263
+msgid "Country for holiday import"
+msgstr "País d'importació de vacances"
+
+#: includes/class-pn-tasks-manager-post-type-task.php:984
 msgid "Create account"
-msgstr "Crea un compte"
+msgstr "Crear un compte"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:1545
+#: includes/class-pn-tasks-manager-settings.php:24
+msgid "Create and manage the pages that display the plugin blocks."
+msgstr "Crea i gestiona les pàgines que mostren els blocs del connector."
+
+#: includes/class-pn-tasks-manager-forms.php:799
+msgid "Create new page"
+msgstr "Crear nova pàgina"
+
+#: includes/class-pn-tasks-manager-tutorial.php:124
+msgid ""
+"Create or link pages for your task list, calendar, and booking interface."
+msgstr ""
+"Crea o enllaça pàgines per a la llista de tasques, calendari i interfície de"
+" reserves."
+
+#: includes/class-pn-tasks-manager-forms.php:806
+msgid "Create page"
+msgstr "Crear pàgina"
+
+#: includes/class-pn-tasks-manager-post-type-task.php:1583
 msgid "Create Task"
-msgstr "Crea una tasca"
+msgstr "Crear tasca"
 
-#: includes/class-pn-tasks-manager-calendar.php:321
+#: includes/class-pn-tasks-manager-settings.php:610
+msgid "CRM with AI-powered WhatsApp and Instagram chat."
+msgstr "CRM amb xat de WhatsApp i Instagram impulsat per IA."
+
+#: includes/class-pn-tasks-manager-ajax.php:1363
+msgid "Custom fields saved successfully."
+msgstr "Els camps personalitzats s'han desat correctament."
+
+#: includes/class-pn-tasks-manager-tutorial.php:97
+msgid "Customizable colors and pages"
+msgstr "Colors i pàgines personalitzables"
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:176
+msgid "Customize all settings for this shortcode instance."
+msgstr ""
+"Personalitza tots els paràmetres per a aquesta instància de codi curt."
+
+#: includes/class-pn-tasks-manager-tutorial.php:184
+msgid ""
+"Customize the plugin appearance with colors and configure user roles for "
+"task management."
+msgstr ""
+"Personalitza l'aparença del plugin amb colors i configura els rols d'usuari "
+"per gestionar tasques."
+
+#: templates/booking-interface.php:79 templates/booking-interface.php:105
+#: templates/booking-interface.php:294
+#: includes/class-pn-tasks-manager-post-type-appointment.php:314
+#: includes/class-pn-tasks-manager-shortcodes.php:283
+#: includes/class-pn-tasks-manager-shortcodes.php:335
+msgid "Date"
+msgstr "Data"
+
+#: templates/emails/appointment-modified.php:39
+msgid "Date changed:"
+msgstr "Data modificada:"
+
+#: includes/class-pn-tasks-manager-appointment-availability.php:278
+msgid "Date is required."
+msgstr "Cal la data."
+
+#: includes/class-pn-tasks-manager-post-type-appointment.php:123
+#: includes/class-pn-tasks-manager-email-templates.php:205
+#: includes/class-pn-tasks-manager-email-templates.php:238
+#: includes/class-pn-tasks-manager-email-templates.php:272
+#: includes/class-pn-tasks-manager-email-templates.php:300
+#: includes/class-pn-tasks-manager-email-templates.php:329
+#: includes/class-pn-tasks-manager-email-templates.php:362
+#: includes/class-pn-tasks-manager-email-templates.php:396
+#: includes/class-pn-tasks-manager-ajax.php:666
+#: templates/emails/appointment-confirmation.php:38
+#: templates/emails/reminder-24h.php:41
+#: templates/emails/appointment-request.php:31
+#: templates/emails/cancellation.php:26
+#: templates/emails/appointment-modified.php:62
+msgid "Date:"
+msgstr "Data:"
+
+#: includes/class-pn-tasks-manager-calendar.php:521
+#: includes/class-pn-tasks-manager-settings.php:775
 msgid "Day"
 msgstr "Dia"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:190
+#: includes/class-pn-tasks-manager-post-type-task.php:221
 msgid "Days"
 msgstr "Dies"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:233
+#: includes/class-pn-tasks-manager-settings.php:131
+msgid "Days ahead"
+msgstr "Dies al davant"
+
+#: includes/class-pn-tasks-manager-shortcodes.php:374
+msgid "December"
+msgstr "Desembre"
+
+#: includes/class-pn-tasks-manager-post-type-task.php:264
 msgid "Default (event)"
 msgstr "Per defecte (esdeveniment)"
 
-#: includes/class-pn-tasks-manager-calendar.php:403
+#: includes/class-pn-tasks-manager-settings.php:92
+msgid "Default appointment duration (minutes)"
+msgstr "Durada predeterminada de la cita (minuts)"
+
+#: includes/class-pn-tasks-manager-settings.php:94
+msgid "Default duration for appointments in minutes (e.g., 30, 60, 90)."
+msgstr ""
+"Durada predeterminada de les cites en minuts (per exemple, 30, 60, 90)."
+
+#: includes/class-pn-tasks-manager-settings.php:244
+msgid ""
+"Define holidays when no appointments are available. You can add holidays "
+"manually or import them automatically from the API."
+msgstr ""
+"Defineix els dies festius en què no hi hagi cites disponibles. Pots afegir "
+"els dies festius manualment o importar-los automàticament des de l'API."
+
+#: includes/class-pn-tasks-manager-shortcodes.php:288
+msgid "Delete"
+msgstr "Esborrar"
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:199
+msgid "Description"
+msgstr "Descripció"
+
+#: includes/class-pn-tasks-manager-settings.php:196
+msgid "Description text shown on the initial booking screen."
+msgstr "Text descriptiu que es mostra a la pantalla de reserva inicial."
+
+#: templates/booking-interface.php:115
+msgid "Details"
+msgstr "Detalls"
+
+#: includes/class-pn-tasks-manager-email-templates.php:276
+#: templates/emails/reminder-24h.php:45
+msgid "Details:"
+msgstr "Detalls:"
+
+#: templates/booking-interface.php:181
+msgid "Detecting timezone..."
+msgstr "Detectant zona horària..."
+
+#: templates/booking-interface.php:125
+msgid "Done"
+msgstr "Fet"
+
+#: includes/class-pn-tasks-manager-calendar.php:627
 msgid "Download ICS"
-msgstr "Descarrega l'ICS"
+msgstr "Descarregar ICS"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:1117
+#: includes/class-pn-tasks-manager-post-type-task.php:1167
 msgid "Duplicate Task"
-msgstr "Tasca duplicada"
+msgstr "Duplicar tasca"
 
-#: includes/class-pn-tasks-manager-common.php:226 includes/class-pn-tasks-manager-forms.php:369
+#: includes/class-pn-tasks-manager-post-type-appointment.php:318
+msgid "Duration"
+msgstr "Durada"
+
+#: includes/class-pn-tasks-manager-post-type-appointment.php:138
+msgid "Duration (minutes):"
+msgstr "Durada (minuts):"
+
+#: includes/class-pn-tasks-manager-ajax.php:675
+msgid "Duration:"
+msgstr "Durada:"
+
+#: includes/class-pn-tasks-manager-shortcodes.php:287
+#: includes/class-pn-tasks-manager-forms.php:769
+msgid "Edit"
+msgstr "Edita"
+
+#: includes/class-pn-tasks-manager-post-type-appointment.php:41
+msgid "Edit Appointment"
+msgstr "Editar cita"
+
+#: includes/class-pn-tasks-manager-forms.php:405
+#: includes/class-pn-tasks-manager-common.php:235
 msgid "Edit audio"
-msgstr "Edita l'àudio"
+msgstr "Edita àudio"
 
-#: includes/class-pn-tasks-manager-common.php:227 includes/class-pn-tasks-manager-forms.php:369
+#: includes/class-pn-tasks-manager-forms.php:405
+#: includes/class-pn-tasks-manager-common.php:236
 msgid "Edit audios"
 msgstr "Edita àudios"
 
-#: includes/class-pn-tasks-manager-common.php:230 includes/class-pn-tasks-manager-forms.php:390
-msgid "Edit file"
-msgstr "Edita el fitxer"
+#: includes/class-pn-tasks-manager-shortcodes.php:260
+msgid "Edit Field"
+msgstr "Edita camp"
 
-#: includes/class-pn-tasks-manager-common.php:231 includes/class-pn-tasks-manager-forms.php:390
+#: includes/class-pn-tasks-manager-forms.php:426
+#: includes/class-pn-tasks-manager-common.php:239
+msgid "Edit file"
+msgstr "Edita fitxer"
+
+#: includes/class-pn-tasks-manager-forms.php:426
+#: includes/class-pn-tasks-manager-common.php:240
 msgid "Edit files"
 msgstr "Edita fitxers"
 
-#: includes/class-pn-tasks-manager-common.php:218 includes/class-pn-tasks-manager-forms.php:327
+#: includes/class-pn-tasks-manager-forms.php:363
+#: includes/class-pn-tasks-manager-common.php:227
 msgid "Edit image"
-msgstr "Edita la imatge"
+msgstr "Editar imatge"
 
-#: includes/class-pn-tasks-manager-common.php:219 includes/class-pn-tasks-manager-forms.php:327
+#: includes/class-pn-tasks-manager-forms.php:363
+#: includes/class-pn-tasks-manager-common.php:228
 msgid "Edit images"
-msgstr "Edita imatges"
+msgstr "Editar imatges"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:393
-#: includes/class-pn-tasks-manager-post-type-task.php:1105
-#: includes/class-pn-tasks-manager-post-type-task.php:1353
+#: includes/class-pn-tasks-manager-shortcode-config.php:148
+msgid "Edit shortcode configuration"
+msgstr "Editar la configuració del codi curt"
+
+#: includes/class-pn-tasks-manager-post-type-task.php:424
+#: includes/class-pn-tasks-manager-post-type-task.php:1155
+#: includes/class-pn-tasks-manager-post-type-task.php:1383
+#: includes/class-pn-tasks-manager-post-type-task.php:1550
 msgid "Edit Task"
-msgstr "Edita la tasca"
+msgstr "Editar tasca"
 
-#: templates/public/single-pn_tasks_manager_task.php:52
-#: templates/public/archive-pn_tasks_manager_task.php:50
+#: templates/public/single-pn-tasks-manager_task.php:52
+#: templates/public/archive-pn-tasks-manager_task.php:50
 msgid "Edit task"
-msgstr "Edita la tasca"
+msgstr "Editar tasca"
 
 #: includes/class-pn-tasks-manager-taxonomies-task.php:28
 msgid "Edit Task category"
-msgstr "Edita la categoria de tasca"
+msgstr "Editar categoria de tasques"
 
-#: includes/class-pn-tasks-manager-common.php:222 includes/class-pn-tasks-manager-forms.php:348
+#: includes/class-pn-tasks-manager-forms.php:384
+#: includes/class-pn-tasks-manager-common.php:231
 msgid "Edit video"
-msgstr "Edita el vídeo"
+msgstr "Editar vídeo"
 
-#: includes/class-pn-tasks-manager-common.php:223 includes/class-pn-tasks-manager-forms.php:348
+#: includes/class-pn-tasks-manager-forms.php:384
+#: includes/class-pn-tasks-manager-common.php:232
 msgid "Edit videos"
-msgstr "Edita vídeos"
+msgstr "Editar vídeos"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:1563
+#: includes/class-pn-tasks-manager-post-type-task.php:1601
 msgid "Editing Task"
-msgstr "Tasca d'edició"
+msgstr "Editar tasca"
 
-#: templates/public/single-pn_tasks_manager_task.php:131
+#: templates/public/single-pn-tasks-manager_task.php:131
 msgid "Elaboration steps"
-msgstr "Etapes d'elaboració"
+msgstr "Passos d'elaboració"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:264
+#: templates/booking-interface.php:82 templates/booking-interface.php:259
+#: templates/booking-interface.php:306
+#: includes/class-pn-tasks-manager-shortcodes.php:280
+#: includes/class-pn-tasks-manager-shortcodes.php:360
+#: includes/class-pn-tasks-manager-post-type-task.php:295
 msgid "Email"
 msgstr "Correu electrònic"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:262
+#: includes/class-pn-tasks-manager-shortcode-config.php:357
+msgid "Email address to receive appointment notifications."
+msgstr "Adreça de correu electrònic per rebre notificacions de cites."
+
+#: includes/class-pn-tasks-manager-settings.php:353
+msgid ""
+"Email address to receive appointment notifications. Defaults to WordPress "
+"admin email."
+msgstr ""
+"Adreça de correu electrònic per rebre notificacions de cites. Per defecte, "
+"es fa servir el correu electrònic de l'administrador de WordPress."
+
+#: includes/class-pn-tasks-manager-appointment-availability.php:286
+msgid "Email is required."
+msgstr "Cal correu electrònic."
+
+#: includes/class-pn-tasks-manager-settings.php:617
+msgid "Email marketing and newsletter campaigns."
+msgstr ""
+"Màrqueting per correu electrònic i campanyes de butlletins informatius."
+
+#: includes/class-pn-tasks-manager-settings.php:291
+msgid "Email Notifications"
+msgstr "Notificacions per correu electrònic"
+
+#: includes/class-pn-tasks-manager-tutorial.php:96
+msgid "Email notifications and reminders"
+msgstr "Notificacions i recordatoris per correu electrònic"
+
+#: includes/class-pn-tasks-manager-email-templates.php:181
+msgid "Email template not found."
+msgstr "No s'ha trobat la plantilla de correu electrònic."
+
+#: includes/class-pn-tasks-manager-email-templates.php:199
+#: includes/class-pn-tasks-manager-email-templates.php:323
+#: includes/class-pn-tasks-manager-ajax.php:684
+#: templates/emails/appointment-request.php:25
+#: templates/emails/cancellation.php:25
+#: templates/emails/appointment-modified.php:56
+msgid "Email:"
+msgstr "Correu electrònic:"
+
+#: includes/class-pn-tasks-manager-settings.php:69
+msgid "Enable appointment booking"
+msgstr "Habilitar la reserva de cites"
+
+#: includes/class-pn-tasks-manager-settings.php:104
+msgid "Enable breaks between appointments"
+msgstr "Permetre pauses entre cites"
+
+#: includes/class-pn-tasks-manager-settings.php:303
+msgid "Enable email notifications"
+msgstr "Habilitar notificacions per correu electrònic"
+
+#: includes/class-pn-tasks-manager-settings.php:776
+msgid "Enabled"
+msgstr "Activat"
+
+#: includes/class-pn-tasks-manager-post-type-appointment.php:133
+msgid "End Time:"
+msgstr "Hora de finalització:"
+
+#: includes/class-pn-tasks-manager-settings.php:690
+msgid "Enhance your workflow with these companion plugins."
+msgstr ""
+"Optimitza el teu flux de treball amb aquests connectors complementaris."
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:205
+msgid "Enter custom description"
+msgstr "Introdueix una descripció personalitzada"
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:193
+msgid "Enter custom title"
+msgstr "Introdueix un títol personalitzat"
+
+#: includes/class-pn-tasks-manager-shortcodes.php:262
+msgid "Enter field label"
+msgstr "Introduïu l'etiqueta del camp"
+
+#: includes/class-pn-tasks-manager-shortcodes.php:274
+msgid "Enter one option per line for select dropdowns."
+msgstr ""
+"Introduïu una opció per línia per als menús desplegables seleccionats."
+
+#: includes/class-pn-tasks-manager-shortcodes.php:276
+msgid "Enter option label:"
+msgstr "Introduïu l'etiqueta de l'opció:"
+
+#: includes/class-pn-tasks-manager-shortcodes.php:270
+msgid "Enter placeholder text"
+msgstr "Introdueix text de marcador de posició"
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:257
+msgid "Enter success message for final step"
+msgstr "Introduïu el missatge d'èxit per al pas final."
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:245
+msgid "Enter welcome message for step 1"
+msgstr "Introduïu el missatge de benvinguda per al pas 1."
+
+#: includes/class-pn-tasks-manager-shortcodes.php:358
+#: includes/class-pn-tasks-manager-post-type-task.php:293
 msgid "Error"
 msgstr "Error"
 
-#: includes/class-pn-tasks-manager-common.php:239
+#: includes/class-pn-tasks-manager-settings.php:765
+msgid "Error activating plugin."
+msgstr "Error en activar el complement."
+
+#: includes/class-pn-tasks-manager-shortcodes.php:357
+msgid "Error cancelling appointment. Please try again."
+msgstr "Error en cancel·lar la cita. Si us plau, torna-ho a intentar."
+
+#: includes/class-pn-tasks-manager-shortcodes.php:329
+msgid "Error creating appointment. Please try again."
+msgstr "Error en crear la cita. Si us plau, torna-ho a intentar."
+
+#: includes/class-pn-tasks-manager-common.php:248
 msgid "Error creating category"
-msgstr "S'ha produït un error en crear la categoria"
+msgstr "Error en crear la categoria"
 
-#: includes/class-pn-tasks-manager-common.php:240
+#: includes/class-pn-tasks-manager-common.php:249
 msgid "Error creating category. Please try again."
-msgstr "S'ha produït un error en crear la categoria. Torna-ho a provar."
+msgstr "Error en crear la categoria. Intenta-ho de nou."
 
-#: includes/class-pn-tasks-manager-common.php:255
+#: includes/class-pn-tasks-manager-settings.php:761
+msgid "Error exporting settings."
+msgstr "Error en exportar la configuració."
+
+#: includes/class-pn-tasks-manager-settings.php:793
+msgid "Error importing holidays. Please try again."
+msgstr "Error en importar els dies festius. Intenta-ho de nou."
+
+#: includes/class-pn-tasks-manager-settings.php:759
+msgid "Error importing settings."
+msgstr "Error en importar la configuració."
+
+#: includes/class-pn-tasks-manager-common.php:264
 msgid "Error in transcription"
 msgstr "Error en la transcripció"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:1370
+#: includes/class-pn-tasks-manager-settings.php:764
+msgid "Error installing plugin."
+msgstr "Error en instal·lar el complement."
+
+#: includes/class-pn-tasks-manager-shortcodes.php:343
+msgid "Error loading appointment details. Please try again."
+msgstr ""
+"Error en carregar els detalls de la cita. Si us plau, torna-ho a intentar."
+
+#: includes/class-pn-tasks-manager-post-type-task.php:1399
 msgid "Error loading task content"
-msgstr "S'ha produït un error en carregar el contingut de la tasca"
+msgstr "Error en carregar el contingut de la tasca"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:1343
-#: includes/class-pn-tasks-manager-post-type-task.php:1347
+#: includes/class-pn-tasks-manager-post-type-task.php:1375
+#: includes/class-pn-tasks-manager-post-type-task.php:1377
 msgid "Error loading task fields"
-msgstr "S'ha produït un error en carregar els camps de la tasca"
+msgstr "Error en carregar els camps de la tasca"
 
-#: includes/class-pn-tasks-manager-common.php:261
+#: includes/class-pn-tasks-manager-shortcodes.php:328
+msgid "Error loading time slots. Please try again."
+msgstr ""
+"Error en carregar els intervals de temps. Si us plau, torna-ho a intentar."
+
+#: includes/class-pn-tasks-manager-common.php:270
 msgid "Error processing audio"
-msgstr "S'ha produït un error en processar l'àudio"
+msgstr "Error en processar l'àudio"
 
-#: includes/class-pn-tasks-manager-common.php:249
+#: includes/class-pn-tasks-manager-shortcodes.php:298
+msgid "Error saving changes. Please try again."
+msgstr "Error en desar els canvis. Intenta-ho de nou."
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:524
+msgid "Error saving configuration"
+msgstr "Error en desar la configuració"
+
+#: includes/class-pn-tasks-manager-ajax.php:1052
+msgid "Error saving configuration."
+msgstr "Error en desar la configuració."
+
+#: includes/class-pn-tasks-manager-shortcodes.php:344
+msgid "Error updating appointment. Please try again."
+msgstr "Error en actualitzar la cita. Si us plau, torna-ho a intentar."
+
+#: includes/class-pn-tasks-manager-common.php:258
 msgid "Error: Could not access microphone"
 msgstr "Error: No s'ha pogut accedir al micròfon"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:157
+#: includes/class-pn-tasks-manager-post-type-task.php:188
 msgid "Estimated hours"
 msgstr "Hores estimades"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:158
+#: includes/class-pn-tasks-manager-post-type-task.php:189
 msgid "Estimated hours (e.g., 1.5)"
 msgstr "Hores estimades (per exemple, 1,5)"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:234
+#: includes/class-pn-tasks-manager-post-type-task.php:265
 msgid "Event"
 msgstr "Esdeveniment"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:257
+#: includes/class-pn-tasks-manager-forms.php:777
+msgid "Existing pages found with the required content"
+msgstr "Pàgines existents trobades amb el contingut requerit"
+
+#: includes/class-pn-tasks-manager-settings.php:672
+msgid "Export settings"
+msgstr "Exportar configuració"
+
+#: includes/class-pn-tasks-manager-ajax.php:1385
+msgid "Failed to connect to holidays API: "
+msgstr "Error en connectar amb l'API de dies festius:"
+
+#: includes/class-pn-tasks-manager-appointment-manager.php:271
+msgid "Failed to delete appointment."
+msgstr "No s'ha pogut suprimir la cita."
+
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:800
+msgid "Failed to fetch holidays."
+msgstr "No es van poder obtenir els dies festius."
+
+#: includes/class-pn-tasks-manager-appointment-reminders.php:56
+msgid "Failed to schedule reminder."
+msgstr "No es va poder programar el recordatori."
+
+#: includes/class-pn-tasks-manager-post-type-task.php:288
 msgid "Favorite"
 msgstr "Preferit"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:973
+#: includes/class-pn-tasks-manager-shortcodes.php:364
+msgid "February"
+msgstr "Febrer"
+
+#: includes/class-pn-tasks-manager-shortcodes.php:264
+msgid "Field ID"
+msgstr "ID de camp"
+
+#: includes/class-pn-tasks-manager-shortcodes.php:302
+msgid "Field ID can only contain lowercase letters, numbers, and underscores."
+msgstr ""
+"El camp ID només pot contenir lletres minúscules, números i guions baixos."
+
+#: includes/class-pn-tasks-manager-shortcodes.php:300
+msgid "Field ID is required."
+msgstr "El camp ID és obligatori."
+
+#: includes/class-pn-tasks-manager-shortcodes.php:261
+msgid "Field Label"
+msgstr "Etiqueta de camp"
+
+#: includes/class-pn-tasks-manager-shortcodes.php:299
+msgid "Field label is required."
+msgstr "Cal etiqueta de camp."
+
+#: includes/class-pn-tasks-manager-shortcodes.php:267
+msgid "Field Type"
+msgstr "Tipus de camp"
+
+#: includes/class-pn-tasks-manager-shortcodes.php:265
+msgid "field_id"
+msgstr "ID de camp"
+
+#: includes/class-pn-tasks-manager-post-type-task.php:988
 msgid "Filter..."
-msgstr "Filtra..."
+msgstr "Filtrar..."
 
-#: includes/class-pn-tasks-manager-post-type-task.php:248
+#: includes/class-pn-tasks-manager-tutorial.php:228
+msgid "Finish Tutorial"
+msgstr "Finalitzar el tutorial"
+
+#: includes/class-pn-tasks-manager-post-type-task.php:279
 msgid "Fitness"
-msgstr "Fitness"
+msgstr "Aptitud física"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:246
+#: includes/class-pn-tasks-manager-post-type-task.php:277
 msgid "Flight"
 msgstr "Vol"
 
-#: includes/class-pn-tasks-manager-calendar.php:459
-msgid "Fri"
-msgstr "divendres"
+#: includes/class-pn-tasks-manager-ajax.php:822
+#, php-format
+msgid "Found and linked existing page: %s"
+msgstr "Pàgina existent trobada i enllaçada: %s"
 
-#: includes/class-pn-tasks-manager-calendar.php:450
+#: includes/class-pn-tasks-manager-settings.php:274
+msgid "France"
+msgstr "França"
+
+#: includes/class-pn-tasks-manager-shortcodes.php:382
+msgid "FRI"
+msgstr "VEU"
+
+#: includes/class-pn-tasks-manager-calendar.php:684
+#: includes/class-pn-tasks-manager-calendar.php:959
+msgid "Fri"
+msgstr "Veu"
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:439
+#: includes/class-pn-tasks-manager-calendar.php:675
+#: includes/class-pn-tasks-manager-settings.php:783
 msgid "Friday"
 msgstr "Divendres"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:270
+#: templates/emails/appointment-modified.php:40
+#: templates/emails/appointment-modified.php:46
+#, php-format
+msgid "From: %s"
+msgstr "De: %s"
+
+#: templates/booking-interface.php:251
+msgid "Full Name"
+msgstr "Nom complet"
+
+#: includes/class-pn-tasks-manager-settings.php:275
+msgid "Germany"
+msgstr "Alemanya"
+
+#: templates/booking-interface.php:191
+#: includes/class-pn-tasks-manager-tutorial.php:103
+msgid "Get Started"
+msgstr "Començar"
+
+#: includes/class-pn-tasks-manager-email-templates.php:359
+msgid ""
+"Great news! Your appointment has been approved and confirmed with the "
+"following details:"
+msgstr ""
+"Excel·lents notícies! La teva cita ha estat aprovada i confirmada amb els "
+"detalls següents:"
+
+#: includes/class-pn-tasks-manager-post-type-task.php:301
 msgid "Grocery Store"
 msgstr "Botiga de queviures"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:242
+#. %s: User name
+#: includes/class-pn-tasks-manager-email-templates.php:231
+#: includes/class-pn-tasks-manager-email-templates.php:265
+#: includes/class-pn-tasks-manager-email-templates.php:355
+#: includes/class-pn-tasks-manager-email-templates.php:389
+#: templates/emails/appointment-confirmation.php:32
+#: templates/emails/reminder-24h.php:33
+#, php-format
+msgid "Hello %s,"
+msgstr "Hola %s,"
+
+#: includes/class-pn-tasks-manager-calendar.php:536
+msgid "Hide tasks from others"
+msgstr "Amagar tasques als altres"
+
+#: includes/class-pn-tasks-manager-settings.php:253
+msgid "Holiday dates"
+msgstr "Dates de vacances"
+
+#: includes/class-pn-tasks-manager-settings.php:788
+msgid "Holiday name"
+msgstr "nom de la festivitat"
+
+#: includes/class-pn-tasks-manager-settings.php:243
+msgid "Holidays"
+msgstr "Vacances"
+
+#: includes/class-pn-tasks-manager-settings.php:792
+msgid "Holidays imported successfully!"
+msgstr "Vacances importades amb èxit!"
+
+#: includes/class-pn-tasks-manager-post-type-task.php:273
 msgid "Home"
 msgstr "Inici"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:245
+#: includes/class-pn-tasks-manager-post-type-task.php:276
 msgid "Hospital"
 msgstr "Hospital"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:272
+#: includes/class-pn-tasks-manager-post-type-task.php:303
 msgid "Hotel"
 msgstr "Hotel"
 
-#: includes/class-pn-tasks-manager-ajax.php:239
-#: templates/public/single-pn_tasks_manager_task.php:140
+#: includes/class-pn-tasks-manager-ajax.php:304
+#: templates/public/single-pn-tasks-manager_task.php:140
 msgid "hours"
 msgstr "hores"
 
@@ -456,264 +1487,638 @@ msgstr "https://padresenlanube.com/"
 msgid "https://padresenlanube.com/plugins/pn-tasks-manager/"
 msgstr "https://padresenlanube.com/plugins/pn-tasks-manager/"
 
-#: includes/class-pn-tasks-manager-settings.php:124
+#: includes/class-pn-tasks-manager-settings.php:150
+msgid ""
+"If \"Days ahead\": enter days (1-365). If \"Complete months\": enter months "
+"(1-12). The calendar will show complete months starting from the current "
+"month."
+msgstr ""
+"Si seleccioneu \"Dies per endavant\": introduïu els dies (1-365). Si "
+"seleccioneu \"Messos complets\": introduïu els mesos (1-12). El calendari "
+"mostrarà els mesos complets a partir del mes actual."
+
+#: includes/class-pn-tasks-manager-settings.php:522
 msgid ""
 "If you activate this option the plugin will remove all options on "
 "deactivation. Please, be careful. This process cannot be undone."
 msgstr ""
-"Si activeu aquesta opció, el connector eliminarà totes les opcions de "
-"desactivació. Siusplau, tingues compte. Aquest procés no es pot desfer."
+"Si activeu aquesta opció, el complement eliminarà totes les opcions en "
+"desactivar-la. Si us plau vés amb compte. Aquest procés no es pot desfer."
 
-#: includes/class-pn-tasks-manager-post-type-task.php:260
+#: templates/emails/appointment-modified.php:92
+msgid "If you did not make this change, please contact us immediately."
+msgstr ""
+"Si no has fet aquest canvi, poseu-vos en contacte amb nosaltres "
+"immediatament."
+
+#: includes/class-pn-tasks-manager-email-templates.php:304
+#: templates/emails/cancellation.php:30
+msgid ""
+"If you did not request this cancellation or would like to reschedule, please"
+" contact us."
+msgstr ""
+"Si no vas sol·licitar aquesta cancel·lació o desitges reprogramar la teva "
+"cita, posa't en contacte amb nosaltres."
+
+#: includes/class-pn-tasks-manager-email-templates.php:248
+#: includes/class-pn-tasks-manager-email-templates.php:372
+#: templates/emails/reminder-24h.php:72
+msgid ""
+"If you need to cancel or reschedule, please contact us as soon as possible."
+msgstr ""
+"Si necessites cancel·lar o reprogramar la teva cita, posa't en contacte amb "
+"nosaltres el més aviat possible."
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:211
+msgid "Image"
+msgstr "Imatge"
+
+#: includes/class-pn-tasks-manager-settings.php:174
+msgid ""
+"Image displayed on the initial booking screen (displayed with circular "
+"border)."
+msgstr ""
+"Imatge que es mostra a la pantalla de reserva inicial (amb vora circular)."
+
+#: includes/class-pn-tasks-manager-tutorial.php:158
+msgid "Import holidays automatically from API"
+msgstr "Importa automàticament els dies festius de l'API."
+
+#: includes/class-pn-tasks-manager-forms.php:347
+#: includes/class-pn-tasks-manager-settings.php:791
+msgid "Import Holidays from API"
+msgstr "Importar dies festius des de l'API"
+
+#: includes/class-pn-tasks-manager-forms.php:349
+msgid "Import public holidays for the selected country from Nager.Date API."
+msgstr ""
+"Importa els dies festius del país seleccionat des de l'API Nager.Date."
+
+#: includes/class-pn-tasks-manager-settings.php:667
+msgid "Import settings"
+msgstr "Importar configuració"
+
+#: includes/class-pn-tasks-manager-settings.php:789
+msgid "Imported"
+msgstr "Importat"
+
+#: includes/class-pn-tasks-manager-settings.php:790
+msgid "Importing..."
+msgstr "Importador..."
+
+#: templates/booking-interface.php:100
+#: includes/class-pn-tasks-manager-post-type-task.php:291
 msgid "Info"
 msgstr "Informació"
 
-#: templates/public/single-pn_tasks_manager_task.php:106
+#: templates/public/single-pn-tasks-manager_task.php:106
 msgid "Ingredients"
 msgstr "Ingredients"
 
-#: includes/admin/class-pn-tasks-manager-admin.php:82
-msgid "Install MailPN"
-msgstr "Instal·la MailPN"
+#: includes/class-pn-tasks-manager-settings.php:719
+msgid "Install"
+msgstr "Instal·lar"
 
-#: includes/class-pn-tasks-manager-ajax.php:44
+#: includes/admin/class-pn-tasks-manager-admin.php:103
+msgid "Install MailPN"
+msgstr "Instal·lar MailPN"
+
+#: includes/class-pn-tasks-manager-settings.php:762
+msgid "Installing..."
+msgstr "Instal·lant..."
+
+#: includes/class-pn-tasks-manager-ajax.php:42
 msgid "Invalid action."
 msgstr "Acció no vàlida."
+
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:585
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:695
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:743
+#: includes/class-pn-tasks-manager-ajax.php:1070
+#: includes/class-pn-tasks-manager-ajax.php:1117
+msgid "Invalid appointment ID."
+msgstr "ID de cita no vàlid."
+
+#: includes/class-pn-tasks-manager-ajax.php:1321
+#: includes/class-pn-tasks-manager-ajax.php:1349
+msgid "Invalid booking instance."
+msgstr "Instància de reserva no vàlida."
+
+#: includes/class-pn-tasks-manager-appointment-availability.php:297
+msgid "Invalid date format."
+msgstr "Format de data no vàlid."
+
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:529
+#: includes/class-pn-tasks-manager-appointment-availability.php:288
+msgid "Invalid email address."
+msgstr "Adreça de correu electrònic no vàlida."
+
+#: includes/class-pn-tasks-manager-ajax.php:1356
+msgid "Invalid fields data."
+msgstr "Dades de camps no vàlids."
+
+#: includes/class-pn-tasks-manager-settings.php:760
+msgid "Invalid JSON file."
+msgstr "Fitxer JSON no vàlid."
+
+#: includes/class-pn-tasks-manager-ajax.php:913
+msgid "Invalid page ID."
+msgstr "ID de pàgina no vàlid."
+
+#: includes/class-pn-tasks-manager-ajax.php:787
+#: includes/class-pn-tasks-manager-ajax.php:876
+#: includes/class-pn-tasks-manager-ajax.php:905
+msgid "Invalid page option."
+msgstr "Opció de pàgina no vàlida."
+
+#: includes/class-pn-tasks-manager-ajax.php:158
+msgid "Invalid role specified."
+msgstr "S'ha especificat un rol no vàlid."
 
 #: includes/class-pn-tasks-manager-validation.php:157
 msgid "Invalid selection format."
 msgstr "Format de selecció no vàlid."
 
-#: includes/class-pn-tasks-manager-common.php:252
+#: includes/class-pn-tasks-manager-common.php:261
 msgid "Invalid server response"
 msgstr "Resposta del servidor no vàlida"
 
-#: includes/class-pn-tasks-manager-common.php:251
+#: includes/class-pn-tasks-manager-common.php:260
 msgid "Invalid server response format"
 msgstr "Format de resposta del servidor no vàlid"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:1182
-#: includes/class-pn-tasks-manager-post-type-task.php:1440
+#: includes/class-pn-tasks-manager-ajax.php:1037
+msgid "Invalid shortcode ID."
+msgstr "ID de codi curt no vàlid."
+
+#: includes/class-pn-tasks-manager-post-type-task.php:1231
+#: includes/class-pn-tasks-manager-post-type-task.php:1461
 msgid "Invalid task ID"
 msgstr "ID de tasca no vàlid"
 
-#: includes/class-pn-tasks-manager-ajax.php:152 includes/class-pn-tasks-manager-ajax.php:268
+#: includes/class-pn-tasks-manager-ajax.php:210
+#: includes/class-pn-tasks-manager-ajax.php:333
 msgid "Invalid task."
 msgstr "Tasca no vàlida."
 
-#: includes/class-pn-tasks-manager-ajax.php:170
+#: includes/class-pn-tasks-manager-appointment-availability.php:302
+msgid "Invalid time format."
+msgstr "Format d´hora no vàlid."
+
+#: includes/class-pn-tasks-manager-ajax.php:228
 msgid "Invalid user."
 msgstr "Usuari no vàlid."
 
-#: includes/class-pn-tasks-manager-shortcodes.php:148
+#: includes/class-pn-tasks-manager-settings.php:276
+msgid "Italy"
+msgstr "Itàlia"
+
+#: includes/class-pn-tasks-manager-shortcodes.php:363
+msgid "January"
+msgstr "Gener"
+
+#: includes/class-pn-tasks-manager-post-type-appointment.php:275
+msgid "John Doe"
+msgstr "Juan Doe"
+
+#: includes/class-pn-tasks-manager-post-type-appointment.php:285
+msgid "john@example.com"
+msgstr "john@example.com"
+
+#: includes/class-pn-tasks-manager-shortcodes.php:174
 msgid "Join task"
-msgstr "Uneix-te a la tasca"
+msgstr "Unir-se a la tasca"
 
-#: includes/class-pn-tasks-manager-blocks.php:27
-msgid "Joinable Tasks (PN Tasks Manager)"
-msgstr "Tasques a les quals es pot unir (PN Tasks Manager)"
+#: includes/class-pn-tasks-manager-shortcodes.php:369
+msgid "July"
+msgstr "Juliol"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:278
+#: includes/class-pn-tasks-manager-shortcodes.php:368
+msgid "June"
+msgstr "Juny"
+
+#: includes/class-pn-tasks-manager-tutorial.php:92
+msgid ""
+"Let us guide you through the main features of this powerful task and "
+"appointment management plugin."
+msgstr ""
+"Permeteu-nos guiar-vos a través de les principals característiques d'aquest "
+"potent plugin per a la gestió de tasques i cites."
+
+#: includes/class-pn-tasks-manager-post-type-task.php:309
 msgid "Library"
 msgstr "Biblioteca"
 
-#: includes/class-pn-tasks-manager-common.php:217
+#: includes/class-pn-tasks-manager-forms.php:789
+msgid "Link"
+msgstr "Enllaç"
+
+#: templates/booking-interface.php:88
+#: includes/class-pn-tasks-manager-shortcodes.php:324
+#: includes/class-pn-tasks-manager-common.php:226
 msgid "Loading..."
 msgstr "Carregant..."
 
-#: includes/class-pn-tasks-manager-post-type-task.php:969
+#: includes/class-pn-tasks-manager-post-type-task.php:984
 msgid "Log in or create an account to create and manage tasks."
-msgstr "Inicia la sessió o crea un compte per crear i gestionar tasques."
+msgstr "Inicieu sessió o creeu un compte per crear i gestionar tasques."
 
-#: includes/class-pn-tasks-manager-shortcodes.php:144
+#: includes/class-pn-tasks-manager-shortcodes.php:170
 msgid "Log in to join"
-msgstr "Inicia la sessió per unir-te"
+msgstr "Inicia sessió per unir-te"
 
-#: includes/class-pn-tasks-manager-forms.php:219
+#: includes/class-pn-tasks-manager-forms.php:233
 msgid "Lowercase & Uppercase"
 msgstr "Minúscules i majúscules"
 
-#: includes/class-pn-tasks-manager-settings.php:20
-msgid "Main colors"
-msgstr "Colors principals"
+#: includes/class-pn-tasks-manager-settings.php:186
+msgid "Main title shown on the initial booking screen."
+msgstr "El títol principal es mostra a la pantalla de reserva inicial."
 
-#. Description of the plugin
-msgid ""
-"Manage your tasks and time tracking with this plugin. Create tasks, assign "
-"them to users, and track the time spent on each task."
-msgstr ""
-"Gestiona les teves tasques i el seguiment del temps amb aquest complement. "
-"Crea tasques, assigna-les als usuaris i fes un seguiment del temps dedicat a "
-"cada tasca."
+#: includes/class-pn-tasks-manager-shortcodes.php:256
+msgid "Manage Custom Fields"
+msgstr "Administrar camps personalitzats"
 
-#: includes/class-pn-tasks-manager-settings.php:41
+#: includes/class-pn-tasks-manager-settings.php:474
+msgid "Manage user role assignments for this plugin."
+msgstr "Gestiona l'assignació de rols d'usuari per a aquest connector."
+
+#: includes/class-pn-tasks-manager-shortcodes.php:347
+msgid "Manage Your Appointment"
+msgstr "Gestiona la teva cita"
+
+#: includes/class-pn-tasks-manager-settings.php:401
 msgid "Maps to --pn-tasks-manager-bg-color-main"
 msgstr "Assigna a --pn-tasks-manager-bg-color-main"
 
-#: includes/class-pn-tasks-manager-settings.php:71
+#: includes/class-pn-tasks-manager-settings.php:431
 msgid "Maps to --pn-tasks-manager-bg-color-main-alt"
-msgstr "Assigna a --pn-tasks-manager-bg-color-main-alt"
+msgstr "S'assigna a --pn-tasks-manager-bg-color-main-alt"
 
-#: includes/class-pn-tasks-manager-settings.php:51
+#: includes/class-pn-tasks-manager-settings.php:411
 msgid "Maps to --pn-tasks-manager-border-color-main"
 msgstr "Assigna a --pn-tasks-manager-border-color-main"
 
-#: includes/class-pn-tasks-manager-settings.php:81
+#: includes/class-pn-tasks-manager-settings.php:441
 msgid "Maps to --pn-tasks-manager-border-color-main-alt"
-msgstr "Assigna a --pn-tasks-manager-border-color-main-alt"
+msgstr "S'assigna a --pn-tasks-manager-border-color-main-alt"
 
-#: includes/class-pn-tasks-manager-settings.php:31
+#: includes/class-pn-tasks-manager-settings.php:391
 msgid "Maps to --pn-tasks-manager-color-main"
 msgstr "Assigna a --pn-tasks-manager-color-main"
 
-#: includes/class-pn-tasks-manager-settings.php:61
+#: includes/class-pn-tasks-manager-settings.php:421
 msgid "Maps to --pn-tasks-manager-color-main-alt"
 msgstr "Assigna a --pn-tasks-manager-color-main-alt"
 
-#: includes/class-pn-tasks-manager-settings.php:91
+#: includes/class-pn-tasks-manager-settings.php:451
 msgid "Maps to --pn-tasks-manager-color-main-blue"
-msgstr "Assigna a --pn-tasks-manager-color-main-blue"
+msgstr "S'assigna a --pn-tasks-manager-color-main-blue"
 
-#: includes/class-pn-tasks-manager-settings.php:101
+#: includes/class-pn-tasks-manager-settings.php:461
 msgid "Maps to --pn-tasks-manager-color-main-grey"
-msgstr "Assigna a --pn-tasks-manager-color-main-grey"
+msgstr "S'assigna a --pn-tasks-manager-color-main-grey"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:1402
+#: includes/class-pn-tasks-manager-shortcodes.php:365
+msgid "March"
+msgstr "Març"
+
+#: includes/class-pn-tasks-manager-post-type-task.php:1423
 msgid "Mark as completed"
-msgstr "Marca com a completat"
+msgstr "Marcar com a completat"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:1070
+#: includes/class-pn-tasks-manager-post-type-task.php:1120
 msgid "Mark as done"
-msgstr "Marca com a fet"
+msgstr "Marcar com a fet"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:1070
+#: includes/class-pn-tasks-manager-post-type-task.php:1120
 msgid "Mark as not done"
-msgstr "Marca com a no fet"
+msgstr "Marcar com a no realitzat"
 
-#: templates/public/single-pn_tasks_manager_task.php:140
+#: includes/class-pn-tasks-manager-settings.php:304
+msgid "Master switch for all appointment email notifications."
+msgstr ""
+"Interruptor principal per a totes les notificacions de cites per correu "
+"electrònic."
+
+#: includes/class-pn-tasks-manager-settings.php:70
+msgid "Master switch to enable or disable the appointment booking system."
+msgstr ""
+"Interruptor principal per activar o desactivar el sistema de reserva de "
+"cites."
+
+#: includes/class-pn-tasks-manager-shortcodes.php:367
+msgid "May"
+msgstr "Pot"
+
+#: includes/class-pn-tasks-manager-settings.php:268
+msgid "Mexico"
+msgstr "Mèxic"
+
+#: includes/class-pn-tasks-manager-post-type-appointment.php:397
+msgid "min"
+msgstr "min"
+
+#: includes/class-pn-tasks-manager-ajax.php:677
+#: templates/public/single-pn-tasks-manager_task.php:140
 msgid "minutes"
 msgstr "minuts"
 
-#: includes/class-pn-tasks-manager-calendar.php:455
-msgid "Mon"
-msgstr "Dll."
+#: includes/class-pn-tasks-manager-ajax.php:778
+msgid "Missing required fields."
+msgstr "Manquen camps obligatoris."
 
-#: includes/class-pn-tasks-manager-calendar.php:446
+#: includes/class-pn-tasks-manager-shortcodes.php:338
+#: includes/class-pn-tasks-manager-shortcodes.php:348
+#: templates/emails/appointment-confirmation.php:55
+#: templates/emails/reminder-24h.php:60
+#: templates/emails/appointment-modified.php:79
+msgid "Modify Appointment"
+msgstr "Modificar cita"
+
+#: includes/class-pn-tasks-manager-shortcodes.php:339
+msgid "Modify Your Appointment"
+msgstr "Modifica la teva cita"
+
+#: includes/class-pn-tasks-manager-shortcodes.php:378
+msgid "MON"
+msgstr "DILLUN"
+
+#: includes/class-pn-tasks-manager-calendar.php:680
+#: includes/class-pn-tasks-manager-calendar.php:955
+msgid "Mon"
+msgstr "dl"
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:435
+#: includes/class-pn-tasks-manager-calendar.php:671
+#: includes/class-pn-tasks-manager-settings.php:779
 msgid "Monday"
 msgstr "Dilluns"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:268
+#: includes/class-pn-tasks-manager-post-type-task.php:299
 msgid "Money"
-msgstr "diners"
+msgstr "Diners"
 
-#: includes/class-pn-tasks-manager-calendar.php:327
+#: includes/class-pn-tasks-manager-calendar.php:527
 msgid "Month"
 msgstr "Mes"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:192
+#: includes/class-pn-tasks-manager-post-type-task.php:223
 msgid "Months"
 msgstr "Mesos"
 
-#: templates/public/single-pn_tasks_manager_task.php:48
+#: templates/public/single-pn-tasks-manager_task.php:48
 msgid "More tasks"
 msgstr "Més tasques"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:249
+#: includes/class-pn-tasks-manager-shortcodes.php:290
+msgid "Move Down"
+msgstr "Baixa"
+
+#: includes/class-pn-tasks-manager-shortcodes.php:289
+msgid "Move Up"
+msgstr "Pujar"
+
+#: includes/class-pn-tasks-manager-post-type-task.php:280
 msgid "Movie"
 msgstr "Pel·lícula"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:279
+#: includes/class-pn-tasks-manager-post-type-task.php:310
 msgid "Museum"
 msgstr "Museu"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:250
+#: includes/class-pn-tasks-manager-post-type-task.php:281
 msgid "Music"
 msgstr "Música"
 
-#: includes/class-pn-tasks-manager-forms.php:673
+#: templates/booking-interface.php:302
+#: includes/class-pn-tasks-manager-shortcodes.php:359
+msgid "Name"
+msgstr "Nom"
+
+#: includes/class-pn-tasks-manager-appointment-availability.php:292
+msgid "Name is required."
+msgstr "Cal el nom."
+
+#: includes/class-pn-tasks-manager-email-templates.php:198
+#: includes/class-pn-tasks-manager-email-templates.php:299
+#: includes/class-pn-tasks-manager-email-templates.php:322
+#: includes/class-pn-tasks-manager-ajax.php:680
+#: templates/emails/appointment-request.php:24
+#: templates/emails/cancellation.php:24
+#: templates/emails/appointment-modified.php:55
+msgid "Name:"
+msgstr "Nom:"
+
+#: includes/class-pn-tasks-manager-tutorial.php:216
+msgid "Need help?"
+msgstr "Necessites ajuda?"
+
+#: templates/emails/appointment-modified.php:73
+msgid "Need to make additional changes?"
+msgstr "Necessites fer canvis addicionals?"
+
+#: templates/emails/appointment-confirmation.php:49
+#: templates/emails/reminder-24h.php:54
+msgid "Need to make changes to your appointment?"
+msgstr "Necessites fer canvis a la teva cita?"
+
+#: includes/class-pn-tasks-manager-post-type-appointment.php:40
+msgid "New Appointment"
+msgstr "Nova cita"
+
+#: includes/class-pn-tasks-manager-email-templates.php:194
+#: templates/emails/appointment-request.php:19
+msgid "New Appointment Request"
+msgstr "Sol·licitud de nova cita"
+
+#: includes/class-pn-tasks-manager-email-templates.php:318
+msgid "New Appointment Request (Pending Approval)"
+msgstr "Sol·licitud de nova cita (pendent d'aprovació)"
+
+#. %s: User name
+#: includes/class-pn-tasks-manager-email-service.php:318
+#, php-format
+msgid "New Appointment Request (Pending Approval) from %s"
+msgstr "Nova sol·licitud de cita (pendent d'aprovació) de %s"
+
+#. %s: User name
+#: includes/class-pn-tasks-manager-email-service.php:157
+#, php-format
+msgid "New Appointment Request from %s"
+msgstr "Nova sol·licitud de cita de %s"
+
+#: includes/class-pn-tasks-manager-forms.php:709
 msgid "New category name"
 msgstr "Nom de la nova categoria"
 
 #. %s: Task title
-#: includes/class-pn-tasks-manager-post-type-task.php:84
+#: includes/class-pn-tasks-manager-post-type-task.php:117
 #, php-format
 msgid "New task assigned: %s"
 msgstr "Nova tasca assignada: %s"
 
 #: includes/class-pn-tasks-manager-taxonomies-task.php:31
 msgid "New Task category"
-msgstr "Nova categoria de tasca"
+msgstr "Nova categoria de tasques"
 
-#: templates/public/single-pn_tasks_manager_task.php:197
+#: includes/class-pn-tasks-manager-tutorial.php:268
+#: templates/public/single-pn-tasks-manager_task.php:197
 msgid "Next"
-msgstr "Pròxim"
+msgstr "Següent"
 
-#: includes/class-pn-tasks-manager-forms.php:856
+#: includes/class-pn-tasks-manager-post-type-appointment.php:501
+msgid "Next Week"
+msgstr "La propera setmana"
+
+#: includes/class-pn-tasks-manager-forms.php:1061
 msgid "No"
 msgstr "No"
 
-#: includes/class-pn-tasks-manager-common.php:250
-msgid "No audio to transcribe"
-msgstr "No hi ha àudio per transcriure"
+#: includes/class-pn-tasks-manager-ajax.php:625
+msgid "No appointment ID provided."
+msgstr "No s'ha proporcionat cap número de cita."
 
-#: includes/class-pn-tasks-manager-shortcodes.php:263
+#: includes/class-pn-tasks-manager-post-type-appointment.php:46
+msgid "No appointments found in Trash."
+msgstr "No es van trobar cites a les escombraries."
+
+#: includes/class-pn-tasks-manager-post-type-appointment.php:45
+#: includes/class-pn-tasks-manager-shortcodes.php:387
+msgid "No appointments found."
+msgstr "No es van trobar cites."
+
+#: includes/class-pn-tasks-manager-common.php:259
+msgid "No audio to transcribe"
+msgstr "No hi ha àudio per transcriure."
+
+#: includes/class-pn-tasks-manager-shortcodes.php:457
 msgid "No completed hours found."
 msgstr "No s'han trobat hores completades."
 
-#: includes/class-pn-tasks-manager-ajax.php:224
+#: includes/class-pn-tasks-manager-ajax.php:284
 msgid "No completed tasks found for this user."
 msgstr "No s'han trobat tasques completades per a aquest usuari."
 
-#: includes/class-pn-tasks-manager-forms.php:98
+#: includes/class-pn-tasks-manager-shortcodes.php:258
+msgid "No custom fields configured. Click \"Add Custom Field\" to get started."
+msgstr ""
+"No hi ha camps personalitzats configurats. Fes clic a \"Afegeix camp "
+"personalitzat\" per començar."
+
+#: includes/class-pn-tasks-manager-forms.php:111
 msgid "No file found"
-msgstr "No s'ha trobat cap fitxer"
+msgstr "No s'ha trobat cap fitxer."
 
-#: includes/class-pn-tasks-manager-forms.php:848
+#: includes/class-pn-tasks-manager-forms.php:1053
 msgid "No file uploaded"
-msgstr "No s'ha carregat cap fitxer"
+msgstr "No s'ha penjat cap fitxer."
 
-#: includes/class-pn-tasks-manager-forms.php:1030
+#: includes/class-pn-tasks-manager-settings.php:786
+msgid ""
+"No holidays configured. Click \"Add Holiday\" to create one or use the "
+"import button below."
+msgstr ""
+"No hi ha dies festius configurats. Fes clic a \"Agregar dia festiu\" per "
+"crear-ne un o utilitza el botó d'importació que apareix a continuació."
+
+#: includes/class-pn-tasks-manager-ajax.php:1401
+msgid "No holidays found for this country."
+msgstr "No es van trobar dies festius per a aquest país."
+
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:806
+msgid "No holidays found."
+msgstr "No es van trobar dies festius."
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:217
+msgid "No image selected"
+msgstr "No s'ha seleccionat cap imatge"
+
+#: includes/class-pn-tasks-manager-forms.php:1235
 msgid "No images uploaded"
-msgstr "No s'han penjat imatges"
+msgstr "No s'han pujat imatges."
 
-#: includes/class-pn-tasks-manager-shortcodes.php:155
+#: includes/class-pn-tasks-manager-shortcodes.php:181
 msgid ""
 "No joinable tasks found. Add some tasks to the platform to make them "
 "joinable."
 msgstr ""
-"No s'han trobat tasques a les quals es pugui unir. Afegeix algunes tasques a "
-"la plataforma per fer-les unibles."
+"No es van trobar tasques a què unir-se. Afegeix algunes tasques a la "
+"plataforma perquè s'hi puguin unir."
 
-#: includes/class-pn-tasks-manager-shortcodes.php:155
+#: includes/class-pn-tasks-manager-shortcodes.php:181
+#| msgid "No tasks found."
 msgid "No tasks found"
-msgstr "No s'han trobat tasques"
+msgstr "No es van trobar tasques"
 
-#: includes/class-pn-tasks-manager-calendar.php:662
+#: includes/class-pn-tasks-manager-calendar.php:894
 msgid "No tasks scheduled for this day."
-msgstr "No hi ha tasques programades per a aquest dia."
+msgstr "No hi ha tasques programades per avui."
 
-#: includes/class-pn-tasks-manager-common.php:254
+#: includes/class-pn-tasks-manager-shortcodes.php:327
+msgid "No time slots available for this date."
+msgstr "No hi ha horaris disponibles per a aquesta data."
+
+#: includes/class-pn-tasks-manager-common.php:263
 msgid "No transcription received from server"
-msgstr "No s'ha rebut cap transcripció del servidor"
+msgstr "No s'ha rebut cap transcripció del servidor."
 
-#: includes/class-pn-tasks-manager-post-type-task.php:396
+#: includes/class-pn-tasks-manager-forms.php:835
+#, php-format
+msgid "No users currently have the %s role."
+msgstr "Actualment cap usuari no té el rol %s."
+
+#: includes/class-pn-tasks-manager-post-type-task.php:427
 msgid "Not Task found"
-msgstr "No s'ha trobat cap tasca"
+msgstr "No s'ha trobat la tasca"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:397
+#: includes/class-pn-tasks-manager-post-type-task.php:428
 #| msgid "Not Base CPT found in Trash"
 msgid "Not Task found in Trash"
-msgstr "No s'ha trobat cap tasca a la paperera"
+msgstr "No s'han trobat Tasques a la paperera"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:263
+#: templates/booking-interface.php:310
+#: includes/class-pn-tasks-manager-shortcodes.php:337
+msgid "Notes"
+msgstr "Notes"
+
+#: includes/class-pn-tasks-manager-email-templates.php:209
+#: includes/class-pn-tasks-manager-email-templates.php:242
+#: includes/class-pn-tasks-manager-email-templates.php:333
+#: includes/class-pn-tasks-manager-email-templates.php:366
+#: includes/class-pn-tasks-manager-ajax.php:695
+#: templates/emails/appointment-confirmation.php:42
+#: templates/emails/appointment-request.php:35
+#: templates/emails/appointment-modified.php:66
+msgid "Notes:"
+msgstr "Notes:"
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:350
+msgid "Notification Email Address"
+msgstr "Adreça de correu electrònic de notificació"
+
+#: includes/class-pn-tasks-manager-post-type-task.php:294
 msgid "Notifications"
 msgstr "Notificacions"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:179
+#: includes/class-pn-tasks-manager-settings.php:316
+msgid "Notify admin when a new appointment is booked."
+msgstr "Notificar a l'administrador quan es reservi una cita nova."
+
+#: includes/class-pn-tasks-manager-settings.php:340
+msgid "Notify user and admin when appointment is cancelled."
+msgstr "Notificar a l'usuari ia l'administrador quan es cancel·li la cita."
+
+#: includes/class-pn-tasks-manager-shortcodes.php:373
+msgid "November"
+msgstr "Novembre"
+
+#: includes/class-pn-tasks-manager-shortcodes.php:282
+#: includes/class-pn-tasks-manager-post-type-task.php:210
 msgid "Number"
 msgstr "Número"
 
-#: includes/class-pn-tasks-manager-forms.php:223
+#: includes/class-pn-tasks-manager-forms.php:237
 msgid "Number (0-9)"
 msgstr "Número (0-9)"
 
@@ -721,7 +2126,7 @@ msgstr "Número (0-9)"
 #: includes/class-pn-tasks-manager-validation.php:93
 #, php-format
 msgid "Number must be at least %s."
-msgstr "El número ha de ser com a mínim %s."
+msgstr "El nombre ha de ser com a mínim %s."
 
 #. %s: Maximum number value
 #: includes/class-pn-tasks-manager-validation.php:103
@@ -729,23 +2134,95 @@ msgstr "El número ha de ser com a mínim %s."
 msgid "Number must be at most %s."
 msgstr "El número ha de ser com a màxim %s."
 
-#: includes/class-pn-tasks-manager-post-type-task.php:99
+#: includes/class-pn-tasks-manager-settings.php:148
+msgid "Number of days/months to show"
+msgstr "Nombre de dies/mesos a mostrar"
+
+#: includes/class-pn-tasks-manager-settings.php:120
+msgid "Number of minutes to leave between appointments (e.g., 10, 15, 30)."
+msgstr ""
+"Nombre de minuts que ha de transcórrer entre cites (per exemple, 10, 15, "
+"30)."
+
+#: includes/class-pn-tasks-manager-shortcodes.php:372
+msgid "October"
+msgstr "Octubre"
+
+#: includes/class-pn-tasks-manager-ajax.php:1082
+msgid "Only pending appointments can be approved."
+msgstr "Només es poden aprovar les cites pendents."
+
+#: includes/class-pn-tasks-manager-ajax.php:1129
+msgid "Only pending appointments can be rejected."
+msgstr "Només es poden rebutjar les cites pendents."
+
+#: includes/class-pn-tasks-manager-post-type-task.php:131
 msgid "Open calendar"
-msgstr "Obre el calendari"
+msgstr "Calendari obert"
 
-#: includes/class-pn-tasks-manager-forms.php:442 includes/class-pn-tasks-manager-forms.php:458
+#: includes/class-pn-tasks-manager-shortcodes.php:273
+msgid "Option 3"
+msgstr "Opció 3"
+
+#: includes/class-pn-tasks-manager-shortcodes.php:271
+msgid "Optional placeholder text shown inside the field."
+msgstr "Text de marcador de posició opcional que es mostra dins del camp."
+
+#: includes/class-pn-tasks-manager-shortcodes.php:272
+msgid "Options (for select fields)"
+msgstr "Opcions (per a camps seleccionats)"
+
+#: includes/class-pn-tasks-manager-forms.php:796
+msgid "Or create a new page"
+msgstr "O creeu una nova pàgina."
+
+#: includes/class-pn-tasks-manager-forms.php:478
+#: includes/class-pn-tasks-manager-forms.php:494
 msgid "Order element"
-msgstr "Element d'ordre"
+msgstr "Ordenar element"
 
-#: includes/class-pn-tasks-manager-common.php:234
+#: includes/class-pn-tasks-manager-common.php:243
 msgid "Ordered element"
 msgstr "Element ordenat"
 
+#: includes/class-pn-tasks-manager-shortcode-config.php:374
+msgid ""
+"Override the default appointment slot settings for this specific booking "
+"instance."
+msgstr ""
+"Anul·lar la configuració predeterminada de franges horàries per a aquesta "
+"reserva específica."
+
 #. Author of the plugin
 msgid "Padres en la Nube"
-msgstr "Pares al Núvol"
+msgstr "Pares al núvol"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:388
+#: includes/class-pn-tasks-manager-ajax.php:853
+msgid "Page created successfully."
+msgstr "Pàgina creada correctament."
+
+#: includes/class-pn-tasks-manager-ajax.php:931
+msgid "Page linked successfully."
+msgstr "Pàgina enllaçada correctament."
+
+#: includes/class-pn-tasks-manager-ajax.php:922
+msgid "Page not found or invalid."
+msgstr "Pàgina no trobada o invàlida."
+
+#: includes/class-pn-tasks-manager-forms.php:798
+#: includes/class-pn-tasks-manager-forms.php:805
+msgid "Page title"
+msgstr "Títol de la pàgina"
+
+#: includes/class-pn-tasks-manager-ajax.php:885
+msgid "Page unlinked successfully."
+msgstr "Pàgina desvinculada correctament."
+
+#: includes/class-pn-tasks-manager-settings.php:23
+msgid "Pages"
+msgstr "Pàgines"
+
+#: includes/class-pn-tasks-manager-post-type-task.php:419
 msgid "Parent Task"
 msgstr "Tasca principal"
 
@@ -757,44 +2234,82 @@ msgstr "Categoria de tasca principal"
 msgid "Parent Task category:"
 msgstr "Categoria de tasca principal:"
 
-#: includes/class-pn-tasks-manager-forms.php:215
+#: includes/class-pn-tasks-manager-forms.php:229
 msgid "Password strength checker"
-msgstr "Verificador de força de contrasenya"
+msgstr "comprovador de seguretat de contrasenyes"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:187
+#: includes/class-pn-tasks-manager-post-type-appointment.php:503
+msgid "Past Appointments"
+msgstr "Cites anteriors"
+
+#: templates/booking-interface.php:71
+#: includes/class-pn-tasks-manager-post-type-appointment.php:160
+#: includes/class-pn-tasks-manager-post-type-appointment.php:407
+#: includes/class-pn-tasks-manager-post-type-appointment.php:487
+msgid "Pending"
+msgstr "Pendent"
+
+#: includes/class-pn-tasks-manager-post-type-task.php:218
 msgid "Period"
 msgstr "Període"
 
-#: includes/class-pn-tasks-manager-common.php:258
-msgid "Permission error: Security verification failed"
-msgstr "Error de permisos: ha fallat la verificació de seguretat"
+#: includes/class-pn-tasks-manager-ajax.php:1206
+msgid "Permission denied or no file provided."
+msgstr "Permís denegat o fitxer no proporcionat."
 
-#: includes/class-pn-tasks-manager-post-type-task.php:256
+#: includes/class-pn-tasks-manager-ajax.php:1314
+#: includes/class-pn-tasks-manager-ajax.php:1341
+#: includes/class-pn-tasks-manager-ajax.php:1372
+msgid "Permission denied."
+msgstr "Permís denegat."
+
+#: includes/class-pn-tasks-manager-common.php:267
+msgid "Permission error: Security verification failed"
+msgstr "Error de permisos: Va fallar la verificació de seguretat."
+
+#: includes/class-pn-tasks-manager-settings.php:271
+msgid "Peru"
+msgstr "Perú"
+
+#: includes/class-pn-tasks-manager-post-type-task.php:287
 msgid "Pets"
 msgstr "Mascotes"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:265
+#: includes/class-pn-tasks-manager-shortcodes.php:281
+#: includes/class-pn-tasks-manager-shortcodes.php:361
+#: includes/class-pn-tasks-manager-post-type-task.php:296
 msgid "Phone"
 msgstr "Telèfon"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:267
+#: includes/class-pn-tasks-manager-email-templates.php:202
+#: includes/class-pn-tasks-manager-email-templates.php:326
+#: includes/class-pn-tasks-manager-ajax.php:689
+#: templates/emails/appointment-request.php:28
+#: templates/emails/appointment-modified.php:59
+msgid "Phone:"
+msgstr "Telèfon:"
+
+#: includes/class-pn-tasks-manager-post-type-task.php:298
 msgid "Photo"
 msgstr "Foto"
 
-#: includes/class-pn-tasks-manager-forms.php:511
+#: includes/class-pn-tasks-manager-shortcodes.php:269
+msgid "Placeholder Text"
+msgstr "Text de marcador de posició"
+
+#: includes/class-pn-tasks-manager-forms.php:547
 msgid "Play audio"
-msgstr "Reprodueix àudio"
+msgstr "Reproduir àudio"
 
-#: templates/public/single-pn_tasks_manager_task.php:134
+#: templates/public/single-pn-tasks-manager_task.php:134
 msgid "Play task"
-msgstr "Reprodueix la tasca"
+msgstr "Iniciar tasca"
 
-#: includes/class-pn-tasks-manager-common.php:214
+#: includes/class-pn-tasks-manager-common.php:223
 msgid "Please create a new user or login to save the information."
-msgstr ""
-"Si us plau, crea un usuari nou o inicia la sessió per desar la informació."
+msgstr "Creeu un nou usuari o inicieu sessió per desar la informació."
 
-#: includes/class-pn-tasks-manager-common.php:238
+#: includes/class-pn-tasks-manager-common.php:247
 msgid "Please enter a category name"
 msgstr "Si us plau, introduïu un nom de categoria"
 
@@ -804,7 +2319,7 @@ msgstr "Si us plau, introduïu una data vàlida."
 
 #: includes/class-pn-tasks-manager-validation.php:65
 msgid "Please enter a valid email address."
-msgstr "Si us plau, introduïu una adreça electrònica vàlida."
+msgstr "Si us plau, introduïu una adreça de correu electrònic vàlida."
 
 #: includes/class-pn-tasks-manager-validation.php:84
 msgid "Please enter a valid number."
@@ -812,79 +2327,159 @@ msgstr "Si us plau, introduïu un número vàlid."
 
 #: includes/class-pn-tasks-manager-validation.php:74
 msgid "Please enter a valid URL."
-msgstr "Si us plau, introduïu una URL vàlida."
+msgstr "Si us plau, introduïu un URL vàlid."
+
+#: includes/class-pn-tasks-manager-email-templates.php:400
+msgid ""
+"Please feel free to book a new appointment at a different time, or contact "
+"us for more information."
+msgstr ""
+"No dubteu a reservar una nova cita en un altre horari o posar-vos en "
+"contacte amb nosaltres per obtenir més informació."
+
+#: templates/booking-interface.php:243
+msgid "Please provide your contact details."
+msgstr "Si us plau, faciliti les teves dades de contacte."
+
+#: templates/booking-interface.php:289
+msgid "Please review the details before confirming."
+msgstr "Reviseu els detalls abans de confirmar."
+
+#: includes/class-pn-tasks-manager-shortcodes.php:325
+msgid "Please select a date."
+msgstr "Si us plau, seleccioneu una data."
+
+#: includes/class-pn-tasks-manager-shortcodes.php:326
+msgid "Please select a time slot."
+msgstr "Seleccioneu una franja horària."
 
 #: includes/class-pn-tasks-manager-validation.php:148
 msgid "Please select a valid option."
-msgstr "Si us plau, seleccioneu una opció vàlida."
+msgstr "Seleccioneu una opció vàlida."
 
 #: includes/class-pn-tasks-manager-validation.php:165
 msgid "Please select valid options."
-msgstr "Si us plau, seleccioneu opcions vàlides."
+msgstr "Seleccioneu opcions vàlides."
 
-#: includes/class-pn-tasks-manager-settings.php:170
+#: includes/class-pn-tasks-manager-settings.php:578
+#: includes/class-pn-tasks-manager-settings.php:579
 msgid "Plugin main Banner"
-msgstr "Bàner principal del complement"
+msgstr "Banner principal del plugin"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:276
+#. Name of the plugin
+#: includes/class-pn-tasks-manager-forms.php:821
+#: includes/class-pn-tasks-manager-activator.php:41
+#: includes/class-pn-tasks-manager-ajax.php:163
+#: includes/class-pn-tasks-manager-blocks.php:21
+#: includes/class-pn-tasks-manager-settings.php:480
+#: includes/class-pn-tasks-manager-settings.php:482
+#: includes/class-pn-tasks-manager-settings.php:551
+#: includes/class-pn-tasks-manager-settings.php:552
+msgid "PN Tasks Manager"
+msgstr "PN Tasks Manager"
+
+#: includes/admin/class-pn-tasks-manager-admin.php:98
+msgid "PN Tasks Manager notice:"
+msgstr "Avís de PN Tasks Manager:"
+
+#: includes/class-pn-tasks-manager-settings.php:581
+msgid "PN Tasks Manager Settings"
+msgstr "Administrador de tasques - Configuració de PN"
+
+#: includes/class-pn-tasks-manager-post-type-task.php:307
 msgid "Pool"
 msgstr "Piscina"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:385
+#: includes/class-pn-tasks-manager-post-type-task.php:416
 #| msgid "Base CPT"
 msgctxt "Post Type general name"
 msgid "Task"
 msgstr "Tasca"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:386
+#: includes/class-pn-tasks-manager-post-type-task.php:417
 #| msgid "Recipe"
 msgctxt "Post Type singular name"
 msgid "Task"
 msgstr "Tasca"
 
-#: templates/public/single-pn_tasks_manager_task.php:194
+#: templates/public/single-pn-tasks-manager_task.php:194
 msgid "Previous"
 msgstr "Anterior"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:1485
+#: includes/class-pn-tasks-manager-post-type-task.php:1518
 msgid "Previous comments"
 msgstr "Comentaris anteriors"
 
-#: includes/class-pn-tasks-manager-settings.php:39
+#: includes/class-pn-tasks-manager-settings.php:399
 msgid "Primary background"
-msgstr "Fons primari"
+msgstr "Fons principal"
 
-#: includes/class-pn-tasks-manager-settings.php:89
+#: includes/class-pn-tasks-manager-settings.php:449
 msgid "Primary blue"
 msgstr "Blau primari"
 
-#: includes/class-pn-tasks-manager-settings.php:49
+#: includes/class-pn-tasks-manager-settings.php:409
 msgid "Primary border"
 msgstr "Frontera principal"
 
-#: includes/class-pn-tasks-manager-settings.php:29
+#: includes/class-pn-tasks-manager-settings.php:389
 msgid "Primary color"
 msgstr "Color primari"
 
-#: includes/class-pn-tasks-manager-settings.php:99
+#: includes/class-pn-tasks-manager-settings.php:459
 msgid "Primary gray"
 msgstr "Gris primari"
 
-#: includes/class-pn-tasks-manager-common.php:245 includes/class-pn-tasks-manager-forms.php:486
+#: includes/class-pn-tasks-manager-shortcodes.php:330
+msgid "Processing..."
+msgstr "Processant..."
+
+#: includes/class-pn-tasks-manager-forms.php:522
+#: includes/class-pn-tasks-manager-common.php:254
 msgid "Ready to record"
-msgstr "Llest per gravar"
+msgstr "A punt per gravar"
 
-#: includes/class-pn-tasks-manager-common.php:248
+#: includes/class-pn-tasks-manager-shortcodes.php:352
+msgid "Reason for cancellation (optional)"
+msgstr "Motiu de la cancel·lació (opcional)"
+
+#: includes/class-pn-tasks-manager-settings.php:704
+msgid "Recommended"
+msgstr "Recomanat"
+
+#: includes/class-pn-tasks-manager-settings.php:688
+msgid "Recommended Plugins"
+msgstr "Plugins recomanats"
+
+#: includes/class-pn-tasks-manager-settings.php:657
+msgid "Recommended plugins"
+msgstr "Plugins recomanats"
+
+#: includes/class-pn-tasks-manager-common.php:257
 msgid "Recording completed. Ready to transcribe."
-msgstr "Gravació completada. Llest per transcriure."
+msgstr "Enregistrament finalitzat. A punt per transcriure."
 
-#: includes/class-pn-tasks-manager-common.php:247
+#: includes/class-pn-tasks-manager-common.php:256
 msgid "Recording stopped. Ready to play or transcribe."
-msgstr "Gravació aturada. Llest per reproduir o transcriure."
+msgstr "L'enregistrament s'ha aturat. A punt per reproduir o transcriure."
 
-#: includes/class-pn-tasks-manager-common.php:246
+#: includes/class-pn-tasks-manager-common.php:255
 msgid "Recording..."
 msgstr "Enregistrament..."
+
+#: includes/class-pn-tasks-manager-shortcodes.php:386
+msgid "Reject"
+msgstr "Rebutjar"
+
+#: includes/class-pn-tasks-manager-settings.php:163
+msgid "Reminder hours before appointment"
+msgstr "Recordatori: hores abans de la cita"
+
+#. %s: Date and time
+#: includes/class-pn-tasks-manager-email-service.php:211
+#, php-format
+msgid "Reminder: Your Appointment Tomorrow at %s"
+msgstr "Recordatori: la teva cita és demà a les %s"
 
 #: templates/pn-tasks-manager-popups.php:39
 msgid "removal"
@@ -892,269 +2487,497 @@ msgstr "eliminació"
 
 #: templates/pn-tasks-manager-popups.php:47
 msgid "Remove"
-msgstr "Elimina"
+msgstr "Eliminar"
 
-#: includes/class-pn-tasks-manager-forms.php:446 includes/class-pn-tasks-manager-forms.php:462
+#: includes/class-pn-tasks-manager-forms.php:848
+#, php-format
+msgid "Remove %s Role"
+msgstr "Eliminar el rol %s"
+
+#: includes/class-pn-tasks-manager-forms.php:482
+#: includes/class-pn-tasks-manager-forms.php:498
 msgid "Remove element"
-msgstr "Elimina l'element"
+msgstr "Eliminar element"
 
-#: includes/class-pn-tasks-manager-settings.php:123
+#: includes/class-pn-tasks-manager-shortcode-config.php:230
+msgid "Remove Image"
+msgstr "Eliminar imatge"
+
+#: includes/class-pn-tasks-manager-settings.php:521
 msgid "Remove plugin options on deactivation"
-msgstr "Elimina les opcions del connector en desactivar-se"
+msgstr "Eliminar les opcions del plugin en desactivar-lo"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:1129
+#: includes/class-pn-tasks-manager-post-type-task.php:1179
 msgid "Remove Task"
-msgstr "Elimina la tasca"
+msgstr "Eliminar tasca"
 
-#: includes/class-pn-tasks-manager-common.php:216
+#: includes/class-pn-tasks-manager-common.php:225
 msgid "Removed successfully"
-msgstr "S'ha eliminat correctament"
+msgstr "Eliminat amb èxit"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:178
+#: includes/class-pn-tasks-manager-post-type-task.php:209
 msgid "Repeat every"
 msgstr "Repetir cada"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:166
-#: includes/class-pn-tasks-manager-post-type-task.php:167
+#: includes/class-pn-tasks-manager-post-type-task.php:197
+#: includes/class-pn-tasks-manager-post-type-task.php:198
 msgid "Repeat task"
 msgstr "Repetir tasca"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:202
-#: includes/class-pn-tasks-manager-post-type-task.php:203
+#: includes/class-pn-tasks-manager-post-type-task.php:233
+#: includes/class-pn-tasks-manager-post-type-task.php:234
 msgid "Repeat until"
-msgstr "Repetir fins que"
+msgstr "Repetir fins"
 
-#: includes/class-pn-tasks-manager-forms.php:721 includes/class-pn-tasks-manager-forms.php:786
+#: includes/class-pn-tasks-manager-shortcode-config.php:324
+msgid "Require Approval"
+msgstr "Requereix aprovació"
+
+#: includes/class-pn-tasks-manager-shortcodes.php:277
+msgid "Required Field"
+msgstr "Camp obligatori"
+
+#: includes/class-pn-tasks-manager-forms.php:908
+#: includes/class-pn-tasks-manager-forms.php:991
 msgid "Required field"
 msgstr "Camp obligatori"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:244
+#: includes/class-pn-tasks-manager-post-type-task.php:275
 msgid "Restaurant"
 msgstr "Restaurant"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:271
+#: includes/class-pn-tasks-manager-post-type-task.php:302
 msgid "Restaurant Menu"
 msgstr "Menú del restaurant"
 
-#: includes/class-pn-tasks-manager-calendar.php:460
+#: includes/class-pn-tasks-manager-email-templates.php:338
+msgid "Review & Approve"
+msgstr "Revisar i aprovar"
+
+#: templates/booking-interface.php:280
+msgid "Review Booking"
+msgstr "Revisar la reserva"
+
+#: templates/booking-interface.php:288
+msgid "Review Your Appointment"
+msgstr "Revisa la teva cita"
+
+#: includes/class-pn-tasks-manager-shortcodes.php:383
+msgid "SAT"
+msgstr "SAB"
+
+#: includes/class-pn-tasks-manager-calendar.php:685
+#: includes/class-pn-tasks-manager-calendar.php:960
 msgid "Sat"
+msgstr "Sab"
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:440
+#: includes/class-pn-tasks-manager-calendar.php:676
+#: includes/class-pn-tasks-manager-settings.php:784
+msgid "Saturday"
 msgstr "Dissabte"
 
-#: includes/class-pn-tasks-manager-calendar.php:451
-msgid "Saturday"
-msgstr "dissabte"
-
-#: includes/class-pn-tasks-manager-post-type-task.php:1515
+#: includes/class-pn-tasks-manager-post-type-task.php:1553
 msgid "Save"
 msgstr "Desa"
 
-#: includes/class-pn-tasks-manager-settings.php:135
-msgid "Save options"
-msgstr "Desa opcions"
+#: includes/class-pn-tasks-manager-shortcodes.php:295
+msgid "Save Changes"
+msgstr "Desar canvis"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:1573
+#: includes/class-pn-tasks-manager-shortcode-config.php:475
+msgid "Save Configuration"
+msgstr "Desar configuració"
+
+#: includes/class-pn-tasks-manager-settings.php:597
+#: includes/class-pn-tasks-manager-settings.php:676
+msgid "Save options"
+msgstr "Desar opcions"
+
+#: includes/class-pn-tasks-manager-post-type-task.php:1611
 msgid "Save Task"
 msgstr "Desa la tasca"
 
-#: includes/class-pn-tasks-manager-common.php:215
+#: includes/class-pn-tasks-manager-common.php:224
 msgid "Saved successfully"
-msgstr "S'ha desat correctament"
+msgstr "Desat amb èxit"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:238
+#: includes/class-pn-tasks-manager-shortcodes.php:296
+msgid "Saving..."
+msgstr "Desant..."
+
+#: includes/class-pn-tasks-manager-post-type-task.php:269
 msgid "Schedule"
 msgstr "Horari"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:91
-msgid "Scheduled for"
-msgstr "Programat per a"
+#: templates/booking-interface.php:148
+#: includes/class-pn-tasks-manager-settings.php:185
+msgid "Schedule an Appointment"
+msgstr "Reservar una cita"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:240
+#: includes/class-pn-tasks-manager-post-type-task.php:124
+msgid "Scheduled for"
+msgstr "Programat per"
+
+#: includes/class-pn-tasks-manager-post-type-task.php:271
 msgid "School"
 msgstr "Escola"
 
-#: includes/admin/class-pn-tasks-manager-admin.php:83
+#: includes/class-pn-tasks-manager-post-type-appointment.php:44
+msgid "Search Appointments"
+msgstr "Buscar cites"
+
+#: includes/admin/class-pn-tasks-manager-admin.php:104
 msgid "Search in plugins"
-msgstr "Cerca en complements"
+msgstr "Buscar als plugins"
 
 #: includes/class-pn-tasks-manager-taxonomies-task.php:24
 msgid "Search Task categories"
-msgstr "Cerca categories de tasques"
+msgstr "Buscar categories de tasca"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:395
-#: includes/class-pn-tasks-manager-post-type-task.php:982
+#: includes/class-pn-tasks-manager-post-type-task.php:426
+#: includes/class-pn-tasks-manager-post-type-task.php:997
 msgid "Search Tasks"
-msgstr "Cerca tasques"
+msgstr "Buscar tasques"
 
-#: includes/class-pn-tasks-manager-ajax.php:586 includes/class-pn-tasks-manager-ajax.php:645
+#: includes/class-pn-tasks-manager-ajax.php:145
+msgid "Security check failed for role assignment."
+msgstr "No s'ha pogut comprovar la seguretat de l'assignació de rols."
+
+#: includes/class-pn-tasks-manager-ajax.php:731
+#: includes/class-pn-tasks-manager-ajax.php:1460
 msgid "Security check failed."
-msgstr "La comprovació de seguretat ha fallat."
+msgstr "Va fallar la comprovació de seguretat."
 
-#: includes/class-pn-tasks-manager-ajax-nopriv.php:52
-#: includes/class-pn-tasks-manager-ajax-nopriv.php:63
-#: includes/class-pn-tasks-manager-post-type-task.php:522
-#: includes/class-pn-tasks-manager-ajax.php:71
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:60
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:71
+#: includes/class-pn-tasks-manager-post-type-task.php:554
+#: includes/class-pn-tasks-manager-ajax.php:64
 msgid "Security check failed: Invalid nonce."
-msgstr "La comprovació de seguretat ha fallat: valor no vàlid."
+msgstr "Va fallar la comprovació de seguretat: Nonce no vàlid."
 
-#: includes/class-pn-tasks-manager-ajax-nopriv.php:43
-#: includes/class-pn-tasks-manager-post-type-task.php:513
-#: includes/class-pn-tasks-manager-ajax.php:54
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:51
+#: includes/class-pn-tasks-manager-post-type-task.php:545
+#: includes/class-pn-tasks-manager-ajax.php:52
 msgid "Security check failed: Nonce is required."
-msgstr "Fallada la comprovació de seguretat: Cal un valor no necessari."
+msgstr "Va fallar la comprovació de seguretat: Es requereix un nonce."
 
-#: includes/class-pn-tasks-manager-post-type-task.php:340
+#: includes/class-pn-tasks-manager-post-type-task.php:371
 msgid "Select a category"
 msgstr "Selecciona una categoria"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:341
+#: includes/class-pn-tasks-manager-post-type-task.php:372
 msgid ""
 "Select a category for this task. Categories help organize and color-code "
 "tasks in the calendar."
 msgstr ""
 "Seleccioneu una categoria per a aquesta tasca. Les categories ajuden a "
-"organitzar i codificar per colors les tasques del calendari."
+"organitzar i codificar per colors les tasques al calendari."
 
-#: includes/class-pn-tasks-manager-post-type-task.php:231
+#: templates/booking-interface.php:206
+msgid "Select a Date"
+msgstr "Selecciona una data"
+
+#: includes/class-pn-tasks-manager-post-type-task.php:262
 msgid ""
-"Select a Material Icons icon to display in the calendar view. Leave empty to "
-"use default."
+"Select a Material Icons icon to display in the calendar view. Leave empty to"
+" use default."
 msgstr ""
-"Seleccioneu una icona d'icones de materials per mostrar-la a la vista de "
-"calendari. Deixeu-la en blanc per utilitzar el valor per defecte."
+"Selecciona una icona de Material Icons per mostrar a la vista de calendari. "
+"Deixeu-ho en blanc per utilitzar el valor per defecte."
 
-#: includes/class-pn-tasks-manager-post-type-task.php:229
+#: templates/booking-interface.php:223
+msgid "Select a Time"
+msgstr "Selecciona una hora"
+
+#: includes/class-pn-tasks-manager-post-type-task.php:260
 msgid "Select an icon"
 msgstr "Selecciona una icona"
 
-#: includes/class-pn-tasks-manager-common.php:228
+#: includes/class-pn-tasks-manager-common.php:237
 msgid "Select audio"
-msgstr "Seleccioneu l'àudio"
+msgstr "Seleccionar àudio"
+
+#: includes/class-pn-tasks-manager-common.php:238
+msgid "Select audios"
+msgstr "Seleccionar àudios"
+
+#: includes/class-pn-tasks-manager-settings.php:265
+msgid "Select country to import public holidays from Nager.Date API."
+msgstr ""
+"Seleccioneu el país per importar els dies festius des de l'API Nager.Date."
+
+#: includes/class-pn-tasks-manager-post-type-appointment.php:255
+msgid "Select date"
+msgstr "Selecciona la data"
+
+#: includes/class-pn-tasks-manager-shortcodes.php:285
+msgid "Select Dropdown"
+msgstr "Seleccioneu el menú desplegable"
+
+#: includes/class-pn-tasks-manager-common.php:241
+msgid "Select file"
+msgstr "Selecciona fitxer"
+
+#: includes/class-pn-tasks-manager-common.php:242
+msgid "Select files"
+msgstr "Selecciona fitxers"
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:226
+#: includes/class-pn-tasks-manager-shortcode-config.php:525
+msgid "Select Image"
+msgstr "Seleccionar imatge"
 
 #: includes/class-pn-tasks-manager-common.php:229
-msgid "Select audios"
-msgstr "Seleccioneu els àudios"
+msgid "Select image"
+msgstr "Seleccionar imatge"
 
-#: includes/class-pn-tasks-manager-common.php:232
-msgid "Select file"
-msgstr "Seleccioneu el fitxer"
+#: includes/class-pn-tasks-manager-common.php:230
+msgid "Select images"
+msgstr "Seleccionar imatges"
+
+#: includes/class-pn-tasks-manager-common.php:244
+msgid "Select option"
+msgstr "Seleccionar opció"
+
+#: includes/class-pn-tasks-manager-common.php:245
+msgid "Select options"
+msgstr "Seleccionar opcions"
+
+#: includes/class-pn-tasks-manager-post-type-task.php:219
+msgid "Select period"
+msgstr "Seleccionar període"
+
+#: includes/class-pn-tasks-manager-post-type-appointment.php:265
+msgid "Select time"
+msgstr "Seleccioneu l'hora"
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:268
+msgid "Select timezone"
+msgstr "Selecciona la zona horària"
+
+#: includes/class-pn-tasks-manager-forms.php:838
+msgid "Select Users"
+msgstr "Seleccionar usuaris"
+
+#: includes/class-pn-tasks-manager-post-type-task.php:243
+msgid "Select users"
+msgstr "Seleccionar usuaris"
 
 #: includes/class-pn-tasks-manager-common.php:233
-msgid "Select files"
-msgstr "Seleccioneu fitxers"
-
-#: includes/class-pn-tasks-manager-common.php:220
-msgid "Select image"
-msgstr "Seleccioneu la imatge"
-
-#: includes/class-pn-tasks-manager-common.php:221
-msgid "Select images"
-msgstr "Seleccioneu imatges"
-
-#: includes/class-pn-tasks-manager-common.php:235
-msgid "Select option"
-msgstr "Selecciona l'opció"
-
-#: includes/class-pn-tasks-manager-common.php:236
-msgid "Select options"
-msgstr "Selecciona opcions"
-
-#: includes/class-pn-tasks-manager-post-type-task.php:188
-msgid "Select period"
-msgstr "Selecciona el període"
-
-#: includes/class-pn-tasks-manager-post-type-task.php:212
-msgid "Select users"
-msgstr "Selecciona usuaris"
-
-#: includes/class-pn-tasks-manager-common.php:224
 msgid "Select video"
-msgstr "Seleccioneu el vídeo"
+msgstr "Seleccionar vídeo"
 
-#: includes/class-pn-tasks-manager-common.php:225
+#: includes/class-pn-tasks-manager-common.php:234
 msgid "Select videos"
-msgstr "Seleccioneu vídeos"
+msgstr "Seleccionar vídeos"
 
-#: includes/class-pn-tasks-manager-common.php:259
+#: includes/class-pn-tasks-manager-shortcode-config.php:344
+msgid ""
+"Send appointment notifications to a custom email address instead of the "
+"default admin email."
+msgstr ""
+"Enviar notificacions de cites a una adreça de correu electrònic "
+"personalitzada en lloc de l'adreça de correu electrònic per defecte de "
+"l'administrador."
+
+#: includes/class-pn-tasks-manager-tutorial.php:159
+msgid "Send automatic email notifications"
+msgstr "Enviar notificacions automàtiques per correu electrònic"
+
+#: includes/class-pn-tasks-manager-settings.php:339
+msgid "Send email on cancellation"
+msgstr "Enviar correu electrònic en cas de cancel·lació"
+
+#: includes/class-pn-tasks-manager-settings.php:315
+msgid "Send email on new appointment request"
+msgstr "Enviar correu electrònic a la sol·licitud de nova cita"
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:341
+msgid "Send Notification to Custom Email"
+msgstr "Enviar notificació a un correu electrònic personalitzat"
+
+#: includes/class-pn-tasks-manager-settings.php:327
+msgid "Send reminder email 24h before"
+msgstr "Enviar correu electrònic de recordatori 24 hores abans"
+
+#: includes/class-pn-tasks-manager-settings.php:165
+msgid ""
+"Send reminder email this many hours before the appointment (default: 24)."
+msgstr ""
+"Enviar correu electrònic de recordatori tantes hores abans de la cita "
+"(predeterminat: 24)."
+
+#: includes/class-pn-tasks-manager-settings.php:328
+msgid "Send reminder to user 24 hours before the appointment."
+msgstr "Enviar recordatori a l'usuari 24 hores abans de la cita."
+
+#: includes/class-pn-tasks-manager-shortcodes.php:371
+msgid "September"
+msgstr "Setembre"
+
+#: includes/class-pn-tasks-manager-common.php:268
 msgid "Server error: Internal server problem"
 msgstr "Error del servidor: Problema intern del servidor"
 
-#: includes/class-pn-tasks-manager-settings.php:159
-#: includes/class-pn-tasks-manager-settings.php:160
-#: includes/class-pn-tasks-manager-settings.php:230
-msgid "Settings"
-msgstr "Configuració"
+#: includes/class-pn-tasks-manager-shortcode-config.php:293
+msgid ""
+"Set the timezone where your business operates. All availability times are "
+"based on this timezone."
+msgstr ""
+"Configura la zona horària on opera el teu negoci. Tots els horaris de "
+"disponibilitat es basen en aquesta zona horària."
 
-#: includes/class-pn-tasks-manager-post-type-task.php:243
+#: includes/class-pn-tasks-manager-tutorial.php:155
+msgid ""
+"Set up your appointment booking system with customizable time slots, "
+"duration, breaks, and holidays."
+msgstr ""
+"Configura el teu sistema de reserva de cites amb franges horàries, durada, "
+"pauses i dies festius personalitzables."
+
+#: includes/class-pn-tasks-manager-settings.php:563
+#: includes/class-pn-tasks-manager-settings.php:564
+#: includes/class-pn-tasks-manager-settings.php:850
+msgid "Settings"
+msgstr "Ajustaments"
+
+#: includes/class-pn-tasks-manager-settings.php:758
+msgid "Settings imported successfully. Reloading..."
+msgstr "Configuració importada correctament. Recarregant..."
+
+#: includes/class-pn-tasks-manager-post-type-task.php:274
 msgid "Shopping"
 msgstr "Compres"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:269
+#: includes/class-pn-tasks-manager-post-type-task.php:300
 msgid "Shopping Bag"
 msgstr "Bossa de la compra"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:221
-#: includes/class-pn-tasks-manager-post-type-task.php:222
+#: includes/class-pn-tasks-manager-post-type-task.php:252
+#: includes/class-pn-tasks-manager-post-type-task.php:253
 msgid "Show task in public calendar"
-msgstr "Mostra la tasca al calendari públic"
+msgstr "Mostrar tasca al calendari públic"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:984
+#: includes/class-pn-tasks-manager-shortcode-config.php:307
+msgid "Show Timezone Selector"
+msgstr "Mostra selector de zona horària"
+
+#: includes/class-pn-tasks-manager-tutorial.php:87
+#: includes/class-pn-tasks-manager-tutorial.php:119
+#: includes/class-pn-tasks-manager-tutorial.php:150
+#: includes/class-pn-tasks-manager-tutorial.php:179
+msgid "Skip tutorial"
+msgstr "Saltar tutorial"
+
+#: includes/class-pn-tasks-manager-post-type-task.php:999
 msgid "Sort alphabetically"
-msgstr "Ordena alfabèticament"
+msgstr "Ordenar alfabèticament"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:277
+#: includes/class-pn-tasks-manager-post-type-task.php:308
 msgid "Spa"
-msgstr "Balneari"
+msgstr "Spa"
 
-#: includes/class-pn-tasks-manager-forms.php:227
+#: includes/class-pn-tasks-manager-settings.php:267
+msgid "Spain"
+msgstr "Espanya"
+
+#: includes/class-pn-tasks-manager-forms.php:241
 msgid "Special Character (!@#$%^&*)"
 msgstr "Caràcter especial (!@#$%^&*)"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:252
+#: includes/class-pn-tasks-manager-post-type-task.php:283
 msgid "Sports"
 msgstr "Esports"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:258
+#: includes/class-pn-tasks-manager-post-type-task.php:289
 msgid "Star"
 msgstr "Estrella"
 
-#: includes/class-pn-tasks-manager-forms.php:495
+#: includes/class-pn-tasks-manager-forms.php:531
 msgid "Start recording"
 msgstr "Comença a gravar"
 
-#: includes/class-pn-tasks-manager-forms.php:518
+#: includes/class-pn-tasks-manager-post-type-appointment.php:264
+msgid "Start Time"
+msgstr "Hora d'inici"
+
+#: includes/class-pn-tasks-manager-appointment-availability.php:282
+msgid "Start time is required."
+msgstr "Cal hora d'inici."
+
+#: includes/class-pn-tasks-manager-post-type-appointment.php:128
+msgid "Start Time:"
+msgstr "Hora d'inici:"
+
+#: templates/booking-interface.php:83
+#: includes/class-pn-tasks-manager-post-type-appointment.php:319
+msgid "Status"
+msgstr "Estat"
+
+#: includes/class-pn-tasks-manager-post-type-appointment.php:158
+#: includes/class-pn-tasks-manager-ajax.php:700
+msgid "Status:"
+msgstr "Estat:"
+
+#: includes/class-pn-tasks-manager-tutorial.php:248
+msgid "Step %d of %d"
+msgstr "Pas %d de %d"
+
+#: includes/class-pn-tasks-manager-forms.php:554
 msgid "Stop audio"
-msgstr "Atura l'àudio"
+msgstr "Aturar àudio"
 
-#: includes/class-pn-tasks-manager-forms.php:502
+#: includes/class-pn-tasks-manager-forms.php:538
 msgid "Stop recording"
-msgstr "Atura l'enregistrament"
+msgstr "Aturar l'enregistrament"
 
-#: templates/public/single-pn_tasks_manager_task.php:206
+#: includes/class-pn-tasks-manager-shortcode-config.php:251
+msgid "Success Message"
+msgstr "Missatge d'èxit"
+
+#: includes/class-pn-tasks-manager-ajax.php:1427
+msgid "Successfully imported %d holidays."
+msgstr "S'han importat correctament %d dies festius."
+
+#: templates/public/single-pn-tasks-manager_task.php:206
 msgid "Suggestions"
 msgstr "Suggeriments"
 
-#: includes/class-pn-tasks-manager-calendar.php:461
+#: includes/class-pn-tasks-manager-shortcodes.php:377
+msgid "SUN"
+msgstr "DOM"
+
+#: includes/class-pn-tasks-manager-calendar.php:686
+#: includes/class-pn-tasks-manager-calendar.php:961
 msgid "Sun"
-msgstr "Sol"
+msgstr "Dom"
 
-#: includes/class-pn-tasks-manager-calendar.php:452
+#: includes/class-pn-tasks-manager-shortcode-config.php:441
+#: includes/class-pn-tasks-manager-calendar.php:677
+#: includes/class-pn-tasks-manager-settings.php:785
 msgid "Sunday"
-msgstr "diumenge"
+msgstr "Diumenge"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:235
+#: includes/class-pn-tasks-manager-settings.php:373
+msgid "System"
+msgstr "Sistema"
+
+#: includes/class-pn-tasks-manager-tutorial.php:178
+#: includes/class-pn-tasks-manager-settings.php:494
+msgid "System Configuration"
+msgstr "Configuració del sistema"
+
+#: includes/class-pn-tasks-manager-post-type-task.php:266
 msgid "Task"
 msgstr "Tasca"
 
-#: includes/class-pn-tasks-manager-blocks.php:30
-msgid "Task (PN Tasks Manager)"
-msgstr "Tasca (PN Tasks Manager)"
-
-#: includes/class-pn-tasks-manager-post-type-task.php:236
+#: includes/class-pn-tasks-manager-post-type-task.php:267
 msgid "Task Alt"
-msgstr "Tasca Alt"
+msgstr "Tasca alternativa"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:319
-#: includes/class-pn-tasks-manager-post-type-task.php:320
+#: includes/class-pn-tasks-manager-post-type-task.php:350
+#: includes/class-pn-tasks-manager-post-type-task.php:351
 msgid "Task audio url"
 msgstr "URL d'àudio de la tasca"
 
@@ -1162,107 +2985,99 @@ msgstr "URL d'àudio de la tasca"
 msgid "Task categories"
 msgstr "Categories de tasques"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:339
+#: includes/class-pn-tasks-manager-post-type-task.php:370
 msgid "Task category"
 msgstr "Categoria de tasca"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:289
-#: includes/class-pn-tasks-manager-post-type-task.php:290
+#: includes/class-pn-tasks-manager-post-type-task.php:320
+#: includes/class-pn-tasks-manager-post-type-task.php:321
 msgid "Task color"
 msgstr "Color de la tasca"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:139
-#: includes/class-pn-tasks-manager-post-type-task.php:140
+#: includes/class-pn-tasks-manager-post-type-task.php:170
+#: includes/class-pn-tasks-manager-post-type-task.php:171
 msgid "Task date"
 msgstr "Data de la tasca"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:122
-#: includes/class-pn-tasks-manager-post-type-task.php:123
-#: includes/class-pn-tasks-manager-post-type-task.php:404
+#: includes/class-pn-tasks-manager-post-type-task.php:153
+#: includes/class-pn-tasks-manager-post-type-task.php:154
+#: includes/class-pn-tasks-manager-post-type-task.php:435
 #| msgid "Step description"
 msgid "Task description"
 msgstr "Descripció de la tasca"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:434
+#: includes/class-pn-tasks-manager-post-type-task.php:466
 msgid "Task details"
 msgstr "Detalls de la tasca"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:228
+#: includes/class-pn-tasks-manager-post-type-task.php:259
 msgid "Task icon"
 msgstr "Icona de tasca"
 
-#: includes/class-pn-tasks-manager-ajax-nopriv.php:256
-#: includes/class-pn-tasks-manager-ajax.php:381 includes/class-pn-tasks-manager-ajax.php:491
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:278
+#: includes/class-pn-tasks-manager-ajax.php:424
+#: includes/class-pn-tasks-manager-ajax.php:529
 msgid "Task ID is required."
 msgstr "Cal l'ID de la tasca."
 
-#: includes/class-pn-tasks-manager-blocks.php:31
-msgid "Task List (PN Tasks Manager)"
-msgstr "Llista de tasques (PN Tasks Manager)"
+#: includes/class-pn-tasks-manager-calendar.php:621
+#: includes/class-pn-tasks-manager-settings.php:30
+msgid "Task List"
+msgstr "Llista de tasques"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:299
-#: includes/class-pn-tasks-manager-post-type-task.php:300
+#: includes/class-pn-tasks-manager-tutorial.php:94
+msgid "Task management and collaboration"
+msgstr "Gestió de tasques i col·laboració"
+
+#: includes/class-pn-tasks-manager-post-type-task.php:330
+#: includes/class-pn-tasks-manager-post-type-task.php:331
 msgid "Task multimedia content"
-msgstr "Contingut multimèdia de tasques"
+msgstr "Contingut multimèdia de la tasca"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:1189
-#: includes/class-pn-tasks-manager-post-type-task.php:1446
+#: includes/class-pn-tasks-manager-post-type-task.php:1237
+#: includes/class-pn-tasks-manager-post-type-task.php:1467
 msgid "Task not found"
 msgstr "Tasca no trobada"
 
-#: includes/class-pn-tasks-manager-settings.php:114
-#: includes/class-pn-tasks-manager-settings.php:115
+#: includes/class-pn-tasks-manager-settings.php:502
+#: includes/class-pn-tasks-manager-settings.php:503
 msgid "Task slug"
-msgstr "Tasca slug"
+msgstr "slug de tasca"
 
-#: includes/class-pn-tasks-manager-activator.php:55
-#: includes/class-pn-tasks-manager-activator.php:67
+#: includes/class-pn-tasks-manager-activator.php:66
+#: includes/class-pn-tasks-manager-activator.php:78
 msgid "Task Test"
 msgstr "Prova de tasca"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:147
-#: includes/class-pn-tasks-manager-post-type-task.php:148
+#: includes/class-pn-tasks-manager-post-type-task.php:178
+#: includes/class-pn-tasks-manager-post-type-task.php:179
 msgid "Task time"
-msgstr "Temps de tasca"
+msgstr "Hora de la tasca"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:112
-#: includes/class-pn-tasks-manager-post-type-task.php:113
+#: includes/class-pn-tasks-manager-post-type-task.php:144
+#: includes/class-pn-tasks-manager-post-type-task.php:145
 msgid "Task title"
 msgstr "Títol de la tasca"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:309
-#: includes/class-pn-tasks-manager-post-type-task.php:310
+#: includes/class-pn-tasks-manager-post-type-task.php:340
+#: includes/class-pn-tasks-manager-post-type-task.php:341
 msgid "Task url"
 msgstr "URL de la tasca"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:329
-#: includes/class-pn-tasks-manager-post-type-task.php:330
+#: includes/class-pn-tasks-manager-post-type-task.php:360
+#: includes/class-pn-tasks-manager-post-type-task.php:361
 msgid "Task video url"
 msgstr "URL del vídeo de la tasca"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:387
-#: includes/class-pn-tasks-manager-post-type-task.php:403
+#: includes/class-pn-tasks-manager-post-type-task.php:418
+#: includes/class-pn-tasks-manager-post-type-task.php:434
 msgid "Tasks"
 msgstr "Tasques"
 
-#. Name of the plugin
-#: includes/class-pn-tasks-manager-activator.php:33 includes/class-pn-tasks-manager-blocks.php:21
-#: includes/class-pn-tasks-manager-settings.php:148
-#: includes/class-pn-tasks-manager-settings.php:149
-msgid "PN Tasks Manager"
-msgstr "Gestor de tasques - PN"
-
-#: includes/class-pn-tasks-manager-settings.php:171
-msgid "PN Tasks Manager Settings"
-msgstr "Gestor de tasques - Configuració de PN"
-
-#: includes/admin/class-pn-tasks-manager-admin.php:77
-msgid "PN Tasks Manager notice:"
-msgstr "Avís de PN Tasks Manager:"
-
-#: includes/class-pn-tasks-manager-ajax.php:593 includes/class-pn-tasks-manager-ajax.php:652
+#: includes/class-pn-tasks-manager-ajax.php:738
+#: includes/class-pn-tasks-manager-ajax.php:1467
 msgid "Taxonomy and term name are required."
-msgstr "Cal indicar la taxonomia i el nom del terme."
+msgstr "Cal la taxonomia i el nom del terme."
 
 #: includes/class-pn-tasks-manager-taxonomies-task.php:22
 msgctxt "Taxonomy general name"
@@ -1275,17 +3090,70 @@ msgctxt "Taxonomy singular name"
 msgid "Task category"
 msgstr "Categoria de tasca"
 
+#: includes/class-pn-tasks-manager-shortcodes.php:279
+msgid "Text"
+msgstr "Text"
+
 #. %d: Minimum number of characters
 #: includes/class-pn-tasks-manager-validation.php:118
 msgid "Text must be at least %d characters long."
-msgstr "El text ha de tenir com a mínim %d caràcters de llargada."
+msgstr "El text ha de tenir almenys %d caràcters."
 
 #. %d: Maximum number of characters
 #: includes/class-pn-tasks-manager-validation.php:128
 msgid "Text must be at most %d characters long."
-msgstr "El text ha de tenir com a màxim %d caràcters de llargada."
+msgstr "El text ha de tenir com a màxim %d caràcters."
 
-#: includes/class-pn-tasks-manager-post-type-task.php:280
+#: includes/class-pn-tasks-manager-shortcodes.php:284
+msgid "Textarea"
+msgstr "àrea de text"
+
+#: includes/class-pn-tasks-manager-email-templates.php:235
+msgid ""
+"Thank you for booking an appointment with us. Your appointment has been "
+"confirmed with the following details:"
+msgstr ""
+"Gràcies per reservar una cita amb nosaltres. La teva cita ha estat "
+"confirmada amb els detalls següents:"
+
+#: templates/emails/cancellation.php:32
+msgid "Thank you for your understanding."
+msgstr "Gràcies per la vostra comprensió."
+
+#: includes/class-pn-tasks-manager-email-templates.php:296
+#: templates/emails/cancellation.php:21
+msgid "The following appointment has been cancelled:"
+msgstr "La següent cita ha estat cancel·lada:"
+
+#: includes/class-pn-tasks-manager-forms.php:1409
+msgid ""
+"The following plugin pages have not been detected. You can create them below"
+" or assign them manually in the Pages section."
+msgstr ""
+"No s'han detectat les pàgines de complement següents. Pots crear-les a "
+"continuació o assignar-les manualment a la secció Pàgines."
+
+#: includes/class-pn-tasks-manager-shortcodes.php:263
+msgid "The label displayed to users above the field."
+msgstr "L'etiqueta que es mostra als usuaris a sobre del camp."
+
+#: includes/class-pn-tasks-manager-tutorial.php:129
+msgid ""
+"The plugin will automatically detect existing pages with the required "
+"shortcodes."
+msgstr ""
+"El connector detectarà automàticament les pàgines existents amb els codis "
+"curts necessaris."
+
+#: includes/class-pn-tasks-manager-appointment-availability.php:314
+msgid "The selected time slot is not available."
+msgstr "L´horari seleccionat no està disponible."
+
+#: includes/class-pn-tasks-manager-shortcodes.php:268
+msgid "The type of input field to display."
+msgstr "El tipus de camp dentrada que es mostrarà."
+
+#: includes/class-pn-tasks-manager-post-type-task.php:311
 msgid "Theater"
 msgstr "Teatre"
 
@@ -1293,154 +3161,639 @@ msgstr "Teatre"
 msgid "This field"
 msgstr "Aquest camp"
 
-#: includes/class-pn-tasks-manager-settings.php:116
-#| msgid ""
-#| "This option sets the slug of the main recipes archive page, and the "
-#| "recipe pages. By default they will be:"
-msgid ""
-"This option sets the slug of the main Task archive page, and the Task pages. "
-"By default they will be:"
+#: includes/class-pn-tasks-manager-shortcodes.php:301
+msgid "This field ID already exists. Please use a unique ID."
+msgstr "Aquest ID de camp ja existeix. Utilitza un ID únic."
+
+#: includes/class-pn-tasks-manager-email-templates.php:269
+#: templates/emails/reminder-24h.php:38
+msgid "This is a friendly reminder about your upcoming appointment:"
+msgstr "Aquest és un recordatori sobre la teva propera cita:"
+
+#: templates/emails/appointment-confirmation.php:71
+msgid "This is an automated message. Please do not reply to this email."
 msgstr ""
-"Aquesta opció defineix el slug de la pàgina principal de l'arxiu de tasques "
-"i de les pàgines de tasques. Per defecte, seran:"
+"Aquest és un missatge automàtic. Si us plau, no responeu a aquest correu "
+"electrònic."
 
-#: includes/class-pn-tasks-manager-calendar.php:458
+#: includes/class-pn-tasks-manager-post-type-appointment.php:502
+msgid "This Month"
+msgstr "Aquest mes"
+
+#: includes/class-pn-tasks-manager-settings.php:504
+#| msgid ""
+#| "This option sets the slug of the main recipes archive page, and the recipe "
+#| "pages. By default they will be:"
+msgid ""
+"This option sets the slug of the main Task archive page, and the Task pages."
+" By default they will be:"
+msgstr ""
+"Aquesta opció configura el slug de la pàgina principal del fitxer de tasques"
+" i les pàgines de tasques. Per defecte seran:"
+
+#: includes/class-pn-tasks-manager-post-type-appointment.php:500
+msgid "This Week"
+msgstr "Aquesta setmana"
+
+#: includes/class-pn-tasks-manager-settings.php:757
+msgid "This will overwrite your current settings. Continue?"
+msgstr "Això sobreescriurà la configuració actual. Continuar?"
+
+#: includes/class-pn-tasks-manager-shortcodes.php:381
+msgid "THU"
+msgstr "JU"
+
+#: includes/class-pn-tasks-manager-calendar.php:683
+#: includes/class-pn-tasks-manager-calendar.php:958
 msgid "Thu"
-msgstr "Dj."
+msgstr "Dj"
 
-#: includes/class-pn-tasks-manager-calendar.php:449
+#: includes/class-pn-tasks-manager-shortcode-config.php:438
+#: includes/class-pn-tasks-manager-calendar.php:674
+#: includes/class-pn-tasks-manager-settings.php:782
 msgid "Thursday"
-msgstr "dijous"
+msgstr "Dijous"
 
-#: includes/admin/class-pn-tasks-manager-admin.php:78
+#: templates/booking-interface.php:80 templates/booking-interface.php:110
+#: templates/booking-interface.php:298
+#: includes/class-pn-tasks-manager-post-type-appointment.php:315
+#: includes/class-pn-tasks-manager-shortcodes.php:336
+msgid "Time"
+msgstr "Hora"
+
+#: templates/emails/appointment-modified.php:45
+msgid "Time changed:"
+msgstr "Hora modificada:"
+
+#: includes/class-pn-tasks-manager-settings.php:777
+msgid "Time Slots"
+msgstr "Franges horàries"
+
+#: includes/class-pn-tasks-manager-email-templates.php:206
+#: includes/class-pn-tasks-manager-email-templates.php:239
+#: includes/class-pn-tasks-manager-email-templates.php:273
+#: includes/class-pn-tasks-manager-email-templates.php:301
+#: includes/class-pn-tasks-manager-email-templates.php:330
+#: includes/class-pn-tasks-manager-email-templates.php:363
+#: includes/class-pn-tasks-manager-email-templates.php:397
+#: includes/class-pn-tasks-manager-ajax.php:670
+#: templates/emails/appointment-confirmation.php:39
+#: templates/emails/reminder-24h.php:42
+#: templates/emails/appointment-request.php:32
+#: templates/emails/cancellation.php:27
+#: templates/emails/appointment-modified.php:63
+msgid "Time:"
+msgstr "Hora:"
+
+#: includes/class-pn-tasks-manager-tutorial.php:128
+msgid "Tip:"
+msgstr "Consell:"
+
+#: includes/class-pn-tasks-manager-post-type-appointment.php:313
+#: includes/class-pn-tasks-manager-shortcode-config.php:187
+msgid "Title"
+msgstr "Títol"
+
+#: includes/admin/class-pn-tasks-manager-admin.php:99
 msgid "To send task assignment emails, please install and activate"
 msgstr ""
-"Per enviar correus electrònics amb assignacions de tasques, instal·leu i "
-"activeu"
+"Per enviar correus electrònics d'assignació de tasques, instal·leu i activeu"
 
-#: templates/public/single-pn_tasks_manager_task.php:140
+#: templates/emails/appointment-modified.php:41
+#: templates/emails/appointment-modified.php:47
+#, php-format
+msgid "To: %s"
+msgstr "Per a: %s"
+
+#: includes/class-pn-tasks-manager-post-type-appointment.php:341
+#: includes/class-pn-tasks-manager-post-type-appointment.php:498
+msgid "Today"
+msgstr "Avui"
+
+#: includes/class-pn-tasks-manager-post-type-appointment.php:343
+#: includes/class-pn-tasks-manager-post-type-appointment.php:499
+msgid "Tomorrow"
+msgstr "Matí"
+
+#: templates/public/single-pn-tasks-manager_task.php:140
 msgid "Total time"
-msgstr "Temps total"
+msgstr "Temps Total"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:274
+#: includes/class-pn-tasks-manager-post-type-task.php:305
 msgid "Train"
 msgstr "Tren"
 
-#: includes/class-pn-tasks-manager-forms.php:536
+#: includes/class-pn-tasks-manager-forms.php:572
 msgid "Transcribe Audio"
-msgstr "Transcripció d'àudio"
+msgstr "Transcriure àudio"
 
-#: includes/class-pn-tasks-manager-forms.php:557
+#: includes/class-pn-tasks-manager-forms.php:593
 msgid "Transcribed text will appear here..."
 msgstr "El text transcrit apareixerà aquí..."
 
-#: includes/class-pn-tasks-manager-common.php:253
+#: includes/class-pn-tasks-manager-common.php:262
 msgid "Transcription completed"
 msgstr "Transcripció completada"
 
-#: includes/class-pn-tasks-manager-calendar.php:456
-msgid "Tue"
-msgstr "dimarts"
+#: includes/class-pn-tasks-manager-shortcodes.php:379
+msgid "TUE"
+msgstr "MAR"
 
-#: includes/class-pn-tasks-manager-calendar.php:447
+#: includes/class-pn-tasks-manager-calendar.php:681
+#: includes/class-pn-tasks-manager-calendar.php:956
+msgid "Tue"
+msgstr "Mar"
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:436
+#: includes/class-pn-tasks-manager-calendar.php:672
+#: includes/class-pn-tasks-manager-settings.php:780
 msgid "Tuesday"
 msgstr "Dimarts"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:1493
+#: includes/class-pn-tasks-manager-email-templates.php:393
+msgid ""
+"Unfortunately, your appointment request could not be approved at this time:"
+msgstr ""
+"Lamentablement, la vostra sol·licitud de cita no va poder ser aprovada en "
+"aquest moment:"
+
+#: includes/class-pn-tasks-manager-shortcodes.php:266
+msgid ""
+"Unique identifier for this field (lowercase, numbers, and underscores only)."
+msgstr ""
+"Identificador únic per a aquest camp (només s'admeten minúscules, números i "
+"guions baixos)."
+
+#: includes/class-pn-tasks-manager-settings.php:273
+msgid "United Kingdom"
+msgstr "Regne Unit"
+
+#: includes/class-pn-tasks-manager-settings.php:272
+msgid "United States"
+msgstr "Estats Units"
+
+#: includes/class-pn-tasks-manager-post-type-task.php:1526
 msgid "Unknown"
 msgstr "Desconegut"
 
-#: includes/class-pn-tasks-manager-common.php:260
+#: includes/class-pn-tasks-manager-common.php:269
 msgid "Unknown error"
 msgstr "Error desconegut"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:394
+#: includes/class-pn-tasks-manager-forms.php:770
+msgid "Unlink"
+msgstr "Desconnectar"
+
+#: includes/class-pn-tasks-manager-post-type-appointment.php:504
+msgid "Upcoming"
+msgstr "Properament"
+
+#: includes/class-pn-tasks-manager-shortcodes.php:293
+msgid "Update"
+msgstr "Actualitzar"
+
+#: includes/class-pn-tasks-manager-shortcodes.php:341
+msgid "Update Appointment"
+msgstr "Actualitzar cita"
+
+#: includes/class-pn-tasks-manager-post-type-task.php:425
 msgid "Update Task"
-msgstr "Actualitza la tasca"
+msgstr "Actualitzar tasca"
 
 #: includes/class-pn-tasks-manager-taxonomies-task.php:29
 msgid "Update Task category"
-msgstr "Actualitza la categoria de tasca"
+msgstr "Actualitzar categoria de tasques"
 
-#: includes/class-pn-tasks-manager-blocks.php:28
-msgid "Users Ranking (PN Tasks Manager)"
-msgstr "Rànquing d'usuaris (PN Tasks Manager)"
+#: includes/class-pn-tasks-manager-shortcodes.php:340
+msgid "Update your appointment details below."
+msgstr "Actualitza els detalls de la teva cita a continuació."
 
-#: includes/class-pn-tasks-manager-shortcodes.php:261
+#: templates/emails/appointment-modified.php:53
+msgid "Updated Appointment Details:"
+msgstr "Detalls de la cita actualitzats:"
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:371
+msgid "Use Custom Appointment Slots"
+msgstr "Utilitza franges horàries de cites personalitzades"
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:526
+msgid "Use this image"
+msgstr "Utilitza aquesta imatge"
+
+#: includes/class-pn-tasks-manager-post-type-appointment.php:316
+msgid "User"
+msgstr "Usuari"
+
+#: includes/class-pn-tasks-manager-post-type-appointment.php:148
+msgid "User Email:"
+msgstr "Correu electrònic de l'usuari:"
+
+#: includes/class-pn-tasks-manager-settings.php:624
+msgid "User management and registration forms."
+msgstr "Formularis de gestió i registre dusuaris."
+
+#: includes/class-pn-tasks-manager-post-type-appointment.php:143
+msgid "User Name:"
+msgstr "Nom d'usuari:"
+
+#: includes/class-pn-tasks-manager-post-type-appointment.php:153
+msgid "User Phone:"
+msgstr "Telèfon de l'usuari:"
+
+#: includes/class-pn-tasks-manager-settings.php:473
+msgid "User Roles"
+msgstr "Rols d'usuari"
+
+#: includes/class-pn-tasks-manager-shortcodes.php:278
+msgid "Users must fill this field to submit the form."
+msgstr "Els usuaris han de completar aquest camp per enviar el formulari."
+
+#: includes/class-pn-tasks-manager-shortcodes.php:455
 msgid "Users ranking by completed hours"
-msgstr "Classificació dels usuaris per hores completades"
+msgstr "Classificació d'usuaris per hores completades"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:266
+#: includes/class-pn-tasks-manager-forms.php:827
+#, php-format
+msgid "Users with %s Role"
+msgstr "Usuaris amb el rol %s"
+
+#: includes/class-pn-tasks-manager-post-type-task.php:297
 msgid "Video"
 msgstr "Vídeo"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:979
-#: includes/class-pn-tasks-manager-post-type-task.php:1168
-msgid "View Calendar"
-msgstr "Veure el calendari"
+#: includes/class-pn-tasks-manager-forms.php:768
+msgid "View"
+msgstr "Veure"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:390
-#: includes/class-pn-tasks-manager-post-type-task.php:1081
+#: includes/class-pn-tasks-manager-post-type-appointment.php:42
+#: includes/class-pn-tasks-manager-email-templates.php:214
+msgid "View Appointment"
+msgstr "Veure cita"
+
+#: templates/emails/appointment-request.php:41
+msgid "View Appointment in Admin"
+msgstr "Veure cita a Administració"
+
+#: includes/class-pn-tasks-manager-post-type-task.php:994
+#: includes/class-pn-tasks-manager-post-type-task.php:1218
+msgid "View Calendar"
+msgstr "Veure calendari"
+
+#: includes/class-pn-tasks-manager-post-type-task.php:421
+#: includes/class-pn-tasks-manager-post-type-task.php:1131
 msgid "View Task"
 msgstr "Veure tasca"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:261
+#: includes/class-pn-tasks-manager-calendar.php:619
+msgid "View task list"
+msgstr "Veure llista de tasques"
+
+#: includes/class-pn-tasks-manager-email-templates.php:141
+msgid "Visit our website"
+msgstr "Visita el nostre lloc web"
+
+#: includes/class-pn-tasks-manager-post-type-task.php:292
 msgid "Warning"
-msgstr "Avís"
+msgstr "Advertència"
 
-#: includes/class-pn-tasks-manager-calendar.php:457
+#: includes/class-pn-tasks-manager-shortcodes.php:333
+msgid "We found that you already have appointments scheduled with us:"
+msgstr "Hem comprovat que ja té cites programades amb nosaltres:"
+
+#: includes/class-pn-tasks-manager-email-templates.php:281
+#: templates/emails/appointment-confirmation.php:68
+#: templates/emails/reminder-24h.php:50
+msgid "We look forward to seeing you!"
+msgstr "Esperem veure't aviat!"
+
+#: includes/class-pn-tasks-manager-shortcodes.php:380
+msgid "WED"
+msgstr "MIE"
+
+#: includes/class-pn-tasks-manager-calendar.php:682
+#: includes/class-pn-tasks-manager-calendar.php:957
 msgid "Wed"
-msgstr "dimecres"
+msgstr "Mie"
 
-#: includes/class-pn-tasks-manager-calendar.php:448
+#: includes/class-pn-tasks-manager-shortcode-config.php:437
+#: includes/class-pn-tasks-manager-calendar.php:673
+#: includes/class-pn-tasks-manager-settings.php:781
 msgid "Wednesday"
 msgstr "Dimecres"
 
-#: includes/class-pn-tasks-manager-calendar.php:324
+#: includes/class-pn-tasks-manager-calendar.php:524
 msgid "Week"
 msgstr "Setmana"
 
-#: includes/class-pn-tasks-manager-post-type-task.php:191
+#: includes/class-pn-tasks-manager-settings.php:220
+msgid "Weekly schedule"
+msgstr "Horari setmanal"
+
+#: includes/class-pn-tasks-manager-post-type-task.php:222
 msgid "Weeks"
 msgstr "Setmanes"
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:239
+msgid "Welcome Message"
+msgstr "Missatge de benvinguda"
+
+#: includes/class-pn-tasks-manager-settings.php:195
+msgid "Welcome screen description"
+msgstr "Descripció de la pantalla de benvinguda"
+
+#: includes/class-pn-tasks-manager-settings.php:173
+msgid "Welcome screen image"
+msgstr "Imatge de la pantalla de benvinguda"
+
+#: includes/class-pn-tasks-manager-settings.php:184
+msgid "Welcome screen title"
+msgstr "Títol de la pantalla de benvinguda"
+
+#: includes/class-pn-tasks-manager-tutorial.php:86
+msgid "Welcome to PN Tasks Manager"
+msgstr "Benvingut al gestor de tasques de PN"
 
 #: templates/pn-tasks-manager-popups.php:40
 msgid ""
 "will be completely deleted. This process cannot be reversed and cannot be "
 "recovered."
-msgstr ""
-"s'eliminarà completament. Aquest procés no es pot revertir ni es pot "
-"recuperar."
+msgstr "Serà eliminat del tot. Aquest procés és irreversible i irrecuperable."
 
-#: includes/class-pn-tasks-manager-post-type-task.php:241
+#: includes/class-pn-tasks-manager-post-type-task.php:272
 msgid "Work"
 msgstr "Treball"
 
-#: includes/class-pn-tasks-manager-calendar.php:330
+#: includes/class-pn-tasks-manager-calendar.php:530
 msgid "Year"
 msgstr "Any"
 
-#: includes/class-pn-tasks-manager-forms.php:856
+#: includes/class-pn-tasks-manager-forms.php:1061
 msgid "Yes"
 msgstr "Sí"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:146
+#: includes/class-pn-tasks-manager-shortcodes.php:334
+msgid ""
+"You already have an active appointment. Please contact us if you need to "
+"modify or cancel it."
+msgstr ""
+"Ja tens una cita programada. Poseu-vos en contacte amb nosaltres si "
+"necessiteu modificar-la o cancel·lar-la."
+
+#: includes/class-pn-tasks-manager-shortcodes.php:172
 msgid "You are an owner"
-msgstr "Ets propietari/ària"
+msgstr "Ets propietari"
 
-#: includes/class-pn-tasks-manager-ajax.php:581 includes/class-pn-tasks-manager-ajax.php:640
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:324
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:373
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:378
+msgid "You are not authorized to perform this action."
+msgstr "No tens permís per fer aquesta acció."
+
+#: templates/emails/appointment-request.php:44
+msgid "You can manage this appointment from your WordPress dashboard."
+msgstr ""
+"Pots gestionar aquesta cita des del teu tauler de control de WordPress."
+
+#: includes/class-pn-tasks-manager-shortcodes.php:342
+msgid "You can now modify your appointment details."
+msgstr "Ara pots modificar els detalls de la vostra cita."
+
+#: includes/class-pn-tasks-manager-ajax.php:1062
+msgid "You do not have permission to approve appointments."
+msgstr "Tu no té autorització per aprovar cites."
+
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:766
+msgid ""
+"You do not have permission to cancel this appointment. Please use the link "
+"from your email."
+msgstr ""
+"No tens autorització per cancel·lar aquesta cita. Si us plau, utilitza "
+"lenllaç que va rebre per correu electrònic."
+
+#: includes/class-pn-tasks-manager-ajax.php:766
+msgid "You do not have permission to create pages."
+msgstr "No tens permís per crear pàgines."
+
+#: includes/class-pn-tasks-manager-ajax.php:865
+#: includes/class-pn-tasks-manager-ajax.php:893
+msgid "You do not have permission to manage pages."
+msgstr "No tens permís per administrar pàgines."
+
+#: includes/class-pn-tasks-manager-forms.php:726
+msgid "You do not have permission to manage plugin pages."
+msgstr "No tens permís per administrar les pàgines dels connectors."
+
+#: includes/class-pn-tasks-manager-forms.php:816
+#: includes/class-pn-tasks-manager-ajax.php:136
+msgid "You do not have permission to manage user roles."
+msgstr "No tens permís per administrar els rols d'usuari."
+
+#: includes/class-pn-tasks-manager-ajax.php:1109
+msgid "You do not have permission to reject appointments."
+msgstr "No tens permís per rebutjar cites."
+
+#: includes/class-pn-tasks-manager-ajax.php:1009
+msgid "You do not have permission to save shortcode configurations."
+msgstr "No tens permís per desar configuracions de codis curts."
+
+#: includes/class-pn-tasks-manager-ajax.php:1151
+msgid "You do not have permission to view appointments."
+msgstr "No tens permís per veure les cites."
+
+#: includes/class-pn-tasks-manager-ajax.php:652
+msgid "You do not have permission to view this appointment."
+msgstr "No tens permís per veure aquesta cita."
+
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:608
+msgid ""
+"You do not have permission to view this appointment. Please use the link "
+"from your email."
+msgstr ""
+"No tens permís per veure aquesta cita. Si us plau, fes servir l'enllaç del "
+"teu correu electrònic."
+
+#: includes/class-pn-tasks-manager-shortcodes.php:332
+msgid "You have existing appointments"
+msgstr "Tu té cites programades"
+
+#: includes/class-pn-tasks-manager-email-templates.php:195
+#: templates/emails/appointment-request.php:21
+msgid ""
+"You have received a new appointment request with the following details:"
+msgstr "Ha rebut una nova sol·licitud de cita amb els detalls següents:"
+
+#: includes/class-pn-tasks-manager-ajax.php:726
+#: includes/class-pn-tasks-manager-ajax.php:1455
 msgid "You must be logged in to create a category."
-msgstr "Heu d'iniciar la sessió per crear una categoria."
+msgstr "Has d'iniciar sessió per crear una categoria."
 
-#: includes/class-pn-tasks-manager-post-type-task.php:1527
-#: includes/class-pn-tasks-manager-ajax.php:413
+#: includes/class-pn-tasks-manager-post-type-task.php:1565
+#: includes/class-pn-tasks-manager-ajax.php:456
 msgid "You must be logged in to create a new asset."
-msgstr "Heu d'iniciar la sessió per crear un nou actiu."
+msgstr "Has d'iniciar sessió per crear un nou actiu."
 
-#: includes/class-pn-tasks-manager-ajax.php:258
+#: includes/class-pn-tasks-manager-ajax.php:323
 msgid "You must be logged in to join a task."
-msgstr "Heu d'iniciar la sessió per unir-vos a una tasca."
+msgstr "Has d'iniciar sessió per unir-vos a una tasca."
 
-#: includes/class-pn-tasks-manager-ajax.php:142
+#: includes/class-pn-tasks-manager-ajax.php:200
 msgid "You must be logged in to update a task."
-msgstr "Heu d'iniciar la sessió per actualitzar una tasca."
+msgstr "Has d'iniciar sessió per actualitzar una tasca."
+
+#: includes/class-pn-tasks-manager-tutorial.php:212
+msgid ""
+"You now know the basics of PN Tasks Manager. Start by creating your first "
+"page or configuring your appointment settings."
+msgstr ""
+"Ara ja coneixes els aspectes bàsics del PN Tasks Manager. Comença per crear "
+"la teva primera pàgina o configurar els paràmetres de les teves cites."
+
+#: includes/class-pn-tasks-manager-email-templates.php:247
+#: includes/class-pn-tasks-manager-email-templates.php:371
+msgid "You will receive a reminder 24 hours before your appointment."
+msgstr "Rebràs un recordatori 24 hores abans de la teva cita."
+
+#: includes/class-pn-tasks-manager-tutorial.php:209
+msgid "You're All Set!"
+msgstr "Ja està tot llest!"
+
+#: includes/class-pn-tasks-manager-email-service.php:346
+msgid "Your Appointment Has Been Approved"
+msgstr "La teva cita ha estat aprovada."
+
+#: includes/class-pn-tasks-manager-email-templates.php:352
+msgid "Your Appointment Has Been Approved!"
+msgstr "La teva cita ha estat aprovada!"
+
+#: templates/emails/appointment-confirmation.php:35
+msgid "Your appointment has been confirmed with the following details:"
+msgstr "La teva cita ha estat confirmada amb els detalls següents:"
+
+#: templates/booking-interface.php:341
+msgid ""
+"Your appointment has been successfully booked. You will receive a "
+"confirmation email shortly."
+msgstr ""
+"La vostra cita s'ha reservat correctament. Rebràs un correu electrònic de "
+"confirmació ben aviat."
+
+#: includes/class-pn-tasks-manager-shortcodes.php:356
+msgid "Your appointment has been successfully cancelled."
+msgstr "La teva cita ha estat cancel·lada correctament."
+
+#: includes/class-pn-tasks-manager-shortcodes.php:346
+msgid ""
+"Your appointment has been successfully updated. You will receive a "
+"confirmation email shortly."
+msgstr ""
+"La vostra cita s'ha actualitzat correctament. Rebràs un correu electrònic de"
+" confirmació ben aviat."
+
+#: includes/class-pn-tasks-manager-post-type-appointment.php:284
+msgid "Your Email"
+msgstr "El teu correu electrònic"
+
+#: templates/booking-interface.php:242
+msgid "Your Information"
+msgstr "La teva informació"
+
+#: includes/class-pn-tasks-manager-post-type-appointment.php:274
+msgid "Your Name"
+msgstr "El teu nom"
+
+#: includes/class-pn-tasks-manager-post-type-appointment.php:294
+msgid "Your Phone"
+msgstr "El teu telèfon"
+
+#: templates/booking-interface.php:178
+msgid "Your Timezone"
+msgstr "La teva zona horària"
+
+msgid "Replay tutorial"
+msgstr "Repetir tutorial"
+
+msgid "Documentation"
+msgstr "Documentació"
+
+msgid "Support"
+msgstr "Suport"
+
+msgid "Import"
+msgstr "Importar"
+
+msgid "Export"
+msgstr "Exportar"
+
+msgid "No tasks yet."
+msgstr "Encara no hi ha feines."
+
+msgid "No appointments yet."
+msgstr "Encara no hi ha cites."
+
+msgid ""
+"Create your first task, assign it to your team and track it on the calendar."
+msgstr ""
+"Crea la teva primera tasca, assigna-la al teu equip i segueix-la al "
+"calendari."
+
+msgid ""
+"Create your first appointment, or share your booking page so visitors can "
+"book online."
+msgstr ""
+"Crea la teva primera cita o comparteix la teva pàgina de reserves perquè els"
+" visitants reservin en línia."
+
+msgid "Create your first task"
+msgstr "Crea la teva primera tasca"
+
+msgid "Create your first appointment"
+msgstr "Crea la teva primera cita"
+
+msgid "Bookings, appointments and team tasks."
+msgstr "Reserves, cites i tasques dequip."
+
+msgid "LMS: online courses, quizzes and certificates."
+msgstr "LMS: cursos en línia, qüestionaris i certificats."
+
+msgid "You can replay this tutorial any time from the settings footer."
+msgstr "Pots repetir aquest tutorial quan vulguis des del peu d'ajustaments."
+
+msgid ""
+"Are you sure you want to skip the tutorial? You can replay it any time from "
+"the settings footer."
+msgstr ""
+"Segur que vols saltar el tutorial? Pots repetir-ho quan vulguis des del peu "
+"d'ajustaments."
+
+msgid ""
+"Sample task created by PN Tasks Manager as a draft. Edit it, publish it, or "
+"delete it — it is not visible to your visitors until you publish it."
+msgstr ""
+"Tasca d'exemple creada per PN Tasks Manager com a esborrany. Edita-la, "
+"publica-la o elimina-la: no és visible per als teus visitants fins que la "
+"publiquis."
+
+msgid "No tasks yet. Create your first task to get started."
+msgstr "Encara no hi ha feines. Crea la primera tasca per començar."
+
+msgid ""
+"No appointments yet. Share your booking page to receive your first "
+"appointment."
+msgstr ""
+"Encara no hi ha cites. Comparteix la teva pàgina de reserves per rebre la "
+"teva primera cita."
+
+msgid "Customers Manager"
+msgstr "Gestor de clients"
+
+msgid "Tasks Manager"
+msgstr "Gestor de tasques"
+
+msgid "Cookies Manager"
+msgstr "Gestor de cookies"
+
+msgid "Learning Manager"
+msgstr "Gestor de formació"
+
+msgid "Tasks Manager Settings"
+msgstr "Configuració del gestor de tasques"

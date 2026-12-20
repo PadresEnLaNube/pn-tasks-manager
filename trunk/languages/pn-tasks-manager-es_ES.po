@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: PN Tasks Manager\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-07-31 14:12+0000\n"
-"PO-Revision-Date: 2026-09-01 15:53+0000\n"
+"PO-Revision-Date: 2026-12-19 18:46+0100\n"
 "Last-Translator: \n"
 "Language-Team: Español\n"
 "Language: es_ES\n"
@@ -54,7 +54,6 @@ msgid "Access denied"
 msgstr "Acceso denegado"
 
 #: templates/booking-interface.php:84
-#: includes/class-pn-tasks-manager-shortcodes.php:408
 msgid "Actions"
 msgstr "Comportamiento"
 
@@ -72,7 +71,7 @@ msgstr "Activando..."
 msgid "Active"
 msgstr "Activo"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:285
+#: includes/class-pn-tasks-manager-shortcodes.php:292
 #: includes/class-pn-tasks-manager-forms.php:717
 msgid "Add"
 msgstr "Agregar"
@@ -81,9 +80,7 @@ msgstr "Agregar"
 msgid ""
 "Add a break period between consecutive appointments to allow preparation "
 "time."
-msgstr ""
-"Incluya un período de descanso entre citas consecutivas para permitir tiempo "
-"de preparación."
+msgstr "Incluye un período de descanso entre citas consecutivas para permitir tiempo de preparación."
 
 #: includes/class-pn-tasks-manager-post-type-task.php:1433
 msgid "Add a comment about this task execution..."
@@ -101,7 +98,7 @@ msgstr "Agregar audios"
 msgid "Add Break Between Appointments"
 msgstr "Agregar pausa entre citas"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:250
+#: includes/class-pn-tasks-manager-shortcodes.php:257
 msgid "Add Custom Field"
 msgstr "Agregar campo personalizado"
 
@@ -109,7 +106,7 @@ msgstr "Agregar campo personalizado"
 msgid "Add element"
 msgstr "Agregar elemento"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:252
+#: includes/class-pn-tasks-manager-shortcodes.php:259
 msgid "Add Field"
 msgstr "Agregar campo"
 
@@ -155,7 +152,7 @@ msgstr "Agregar nueva tarea"
 msgid "Add New Task category"
 msgstr "Agregar nueva categoría de tareas"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:268
+#: includes/class-pn-tasks-manager-shortcodes.php:275
 msgid "Add Option"
 msgstr "Agregar opción"
 
@@ -168,18 +165,6 @@ msgstr "Agregar tarea"
 msgid "Add Time Slot"
 msgstr "Agregar franja horaria"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:398
-msgid "Add to Calendar"
-msgstr "Añadir al calendario"
-
-#: templates/booking-interface.php:99
-msgid "Add to Google Calendar"
-msgstr "Añadir al calendario de Google"
-
-#: templates/booking-interface.php:103
-msgid "Add to Outlook Calendar"
-msgstr "Agregar al calendario de Outlook"
-
 #: includes/class-pn-tasks-manager-forms.php:388
 msgid "Add video"
 msgstr "Añadir vídeo"
@@ -188,7 +173,7 @@ msgstr "Añadir vídeo"
 msgid "Add videos"
 msgstr "Añadir vídeos"
 
-#: templates/booking-interface.php:295
+#: templates/booking-interface.php:270
 msgid "Additional Notes"
 msgstr "Notas adicionales"
 
@@ -202,20 +187,6 @@ msgstr ""
 msgid "Admin email for notifications"
 msgstr "Correo electrónico del administrador para notificaciones"
 
-#: templates/booking-interface.php:229
-#: includes/class-pn-tasks-manager-shortcodes.php:397
-msgid "Admin Mode: OFF"
-msgstr "Modo administrador: DESACTIVADO"
-
-#: includes/class-pn-tasks-manager-shortcodes.php:396
-msgid "Admin Mode: ON"
-msgstr "Modo administrador: ACTIVADO"
-
-#: includes/class-pn-tasks-manager-shortcodes.php:403
-#: includes/class-pn-tasks-manager-ajax.php:759
-msgid "Admin Notes"
-msgstr "Notas del administrador"
-
 #: includes/class-pn-tasks-manager-shortcode-config.php:356
 msgid "admin@example.com"
 msgstr "admin@example.com"
@@ -228,7 +199,7 @@ msgstr "Alarma"
 msgid "All"
 msgstr "Todo"
 
-#: templates/booking-interface.php:200
+#: templates/booking-interface.php:184
 msgid "All appointment times will be shown in your selected timezone."
 msgstr ""
 "Todos los horarios de las citas se mostrarán en la zona horaria que haya "
@@ -265,9 +236,7 @@ msgstr ""
 
 #: includes/class-pn-tasks-manager-shortcode-config.php:310
 msgid "Allow visitors to see and change their timezone for appointment times."
-msgstr ""
-"Permitir a los visitantes ver y cambiar su zona horaria para los horarios de "
-"las citas."
+msgstr "Permitir a los visitantes ver y cambiar tu zona horaria para los horarios de las citas."
 
 #: includes/class-pn-tasks-manager-settings.php:429
 msgid "Alternate background"
@@ -299,7 +268,7 @@ msgstr "Se produjo un error al comprobar la tarea."
 msgid "An error occurred while duplicating the Task."
 msgstr "Se produjo un error al duplicar la tarea."
 
-#: includes/class-pn-tasks-manager-ajax-nopriv.php:248
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:247
 #: includes/class-pn-tasks-manager-ajax.php:391
 #: includes/class-pn-tasks-manager-ajax.php:498
 msgid "An error occurred while encoding the response."
@@ -309,9 +278,9 @@ msgstr "Se produjo un error al codificar la respuesta."
 msgid "An error occurred while removing the Task."
 msgstr "Se produjo un error al eliminar la tarea."
 
-#: includes/class-pn-tasks-manager-ajax-nopriv.php:254
-#: includes/class-pn-tasks-manager-ajax-nopriv.php:263
-#: includes/class-pn-tasks-manager-ajax-nopriv.php:271
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:253
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:262
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:270
 #: includes/class-pn-tasks-manager-ajax.php:397
 #: includes/class-pn-tasks-manager-ajax.php:407
 #: includes/class-pn-tasks-manager-ajax.php:416
@@ -319,7 +288,7 @@ msgstr "Se produjo un error al eliminar la tarea."
 msgid "An error occurred while showing the Task."
 msgstr "Se produjo un error al mostrar la tarea."
 
-#: includes/class-pn-tasks-manager-ajax.php:1848
+#: includes/class-pn-tasks-manager-ajax.php:1394
 msgid "API returned error code: %d"
 msgstr "La API devolvió el código de error: %d"
 
@@ -328,8 +297,8 @@ msgstr "La API devolvió el código de error: %d"
 msgid "Appointment"
 msgstr "Cita"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:393
-#: includes/class-pn-tasks-manager-ajax.php:1163
+#: includes/class-pn-tasks-manager-shortcodes.php:388
+#: includes/class-pn-tasks-manager-ajax.php:1101
 msgid "Appointment approved successfully."
 msgstr "Cita aprobada con éxito."
 
@@ -345,7 +314,7 @@ msgstr "Actualmente, la reserva de citas está deshabilitada."
 msgid "Appointment booking system with calendar"
 msgstr "Sistema de reserva de citas con calendario"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:358
+#: includes/class-pn-tasks-manager-shortcodes.php:355
 #: includes/class-pn-tasks-manager-email-templates.php:295
 #: includes/class-pn-tasks-manager-email-service.php:250
 #: templates/emails/cancellation.php:19
@@ -364,7 +333,7 @@ msgstr "Confirmación de cita"
 msgid "Appointment Confirmed"
 msgstr "Cita confirmada"
 
-#: templates/booking-interface.php:365
+#: templates/booking-interface.php:340
 #: includes/class-pn-tasks-manager-email-templates.php:228
 msgid "Appointment Confirmed!"
 msgstr "¡Cita confirmada!"
@@ -373,7 +342,7 @@ msgstr "¡Cita confirmada!"
 msgid "Appointment Date"
 msgstr "Fecha de la cita"
 
-#: templates/booking-interface.php:317
+#: templates/booking-interface.php:292
 #: includes/class-pn-tasks-manager-post-type-appointment.php:96
 #: includes/class-pn-tasks-manager-ajax.php:663
 msgid "Appointment Details"
@@ -387,12 +356,12 @@ msgstr "Duración de la cita (minutos)"
 msgid "Appointment Management"
 msgstr "Gestión de citas"
 
-#: includes/class-pn-tasks-manager-ajax.php:780
+#: includes/class-pn-tasks-manager-ajax.php:718
 msgid "Appointment manager class not found."
 msgstr "No se encontró la clase de gestor de citas."
 
-#: includes/class-pn-tasks-manager-ajax-nopriv.php:573
-#: includes/class-pn-tasks-manager-ajax-nopriv.php:633
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:572
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:632
 msgid "Appointment manager not available."
 msgstr "El gestor de citas no está disponible."
 
@@ -401,29 +370,26 @@ msgstr "El gestor de citas no está disponible."
 msgid "Appointment Modified"
 msgstr "Cita modificada"
 
-#: includes/class-pn-tasks-manager-email-templates.php:395
+#: includes/class-pn-tasks-manager-email-templates.php:386
 #: includes/class-pn-tasks-manager-email-service.php:371
 msgid "Appointment Not Approved"
 msgstr "Cita no aprobada"
 
-#: includes/class-pn-tasks-manager-ajax-nopriv.php:597
-#: includes/class-pn-tasks-manager-ajax-nopriv.php:621
-#: includes/class-pn-tasks-manager-ajax-nopriv.php:758
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:596
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:620
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:754
 #: includes/class-pn-tasks-manager-ajax.php:638
-#: includes/class-pn-tasks-manager-ajax.php:1138
-#: includes/class-pn-tasks-manager-ajax.php:1185
-#: includes/class-pn-tasks-manager-ajax.php:1232
-#: includes/class-pn-tasks-manager-ajax.php:1494
-#: includes/class-pn-tasks-manager-ajax.php:1525
-#: includes/class-pn-tasks-manager-appointment-manager.php:118
-#: includes/class-pn-tasks-manager-appointment-manager.php:151
-#: includes/class-pn-tasks-manager-appointment-manager.php:227
-#: includes/class-pn-tasks-manager-appointment-manager.php:263
+#: includes/class-pn-tasks-manager-ajax.php:1076
+#: includes/class-pn-tasks-manager-ajax.php:1123
+#: includes/class-pn-tasks-manager-appointment-manager.php:115
+#: includes/class-pn-tasks-manager-appointment-manager.php:148
+#: includes/class-pn-tasks-manager-appointment-manager.php:224
+#: includes/class-pn-tasks-manager-appointment-manager.php:260
 msgid "Appointment not found."
 msgstr "No se encontró cita."
 
-#: includes/class-pn-tasks-manager-shortcodes.php:394
-#: includes/class-pn-tasks-manager-ajax.php:1210
+#: includes/class-pn-tasks-manager-shortcodes.php:389
+#: includes/class-pn-tasks-manager-ajax.php:1143
 msgid "Appointment rejected."
 msgstr "Cita rechazada."
 
@@ -436,11 +402,7 @@ msgstr "Recordatorio de cita"
 msgid "Appointment Scheduling"
 msgstr "Programación de citas"
 
-#: includes/class-pn-tasks-manager-ajax.php:1252
-msgid "Appointment set to pending."
-msgstr "Cita marcada como pendiente."
-
-#: includes/class-pn-tasks-manager-shortcodes.php:348
+#: includes/class-pn-tasks-manager-shortcodes.php:345
 msgid "Appointment Updated!"
 msgstr "¡Cita actualizada!"
 
@@ -456,9 +418,8 @@ msgstr "Cita: %1$s - %2$s a las %3$s"
 
 #: includes/class-pn-tasks-manager-post-type-appointment.php:34
 #: includes/class-pn-tasks-manager-post-type-appointment.php:36
-#: includes/class-pn-tasks-manager-ajax.php:1588
 msgid "Appointments"
-msgstr "Equipo"
+msgstr "Citas"
 
 #: includes/class-pn-tasks-manager-shortcode-config.php:327
 msgid ""
@@ -467,21 +428,21 @@ msgstr ""
 "Las citas permanecerán en estado \"Pendiente\" hasta que un administrador "
 "las apruebe."
 
-#: includes/class-pn-tasks-manager-shortcodes.php:388
+#: includes/class-pn-tasks-manager-shortcodes.php:385
 msgid "Approve"
 msgstr "Aprobar"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:369
+#: includes/class-pn-tasks-manager-shortcodes.php:366
 msgid "April"
 msgstr "Abril"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:354
+#: includes/class-pn-tasks-manager-shortcodes.php:351
 msgid "Are you sure you want to cancel this appointment?"
-msgstr "¿Está seguro de que desea cancelar esta cita?"
+msgstr "¿Seguro que quieres cancelar esta cita?"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:296
+#: includes/class-pn-tasks-manager-shortcodes.php:303
 msgid "Are you sure you want to delete this field?"
-msgstr "¿Está seguro de que desea eliminar este campo?"
+msgstr "¿Seguro que quieres eliminar este campo?"
 
 #: includes/class-pn-tasks-manager-settings.php:269
 msgid "Argentina"
@@ -500,13 +461,9 @@ msgstr "Asignado a"
 msgid "Atleast 8 Character"
 msgstr "Al menos 8 caracteres"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:373
+#: includes/class-pn-tasks-manager-shortcodes.php:370
 msgid "August"
 msgstr "Agosto"
-
-#: includes/class-pn-tasks-manager-ajax.php:1616
-msgid "Available Slots"
-msgstr "Espacios disponibles"
 
 #: includes/class-pn-tasks-manager-shortcode-config.php:430
 #: includes/class-pn-tasks-manager-settings.php:210
@@ -514,9 +471,9 @@ msgstr "Espacios disponibles"
 msgid "Available Time Slots"
 msgstr "Horarios disponibles"
 
-#: templates/booking-interface.php:238 templates/booking-interface.php:257
-#: templates/booking-interface.php:302 templates/booking-interface.php:342
-#: includes/class-pn-tasks-manager-shortcodes.php:357
+#: templates/booking-interface.php:213 templates/booking-interface.php:232
+#: templates/booking-interface.php:277 templates/booking-interface.php:317
+#: includes/class-pn-tasks-manager-shortcodes.php:354
 #: includes/class-pn-tasks-manager-tutorial.php:225
 #: includes/class-pn-tasks-manager-tutorial.php:265
 msgid "Back"
@@ -538,7 +495,7 @@ msgstr "Bicicleta"
 msgid "Book"
 msgstr "Libro"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:353
+#: includes/class-pn-tasks-manager-shortcodes.php:350
 msgid "Book New Appointment"
 msgstr "Reservar una nueva cita"
 
@@ -567,10 +524,7 @@ msgid ""
 "By default, task management pages include a noindex tag to prevent search "
 "engines from indexing them. Enable this option to remove those tags and "
 "allow indexing."
-msgstr ""
-"Por defecto, las páginas de gestión de tareas incluyen una etiqueta noindex "
-"para evitar que los motores de búsqueda las indexen. Habilite esta opción "
-"para eliminar dichas etiquetas y permitir la indexación."
+msgstr "Por defecto, las páginas de gestión de tareas incluyen una etiqueta noindex para evitar que los motores de búsqueda las indexen. Habilita esta opción para eliminar dichas etiquetas y permitir la indexación."
 
 #: includes/class-pn-tasks-manager-post-type-task.php:285
 msgid "Cake"
@@ -589,13 +543,12 @@ msgid "Calendar Today"
 msgstr "Calendario de hoy"
 
 #: templates/pn-tasks-manager-popups.php:44
-#: includes/class-pn-tasks-manager-shortcodes.php:284
-#: includes/class-pn-tasks-manager-shortcodes.php:390
+#: includes/class-pn-tasks-manager-shortcodes.php:291
 #: includes/class-pn-tasks-manager-shortcode-config.php:471
 msgid "Cancel"
 msgstr "Cancelar"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:352
+#: includes/class-pn-tasks-manager-shortcodes.php:349
 #: templates/emails/appointment-confirmation.php:60
 #: templates/emails/reminder-24h.php:65
 #: templates/emails/appointment-modified.php:84
@@ -621,8 +574,8 @@ msgstr "Auto"
 msgid "Category already exists"
 msgstr "La categoría ya existe."
 
-#: includes/class-pn-tasks-manager-ajax.php:808
-#: includes/class-pn-tasks-manager-ajax.php:1929
+#: includes/class-pn-tasks-manager-ajax.php:746
+#: includes/class-pn-tasks-manager-ajax.php:1475
 msgid "Category already exists."
 msgstr "La categoría ya existe."
 
@@ -630,8 +583,8 @@ msgstr "La categoría ya existe."
 msgid "Category created successfully"
 msgstr "Categoría creada correctamente"
 
-#: includes/class-pn-tasks-manager-ajax.php:821
-#: includes/class-pn-tasks-manager-ajax.php:1942
+#: includes/class-pn-tasks-manager-ajax.php:759
+#: includes/class-pn-tasks-manager-ajax.php:1488
 msgid "Category created successfully."
 msgstr "Categoría creada correctamente."
 
@@ -639,7 +592,7 @@ msgstr "Categoría creada correctamente."
 msgid "Celebration"
 msgstr "Celebración"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:290
+#: includes/class-pn-tasks-manager-shortcodes.php:297
 msgid "Changes saved successfully!"
 msgstr "¡Cambios guardados correctamente!"
 
@@ -649,17 +602,15 @@ msgstr "Cambios:"
 
 #: includes/class-pn-tasks-manager-post-type-task.php:290
 msgid "Check Circle"
-msgstr "Verificar círculo"
+msgstr "Círculo de verificación"
 
 #: includes/class-pn-tasks-manager-tutorial.php:217
 msgid ""
 "Check our documentation or use the tooltips throughout the interface for "
 "guidance."
-msgstr ""
-"Consulte nuestra documentación o utilice las sugerencias emergentes "
-"disponibles en toda la interfaz para obtener ayuda."
+msgstr "Consulta nuestra documentación o utiliza las sugerencias emergentes disponibles en toda la interfaz para obtener ayuda."
 
-#: includes/class-pn-tasks-manager-shortcodes.php:279
+#: includes/class-pn-tasks-manager-shortcodes.php:286
 msgid "Checkbox"
 msgstr "Caja"
 
@@ -667,23 +618,21 @@ msgstr "Caja"
 msgid "Child Care"
 msgstr "Cuidado de los niños"
 
-#: templates/booking-interface.php:178
+#: templates/booking-interface.php:162
 msgid "Choose a convenient time for your appointment."
 msgstr "Elige un horario conveniente para tu cita."
 
-#: templates/booking-interface.php:167
+#: templates/booking-interface.php:151
 msgid ""
 "Choose a convenient time for your appointment. Our team is ready to assist "
 "you. The typical appointment duration is 60 minutes."
-msgstr ""
-"Elige un horario conveniente para su cita. Nuestro equipo está listo para "
-"atenderle. La duración típica de la cita es de 60 minutos."
+msgstr "Elige un horario conveniente para tu cita. Nuestro equipo está listo para atenderle. La duración típica de la cita es de 60 minutos."
 
-#: templates/booking-interface.php:223
+#: templates/booking-interface.php:207
 msgid "Choose a date for your appointment."
 msgstr "Elige una fecha para tu cita."
 
-#: templates/booking-interface.php:249
+#: templates/booking-interface.php:224
 msgid "Choose an available time slot."
 msgstr "Elige un horario disponible."
 
@@ -697,13 +646,9 @@ msgstr ""
 
 #: includes/class-pn-tasks-manager-forms.php:579
 msgid "Clear"
-msgstr "Claro"
+msgstr "Limpiar"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:399
-msgid "Click on each appointment to add it to your calendar:"
-msgstr "Haz clic en cada cita para añadirla a tu calendario:"
-
-#: includes/class-pn-tasks-manager-shortcodes.php:481
+#: includes/class-pn-tasks-manager-shortcodes.php:462
 msgid "Click to view completed tasks"
 msgstr "Haz clic para ver las tareas completadas."
 
@@ -717,11 +662,10 @@ msgid "Click to view month"
 msgstr "Haz clic para ver el mes"
 
 #: templates/booking-interface.php:81
-#: includes/class-pn-tasks-manager-ajax.php:1596
 msgid "Client"
 msgstr "Cliente"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:287
+#: includes/class-pn-tasks-manager-shortcodes.php:294
 msgid "Close"
 msgstr "Cerca"
 
@@ -747,7 +691,7 @@ msgstr "Meses completos"
 
 #: includes/class-pn-tasks-manager-post-type-task.php:1143
 msgid "Complete Task"
-msgstr "Tarea completa"
+msgstr "Completar tarea"
 
 #: includes/class-pn-tasks-manager-ajax.php:282
 msgid "Completed tasks"
@@ -757,19 +701,16 @@ msgstr "Tareas completadas"
 msgid ""
 "Comprehensive task and appointment management plugin with smart page "
 "detection and interactive onboarding. Features include: Calendly-style "
-"appointment booking system with timezone support, approval workflow, per-"
-"instance custom slots and custom fields (v1.0.81), interactive calendar "
-"views (day, week, month, year), recurring tasks, task categories, public "
-"joinable tasks, ICS export, user rankings, Gutenberg blocks, email "
-"notifications, shortcodes, multilingual support, and role-based permissions."
+"appointment booking system (v1.0.14), interactive calendar views (day, week, "
+"month, year), recurring tasks, task categories, public joinable tasks, ICS "
+"export, user rankings, Gutenberg blocks, email notifications, shortcodes, "
+"multilingual support, and role-based permissions."
 msgstr ""
-"Complemento integral para la gestión de tareas y citas con detección "
-"inteligente de páginas e incorporación interactiva. Incluye: sistema de "
-"reserva de citas al estilo Calendly con soporte para zonas horarias, flujo "
-"de trabajo de aprobación, franjas horarias y campos personalizados por "
-"instancia (v1.0.81), vistas de calendario interactivas (día, semana, mes, "
-"año), tareas recurrentes, categorías de tareas, tareas públicas a las que se "
-"puede unir, exportación a ICS, clasificaciones de usuarios, bloques de "
+"Plugin integral para la gestión de tareas y citas con detección inteligente "
+"de páginas e incorporación interactiva. Incluye: sistema de reserva de citas "
+"al estilo Calendly (v1.0.14), vistas de calendario interactivas (día, semana,"
+" mes, año), tareas recurrentes, categorías de tareas, tareas públicas a las "
+"que se puede unir, exportación a ICS, clasificación de usuarios, bloques de "
 "Gutenberg, notificaciones por correo electrónico, códigos cortos, soporte "
 "multilingüe y permisos basados en roles."
 
@@ -777,7 +718,7 @@ msgstr ""
 msgid "Configuration saved successfully"
 msgstr "Configuración guardada correctamente"
 
-#: includes/class-pn-tasks-manager-ajax.php:1109
+#: includes/class-pn-tasks-manager-ajax.php:1047
 msgid "Configuration saved successfully."
 msgstr "Configuración guardada correctamente."
 
@@ -788,9 +729,7 @@ msgstr "Configurar"
 #: includes/class-pn-tasks-manager-settings.php:61
 msgid ""
 "Configure appointment booking settings, availability hours, and holidays."
-msgstr ""
-"Configure los ajustes de reserva de citas, los horarios de disponibilidad y "
-"los días festivos."
+msgstr "Configura los ajustes de reserva de citas, los horarios de disponibilidad y los días festivos."
 
 #: includes/class-pn-tasks-manager-tutorial.php:157
 msgid "Configure availability hours by day"
@@ -801,10 +740,7 @@ msgid ""
 "Configure available days and time slots for appointment scheduling. You can "
 "add multiple time slots per day (e.g., morning 9:00-13:00 and afternoon 15:"
 "00-19:00)."
-msgstr ""
-"Configure los días y franjas horarias disponibles para programar citas. "
-"Puede agregar varias franjas horarias por día (por ejemplo, mañana de 9:00 a "
-"13:00 y tarde de 15:00 a 19:00)."
+msgstr "Configura los días y franjas horarias disponibles para programar citas. Puede agregar varias franjas horarias por día (por ejemplo, mañana de 9:00 a 13:00 y tarde de 15:00 a 19:00)."
 
 #: templates/booking-interface.php:55
 msgid "Configure Custom Fields"
@@ -814,18 +750,13 @@ msgstr "Configurar campos personalizados"
 msgid ""
 "Configure email notifications for appointments. Emails are sent via MailPN "
 "if active, otherwise via wp_mail()."
-msgstr ""
-"Configure las notificaciones por correo electrónico para las citas. Los "
-"correos electrónicos se envían a través de MailPN si está activo; de lo "
-"contrario, se envían a través de wp_mail()."
+msgstr "Configura las notificaciones por correo electrónico para las citas. Los correos electrónicos se envían a través de MailPN si está activo; de lo contrario, se envían a través de wp_mail()."
 
 #: includes/class-pn-tasks-manager-settings.php:79
 msgid ""
 "Configure general appointment settings including duration, breaks, calendar "
 "display, and welcome screen."
-msgstr ""
-"Configure los ajustes generales de la cita, incluyendo la duración, los "
-"descansos, la visualización del calendario y la pantalla de bienvenida."
+msgstr "Configura los ajustes generales de la cita, incluyendo la duración, los descansos, la visualización del calendario y la pantalla de bienvenida."
 
 #: includes/class-pn-tasks-manager-shortcode-config.php:175
 msgid "Configure Shortcode"
@@ -839,16 +770,16 @@ msgstr "Configura los colores utilizados en el CSS principal :root."
 msgid "Configure Your Pages"
 msgstr "Configura tus páginas"
 
-#: templates/booking-interface.php:136
+#: templates/booking-interface.php:120
 msgid "Confirm"
 msgstr "Confirmar"
 
-#: templates/booking-interface.php:345
-#: includes/class-pn-tasks-manager-shortcodes.php:334
+#: templates/booking-interface.php:320
+#: includes/class-pn-tasks-manager-shortcodes.php:331
 msgid "Confirm Appointment"
 msgstr "Confirmar cita"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:356
+#: includes/class-pn-tasks-manager-shortcodes.php:353
 msgid "Confirm Cancellation"
 msgstr "Confirmar cancelación"
 
@@ -871,7 +802,7 @@ msgstr "Error de conexión: No se pudo conectar con el servidor"
 msgid "Contact"
 msgstr "Contacto"
 
-#: templates/booking-interface.php:241 templates/booking-interface.php:260
+#: templates/booking-interface.php:216 templates/booking-interface.php:235
 msgid "Continue"
 msgstr "Continuar"
 
@@ -918,11 +849,7 @@ msgstr "Crear tarea"
 msgid "CRM with AI-powered WhatsApp and Instagram chat."
 msgstr "CRM con chat de WhatsApp e Instagram impulsado por IA."
 
-#: includes/class-pn-tasks-manager-ajax.php:740
-msgid "Custom Fields"
-msgstr "Campos personalizados"
-
-#: includes/class-pn-tasks-manager-ajax.php:1472
+#: includes/class-pn-tasks-manager-ajax.php:1363
 msgid "Custom fields saved successfully."
 msgstr "Los campos personalizados se guardaron correctamente."
 
@@ -942,11 +869,11 @@ msgstr ""
 "Personaliza la apariencia del plugin con colores y configura los roles de "
 "usuario para la gestión de tareas."
 
-#: templates/booking-interface.php:79 templates/booking-interface.php:121
-#: templates/booking-interface.php:319
+#: templates/booking-interface.php:79 templates/booking-interface.php:105
+#: templates/booking-interface.php:294
 #: includes/class-pn-tasks-manager-post-type-appointment.php:314
-#: includes/class-pn-tasks-manager-shortcodes.php:276
-#: includes/class-pn-tasks-manager-shortcodes.php:338
+#: includes/class-pn-tasks-manager-shortcodes.php:283
+#: includes/class-pn-tasks-manager-shortcodes.php:335
 msgid "Date"
 msgstr "Fecha"
 
@@ -964,8 +891,8 @@ msgstr "Se requiere la fecha."
 #: includes/class-pn-tasks-manager-email-templates.php:272
 #: includes/class-pn-tasks-manager-email-templates.php:300
 #: includes/class-pn-tasks-manager-email-templates.php:329
-#: includes/class-pn-tasks-manager-email-templates.php:371
-#: includes/class-pn-tasks-manager-email-templates.php:405
+#: includes/class-pn-tasks-manager-email-templates.php:362
+#: includes/class-pn-tasks-manager-email-templates.php:396
 #: includes/class-pn-tasks-manager-ajax.php:666
 #: templates/emails/appointment-confirmation.php:38
 #: templates/emails/reminder-24h.php:41
@@ -988,7 +915,7 @@ msgstr "Días"
 msgid "Days ahead"
 msgstr "Días por delante"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:377
+#: includes/class-pn-tasks-manager-shortcodes.php:374
 msgid "December"
 msgstr "Diciembre"
 
@@ -1013,7 +940,7 @@ msgstr ""
 "Define los días festivos en los que no haya citas disponibles. Puedes añadir "
 "los días festivos manualmente o importarlos automáticamente desde la API."
 
-#: includes/class-pn-tasks-manager-shortcodes.php:281
+#: includes/class-pn-tasks-manager-shortcodes.php:288
 msgid "Delete"
 msgstr "Borrar"
 
@@ -1025,7 +952,7 @@ msgstr "Descripción"
 msgid "Description text shown on the initial booking screen."
 msgstr "Texto descriptivo que se muestra en la pantalla de reserva inicial."
 
-#: templates/booking-interface.php:131
+#: templates/booking-interface.php:115
 msgid "Details"
 msgstr "Detalles"
 
@@ -1034,21 +961,17 @@ msgstr "Detalles"
 msgid "Details:"
 msgstr "Detalles:"
 
-#: templates/booking-interface.php:197
+#: templates/booking-interface.php:181
 msgid "Detecting timezone..."
 msgstr "Detectando zona horaria..."
 
-#: templates/booking-interface.php:141
+#: templates/booking-interface.php:125
 msgid "Done"
 msgstr "Hecho"
 
 #: includes/class-pn-tasks-manager-calendar.php:627
 msgid "Download ICS"
 msgstr "Descargar ICS"
-
-#: templates/booking-interface.php:95
-msgid "Download ICS (Apple Calendar)"
-msgstr "Descargar ICS (Calendario de Apple)"
 
 #: includes/class-pn-tasks-manager-post-type-task.php:1167
 msgid "Duplicate Task"
@@ -1066,7 +989,7 @@ msgstr "Duración (minutos):"
 msgid "Duration:"
 msgstr "Duración:"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:280
+#: includes/class-pn-tasks-manager-shortcodes.php:287
 #: includes/class-pn-tasks-manager-forms.php:769
 msgid "Edit"
 msgstr "Editar"
@@ -1085,7 +1008,7 @@ msgstr "Editar audio"
 msgid "Edit audios"
 msgstr "Editar audios"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:253
+#: includes/class-pn-tasks-manager-shortcodes.php:260
 msgid "Edit Field"
 msgstr "Editar campo"
 
@@ -1147,10 +1070,10 @@ msgstr "Editar tarea"
 msgid "Elaboration steps"
 msgstr "Pasos de elaboración"
 
-#: templates/booking-interface.php:82 templates/booking-interface.php:284
-#: templates/booking-interface.php:331
-#: includes/class-pn-tasks-manager-shortcodes.php:273
-#: includes/class-pn-tasks-manager-shortcodes.php:363
+#: templates/booking-interface.php:82 templates/booking-interface.php:259
+#: templates/booking-interface.php:306
+#: includes/class-pn-tasks-manager-shortcodes.php:280
+#: includes/class-pn-tasks-manager-shortcodes.php:360
 #: includes/class-pn-tasks-manager-post-type-task.php:295
 msgid "Email"
 msgstr "Correo electrónico"
@@ -1222,38 +1145,38 @@ msgstr "Optimiza tu flujo de trabajo con estos plugins complementarios."
 
 #: includes/class-pn-tasks-manager-shortcode-config.php:205
 msgid "Enter custom description"
-msgstr "Introduzca una descripción personalizada"
+msgstr "Introduce una descripción personalizada"
 
 #: includes/class-pn-tasks-manager-shortcode-config.php:193
 msgid "Enter custom title"
-msgstr "Introduzca un título personalizado"
+msgstr "Introduce un título personalizado"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:255
+#: includes/class-pn-tasks-manager-shortcodes.php:262
 msgid "Enter field label"
-msgstr "Introduzca la etiqueta del campo"
+msgstr "Introduce la etiqueta del campo"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:267
+#: includes/class-pn-tasks-manager-shortcodes.php:274
 msgid "Enter one option per line for select dropdowns."
 msgstr ""
 "Introduce una opción por línea para los menús desplegables seleccionados."
 
-#: includes/class-pn-tasks-manager-shortcodes.php:269
+#: includes/class-pn-tasks-manager-shortcodes.php:276
 msgid "Enter option label:"
 msgstr "Introduce la etiqueta de la opción:"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:263
+#: includes/class-pn-tasks-manager-shortcodes.php:270
 msgid "Enter placeholder text"
 msgstr "Introduce texto de marcador de posición"
 
 #: includes/class-pn-tasks-manager-shortcode-config.php:257
 msgid "Enter success message for final step"
-msgstr "Introduzca el mensaje de éxito para el paso final."
+msgstr "Introduce el mensaje de éxito para el paso final."
 
 #: includes/class-pn-tasks-manager-shortcode-config.php:245
 msgid "Enter welcome message for step 1"
 msgstr "Introduce el mensaje de bienvenida para el paso 1."
 
-#: includes/class-pn-tasks-manager-shortcodes.php:361
+#: includes/class-pn-tasks-manager-shortcodes.php:358
 #: includes/class-pn-tasks-manager-post-type-task.php:293
 msgid "Error"
 msgstr "Error"
@@ -1262,13 +1185,13 @@ msgstr "Error"
 msgid "Error activating plugin."
 msgstr "Error al activar el complemento."
 
-#: includes/class-pn-tasks-manager-shortcodes.php:360
+#: includes/class-pn-tasks-manager-shortcodes.php:357
 msgid "Error cancelling appointment. Please try again."
-msgstr "Error al cancelar la cita. Por favor, inténtelo de nuevo."
+msgstr "Error al cancelar la cita. Por favor, inténtalo de nuevo."
 
-#: includes/class-pn-tasks-manager-shortcodes.php:332
+#: includes/class-pn-tasks-manager-shortcodes.php:329
 msgid "Error creating appointment. Please try again."
-msgstr "Error al crear la cita. Por favor, inténtelo de nuevo."
+msgstr "Error al crear la cita. Por favor, inténtalo de nuevo."
 
 #: includes/class-pn-tasks-manager-common.php:248
 msgid "Error creating category"
@@ -1276,7 +1199,7 @@ msgstr "Error al crear la categoría"
 
 #: includes/class-pn-tasks-manager-common.php:249
 msgid "Error creating category. Please try again."
-msgstr "Error al crear la categoría. Inténtelo de nuevo."
+msgstr "Error al crear la categoría. Inténtalo de nuevo."
 
 #: includes/class-pn-tasks-manager-settings.php:761
 msgid "Error exporting settings."
@@ -1284,7 +1207,7 @@ msgstr "Error al exportar la configuración."
 
 #: includes/class-pn-tasks-manager-settings.php:793
 msgid "Error importing holidays. Please try again."
-msgstr "Error al importar los días festivos. Inténtelo de nuevo."
+msgstr "Error al importar los días festivos. Inténtalo de nuevo."
 
 #: includes/class-pn-tasks-manager-settings.php:759
 msgid "Error importing settings."
@@ -1298,10 +1221,9 @@ msgstr "Error en la transcripción"
 msgid "Error installing plugin."
 msgstr "Error al instalar el complemento."
 
-#: includes/class-pn-tasks-manager-shortcodes.php:346
+#: includes/class-pn-tasks-manager-shortcodes.php:343
 msgid "Error loading appointment details. Please try again."
-msgstr ""
-"Error al cargar los detalles de la cita. Por favor, inténtelo de nuevo."
+msgstr "Error al cargar los detalles de la cita. Por favor, inténtalo de nuevo."
 
 #: includes/class-pn-tasks-manager-post-type-task.php:1399
 msgid "Error loading task content"
@@ -1312,16 +1234,15 @@ msgstr "Error al cargar el contenido de la tarea"
 msgid "Error loading task fields"
 msgstr "Error al cargar los campos de la tarea"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:331
+#: includes/class-pn-tasks-manager-shortcodes.php:328
 msgid "Error loading time slots. Please try again."
-msgstr ""
-"Error al cargar los intervalos de tiempo. Por favor, inténtelo de nuevo."
+msgstr "Error al cargar los intervalos de tiempo. Por favor, inténtalo de nuevo."
 
 #: includes/class-pn-tasks-manager-common.php:270
 msgid "Error processing audio"
 msgstr "Error al procesar el audio"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:291
+#: includes/class-pn-tasks-manager-shortcodes.php:298
 msgid "Error saving changes. Please try again."
 msgstr "Error al guardar los cambios. Inténtalo de nuevo."
 
@@ -1329,13 +1250,13 @@ msgstr "Error al guardar los cambios. Inténtalo de nuevo."
 msgid "Error saving configuration"
 msgstr "Error al guardar la configuración"
 
-#: includes/class-pn-tasks-manager-ajax.php:1114
+#: includes/class-pn-tasks-manager-ajax.php:1052
 msgid "Error saving configuration."
 msgstr "Error al guardar la configuración."
 
-#: includes/class-pn-tasks-manager-shortcodes.php:347
+#: includes/class-pn-tasks-manager-shortcodes.php:344
 msgid "Error updating appointment. Please try again."
-msgstr "Error al actualizar la cita. Por favor, inténtelo de nuevo."
+msgstr "Error al actualizar la cita. Por favor, inténtalo de nuevo."
 
 #: includes/class-pn-tasks-manager-common.php:258
 msgid "Error: Could not access microphone"
@@ -1357,23 +1278,19 @@ msgstr "Evento"
 msgid "Existing pages found with the required content"
 msgstr "Páginas existentes encontradas con el contenido requerido"
 
-#: templates/booking-interface.php:94
-msgid "Export / Sync:"
-msgstr "Exportar / Sincronizar:"
-
 #: includes/class-pn-tasks-manager-settings.php:672
 msgid "Export settings"
 msgstr "Exportar configuración"
 
-#: includes/class-pn-tasks-manager-ajax.php:1839
+#: includes/class-pn-tasks-manager-ajax.php:1385
 msgid "Failed to connect to holidays API: "
 msgstr "Error al conectar con la API de días festivos:"
 
-#: includes/class-pn-tasks-manager-appointment-manager.php:274
+#: includes/class-pn-tasks-manager-appointment-manager.php:271
 msgid "Failed to delete appointment."
 msgstr "No se pudo eliminar la cita."
 
-#: includes/class-pn-tasks-manager-ajax-nopriv.php:804
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:800
 msgid "Failed to fetch holidays."
 msgstr "No se pudieron obtener los días festivos."
 
@@ -1385,36 +1302,36 @@ msgstr "No se pudo programar el recordatorio."
 msgid "Favorite"
 msgstr "Favorito"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:367
+#: includes/class-pn-tasks-manager-shortcodes.php:364
 msgid "February"
 msgstr "Febrero"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:257
+#: includes/class-pn-tasks-manager-shortcodes.php:264
 msgid "Field ID"
 msgstr "ID de campo"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:295
+#: includes/class-pn-tasks-manager-shortcodes.php:302
 msgid "Field ID can only contain lowercase letters, numbers, and underscores."
 msgstr ""
 "El campo ID solo puede contener letras minúsculas, números y guiones bajos."
 
-#: includes/class-pn-tasks-manager-shortcodes.php:293
+#: includes/class-pn-tasks-manager-shortcodes.php:300
 msgid "Field ID is required."
 msgstr "El campo ID es obligatorio."
 
-#: includes/class-pn-tasks-manager-shortcodes.php:254
+#: includes/class-pn-tasks-manager-shortcodes.php:261
 msgid "Field Label"
 msgstr "Etiqueta de campo"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:292
+#: includes/class-pn-tasks-manager-shortcodes.php:299
 msgid "Field label is required."
 msgstr "Se requiere etiqueta de campo."
 
-#: includes/class-pn-tasks-manager-shortcodes.php:260
+#: includes/class-pn-tasks-manager-shortcodes.php:267
 msgid "Field Type"
 msgstr "Tipo de campo"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:258
+#: includes/class-pn-tasks-manager-shortcodes.php:265
 msgid "field_id"
 msgstr "ID de campo"
 
@@ -1434,7 +1351,7 @@ msgstr "Aptitud física"
 msgid "Flight"
 msgstr "Vuelo"
 
-#: includes/class-pn-tasks-manager-ajax.php:884
+#: includes/class-pn-tasks-manager-ajax.php:822
 #, php-format
 msgid "Found and linked existing page: %s"
 msgstr "Página existente encontrada y enlazada: %s"
@@ -1443,7 +1360,7 @@ msgstr "Página existente encontrada y enlazada: %s"
 msgid "France"
 msgstr "Francia"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:385
+#: includes/class-pn-tasks-manager-shortcodes.php:382
 msgid "FRI"
 msgstr "VIE"
 
@@ -1464,7 +1381,7 @@ msgstr "Viernes"
 msgid "From: %s"
 msgstr "De: %s"
 
-#: templates/booking-interface.php:276
+#: templates/booking-interface.php:251
 msgid "Full Name"
 msgstr "Nombre completo"
 
@@ -1472,22 +1389,16 @@ msgstr "Nombre completo"
 msgid "Germany"
 msgstr "Alemania"
 
-#: templates/booking-interface.php:207
+#: templates/booking-interface.php:191
 #: includes/class-pn-tasks-manager-tutorial.php:103
 msgid "Get Started"
 msgstr "Comenzar"
 
-#: templates/booking-interface.php:101
-msgid "Google"
-msgstr "Google"
-
-#: includes/class-pn-tasks-manager-email-templates.php:368
+#: includes/class-pn-tasks-manager-email-templates.php:359
 msgid ""
 "Great news! Your appointment has been approved and confirmed with the "
 "following details:"
-msgstr ""
-"¡Excelentes noticias! Su cita ha sido aprobada y confirmada con los "
-"siguientes detalles:"
+msgstr "¡Excelentes noticias! Tu cita ha sido aprobada y confirmada con los siguientes detalles:"
 
 #: includes/class-pn-tasks-manager-post-type-task.php:301
 msgid "Grocery Store"
@@ -1496,8 +1407,8 @@ msgstr "Tienda de comestibles"
 #. %s: User name
 #: includes/class-pn-tasks-manager-email-templates.php:231
 #: includes/class-pn-tasks-manager-email-templates.php:265
-#: includes/class-pn-tasks-manager-email-templates.php:364
-#: includes/class-pn-tasks-manager-email-templates.php:398
+#: includes/class-pn-tasks-manager-email-templates.php:355
+#: includes/class-pn-tasks-manager-email-templates.php:389
 #: templates/emails/appointment-confirmation.php:32
 #: templates/emails/reminder-24h.php:33
 #, php-format
@@ -1526,7 +1437,7 @@ msgstr "¡Vacaciones importadas con éxito!"
 
 #: includes/class-pn-tasks-manager-post-type-task.php:273
 msgid "Home"
-msgstr "Hogar"
+msgstr "Inicio"
 
 #: includes/class-pn-tasks-manager-post-type-task.php:276
 msgid "Hospital"
@@ -1549,27 +1460,18 @@ msgstr "https://padresenlanube.com/"
 msgid "https://padresenlanube.com/plugins/pn-tasks-manager/"
 msgstr "https://padresenlanube.com/plugins/pn-tasks-manager/"
 
-#: templates/booking-interface.php:97
-msgid "ICS / Apple"
-msgstr "ICS / Apple"
-
 #: includes/class-pn-tasks-manager-settings.php:150
 msgid ""
 "If \"Days ahead\": enter days (1-365). If \"Complete months\": enter months "
 "(1-12). The calendar will show complete months starting from the current "
 "month."
-msgstr ""
-"Si selecciona \"Días por delante\": ingrese los días (1-365). Si selecciona "
-"\"Meses completos\": ingrese los meses (1-12). El calendario mostrará los "
-"meses completos a partir del mes actual."
+msgstr "Si selecciona \"Días por delante\": introduce los días (1-365). Si selecciona \"Meses completos\": introduce los meses (1-12). El calendario mostrará los meses completos a partir del mes actual."
 
 #: includes/class-pn-tasks-manager-settings.php:522
 msgid ""
 "If you activate this option the plugin will remove all options on "
 "deactivation. Please, be careful. This process cannot be undone."
-msgstr ""
-"Si activa esta opción, el complemento eliminará todas las opciones al "
-"desactivarla. Por favor tenga cuidado. Este proceso no se puede deshacer."
+msgstr "Si activa esta opción, el complemento eliminará todas las opciones al desactivarla. Por favor ten cuidado. Este proceso no se puede deshacer."
 
 #: templates/emails/appointment-modified.php:92
 msgid "If you did not make this change, please contact us immediately."
@@ -1586,7 +1488,7 @@ msgstr ""
 "contacto con nosotros."
 
 #: includes/class-pn-tasks-manager-email-templates.php:248
-#: includes/class-pn-tasks-manager-email-templates.php:381
+#: includes/class-pn-tasks-manager-email-templates.php:372
 #: templates/emails/reminder-24h.php:72
 msgid ""
 "If you need to cancel or reschedule, please contact us as soon as possible."
@@ -1631,7 +1533,7 @@ msgstr "Importado"
 msgid "Importing..."
 msgstr "Importador..."
 
-#: templates/booking-interface.php:116
+#: templates/booking-interface.php:100
 #: includes/class-pn-tasks-manager-post-type-task.php:291
 msgid "Info"
 msgstr "Información"
@@ -1656,20 +1558,16 @@ msgstr "Instalando..."
 msgid "Invalid action."
 msgstr "Acción no válida."
 
-#: includes/class-pn-tasks-manager-ajax-nopriv.php:586
-#: includes/class-pn-tasks-manager-ajax-nopriv.php:699
-#: includes/class-pn-tasks-manager-ajax-nopriv.php:747
-#: includes/class-pn-tasks-manager-ajax.php:1132
-#: includes/class-pn-tasks-manager-ajax.php:1179
-#: includes/class-pn-tasks-manager-ajax.php:1226
-#: includes/class-pn-tasks-manager-ajax.php:1488
-#: includes/class-pn-tasks-manager-ajax.php:1519
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:585
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:695
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:743
+#: includes/class-pn-tasks-manager-ajax.php:1070
+#: includes/class-pn-tasks-manager-ajax.php:1117
 msgid "Invalid appointment ID."
 msgstr "ID de cita no válido."
 
-#: includes/class-pn-tasks-manager-ajax-nopriv.php:839
-#: includes/class-pn-tasks-manager-ajax.php:1430
-#: includes/class-pn-tasks-manager-ajax.php:1458
+#: includes/class-pn-tasks-manager-ajax.php:1321
+#: includes/class-pn-tasks-manager-ajax.php:1349
 msgid "Invalid booking instance."
 msgstr "Instancia de reserva no válida."
 
@@ -1677,16 +1575,12 @@ msgstr "Instancia de reserva no válida."
 msgid "Invalid date format."
 msgstr "Formato de fecha no válido."
 
-#: includes/class-pn-tasks-manager-ajax.php:1554
-msgid "Invalid date."
-msgstr "Fecha no válida."
-
-#: includes/class-pn-tasks-manager-ajax-nopriv.php:530
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:529
 #: includes/class-pn-tasks-manager-appointment-availability.php:288
 msgid "Invalid email address."
 msgstr "Dirección de correo electrónico no válida."
 
-#: includes/class-pn-tasks-manager-ajax.php:1465
+#: includes/class-pn-tasks-manager-ajax.php:1356
 msgid "Invalid fields data."
 msgstr "Datos de campos no válidos."
 
@@ -1694,13 +1588,13 @@ msgstr "Datos de campos no válidos."
 msgid "Invalid JSON file."
 msgstr "Archivo JSON no válido."
 
-#: includes/class-pn-tasks-manager-ajax.php:975
+#: includes/class-pn-tasks-manager-ajax.php:913
 msgid "Invalid page ID."
 msgstr "ID de página no válido."
 
-#: includes/class-pn-tasks-manager-ajax.php:849
-#: includes/class-pn-tasks-manager-ajax.php:938
-#: includes/class-pn-tasks-manager-ajax.php:967
+#: includes/class-pn-tasks-manager-ajax.php:787
+#: includes/class-pn-tasks-manager-ajax.php:876
+#: includes/class-pn-tasks-manager-ajax.php:905
 msgid "Invalid page option."
 msgstr "Opción de página no válida."
 
@@ -1720,7 +1614,7 @@ msgstr "Respuesta del servidor no válida"
 msgid "Invalid server response format"
 msgstr "Formato de respuesta del servidor no válido"
 
-#: includes/class-pn-tasks-manager-ajax.php:1099
+#: includes/class-pn-tasks-manager-ajax.php:1037
 msgid "Invalid shortcode ID."
 msgstr "ID de código corto no válido."
 
@@ -1746,7 +1640,7 @@ msgstr "Usuario no válido."
 msgid "Italy"
 msgstr "Italia"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:366
+#: includes/class-pn-tasks-manager-shortcodes.php:363
 msgid "January"
 msgstr "Enero"
 
@@ -1762,11 +1656,11 @@ msgstr "john@example.com"
 msgid "Join task"
 msgstr "Unirse a la tarea"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:372
+#: includes/class-pn-tasks-manager-shortcodes.php:369
 msgid "July"
 msgstr "Julio"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:371
+#: includes/class-pn-tasks-manager-shortcodes.php:368
 msgid "June"
 msgstr "Junio"
 
@@ -1787,7 +1681,7 @@ msgid "Link"
 msgstr "Enlace"
 
 #: templates/booking-interface.php:88
-#: includes/class-pn-tasks-manager-shortcodes.php:327
+#: includes/class-pn-tasks-manager-shortcodes.php:324
 #: includes/class-pn-tasks-manager-common.php:226
 msgid "Loading..."
 msgstr "Cargando..."
@@ -1808,7 +1702,7 @@ msgstr "Minúsculas y mayúsculas"
 msgid "Main title shown on the initial booking screen."
 msgstr "El título principal se muestra en la pantalla de reserva inicial."
 
-#: includes/class-pn-tasks-manager-shortcodes.php:249
+#: includes/class-pn-tasks-manager-shortcodes.php:256
 msgid "Manage Custom Fields"
 msgstr "Administrar campos personalizados"
 
@@ -1816,7 +1710,7 @@ msgstr "Administrar campos personalizados"
 msgid "Manage user role assignments for this plugin."
 msgstr "Gestiona la asignación de roles de usuario para este plugin."
 
-#: includes/class-pn-tasks-manager-shortcodes.php:350
+#: includes/class-pn-tasks-manager-shortcodes.php:347
 msgid "Manage Your Appointment"
 msgstr "Gestiona tu cita"
 
@@ -1852,7 +1746,7 @@ msgstr "Se asigna a --pn-tasks-manager-color-main-blue"
 msgid "Maps to --pn-tasks-manager-color-main-grey"
 msgstr "Se asigna a --pn-tasks-manager-color-main-grey"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:368
+#: includes/class-pn-tasks-manager-shortcodes.php:365
 msgid "March"
 msgstr "Marzo"
 
@@ -1880,7 +1774,7 @@ msgstr ""
 "Interruptor principal para activar o desactivar el sistema de reserva de "
 "citas."
 
-#: includes/class-pn-tasks-manager-shortcodes.php:370
+#: includes/class-pn-tasks-manager-shortcodes.php:367
 msgid "May"
 msgstr "Puede"
 
@@ -1897,23 +1791,23 @@ msgstr "min"
 msgid "minutes"
 msgstr "minutos"
 
-#: includes/class-pn-tasks-manager-ajax.php:840
+#: includes/class-pn-tasks-manager-ajax.php:778
 msgid "Missing required fields."
 msgstr "Faltan campos obligatorios."
 
-#: includes/class-pn-tasks-manager-shortcodes.php:341
-#: includes/class-pn-tasks-manager-shortcodes.php:351
+#: includes/class-pn-tasks-manager-shortcodes.php:338
+#: includes/class-pn-tasks-manager-shortcodes.php:348
 #: templates/emails/appointment-confirmation.php:55
 #: templates/emails/reminder-24h.php:60
 #: templates/emails/appointment-modified.php:79
 msgid "Modify Appointment"
 msgstr "Modificar cita"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:342
+#: includes/class-pn-tasks-manager-shortcodes.php:339
 msgid "Modify Your Appointment"
 msgstr "Modificar tu cita"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:381
+#: includes/class-pn-tasks-manager-shortcodes.php:378
 msgid "MON"
 msgstr "LUN"
 
@@ -1944,11 +1838,11 @@ msgstr "Meses"
 msgid "More tasks"
 msgstr "Más tareas"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:283
+#: includes/class-pn-tasks-manager-shortcodes.php:290
 msgid "Move Down"
 msgstr "Baja"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:282
+#: includes/class-pn-tasks-manager-shortcodes.php:289
 msgid "Move Up"
 msgstr "Subir"
 
@@ -1964,8 +1858,8 @@ msgstr "Museo"
 msgid "Music"
 msgstr "Música"
 
-#: templates/booking-interface.php:327
-#: includes/class-pn-tasks-manager-shortcodes.php:362
+#: templates/booking-interface.php:302
+#: includes/class-pn-tasks-manager-shortcodes.php:359
 msgid "Name"
 msgstr "Nombre"
 
@@ -1985,7 +1879,7 @@ msgstr "Nombre:"
 
 #: includes/class-pn-tasks-manager-tutorial.php:216
 msgid "Need help?"
-msgstr "¿Necesitar ayuda?"
+msgstr "¿Necesitas ayuda?"
 
 #: templates/emails/appointment-modified.php:73
 msgid "Need to make additional changes?"
@@ -2052,36 +1946,20 @@ msgstr "No"
 msgid "No appointment ID provided."
 msgstr "No se proporcionó ningún número de cita."
 
-#: includes/class-pn-tasks-manager-ajax.php:1590
-msgid "No appointments for this date."
-msgstr "No hay citas disponibles para esta fecha."
-
 #: includes/class-pn-tasks-manager-post-type-appointment.php:46
 msgid "No appointments found in Trash."
 msgstr "No se encontraron citas en la basura."
 
 #: includes/class-pn-tasks-manager-post-type-appointment.php:45
-#: includes/class-pn-tasks-manager-shortcodes.php:392
+#: includes/class-pn-tasks-manager-shortcodes.php:387
 msgid "No appointments found."
 msgstr "No se encontraron citas."
-
-#: includes/class-pn-tasks-manager-ajax.php:1680
-msgid "No appointments to export."
-msgstr "No se aceptan citas para exportar."
-
-#: includes/class-pn-tasks-manager-ajax.php:1766
-msgid "No appointments to sync."
-msgstr "No hay citas que sincronizar."
 
 #: includes/class-pn-tasks-manager-common.php:259
 msgid "No audio to transcribe"
 msgstr "No hay audio para transcribir."
 
-#: includes/class-pn-tasks-manager-ajax.php:1618
-msgid "No available slots for this date."
-msgstr "No hay plazas disponibles para esta fecha."
-
-#: includes/class-pn-tasks-manager-shortcodes.php:476
+#: includes/class-pn-tasks-manager-shortcodes.php:457
 msgid "No completed hours found."
 msgstr "No se encontraron horas completadas."
 
@@ -2089,11 +1967,9 @@ msgstr "No se encontraron horas completadas."
 msgid "No completed tasks found for this user."
 msgstr "No se encontraron tareas completadas para este usuario."
 
-#: includes/class-pn-tasks-manager-shortcodes.php:251
+#: includes/class-pn-tasks-manager-shortcodes.php:258
 msgid "No custom fields configured. Click \"Add Custom Field\" to get started."
-msgstr ""
-"No hay campos personalizados configurados. Haga clic en \"Agregar campo "
-"personalizado\" para comenzar."
+msgstr "No hay campos personalizados configurados. Haz clic en \"Agregar campo personalizado\" para comenzar."
 
 #: includes/class-pn-tasks-manager-forms.php:111
 msgid "No file found"
@@ -2107,15 +1983,13 @@ msgstr "No se ha subido ningún archivo."
 msgid ""
 "No holidays configured. Click \"Add Holiday\" to create one or use the "
 "import button below."
-msgstr ""
-"No hay días festivos configurados. Haga clic en \"Agregar día festivo\" para "
-"crear uno o utilice el botón de importación que aparece a continuación."
+msgstr "No hay días festivos configurados. Haz clic en \"Agregar día festivo\" para crear uno o utiliza el botón de importación que aparece a continuación."
 
-#: includes/class-pn-tasks-manager-ajax.php:1855
+#: includes/class-pn-tasks-manager-ajax.php:1401
 msgid "No holidays found for this country."
 msgstr "No se encontraron días festivos para este país."
 
-#: includes/class-pn-tasks-manager-ajax-nopriv.php:810
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:806
 msgid "No holidays found."
 msgstr "No se encontraron días festivos."
 
@@ -2131,9 +2005,7 @@ msgstr "No se han subido imágenes."
 msgid ""
 "No joinable tasks found. Add some tasks to the platform to make them "
 "joinable."
-msgstr ""
-"No se encontraron tareas a las que unirse. Agrega algunas tareas a la "
-"plataforma para que sean compatibles."
+msgstr "No se encontraron tareas a las que unirse. Agrega algunas tareas a la plataforma para que se puedan unir a ellas."
 
 #: includes/class-pn-tasks-manager-shortcodes.php:181
 #| msgid "No tasks found."
@@ -2144,17 +2016,13 @@ msgstr "No se encontraron tareas"
 msgid "No tasks scheduled for this day."
 msgstr "No hay tareas programadas para hoy."
 
-#: includes/class-pn-tasks-manager-shortcodes.php:330
+#: includes/class-pn-tasks-manager-shortcodes.php:327
 msgid "No time slots available for this date."
 msgstr "No hay horarios disponibles para esta fecha."
 
 #: includes/class-pn-tasks-manager-common.php:263
 msgid "No transcription received from server"
 msgstr "No se recibió ninguna transcripción del servidor."
-
-#: includes/class-pn-tasks-manager-shortcodes.php:402
-msgid "No upcoming appointments."
-msgstr "No hay citas programadas."
 
 #: includes/class-pn-tasks-manager-forms.php:835
 #, php-format
@@ -2170,20 +2038,15 @@ msgstr "No se encontró la tarea"
 msgid "Not Task found in Trash"
 msgstr "No se encontraron Tareas en la papelera"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:406
-#: includes/class-pn-tasks-manager-ajax.php:1534
-msgid "Note saved successfully."
-msgstr "Nota guardada correctamente."
-
-#: templates/booking-interface.php:335
-#: includes/class-pn-tasks-manager-shortcodes.php:340
+#: templates/booking-interface.php:310
+#: includes/class-pn-tasks-manager-shortcodes.php:337
 msgid "Notes"
 msgstr "Notas"
 
 #: includes/class-pn-tasks-manager-email-templates.php:209
 #: includes/class-pn-tasks-manager-email-templates.php:242
 #: includes/class-pn-tasks-manager-email-templates.php:333
-#: includes/class-pn-tasks-manager-email-templates.php:375
+#: includes/class-pn-tasks-manager-email-templates.php:366
 #: includes/class-pn-tasks-manager-ajax.php:695
 #: templates/emails/appointment-confirmation.php:42
 #: templates/emails/appointment-request.php:35
@@ -2207,11 +2070,11 @@ msgstr "Notificar al administrador cuando se reserve una nueva cita."
 msgid "Notify user and admin when appointment is cancelled."
 msgstr "Notificar al usuario y al administrador cuando se cancele la cita."
 
-#: includes/class-pn-tasks-manager-shortcodes.php:376
+#: includes/class-pn-tasks-manager-shortcodes.php:373
 msgid "November"
 msgstr "Noviembre"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:275
+#: includes/class-pn-tasks-manager-shortcodes.php:282
 #: includes/class-pn-tasks-manager-post-type-task.php:210
 msgid "Number"
 msgstr "Número"
@@ -2241,24 +2104,32 @@ msgid "Number of minutes to leave between appointments (e.g., 10, 15, 30)."
 msgstr ""
 "Número de minutos que debe transcurrir entre citas (por ejemplo, 10, 15, 30)."
 
-#: includes/class-pn-tasks-manager-shortcodes.php:375
+#: includes/class-pn-tasks-manager-shortcodes.php:372
 msgid "October"
 msgstr "Octubre"
+
+#: includes/class-pn-tasks-manager-ajax.php:1082
+msgid "Only pending appointments can be approved."
+msgstr "Solo se pueden aprobar las citas pendientes."
+
+#: includes/class-pn-tasks-manager-ajax.php:1129
+msgid "Only pending appointments can be rejected."
+msgstr "Solo se pueden rechazar las citas pendientes."
 
 #: includes/class-pn-tasks-manager-post-type-task.php:131
 msgid "Open calendar"
 msgstr "Calendario abierto"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:266
+#: includes/class-pn-tasks-manager-shortcodes.php:273
 msgid "Option 3"
 msgstr "Opción 3"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:264
+#: includes/class-pn-tasks-manager-shortcodes.php:271
 msgid "Optional placeholder text shown inside the field."
 msgstr ""
 "Texto de marcador de posición opcional que se muestra dentro del campo."
 
-#: includes/class-pn-tasks-manager-shortcodes.php:265
+#: includes/class-pn-tasks-manager-shortcodes.php:272
 msgid "Options (for select fields)"
 msgstr "Opciones (para campos seleccionados)"
 
@@ -2269,15 +2140,11 @@ msgstr "O crea una nueva página."
 #: includes/class-pn-tasks-manager-forms.php:478
 #: includes/class-pn-tasks-manager-forms.php:494
 msgid "Order element"
-msgstr "Elemento de orden"
+msgstr "Ordenar elemento"
 
 #: includes/class-pn-tasks-manager-common.php:243
 msgid "Ordered element"
 msgstr "Elemento ordenado"
-
-#: templates/booking-interface.php:105
-msgid "Outlook"
-msgstr "Perspectiva"
 
 #: includes/class-pn-tasks-manager-shortcode-config.php:374
 msgid ""
@@ -2291,15 +2158,15 @@ msgstr ""
 msgid "Padres en la Nube"
 msgstr "Padres en la nube"
 
-#: includes/class-pn-tasks-manager-ajax.php:915
+#: includes/class-pn-tasks-manager-ajax.php:853
 msgid "Page created successfully."
 msgstr "Página creada correctamente."
 
-#: includes/class-pn-tasks-manager-ajax.php:993
+#: includes/class-pn-tasks-manager-ajax.php:931
 msgid "Page linked successfully."
 msgstr "Página enlazada correctamente."
 
-#: includes/class-pn-tasks-manager-ajax.php:984
+#: includes/class-pn-tasks-manager-ajax.php:922
 msgid "Page not found or invalid."
 msgstr "Página no encontrada o inválida."
 
@@ -2308,7 +2175,7 @@ msgstr "Página no encontrada o inválida."
 msgid "Page title"
 msgstr "Título de la página"
 
-#: includes/class-pn-tasks-manager-ajax.php:947
+#: includes/class-pn-tasks-manager-ajax.php:885
 msgid "Page unlinked successfully."
 msgstr "Página desvinculada correctamente."
 
@@ -2332,14 +2199,9 @@ msgstr "Categoría de tarea principal:"
 msgid "Password strength checker"
 msgstr "comprobador de seguridad de contraseñas"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:401
-msgid "Past"
-msgstr "Pasado"
-
 #: includes/class-pn-tasks-manager-post-type-appointment.php:503
-#: includes/class-pn-tasks-manager-shortcodes.php:400
 msgid "Past Appointments"
-msgstr "Nombramientos anteriores"
+msgstr "Citas anteriores"
 
 #: templates/booking-interface.php:71
 #: includes/class-pn-tasks-manager-post-type-appointment.php:160
@@ -2352,17 +2214,13 @@ msgstr "Pendiente"
 msgid "Period"
 msgstr "Período"
 
-#: includes/class-pn-tasks-manager-ajax.php:1315
+#: includes/class-pn-tasks-manager-ajax.php:1206
 msgid "Permission denied or no file provided."
 msgstr "Permiso denegado o archivo no proporcionado."
 
-#: includes/class-pn-tasks-manager-ajax.php:1423
-#: includes/class-pn-tasks-manager-ajax.php:1450
-#: includes/class-pn-tasks-manager-ajax.php:1480
-#: includes/class-pn-tasks-manager-ajax.php:1511
-#: includes/class-pn-tasks-manager-ajax.php:1642
-#: includes/class-pn-tasks-manager-ajax.php:1728
-#: includes/class-pn-tasks-manager-ajax.php:1826
+#: includes/class-pn-tasks-manager-ajax.php:1314
+#: includes/class-pn-tasks-manager-ajax.php:1341
+#: includes/class-pn-tasks-manager-ajax.php:1372
 msgid "Permission denied."
 msgstr "Permiso denegado."
 
@@ -2378,8 +2236,8 @@ msgstr "Perú"
 msgid "Pets"
 msgstr "Mascotas"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:274
-#: includes/class-pn-tasks-manager-shortcodes.php:364
+#: includes/class-pn-tasks-manager-shortcodes.php:281
+#: includes/class-pn-tasks-manager-shortcodes.php:361
 #: includes/class-pn-tasks-manager-post-type-task.php:296
 msgid "Phone"
 msgstr "Teléfono"
@@ -2396,7 +2254,7 @@ msgstr "Teléfono:"
 msgid "Photo"
 msgstr "Foto"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:262
+#: includes/class-pn-tasks-manager-shortcodes.php:269
 msgid "Placeholder Text"
 msgstr "Texto de marcador de posición"
 
@@ -2406,12 +2264,11 @@ msgstr "Reproducir audio"
 
 #: templates/public/single-pn-tasks-manager_task.php:134
 msgid "Play task"
-msgstr "Jugar tarea"
+msgstr "Iniciar tarea"
 
 #: includes/class-pn-tasks-manager-common.php:223
 msgid "Please create a new user or login to save the information."
-msgstr ""
-"Por favor, cree un nuevo usuario o inicie sesión para guardar la información."
+msgstr "Por favor, crea un nuevo usuario o inicia sesión para guardar la información."
 
 #: includes/class-pn-tasks-manager-common.php:247
 msgid "Please enter a category name"
@@ -2433,7 +2290,7 @@ msgstr "Por favor, introduce un número válido."
 msgid "Please enter a valid URL."
 msgstr "Por favor, introduce una URL válida."
 
-#: includes/class-pn-tasks-manager-email-templates.php:409
+#: includes/class-pn-tasks-manager-email-templates.php:400
 msgid ""
 "Please feel free to book a new appointment at a different time, or contact "
 "us for more information."
@@ -2441,19 +2298,19 @@ msgstr ""
 "No dude en reservar una nueva cita en otro horario o en ponerse en contacto "
 "con nosotros para obtener más información."
 
-#: templates/booking-interface.php:268
+#: templates/booking-interface.php:243
 msgid "Please provide your contact details."
-msgstr "Por favor, facilite sus datos de contacto."
+msgstr "Por favor, facilite tus datos de contacto."
 
-#: templates/booking-interface.php:314
+#: templates/booking-interface.php:289
 msgid "Please review the details before confirming."
-msgstr "Por favor, revise los detalles antes de confirmar."
+msgstr "Por favor, revisa los detalles antes de confirmar."
 
-#: includes/class-pn-tasks-manager-shortcodes.php:328
+#: includes/class-pn-tasks-manager-shortcodes.php:325
 msgid "Please select a date."
 msgstr "Por favor, selecciona una fecha."
 
-#: includes/class-pn-tasks-manager-shortcodes.php:329
+#: includes/class-pn-tasks-manager-shortcodes.php:326
 msgid "Please select a time slot."
 msgstr "Por favor, selecciona una franja horaria."
 
@@ -2480,7 +2337,7 @@ msgstr "Banner principal del plugin"
 #: includes/class-pn-tasks-manager-settings.php:551
 #: includes/class-pn-tasks-manager-settings.php:552
 msgid "PN Tasks Manager"
-msgstr "Gestor de tareas - PN"
+msgstr "PN Tasks Manager"
 
 #: includes/admin/class-pn-tasks-manager-admin.php:98
 msgid "PN Tasks Manager notice:"
@@ -2534,11 +2391,7 @@ msgstr "Color primario"
 msgid "Primary gray"
 msgstr "Gris primario"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:404
-msgid "Private notes visible only to administrators."
-msgstr "Notas privadas visibles solo para los administradores."
-
-#: includes/class-pn-tasks-manager-shortcodes.php:333
+#: includes/class-pn-tasks-manager-shortcodes.php:330
 msgid "Processing..."
 msgstr "Procesando..."
 
@@ -2547,7 +2400,7 @@ msgstr "Procesando..."
 msgid "Ready to record"
 msgstr "Listo para grabar"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:355
+#: includes/class-pn-tasks-manager-shortcodes.php:352
 msgid "Reason for cancellation (optional)"
 msgstr "Motivo de la cancelación (opcional)"
 
@@ -2575,7 +2428,7 @@ msgstr "La grabación se ha detenido. Listo para reproducir o transcribir."
 msgid "Recording..."
 msgstr "Grabación..."
 
-#: includes/class-pn-tasks-manager-shortcodes.php:389
+#: includes/class-pn-tasks-manager-shortcodes.php:386
 msgid "Reject"
 msgstr "Rechazar"
 
@@ -2641,7 +2494,7 @@ msgstr "Repetir hasta"
 msgid "Require Approval"
 msgstr "Requiere aprobación"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:270
+#: includes/class-pn-tasks-manager-shortcodes.php:277
 msgid "Required Field"
 msgstr "Campo obligatorio"
 
@@ -2658,19 +2511,19 @@ msgstr "Restaurante"
 msgid "Restaurant Menu"
 msgstr "Menú del restaurante"
 
-#: includes/class-pn-tasks-manager-email-templates.php:347
+#: includes/class-pn-tasks-manager-email-templates.php:338
 msgid "Review & Approve"
 msgstr "Revisar y aprobar"
 
-#: templates/booking-interface.php:305
+#: templates/booking-interface.php:280
 msgid "Review Booking"
 msgstr "Revisar la reserva"
 
-#: templates/booking-interface.php:313
+#: templates/booking-interface.php:288
 msgid "Review Your Appointment"
 msgstr "Revisa tu cita"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:386
+#: includes/class-pn-tasks-manager-shortcodes.php:383
 msgid "SAT"
 msgstr "SAB"
 
@@ -2689,7 +2542,7 @@ msgstr "Sábado"
 msgid "Save"
 msgstr "Guardar"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:288
+#: includes/class-pn-tasks-manager-shortcodes.php:295
 msgid "Save Changes"
 msgstr "Guardar cambios"
 
@@ -2697,15 +2550,10 @@ msgstr "Guardar cambios"
 msgid "Save Configuration"
 msgstr "Guardar configuración"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:405
-msgid "Save Note"
-msgstr "Guardar nota"
-
 #: includes/class-pn-tasks-manager-settings.php:597
 #: includes/class-pn-tasks-manager-settings.php:676
 msgid "Save options"
-msgstr ""
-"Guardar opciones\n"
+msgstr "Guardar opciones"
 
 #: includes/class-pn-tasks-manager-post-type-task.php:1611
 msgid "Save Task"
@@ -2715,18 +2563,18 @@ msgstr "Guardar tarea"
 msgid "Saved successfully"
 msgstr "Guardado con éxito"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:289
+#: includes/class-pn-tasks-manager-shortcodes.php:296
 msgid "Saving..."
-msgstr "Ahorro..."
+msgstr "Guardando..."
 
 #: includes/class-pn-tasks-manager-post-type-task.php:269
 msgid "Schedule"
-msgstr "Cronograma"
+msgstr "Horario"
 
-#: templates/booking-interface.php:164
+#: templates/booking-interface.php:148
 #: includes/class-pn-tasks-manager-settings.php:185
 msgid "Schedule an Appointment"
-msgstr "Solicite una cita"
+msgstr "Reservar una cita"
 
 #: includes/class-pn-tasks-manager-post-type-task.php:124
 msgid "Scheduled for"
@@ -2746,30 +2594,30 @@ msgstr "Buscar en los plugins"
 
 #: includes/class-pn-tasks-manager-taxonomies-task.php:24
 msgid "Search Task categories"
-msgstr "Categorías de tareas de búsqueda"
+msgstr "Buscar categorías de tarea"
 
 #: includes/class-pn-tasks-manager-post-type-task.php:426
 #: includes/class-pn-tasks-manager-post-type-task.php:997
 msgid "Search Tasks"
-msgstr "Tareas de búsqueda"
+msgstr "Buscar tareas"
 
 #: includes/class-pn-tasks-manager-ajax.php:145
 msgid "Security check failed for role assignment."
 msgstr "Falló la comprobación de seguridad para la asignación de roles."
 
-#: includes/class-pn-tasks-manager-ajax.php:793
-#: includes/class-pn-tasks-manager-ajax.php:1914
+#: includes/class-pn-tasks-manager-ajax.php:731
+#: includes/class-pn-tasks-manager-ajax.php:1460
 msgid "Security check failed."
 msgstr "Falló la comprobación de seguridad."
 
-#: includes/class-pn-tasks-manager-ajax-nopriv.php:61
-#: includes/class-pn-tasks-manager-ajax-nopriv.php:72
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:60
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:71
 #: includes/class-pn-tasks-manager-post-type-task.php:554
 #: includes/class-pn-tasks-manager-ajax.php:64
 msgid "Security check failed: Invalid nonce."
 msgstr "Falló la comprobación de seguridad: Nonce no válido."
 
-#: includes/class-pn-tasks-manager-ajax-nopriv.php:52
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:51
 #: includes/class-pn-tasks-manager-post-type-task.php:545
 #: includes/class-pn-tasks-manager-ajax.php:52
 msgid "Security check failed: Nonce is required."
@@ -2787,7 +2635,7 @@ msgstr ""
 "Selecciona una categoría para esta tarea. Las categorías ayudan a organizar "
 "y codificar por colores las tareas en el calendario."
 
-#: templates/booking-interface.php:222
+#: templates/booking-interface.php:206
 msgid "Select a Date"
 msgstr "Selecciona una fecha"
 
@@ -2799,7 +2647,7 @@ msgstr ""
 "Selecciona un icono de Material Icons para mostrar en la vista de calendario."
 " DéjAlo en blanco para usar el valor predeterminado."
 
-#: templates/booking-interface.php:248
+#: templates/booking-interface.php:223
 msgid "Select a Time"
 msgstr "Selecciona una hora"
 
@@ -2824,7 +2672,7 @@ msgstr ""
 msgid "Select date"
 msgstr "Selecciona la fecha"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:278
+#: includes/class-pn-tasks-manager-shortcodes.php:285
 msgid "Select Dropdown"
 msgstr "Selecciona el menú desplegable"
 
@@ -2867,7 +2715,7 @@ msgstr "Selecciona la hora"
 
 #: includes/class-pn-tasks-manager-shortcode-config.php:268
 msgid "Select timezone"
-msgstr "Seleccione la zona horaria"
+msgstr "Selecciona la zona horaria"
 
 #: includes/class-pn-tasks-manager-forms.php:838
 msgid "Select Users"
@@ -2925,7 +2773,7 @@ msgstr ""
 msgid "Send reminder to user 24 hours before the appointment."
 msgstr "Enviar recordatorio al usuario 24 horas antes de la cita."
 
-#: includes/class-pn-tasks-manager-shortcodes.php:374
+#: includes/class-pn-tasks-manager-shortcodes.php:371
 msgid "September"
 msgstr "Septiembre"
 
@@ -2933,17 +2781,11 @@ msgstr "Septiembre"
 msgid "Server error: Internal server problem"
 msgstr "Error del servidor: Problema interno del servidor"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:391
-msgid "Set Pending"
-msgstr "Establecer pendiente"
-
 #: includes/class-pn-tasks-manager-shortcode-config.php:293
 msgid ""
 "Set the timezone where your business operates. All availability times are "
 "based on this timezone."
-msgstr ""
-"Configure la zona horaria donde opera su negocio. Todos los horarios de "
-"disponibilidad se basan en esta zona horaria."
+msgstr "Configura la zona horaria donde opera tu negocio. Todos los horarios de disponibilidad se basan en esta zona horaria."
 
 #: includes/class-pn-tasks-manager-tutorial.php:155
 msgid ""
@@ -3029,8 +2871,6 @@ msgstr "Hora de inicio:"
 
 #: templates/booking-interface.php:83
 #: includes/class-pn-tasks-manager-post-type-appointment.php:319
-#: includes/class-pn-tasks-manager-shortcodes.php:407
-#: includes/class-pn-tasks-manager-ajax.php:1597
 msgid "Status"
 msgstr "Estado"
 
@@ -3055,7 +2895,7 @@ msgstr "Detener la grabación"
 msgid "Success Message"
 msgstr "Mensaje de éxito"
 
-#: includes/class-pn-tasks-manager-ajax.php:1881
+#: includes/class-pn-tasks-manager-ajax.php:1427
 msgid "Successfully imported %d holidays."
 msgstr "Se importaron correctamente %d días festivos."
 
@@ -3063,7 +2903,7 @@ msgstr "Se importaron correctamente %d días festivos."
 msgid "Suggestions"
 msgstr "Sugerencias"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:380
+#: includes/class-pn-tasks-manager-shortcodes.php:377
 msgid "SUN"
 msgstr "DOM"
 
@@ -3133,7 +2973,7 @@ msgstr "Detalles de la tarea"
 msgid "Task icon"
 msgstr "Icono de tarea"
 
-#: includes/class-pn-tasks-manager-ajax-nopriv.php:279
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:278
 #: includes/class-pn-tasks-manager-ajax.php:424
 #: includes/class-pn-tasks-manager-ajax.php:529
 msgid "Task ID is required."
@@ -3193,8 +3033,8 @@ msgstr "URL del vídeo de la tarea"
 msgid "Tasks"
 msgstr "Tareas"
 
-#: includes/class-pn-tasks-manager-ajax.php:800
-#: includes/class-pn-tasks-manager-ajax.php:1921
+#: includes/class-pn-tasks-manager-ajax.php:738
+#: includes/class-pn-tasks-manager-ajax.php:1467
 msgid "Taxonomy and term name are required."
 msgstr "Se requieren la taxonomía y el nombre del término."
 
@@ -3209,7 +3049,7 @@ msgctxt "Taxonomy singular name"
 msgid "Task category"
 msgstr "Categoría de tarea"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:272
+#: includes/class-pn-tasks-manager-shortcodes.php:279
 msgid "Text"
 msgstr "Texto"
 
@@ -3223,7 +3063,7 @@ msgstr "El texto debe tener al menos %d caracteres."
 msgid "Text must be at most %d characters long."
 msgstr "El texto debe tener como máximo %d caracteres."
 
-#: includes/class-pn-tasks-manager-shortcodes.php:277
+#: includes/class-pn-tasks-manager-shortcodes.php:284
 msgid "Textarea"
 msgstr "área de texto"
 
@@ -3252,7 +3092,7 @@ msgstr ""
 "No se han detectado las siguientes páginas de complemento. Puede crearlas a "
 "continuación o asignarlas manualmente en la sección Páginas."
 
-#: includes/class-pn-tasks-manager-shortcodes.php:256
+#: includes/class-pn-tasks-manager-shortcodes.php:263
 msgid "The label displayed to users above the field."
 msgstr "La etiqueta que se muestra a los usuarios encima del campo."
 
@@ -3268,7 +3108,7 @@ msgstr ""
 msgid "The selected time slot is not available."
 msgstr "El horario seleccionado no está disponible."
 
-#: includes/class-pn-tasks-manager-shortcodes.php:261
+#: includes/class-pn-tasks-manager-shortcodes.php:268
 msgid "The type of input field to display."
 msgstr "El tipo de campo de entrada que se mostrará."
 
@@ -3276,25 +3116,13 @@ msgstr "El tipo de campo de entrada que se mostrará."
 msgid "Theater"
 msgstr "Teatro"
 
-#: includes/class-pn-tasks-manager-ajax.php:1191
-msgid "This appointment is already cancelled."
-msgstr "Esta cita ya ha sido cancelada."
-
-#: includes/class-pn-tasks-manager-ajax.php:1144
-msgid "This appointment is already confirmed."
-msgstr "Esta cita ya está confirmada."
-
-#: includes/class-pn-tasks-manager-ajax.php:1238
-msgid "This appointment is already pending."
-msgstr "Esta cita ya está pendiente."
-
 #: includes/class-pn-tasks-manager-validation.php:49
 msgid "This field"
 msgstr "Este campo"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:294
+#: includes/class-pn-tasks-manager-shortcodes.php:301
 msgid "This field ID already exists. Please use a unique ID."
-msgstr "Este ID de campo ya existe. Utilice un ID único."
+msgstr "Este ID de campo ya existe. Utiliza un ID único."
 
 #: includes/class-pn-tasks-manager-email-templates.php:269
 #: templates/emails/reminder-24h.php:38
@@ -3319,7 +3147,7 @@ msgid ""
 "This option sets the slug of the main Task archive page, and the Task pages. "
 "By default they will be:"
 msgstr ""
-"Esta opción configura el slug de la página principal de archivo de recetas y "
+"Esta opción configura el slug de la página principal de archivo de tareas y "
 "las páginas de tareas. Por defecto serán:"
 
 #: includes/class-pn-tasks-manager-post-type-appointment.php:500
@@ -3330,7 +3158,7 @@ msgstr "Esta semana"
 msgid "This will overwrite your current settings. Continue?"
 msgstr "Esto sobrescribirá tu configuración actual. ¿Continuar?"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:384
+#: includes/class-pn-tasks-manager-shortcodes.php:381
 msgid "THU"
 msgstr "JUE"
 
@@ -3345,17 +3173,16 @@ msgstr "Jue"
 msgid "Thursday"
 msgstr "Jueves"
 
-#: templates/booking-interface.php:80 templates/booking-interface.php:126
-#: templates/booking-interface.php:323
+#: templates/booking-interface.php:80 templates/booking-interface.php:110
+#: templates/booking-interface.php:298
 #: includes/class-pn-tasks-manager-post-type-appointment.php:315
-#: includes/class-pn-tasks-manager-shortcodes.php:339
-#: includes/class-pn-tasks-manager-ajax.php:1595
+#: includes/class-pn-tasks-manager-shortcodes.php:336
 msgid "Time"
 msgstr "Hora"
 
 #: templates/emails/appointment-modified.php:45
 msgid "Time changed:"
-msgstr "El tiempo cambió:"
+msgstr "Hora modificada:"
 
 #: includes/class-pn-tasks-manager-settings.php:777
 msgid "Time Slots"
@@ -3366,8 +3193,8 @@ msgstr "Franjas horarias"
 #: includes/class-pn-tasks-manager-email-templates.php:273
 #: includes/class-pn-tasks-manager-email-templates.php:301
 #: includes/class-pn-tasks-manager-email-templates.php:330
-#: includes/class-pn-tasks-manager-email-templates.php:372
-#: includes/class-pn-tasks-manager-email-templates.php:406
+#: includes/class-pn-tasks-manager-email-templates.php:363
+#: includes/class-pn-tasks-manager-email-templates.php:397
 #: includes/class-pn-tasks-manager-ajax.php:670
 #: templates/emails/appointment-confirmation.php:39
 #: templates/emails/reminder-24h.php:42
@@ -3388,8 +3215,7 @@ msgstr "Título"
 
 #: includes/admin/class-pn-tasks-manager-admin.php:99
 msgid "To send task assignment emails, please install and activate"
-msgstr ""
-"Para enviar correos electrónicos de asignación de tareas, instale y active"
+msgstr "Para enviar correos electrónicos de asignación de tareas, instale y activa"
 
 #: templates/emails/appointment-modified.php:41
 #: templates/emails/appointment-modified.php:47
@@ -3427,7 +3253,7 @@ msgstr "El texto transcrito aparecerá aquí..."
 msgid "Transcription completed"
 msgstr "Transcripción completada"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:382
+#: includes/class-pn-tasks-manager-shortcodes.php:379
 msgid "TUE"
 msgstr "MAR"
 
@@ -3442,13 +3268,13 @@ msgstr "Mar"
 msgid "Tuesday"
 msgstr "Martes"
 
-#: includes/class-pn-tasks-manager-email-templates.php:402
+#: includes/class-pn-tasks-manager-email-templates.php:393
 msgid ""
 "Unfortunately, your appointment request could not be approved at this time:"
 msgstr ""
 "Lamentablemente, su solicitud de cita no pudo ser aprobada en este momento:"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:259
+#: includes/class-pn-tasks-manager-shortcodes.php:266
 msgid ""
 "Unique identifier for this field (lowercase, numbers, and underscores only)."
 msgstr ""
@@ -3479,11 +3305,11 @@ msgstr "Desconectar"
 msgid "Upcoming"
 msgstr "Próximamente"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:286
+#: includes/class-pn-tasks-manager-shortcodes.php:293
 msgid "Update"
 msgstr "Actualizar"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:344
+#: includes/class-pn-tasks-manager-shortcodes.php:341
 msgid "Update Appointment"
 msgstr "Actualizar cita"
 
@@ -3495,7 +3321,7 @@ msgstr "Actualizar tarea"
 msgid "Update Task category"
 msgstr "Actualizar categoría de tareas"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:343
+#: includes/class-pn-tasks-manager-shortcodes.php:340
 msgid "Update your appointment details below."
 msgstr "Actualiza los detalles de tu cita a continuación."
 
@@ -3505,11 +3331,11 @@ msgstr "Detalles de la cita actualizados:"
 
 #: includes/class-pn-tasks-manager-shortcode-config.php:371
 msgid "Use Custom Appointment Slots"
-msgstr "Utilice franjas horarias de citas personalizadas"
+msgstr "Utiliza franjas horarias de citas personalizadas"
 
 #: includes/class-pn-tasks-manager-shortcode-config.php:526
 msgid "Use this image"
-msgstr "Utilice esta imagen"
+msgstr "Utiliza esta imagen"
 
 #: includes/class-pn-tasks-manager-post-type-appointment.php:316
 msgid "User"
@@ -3535,11 +3361,11 @@ msgstr "Teléfono del usuario:"
 msgid "User Roles"
 msgstr "Roles de usuario"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:271
+#: includes/class-pn-tasks-manager-shortcodes.php:278
 msgid "Users must fill this field to submit the form."
 msgstr "Los usuarios deben completar este campo para enviar el formulario."
 
-#: includes/class-pn-tasks-manager-shortcodes.php:474
+#: includes/class-pn-tasks-manager-shortcodes.php:455
 msgid "Users ranking by completed hours"
 msgstr "Clasificación de usuarios por horas completadas"
 
@@ -3554,7 +3380,7 @@ msgstr "Video"
 
 #: includes/class-pn-tasks-manager-forms.php:768
 msgid "View"
-msgstr "Vista"
+msgstr "Ver"
 
 #: includes/class-pn-tasks-manager-post-type-appointment.php:42
 #: includes/class-pn-tasks-manager-email-templates.php:214
@@ -3570,10 +3396,6 @@ msgstr "Ver cita en Administración"
 msgid "View Calendar"
 msgstr "Ver calendario"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:395
-msgid "View Details"
-msgstr "Ver detalles"
-
 #: includes/class-pn-tasks-manager-post-type-task.php:421
 #: includes/class-pn-tasks-manager-post-type-task.php:1131
 msgid "View Task"
@@ -3585,13 +3407,13 @@ msgstr "Ver lista de tareas"
 
 #: includes/class-pn-tasks-manager-email-templates.php:141
 msgid "Visit our website"
-msgstr "Visite nuestro sitio web"
+msgstr "Visita nuestro sitio web"
 
 #: includes/class-pn-tasks-manager-post-type-task.php:292
 msgid "Warning"
 msgstr "Advertencia"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:336
+#: includes/class-pn-tasks-manager-shortcodes.php:333
 msgid "We found that you already have appointments scheduled with us:"
 msgstr "Hemos comprobado que ya tiene citas programadas con nosotros:"
 
@@ -3601,7 +3423,7 @@ msgstr "Hemos comprobado que ya tiene citas programadas con nosotros:"
 msgid "We look forward to seeing you!"
 msgstr "¡Esperamos verte pronto!"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:383
+#: includes/class-pn-tasks-manager-shortcodes.php:380
 msgid "WED"
 msgstr "MIE"
 
@@ -3657,7 +3479,7 @@ msgstr ""
 
 #: includes/class-pn-tasks-manager-post-type-task.php:272
 msgid "Work"
-msgstr "Trabajar"
+msgstr "Trabajo"
 
 #: includes/class-pn-tasks-manager-calendar.php:530
 msgid "Year"
@@ -3667,7 +3489,7 @@ msgstr "Año"
 msgid "Yes"
 msgstr "Sí"
 
-#: includes/class-pn-tasks-manager-shortcodes.php:337
+#: includes/class-pn-tasks-manager-shortcodes.php:334
 msgid ""
 "You already have an active appointment. Please contact us if you need to "
 "modify or cancel it."
@@ -3679,38 +3501,36 @@ msgstr ""
 msgid "You are an owner"
 msgstr "Eres propietario"
 
-#: includes/class-pn-tasks-manager-ajax-nopriv.php:325
-#: includes/class-pn-tasks-manager-ajax-nopriv.php:374
-#: includes/class-pn-tasks-manager-ajax-nopriv.php:379
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:324
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:373
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:378
 msgid "You are not authorized to perform this action."
-msgstr "Usted no está autorizado a realizar esta acción."
+msgstr "No tienes permiso a realizar esta acción."
 
 #: templates/emails/appointment-request.php:44
 msgid "You can manage this appointment from your WordPress dashboard."
 msgstr "Puedes gestionar esta cita desde tu panel de control de WordPress."
 
-#: includes/class-pn-tasks-manager-shortcodes.php:345
+#: includes/class-pn-tasks-manager-shortcodes.php:342
 msgid "You can now modify your appointment details."
 msgstr "Ahora puedes modificar los detalles de tu cita."
 
-#: includes/class-pn-tasks-manager-ajax.php:1124
+#: includes/class-pn-tasks-manager-ajax.php:1062
 msgid "You do not have permission to approve appointments."
-msgstr "Usted no tiene autorización para aprobar citas."
+msgstr "Tú no tiene autorización para aprobar citas."
 
-#: includes/class-pn-tasks-manager-ajax-nopriv.php:770
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:766
 msgid ""
 "You do not have permission to cancel this appointment. Please use the link "
 "from your email."
-msgstr ""
-"No tiene autorización para cancelar esta cita. Por favor, utilice el enlace "
-"que recibió por correo electrónico."
+msgstr "No tiene autorización para cancelar esta cita. Por favor, utiliza el enlace que recibió por correo electrónico."
 
-#: includes/class-pn-tasks-manager-ajax.php:828
+#: includes/class-pn-tasks-manager-ajax.php:766
 msgid "You do not have permission to create pages."
 msgstr "No tienes permiso para crear páginas."
 
-#: includes/class-pn-tasks-manager-ajax.php:927
-#: includes/class-pn-tasks-manager-ajax.php:955
+#: includes/class-pn-tasks-manager-ajax.php:865
+#: includes/class-pn-tasks-manager-ajax.php:893
 msgid "You do not have permission to manage pages."
 msgstr "No tienes permiso para administrar páginas."
 
@@ -3723,19 +3543,15 @@ msgstr "No tienes permiso para administrar las páginas de los plugins."
 msgid "You do not have permission to manage user roles."
 msgstr "No tienes permiso para administrar los roles de usuario."
 
-#: includes/class-pn-tasks-manager-ajax.php:1218
-msgid "You do not have permission to modify appointments."
-msgstr "No tienes permiso para modificar las citas."
-
-#: includes/class-pn-tasks-manager-ajax.php:1171
+#: includes/class-pn-tasks-manager-ajax.php:1109
 msgid "You do not have permission to reject appointments."
-msgstr "Usted no tiene permiso para rechazar citas."
+msgstr "No tienes permiso para rechazar citas."
 
-#: includes/class-pn-tasks-manager-ajax.php:1071
+#: includes/class-pn-tasks-manager-ajax.php:1009
 msgid "You do not have permission to save shortcode configurations."
 msgstr "No tienes permiso para guardar configuraciones de códigos cortos."
 
-#: includes/class-pn-tasks-manager-ajax.php:1260
+#: includes/class-pn-tasks-manager-ajax.php:1151
 msgid "You do not have permission to view appointments."
 msgstr "No tienes permiso para ver las citas."
 
@@ -3743,7 +3559,7 @@ msgstr "No tienes permiso para ver las citas."
 msgid "You do not have permission to view this appointment."
 msgstr "No tienes permiso para ver esta cita."
 
-#: includes/class-pn-tasks-manager-ajax-nopriv.php:609
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:608
 msgid ""
 "You do not have permission to view this appointment. Please use the link "
 "from your email."
@@ -3751,21 +3567,17 @@ msgstr ""
 "No tienes permiso para ver esta cita. Por favor, usa el enlace de tu correo "
 "electrónico."
 
-#: includes/class-pn-tasks-manager-ajax.php:1543
-msgid "You do not have permission to view this information."
-msgstr "No tienes permiso para ver esta información."
-
-#: includes/class-pn-tasks-manager-shortcodes.php:335
+#: includes/class-pn-tasks-manager-shortcodes.php:332
 msgid "You have existing appointments"
-msgstr "Usted tiene citas programadas"
+msgstr "Tú tiene citas programadas"
 
 #: includes/class-pn-tasks-manager-email-templates.php:195
 #: templates/emails/appointment-request.php:21
 msgid "You have received a new appointment request with the following details:"
 msgstr "Ha recibido una nueva solicitud de cita con los siguientes detalles:"
 
-#: includes/class-pn-tasks-manager-ajax.php:788
-#: includes/class-pn-tasks-manager-ajax.php:1909
+#: includes/class-pn-tasks-manager-ajax.php:726
+#: includes/class-pn-tasks-manager-ajax.php:1455
 msgid "You must be logged in to create a category."
 msgstr "Debes iniciar sesión para crear una categoría."
 
@@ -3791,7 +3603,7 @@ msgstr ""
 "tu primera página o configurar los ajustes de tus citas."
 
 #: includes/class-pn-tasks-manager-email-templates.php:247
-#: includes/class-pn-tasks-manager-email-templates.php:380
+#: includes/class-pn-tasks-manager-email-templates.php:371
 msgid "You will receive a reminder 24 hours before your appointment."
 msgstr "Recibirás un recordatorio 24 horas antes de tu cita."
 
@@ -3801,17 +3613,17 @@ msgstr "¡Ya está todo listo!"
 
 #: includes/class-pn-tasks-manager-email-service.php:346
 msgid "Your Appointment Has Been Approved"
-msgstr "Su cita ha sido aprobada."
+msgstr "Tu cita ha sido aprobada."
 
-#: includes/class-pn-tasks-manager-email-templates.php:361
+#: includes/class-pn-tasks-manager-email-templates.php:352
 msgid "Your Appointment Has Been Approved!"
-msgstr "¡Su cita ha sido aprobada!"
+msgstr "¡Tu cita ha sido aprobada!"
 
 #: templates/emails/appointment-confirmation.php:35
 msgid "Your appointment has been confirmed with the following details:"
-msgstr "Su cita ha sido confirmada con los siguientes detalles:"
+msgstr "Tu cita ha sido confirmada con los siguientes detalles:"
 
-#: templates/booking-interface.php:366
+#: templates/booking-interface.php:341
 msgid ""
 "Your appointment has been successfully booked. You will receive a "
 "confirmation email shortly."
@@ -3819,11 +3631,11 @@ msgstr ""
 "Tu cita se ha reservado correctamente. Recibirás un correo electrónico de "
 "confirmación en breve."
 
-#: includes/class-pn-tasks-manager-shortcodes.php:359
+#: includes/class-pn-tasks-manager-shortcodes.php:356
 msgid "Your appointment has been successfully cancelled."
-msgstr "Su cita ha sido cancelada correctamente."
+msgstr "Tu cita ha sido cancelada correctamente."
 
-#: includes/class-pn-tasks-manager-shortcodes.php:349
+#: includes/class-pn-tasks-manager-shortcodes.php:346
 msgid ""
 "Your appointment has been successfully updated. You will receive a "
 "confirmation email shortly."
@@ -3835,18 +3647,245 @@ msgstr ""
 msgid "Your Email"
 msgstr "Tu correo electrónico"
 
-#: templates/booking-interface.php:267
+#: templates/booking-interface.php:242
 msgid "Your Information"
-msgstr "Su información"
+msgstr "Tu información"
 
 #: includes/class-pn-tasks-manager-post-type-appointment.php:274
 msgid "Your Name"
-msgstr "Su nombre"
+msgstr "Tu nombre"
 
 #: includes/class-pn-tasks-manager-post-type-appointment.php:294
 msgid "Your Phone"
 msgstr "Tu teléfono"
 
-#: templates/booking-interface.php:194
+#: templates/booking-interface.php:178
 msgid "Your Timezone"
 msgstr "Tu zona horaria"
+
+msgid "Replay tutorial"
+msgstr "Repetir tutorial"
+
+msgid "Documentation"
+msgstr "Documentación"
+
+msgid "Support"
+msgstr "Soporte"
+
+msgid "Import"
+msgstr "Importar"
+
+msgid "Export"
+msgstr "Exportar"
+
+msgid "No tasks yet."
+msgstr "Aún no hay tareas."
+
+msgid "No appointments yet."
+msgstr "Aún no hay citas."
+
+msgid "Create your first task, assign it to your team and track it on the calendar."
+msgstr "Crea tu primera tarea, asígnala a tu equipo y síguela en el calendario."
+
+msgid "Create your first appointment, or share your booking page so visitors can book online."
+msgstr "Crea tu primera cita o comparte tu página de reservas para que los visitantes reserven online."
+
+msgid "Create your first task"
+msgstr "Crea tu primera tarea"
+
+msgid "Create your first appointment"
+msgstr "Crea tu primera cita"
+
+msgid "Bookings, appointments and team tasks."
+msgstr "Reservas, citas y tareas de equipo."
+
+msgid "LMS: online courses, quizzes and certificates."
+msgstr "LMS: cursos online, cuestionarios y certificados."
+
+msgid "You can replay this tutorial any time from the settings footer."
+msgstr "Puedes repetir este tutorial cuando quieras desde el pie de ajustes."
+
+msgid "Are you sure you want to skip the tutorial? You can replay it any time from the settings footer."
+msgstr "¿Seguro que quieres saltar el tutorial? Puedes repetirlo cuando quieras desde el pie de ajustes."
+
+msgid "Sample task created by PN Tasks Manager as a draft. Edit it, publish it, or delete it — it is not visible to your visitors until you publish it."
+msgstr "Tarea de ejemplo creada por PN Tasks Manager como borrador. Edítala, publícala o elimínala: no es visible para tus visitantes hasta que la publiques."
+
+msgid "No tasks yet. Create your first task to get started."
+msgstr "Aún no hay tareas. Crea tu primera tarea para empezar."
+
+msgid "No appointments yet. Share your booking page to receive your first appointment."
+msgstr "Aún no hay citas. Comparte tu página de reservas para recibir tu primera cita."
+
+msgid "Customers Manager"
+msgstr "Gestor de clientes"
+
+msgid "Tasks Manager"
+msgstr "Gestor de tareas"
+
+msgid "Cookies Manager"
+msgstr "Gestor de cookies"
+
+msgid "Learning Manager"
+msgstr "Gestor de formación"
+
+msgid "Tasks Manager Settings"
+msgstr "Ajustes del gestor de tareas"
+
+msgid "Pending payment"
+msgstr "Pendiente de pago"
+
+msgid "Paid Bookings (WooCommerce)"
+msgstr "Reservas de pago (WooCommerce)"
+
+msgid "Charge for appointments with WooCommerce: the visitor picks date and time in the calendar, reviews the booking, then pays in the cart/checkout as the last step. The slot is held while they pay and confirmed when the order is paid. Session packs grant credits the client spends on later bookings. Requires WooCommerce; without it bookings stay free as before."
+msgstr "Cobra tus citas con WooCommerce: el visitante elige fecha y hora en el calendario, revisa la reserva y paga en el carrito como último paso. El hueco se guarda mientras paga y la cita se confirma al pagarse el pedido. Los packs de sesiones dan créditos que tu cliente gasta en reservas posteriores. Necesitas WooCommerce; sin él las reservas siguen siendo gratuitas como hasta ahora."
+
+msgid "Require WooCommerce payment to book"
+msgstr "Exigir pago con WooCommerce para reservar"
+
+msgid "Disabled (free bookings)"
+msgstr "Desactivado (reservas gratuitas)"
+
+msgid "Enabled (payment required)"
+msgstr "Activado (pago obligatorio)"
+
+msgid "When enabled and a session product is set below, every booking must be paid (single session, pack or credit) before it is confirmed."
+msgstr "Si lo activas y defines abajo el producto de sesión, cada reserva debe pagarse (sesión individual, pack o crédito) antes de confirmarse."
+
+msgid "Single-session WooCommerce product ID"
+msgstr "ID del producto WooCommerce de sesión individual"
+
+msgid "ID of the WooCommerce product that pays for one session (create it under Products; a virtual product works best). Its price is shown in the booking calendar and charged in the cart."
+msgstr "ID del producto de WooCommerce que paga una sesión (créalo en Productos; mejor si es virtual). Su precio se muestra en el calendario de reserva y se cobra en el carrito."
+
+msgid "Product per booking instance (optional)"
+msgstr "Producto por calendario de reserva (opcional)"
+
+msgid "One per line: shortcode_id=product_id, to charge a different product (service) per booking calendar. Instances not listed use the single-session product above."
+msgstr "Una línea por calendario: shortcode_id=product_id, para cobrar un producto (servicio) distinto en cada calendario. Los que no listes usan el producto de sesión individual de arriba."
+
+msgid "Session pack products (optional)"
+msgstr "Productos pack de sesiones (opcional)"
+
+msgid "One per line: product_id=credits or product_id=credits:expiry_days (for example 124=5:90 grants 5 credits valid 90 days). Packs are offered in the booking review step and can also be bought in the shop; credits are granted when the order is paid. You can also set credits on the product itself under Products > General > PN session credits."
+msgstr "Una línea por pack: product_id=créditos o product_id=créditos:días_de_caducidad (por ejemplo 124=5:90 da 5 créditos válidos 90 días). Los packs se ofrecen en el paso de revisión de la reserva y también se pueden comprar en la tienda; los créditos se dan al pagarse el pedido. También puedes poner los créditos en el propio producto, en Productos > General > Créditos de sesión PN."
+
+msgid "Book with session credits"
+msgstr "Reservar con créditos de sesión"
+
+msgid "Logged-in clients with credits can book spending one credit instead of paying. Show the balance anywhere with the [pn-tasks-manager-session-credits] shortcode."
+msgstr "Tus clientes con sesión iniciada y créditos pueden reservar gastando un crédito en vez de pagar. Muestra el saldo donde quieras con el shortcode [pn-tasks-manager-session-credits]."
+
+msgid "Payment hold (minutes)"
+msgstr "Reserva del hueco mientras se paga (minutos)"
+
+msgid "How long the slot is held while the visitor pays. If the order is not paid in time (or fails/is cancelled), the appointment is released and the slot opens again."
+msgstr "Cuánto tiempo se guarda el hueco mientras el visitante paga. Si el pedido no se paga a tiempo (o falla o se cancela), la cita se libera y el hueco queda libre otra vez."
+
+msgid "After adding the session to the cart"
+msgstr "Después de añadir la sesión al carrito"
+
+msgid "Straight to checkout"
+msgstr "Directo a finalizar compra"
+
+msgid "To the cart first"
+msgstr "Primero al carrito"
+
+msgid "Where the visitor lands as the last step of the booking flow."
+msgstr "Dónde llega el visitante como último paso del flujo de reserva."
+
+msgid "Payment"
+msgstr "Pago"
+
+msgid "Pay and book"
+msgstr "Pagar y reservar"
+
+msgid "Pay for this session"
+msgstr "Paga esta sesión"
+
+msgid "Use 1 session credit"
+msgstr "Usa 1 crédito de sesión"
+
+msgid "credits left"
+msgstr "créditos disponibles"
+
+msgid "Buy a session pack"
+msgstr "Compra un pack de sesiones"
+
+msgid "sessions"
+msgstr "sesiones"
+
+msgid "Price"
+msgstr "Precio"
+
+msgid "Your slot is held while you pay. You will be taken to the cart to complete the payment; the appointment is confirmed once the order is paid."
+msgstr "Tu hueco se guarda mientras pagas. Te llevamos al carrito para completar el pago; tu cita se confirma cuando el pedido esté pagado."
+
+msgid "Booking"
+msgstr "Reserva"
+
+msgid "Appointment on %1$s at %2$s"
+msgstr "Cita el %1$s a las %2$s"
+
+msgid "You have no session credits left. Please pay for this session or buy a pack."
+msgstr "No te quedan créditos de sesión. Paga esta sesión o compra un pack, por favor."
+
+msgid "Session credits are only available when you are logged in. Please pay for this session instead."
+msgstr "Los créditos de sesión solo están disponibles con tu sesión iniciada. Paga esta sesión, por favor."
+
+msgid "That session pack is not available. Please choose another option."
+msgstr "Ese pack de sesiones no está disponible. Elige otra opción, por favor."
+
+msgid "Online payment is not available right now. Please try again later."
+msgstr "El pago en línea no está disponible ahora mismo. Inténtalo de nuevo más tarde."
+
+msgid "We could not add the session to your cart. Please try again."
+msgstr "No pudimos añadir la sesión a tu carrito. Inténtalo de nuevo, por favor."
+
+msgid "Complete your payment to confirm your appointment"
+msgstr "Completa tu pago para confirmar tu cita"
+
+msgid "Your appointment on %1$s is held for %2$d minutes while you complete the payment. If payment is not completed in time, the slot is released."
+msgstr "Tu cita del %1$s se guarda durante %2$d minutos mientras completas el pago. Si no pagas a tiempo, el hueco se libera."
+
+msgid "Go to checkout"
+msgstr "Ir a finalizar compra"
+
+msgid "Your held appointment was released"
+msgstr "Tu cita guardada se ha liberado"
+
+msgid "Payment for your appointment on %s was not completed, so the slot has been released. You can book again whenever you are ready."
+msgstr "El pago de tu cita del %s no se completó, así que el hueco se ha liberado. Puedes reservar de nuevo cuando quieras."
+
+msgid "Payment was not completed, so the held slot was released."
+msgstr "El pago no se completó, así que el hueco guardado se liberó."
+
+msgid "Payment hold expired."
+msgstr "La reserva del hueco mientras pagabas ha caducado."
+
+msgid "Order refunded."
+msgstr "Pedido reembolsado."
+
+msgid "Log in to see your session credits."
+msgstr "Inicia sesión para ver tus créditos de sesión."
+
+msgid "The next credits expire on %s."
+msgstr "Tus próximos créditos caducan el %s."
+
+msgid "PN session credits (pack)"
+msgstr "Créditos de sesión PN (pack)"
+
+msgid "Sessions this product grants as booking credits when bought (for example 5 or 10). Leave empty for a normal product. A single-session product needs no credits: link it in Tasks Manager settings instead."
+msgstr "Sesiones que este producto da como créditos de reserva al comprarlo (por ejemplo 5 o 10). Déjalo vacío para un producto normal. El producto de sesión individual no necesita créditos: enlázalo en los ajustes de Tasks Manager."
+
+msgid "PN credit expiry (days)"
+msgstr "Caducidad de créditos PN (días)"
+
+msgid "Days the granted credits stay valid. Empty or 0 means they never expire."
+msgstr "Días que los créditos dados siguen siendo válidos. Vacío o 0 significa que nunca caducan."
+
+msgid "You have %d session credit."
+msgid_plural "You have %d session credits."
+msgstr[0] "Tienes %d crédito de sesión."
+msgstr[1] "Tienes %d créditos de sesión."

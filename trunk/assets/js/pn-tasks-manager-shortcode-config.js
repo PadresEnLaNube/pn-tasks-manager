@@ -71,6 +71,24 @@
   });
 
   /**
+   * Set or update a small global-hint label below a checkbox toggle
+   */
+  function setGlobalHint(inputId, text) {
+    var $input = $('#' + inputId);
+    var $group = $input.closest('.pn-tasks-manager-form-group');
+    var $hint = $group.find('.pn-tasks-manager-global-hint');
+    if (!text) {
+      $hint.remove();
+      return;
+    }
+    if ($hint.length === 0) {
+      $hint = $('<span class="pn-tasks-manager-global-hint"></span>');
+      $group.find('.pn-tasks-manager-form-group-checkbox').after($hint);
+    }
+    $hint.text(text);
+  }
+
+  /**
    * Set content on a Trumbowyg editor or fallback to textarea
    */
   function setEditorContent(id, content) {
@@ -115,46 +133,101 @@
     if (shortcodeType === 'booking') {
       $('.pn-tasks-manager-shortcode-config-booking-field').show();
 
+      // Global defaults for placeholder hints
+      var gd = (pnTasksManagerShortcodeConfig && pnTasksManagerShortcodeConfig.globalDefaults) || {};
+      var i18n = (pnTasksManagerShortcodeConfig && pnTasksManagerShortcodeConfig.i18n) || {};
+
+      // Helper: returns "Global: <value>" placeholder string
+      function globalPlaceholder(val) {
+        if (!val && val !== 0) return '';
+        var tpl = i18n.globalDefault || 'Global: %s';
+        return tpl.replace('%s', val);
+      }
+
+      // Helper: check if a value is "truthy enabled"
+      function isEnabled(val) {
+        return val === '1' || val === 1 || val === true || val === 'on';
+      }
+
+      // Helper: returns the global hint label for a checkbox
+      function globalCheckboxHint(globalVal) {
+        return isEnabled(globalVal) ? (i18n.globalEnabled || 'Global: enabled') : (i18n.globalDisabled || 'Global: disabled');
+      }
+
       // Set booking-specific values
       setEditorContent('pn-tasks-manager-shortcode-config-welcome-message', config.welcome_message);
       setEditorContent('pn-tasks-manager-shortcode-config-success-message', config.success_message);
       $('#pn-tasks-manager-shortcode-config-timezone').val(config.timezone || '');
 
       // Set checkbox values for new fields
-      $('#pn-tasks-manager-shortcode-config-show-timezone').prop('checked', config.show_timezone_selector === '1' || config.show_timezone_selector === 1 || config.show_timezone_selector === true);
-      $('#pn-tasks-manager-shortcode-config-require-approval').prop('checked', config.require_approval === '1' || config.require_approval === 1 || config.require_approval === true);
-      $('#pn-tasks-manager-shortcode-config-notify-admin-email').prop('checked', config.notify_admin_email === '1' || config.notify_admin_email === 1 || config.notify_admin_email === true);
+      $('#pn-tasks-manager-shortcode-config-show-timezone').prop('checked', isEnabled(config.show_timezone_selector));
+      $('#pn-tasks-manager-shortcode-config-require-approval').prop('checked', isEnabled(config.require_approval));
+      $('#pn-tasks-manager-shortcode-config-notify-admin-email').prop('checked', isEnabled(config.notify_admin_email));
       $('#pn-tasks-manager-shortcode-config-admin-email').val(config.admin_email || '');
+      // Booking-rule overrides: '' inherits the global setting and
+      // '0' is a real override, so do not use || fallbacks here.
+      $('#pn-tasks-manager-shortcode-config-buffer-before').val(config.custom_buffer_before === undefined || config.custom_buffer_before === null ? '' : config.custom_buffer_before);
+      $('#pn-tasks-manager-shortcode-config-buffer-after').val(config.custom_buffer_after === undefined || config.custom_buffer_after === null ? '' : config.custom_buffer_after);
+      $('#pn-tasks-manager-shortcode-config-min-notice').val(config.custom_min_notice_hours === undefined || config.custom_min_notice_hours === null ? '' : config.custom_min_notice_hours);
+      $('#pn-tasks-manager-shortcode-config-max-advance').val(config.custom_max_advance_days === undefined || config.custom_max_advance_days === null ? '' : config.custom_max_advance_days);
+
+      // Set global placeholders on text/number fields
+      $('#pn-tasks-manager-shortcode-config-admin-email').attr('placeholder', globalPlaceholder(gd.admin_email) || 'admin@example.com');
 
       // Show/hide admin email field based on checkbox
-      if (config.notify_admin_email === '1' || config.notify_admin_email === 1 || config.notify_admin_email === true) {
+      if (isEnabled(config.notify_admin_email)) {
         $('.pn-tasks-manager-shortcode-config-admin-email-field').show();
       } else {
         $('.pn-tasks-manager-shortcode-config-admin-email-field').hide();
       }
 
-      // Set custom slots values
-      $('#pn-tasks-manager-shortcode-config-custom-slots').prop('checked', config.custom_slots_enabled === '1' || config.custom_slots_enabled === 1 || config.custom_slots_enabled === true);
-      $('#pn-tasks-manager-shortcode-config-custom-duration').val(config.custom_duration || 60);
-      $('#pn-tasks-manager-shortcode-config-custom-breaks').prop('checked', config.custom_breaks_enabled === '1' || config.custom_breaks_enabled === 1 || config.custom_breaks_enabled === true);
-      $('#pn-tasks-manager-shortcode-config-custom-break-duration').val(config.custom_break_duration || 15);
+      // Set custom slots values with global placeholders
+      $('#pn-tasks-manager-shortcode-config-custom-slots').prop('checked', isEnabled(config.custom_slots_enabled));
+      $('#pn-tasks-manager-shortcode-config-custom-duration').val(config.custom_duration || '');
+      $('#pn-tasks-manager-shortcode-config-custom-duration').attr('placeholder', globalPlaceholder(gd.custom_duration || 60));
+      $('#pn-tasks-manager-shortcode-config-custom-breaks').prop('checked', isEnabled(config.custom_breaks_enabled));
+      $('#pn-tasks-manager-shortcode-config-custom-break-duration').val(config.custom_break_duration || '');
+      $('#pn-tasks-manager-shortcode-config-custom-break-duration').attr('placeholder', globalPlaceholder(gd.custom_break_duration || 15));
+
+      // Global hint labels on checkboxes
+      setGlobalHint('pn-tasks-manager-shortcode-config-custom-slots', globalCheckboxHint(gd.custom_slots_enabled));
+      setGlobalHint('pn-tasks-manager-shortcode-config-custom-breaks', globalCheckboxHint(gd.custom_breaks_enabled));
 
       // Show/hide custom slots fields
-      if (config.custom_slots_enabled === '1' || config.custom_slots_enabled === 1 || config.custom_slots_enabled === true) {
+      if (isEnabled(config.custom_slots_enabled)) {
         $('.pn-tasks-manager-shortcode-config-custom-slots-fields').show();
       } else {
         $('.pn-tasks-manager-shortcode-config-custom-slots-fields').hide();
       }
 
       // Show/hide break duration field
-      if (config.custom_breaks_enabled === '1' || config.custom_breaks_enabled === 1 || config.custom_breaks_enabled === true) {
+      if (isEnabled(config.custom_breaks_enabled)) {
         $('.pn-tasks-manager-shortcode-config-custom-break-duration-field').show();
       } else {
         $('.pn-tasks-manager-shortcode-config-custom-break-duration-field').hide();
       }
 
-      // Load custom timeslots schedule
-      loadCustomSchedule(config.custom_timeslots);
+      // Load custom timeslots schedule (per-instance or global fallback)
+      loadCustomSchedule(config.custom_timeslots || gd.custom_timeslots);
+
+      // Set payment values with global placeholders
+      $('#pn-tasks-manager-shortcode-config-payment-enabled').prop('checked', isEnabled(config.payment_enabled));
+      $('#pn-tasks-manager-shortcode-config-payment-price').val(config.payment_price || '');
+      $('#pn-tasks-manager-shortcode-config-payment-price').attr('placeholder', globalPlaceholder(gd.payment_price) || '0.00');
+      $('#pn-tasks-manager-shortcode-config-payment-product-id').val(config.payment_product_id || '');
+      $('#pn-tasks-manager-shortcode-config-payment-product-id').attr('placeholder', globalPlaceholder(gd.payment_product_id) || '0');
+
+      // Global hint labels on payment/approval checkboxes
+      setGlobalHint('pn-tasks-manager-shortcode-config-payment-enabled', globalCheckboxHint(gd.payment_enabled));
+      setGlobalHint('pn-tasks-manager-shortcode-config-require-approval', globalCheckboxHint(gd.require_approval));
+      setGlobalHint('pn-tasks-manager-shortcode-config-notify-admin-email', globalCheckboxHint(gd.notify_admin_email));
+
+      // Show/hide payment fields
+      if (isEnabled(config.payment_enabled)) {
+        $('.pn-tasks-manager-shortcode-config-payment-fields').show();
+      } else {
+        $('.pn-tasks-manager-shortcode-config-payment-fields').hide();
+      }
     } else {
       $('.pn-tasks-manager-shortcode-config-booking-field').hide();
     }
@@ -204,6 +277,15 @@
     $('.pn-tasks-manager-shortcode-config-custom-slots-fields').hide();
     $('.pn-tasks-manager-shortcode-config-custom-break-duration-field').hide();
     $('#pn-tasks-manager-shortcode-config-custom-timeslots').val('');
+
+    // Reset payment fields
+    $('#pn-tasks-manager-shortcode-config-payment-enabled').prop('checked', false);
+    $('#pn-tasks-manager-shortcode-config-payment-price').val('');
+    $('#pn-tasks-manager-shortcode-config-payment-product-id').val(0);
+    $('.pn-tasks-manager-shortcode-config-payment-fields').hide();
+
+    // Remove global hint labels
+    $('.pn-tasks-manager-global-hint').remove();
 
     $('#pn-tasks-manager-shortcode-config-form')[0].reset();
     removeImage();
@@ -316,7 +398,14 @@
       custom_duration: $('#pn-tasks-manager-shortcode-config-custom-duration').val(),
       custom_breaks_enabled: $('#pn-tasks-manager-shortcode-config-custom-breaks').is(':checked') ? '1' : '',
       custom_break_duration: $('#pn-tasks-manager-shortcode-config-custom-break-duration').val(),
-      custom_timeslots: collectCustomSchedule()
+      custom_timeslots: collectCustomSchedule(),
+      custom_buffer_before: $('#pn-tasks-manager-shortcode-config-buffer-before').val(),
+      custom_buffer_after: $('#pn-tasks-manager-shortcode-config-buffer-after').val(),
+      custom_min_notice_hours: $('#pn-tasks-manager-shortcode-config-min-notice').val(),
+      custom_max_advance_days: $('#pn-tasks-manager-shortcode-config-max-advance').val()
+    };
+
+    $btn.prop('disabled', true);
     };
 
     $btn.prop('disabled', true);
@@ -354,7 +443,11 @@
               custom_duration: formData.custom_duration,
               custom_breaks_enabled: formData.custom_breaks_enabled,
               custom_break_duration: formData.custom_break_duration,
-              custom_timeslots: formData.custom_timeslots
+              custom_timeslots: formData.custom_timeslots,
+              custom_buffer_before: formData.custom_buffer_before,
+              custom_buffer_after: formData.custom_buffer_after,
+              custom_min_notice_hours: formData.custom_min_notice_hours,
+              custom_max_advance_days: formData.custom_max_advance_days
             });
           }
 
@@ -382,6 +475,15 @@
       }
     });
   }
+
+  // Toggle payment fields visibility
+  $(document).on('change', '#pn-tasks-manager-shortcode-config-payment-enabled', function() {
+    if ($(this).is(':checked')) {
+      $('.pn-tasks-manager-shortcode-config-payment-fields').show();
+    } else {
+      $('.pn-tasks-manager-shortcode-config-payment-fields').hide();
+    }
+  });
 
   // Toggle custom slots fields visibility
   $(document).on('change', '#pn-tasks-manager-shortcode-config-custom-slots', function() {
@@ -438,9 +540,9 @@
   function addScheduleSlot(day, startTime, endTime) {
     var $slotList = $('.pn-tasks-manager-custom-schedule-slot-list[data-day="' + day + '"]');
     var html = '<div class="pn-tasks-manager-custom-schedule-slot" style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">';
-    html += '<input type="time" class="pn-tasks-manager-custom-schedule-start pn-tasks-manager-field" value="' + startTime + '" style="width: auto;">';
+    html += '<input type="time" class="pn-tasks-manager-custom-schedule-start pn-tasks-manager-input" value="' + startTime + '" style="width: auto;">';
     html += '<span>-</span>';
-    html += '<input type="time" class="pn-tasks-manager-custom-schedule-end pn-tasks-manager-field" value="' + endTime + '" style="width: auto;">';
+    html += '<input type="time" class="pn-tasks-manager-custom-schedule-end pn-tasks-manager-input" value="' + endTime + '" style="width: auto;">';
     html += '<button type="button" class="pn-tasks-manager-custom-schedule-remove-slot" style="border: none; background: none; cursor: pointer; color: #999; padding: 4px;"><i class="material-icons-outlined" style="font-size: 18px;">close</i></button>';
     html += '</div>';
     $slotList.append(html);

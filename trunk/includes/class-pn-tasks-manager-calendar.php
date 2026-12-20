@@ -28,6 +28,7 @@ class PN_TASKS_MANAGER_Calendar {
       'post_type' => 'pn_tasks_appointment',
       'post_status' => 'publish',
       'numberposts' => -1,
+      'no_found_rows' => true,
       'meta_query' => [
         'relation' => 'AND',
         [
@@ -119,9 +120,9 @@ class PN_TASKS_MANAGER_Calendar {
     $is_admin = current_user_can('administrator') || current_user_can('manage_options');
     
     // Get all original tasks (excluding repeated instances that may exist from old system)
-    $all_tasks = get_posts([
-      'fields' => 'ids',
+    $all_task_objects = get_posts([
       'numberposts' => -1,
+      'no_found_rows' => true,
       'post_type' => 'pn_tasks_task',
       'post_status' => 'publish',
       'meta_query' => [
@@ -131,13 +132,26 @@ class PN_TASKS_MANAGER_Calendar {
         ]
       ]
     ]);
-    
+
+    // Prime meta cache for all tasks at once to avoid N+1 queries
+    if (!empty($all_task_objects)) {
+      update_meta_cache('post', wp_list_pluck($all_task_objects, 'ID'));
+    }
+
+    // Index tasks by ID for quick lookup
+    $all_tasks_indexed = [];
+    $all_tasks = [];
+    foreach ($all_task_objects as $task_obj) {
+      $all_tasks_indexed[$task_obj->ID] = $task_obj;
+      $all_tasks[] = $task_obj->ID;
+    }
+
     // Filter tasks to show those assigned to the current user OR public tasks
     // Administrators can see all tasks by default, unless hide_others is true
     $assigned_tasks = [];
-    
+
     foreach ($all_tasks as $task_id) {
-      $task = get_post($task_id);
+      $task = $all_tasks_indexed[$task_id];
       if (!$task) {
         continue;
       }
@@ -245,11 +259,11 @@ class PN_TASKS_MANAGER_Calendar {
     $tasks_by_date = [];
     
     foreach ($assigned_tasks as $task_id) {
-      $task = get_post($task_id);
+      $task = isset($all_tasks_indexed[$task_id]) ? $all_tasks_indexed[$task_id] : get_post($task_id);
       if (!$task) {
         continue;
       }
-      
+
       $task_date = get_post_meta($task_id, 'pn_tasks_manager_task_date', true);
       $task_time = get_post_meta($task_id, 'pn_tasks_manager_task_time', true);
       $task_repeat = get_post_meta($task_id, 'pn_tasks_manager_task_repeat', true);
@@ -579,6 +593,7 @@ class PN_TASKS_MANAGER_Calendar {
           'post_type' => 'page',
           'post_status' => 'publish',
           'numberposts' => -1,
+          'no_found_rows' => true,
           'fields' => 'ids',
         ]);
         if (!empty($pages)) {
@@ -616,16 +631,18 @@ class PN_TASKS_MANAGER_Calendar {
           <?php endif; ?>
 
           <?php if (!empty($task_list_page_url)): ?>
-            <a href="<?php echo esc_url($task_list_page_url); ?>" class="pn-tasks-manager-btn pn-tasks-manager-btn-secondary pn-tasks-manager-btn-mini pn-tasks-manager-mr-10 pn-tasks-manager-tooltip" title="<?php esc_attr_e('View task list', 'pn-tasks-manager'); ?>">
+            <a href="<?php echo esc_url($task_list_page_url); ?>" class="pn-tasks-manager-btn pn-tasks-manager-btn-secondary pn-tasks-manager-btn-mini pn-tasks-manager-mr-10 pn-tasks-manager-tooltip" title="<?php esc_attr_e('View task list', 'pn-tasks-manager'); ?>" aria-label="<?php esc_attr_e('View task list', 'pn-tasks-manager'); ?>">
               <i class="material-icons-outlined pn-tasks-manager-vertical-align-middle pn-tasks-manager-mr-10">list_alt</i>
               <?php esc_html_e('Task List', 'pn-tasks-manager'); ?>
             </a>
           <?php endif; ?>
 
+          <?php if (is_user_logged_in()): ?>
           <a href="<?php echo esc_url(admin_url('admin-ajax.php?action=pn_tasks_manager_download_ics&nonce=' . wp_create_nonce('pn-tasks-manager-download-ics'))); ?>" class="pn-tasks-manager-btn pn-tasks-manager-btn-secondary pn-tasks-manager-download-ics-btn pn-tasks-manager-btn-mini">
             <i class="material-icons-outlined pn-tasks-manager-vertical-align-middle pn-tasks-manager-mr-10">download</i>
             <?php esc_html_e('Download ICS', 'pn-tasks-manager'); ?>
           </a>
+          <?php endif; ?>
         </div>
       </div>
     </div>
@@ -716,17 +733,17 @@ class PN_TASKS_MANAGER_Calendar {
               $tasks_count = count($day_tasks);
 
               // Mobile counter badge - shows count, hidden on desktop
-              /* translators: %d: the number of events on a calendar day */
-              echo '<div class="pn-tasks-manager-calendar-day-count" data-calendar-year="' . esc_attr($day_year) . '" data-calendar-month="' . esc_attr($day_month) . '" data-calendar-day="' . esc_attr($day_day) . '" title="' . esc_attr(sprintf(_n('%d event', '%d events', $tasks_count, 'pn-tasks-manager'), $tasks_count)) . '">' . esc_html($tasks_count) . '</div>';
+              echo '<div class="pn-tasks-manager-calendar-day-count" data-calendar-year="' . esc_attr($day_year) . '" data-calendar-month="' . esc_attr($day_month) . '" data-calendar-day="' . esc_attr($day_day) . '" title="' . esc_attr(sprintf(/* translators: %d: Number of events */ _n('%d event', '%d events', $tasks_count, 'pn-tasks-manager'), $tasks_count)) . '">' . esc_html($tasks_count) . '</div>';
 
               // Desktop task icons - hidden on mobile
+              echo '<div class="pn-tasks-manager-calendar-day-tasks">';
               echo '<div class="pn-tasks-manager-calendar-day-tasks">';
               foreach ($day_tasks as $task) {
                 $task_icon = isset($task['icon']) ? $task['icon'] : 'event';
                 $task_color = isset($task['color']) ? $task['color'] : (get_option('pn_tasks_manager_color_main') ?: '#b84a00');
                 $task_title = esc_html($task['title']);
                 $task_time = !empty($task['time']) ? esc_html($task['time']) : '';
-                $task_type = isset($task['type']) ? esc_attr($task['type']) : 'task';
+                $task_type = isset($task['type']) ? $task['type'] : 'task';
                 $tooltip_text = $task_title;
                 if (!empty($task_time)) {
                   $tooltip_text = $task_time . ' - ' . $tooltip_text;
@@ -810,7 +827,7 @@ class PN_TASKS_MANAGER_Calendar {
             foreach ($day_tasks as $task) {
               $task_icon = isset($task['icon']) ? $task['icon'] : 'event';
               $task_color = isset($task['color']) ? $task['color'] : (get_option('pn_tasks_manager_color_main') ?: '#b84a00');
-              $task_type = isset($task['type']) ? esc_attr($task['type']) : 'task';
+              $task_type = isset($task['type']) ? $task['type'] : 'task';
               echo '<div class="pn-tasks-manager-calendar-task-item pn-tasks-manager-calendar-task-item-week" data-task-id="' . esc_attr($task['id']) . '" data-type="' . esc_attr($task_type) . '">';
               echo '<span class="pn-tasks-manager-calendar-task-icon-week" style="color: ' . esc_attr($task_color) . ';">';
               echo '<i class="material-icons-outlined">' . esc_html($task_icon) . '</i>';
@@ -864,7 +881,7 @@ class PN_TASKS_MANAGER_Calendar {
             <?php foreach ($day_tasks as $task):
               $task_icon = isset($task['icon']) ? $task['icon'] : 'event';
               $task_color = isset($task['color']) ? $task['color'] : (get_option('pn_tasks_manager_color_main') ?: '#b84a00');
-              $task_type = isset($task['type']) ? esc_attr($task['type']) : 'task';
+              $task_type = isset($task['type']) ? $task['type'] : 'task';
             ?>
               <div class="pn-tasks-manager-calendar-task-item pn-tasks-manager-calendar-task-item-day" data-task-id="<?php echo esc_attr($task['id']); ?>" data-type="<?php echo esc_attr($task_type); ?>">
                 <div class="pn-tasks-manager-calendar-task-icon-day" style="color: <?php echo esc_attr($task_color); ?>;">
@@ -991,7 +1008,7 @@ class PN_TASKS_MANAGER_Calendar {
                 $task_color = isset($task['color']) ? $task['color'] : (get_option('pn_tasks_manager_color_main') ?: '#b84a00');
                 $task_title = esc_html($task['title']);
                 $task_time = !empty($task['time']) ? esc_html($task['time']) : '';
-                $task_type = isset($task['type']) ? esc_attr($task['type']) : 'task';
+                $task_type = isset($task['type']) ? $task['type'] : 'task';
                 $tooltip_text = $task_title;
                 if (!empty($task_time)) {
                   $tooltip_text = $task_time . ' - ' . $tooltip_text;
@@ -1093,6 +1110,35 @@ class PN_TASKS_MANAGER_Calendar {
         // Get category name if available
         $categories = wp_get_post_terms($task_id, 'pn_tasks_manager_task_category', ['fields' => 'names']);
         $category_name = !empty($categories) ? implode(', ', $categories) : '';
+
+        // Appointments: real end time and the video-call link as
+        // LOCATION/URL. Only appointments visible to the current
+        // user reach this loop (see get_appointments_for_range()).
+        $is_appointment = isset($task['type']) && $task['type'] === 'appointment';
+        $video_url = '';
+        if ($is_appointment && class_exists('PN_TASKS_MANAGER_Features')) {
+          $video_url = PN_TASKS_MANAGER_Features::get_video_url($task_id);
+          $appt_start = PN_TASKS_MANAGER_Features::datetime_from_parts($task_date, $task_time);
+          $appt_end_time = get_post_meta($task_id, 'pn_tasks_manager_appointment_end_time', true);
+          $appt_end = PN_TASKS_MANAGER_Features::datetime_from_parts($task_date, $appt_end_time);
+          if ($appt_start !== null && $appt_end !== null) {
+            if ($appt_end <= $appt_start) {
+              $appt_end = $appt_end->modify('+1 day');
+            }
+            $dtstart = gmdate('Ymd\THis\Z', $appt_start->getTimestamp());
+            $dtend = gmdate('Ymd\THis\Z', $appt_end->getTimestamp());
+            $is_all_day = false;
+          }
+          if ($video_url !== '') {
+            $task_url = $video_url;
+            $join_line = sprintf(
+              /* translators: %s: Video-call link */
+              __('Join the video call: %s', 'pn-tasks-manager'),
+              $video_url
+            );
+            $task_description = $task_description !== '' ? $task_description . "\n" . $join_line : $join_line;
+          }
+        }
         
         // Escape text for ICS format
         $escape_ics_text = function($text) {
@@ -1131,8 +1177,8 @@ class PN_TASKS_MANAGER_Calendar {
           $ics_content .= "CATEGORIES:" . $escape_ics_text($category_name) . "\r\n";
         }
         
-        // Get location if available (could be added as meta field in the future)
-        $location = get_post_meta($task_id, 'pn_tasks_manager_task_location', true);
+        // Get location if available (video-call link for appointments)
+        $location = $video_url !== '' ? $video_url : get_post_meta($task_id, 'pn_tasks_manager_task_location', true);
         if (!empty($location)) {
           $ics_content .= "LOCATION:" . $escape_ics_text($location) . "\r\n";
         }
@@ -1268,6 +1314,14 @@ class PN_TASKS_MANAGER_Calendar {
    * @return   void
    */
   public function pn_tasks_manager_download_ics_handler() {
+    // The nonce is printed in the calendar shortcode, so it is not an
+    // access control: require a logged-in user. The generated file
+    // only contains tasks/appointments visible to that user (see
+    // pn_tasks_manager_get_tasks_for_range()).
+    if (!is_user_logged_in()) {
+      wp_die('Please log in to download your calendar.', 'Access Denied', ['response' => 403]);
+    }
+
     // Verify nonce
     if (!isset($_GET['nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_GET['nonce'])), 'pn-tasks-manager-download-ics')) {
       wp_die('Security check failed.', 'Access Denied', ['response' => 403]);

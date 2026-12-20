@@ -29,8 +29,21 @@ class PN_TASKS_MANAGER_Email_Templates {
 		// Start output buffering
 		ob_start();
 
-		// Extract context variables
-		extract($context);
+		// Make context variables available to template without extract()
+		$appointment_id = isset($context['id']) ? $context['id'] : 0;
+		$date = isset($context['date']) ? $context['date'] : '';
+		$start_time = isset($context['start_time']) ? $context['start_time'] : '';
+		$end_time = isset($context['end_time']) ? $context['end_time'] : '';
+		$duration = isset($context['duration']) ? $context['duration'] : '';
+		$user_name = isset($context['user_name']) ? $context['user_name'] : '';
+		$user_email = isset($context['user_email']) ? $context['user_email'] : '';
+		$user_phone = isset($context['user_phone']) ? $context['user_phone'] : '';
+		$description = isset($context['description']) ? $context['description'] : '';
+		$status = isset($context['status']) ? $context['status'] : '';
+		$cancel_url = isset($context['cancel_url']) ? $context['cancel_url'] : '';
+		$reschedule_url = isset($context['reschedule_url']) ? $context['reschedule_url'] : '';
+		$site_name = get_bloginfo('name');
+		$site_url = home_url('/');
 
 		// Include template
 		include $template_path;
@@ -137,7 +150,7 @@ class PN_TASKS_MANAGER_Email_Templates {
 			' . $content . '
 		</div>
 		<div class="email-footer">
-			<p>&copy; ' . gmdate('Y') . ' ' . esc_html($site_name) . '</p>
+			<p>&copy; ' . wp_date('Y') . ' ' . esc_html($site_name) . '</p>
 			<p><a href="' . esc_url($site_url) . '">' . esc_html__('Visit our website', 'pn-tasks-manager') . '</a></p>
 		</div>
 	</div>
@@ -183,6 +196,26 @@ class PN_TASKS_MANAGER_Email_Templates {
 	}
 
 	/**
+	 * Video-call / WhatsApp fallback / ICS blocks from the features
+	 * layer (already escaped there), or '' when unavailable.
+	 */
+	private static function pn_tasks_manager_features_html($context, $kind) {
+		if (!class_exists('PN_TASKS_MANAGER_Features') || empty($context['id'])) {
+			return '';
+		}
+		if ($kind === 'video') {
+			return PN_TASKS_MANAGER_Features::email_video_html($context['id']);
+		}
+		if ($kind === 'whatsapp') {
+			return PN_TASKS_MANAGER_Features::email_whatsapp_html($context['id']);
+		}
+		if ($kind === 'ics') {
+			return PN_TASKS_MANAGER_Features::email_ics_html($context['id']);
+		}
+		return '';
+	}
+
+	/**
 	 * Appointment request email template.
 	 *
 	 * @param array $context Appointment data.
@@ -211,6 +244,7 @@ class PN_TASKS_MANAGER_Email_Templates {
 
 		$content .= '</div>';
 
+		$content .= self::pn_tasks_manager_features_html($context, 'video');
 		$content .= '<p><a href="' . esc_url(admin_url('post.php?post=' . $context['id'] . '&action=edit')) . '" class="button">' . esc_html__('View Appointment', 'pn-tasks-manager') . '</a></p>';
 
 		return $content;
@@ -244,6 +278,8 @@ class PN_TASKS_MANAGER_Email_Templates {
 
 		$content .= '</div>';
 
+		$content .= self::pn_tasks_manager_features_html($context, 'video');
+		$content .= self::pn_tasks_manager_features_html($context, 'ics');
 		$content .= '<p>' . esc_html__('You will receive a reminder 24 hours before your appointment.', 'pn-tasks-manager') . '</p>';
 		$content .= '<p>' . esc_html__('If you need to cancel or reschedule, please contact us as soon as possible.', 'pn-tasks-manager') . '</p>';
 
@@ -278,6 +314,9 @@ class PN_TASKS_MANAGER_Email_Templates {
 
 		$content .= '</div>';
 
+		$content .= self::pn_tasks_manager_features_html($context, 'video');
+		$content .= self::pn_tasks_manager_features_html($context, 'whatsapp');
+		$content .= self::pn_tasks_manager_features_html($context, 'ics');
 		$content .= '<p>' . esc_html__('We look forward to seeing you!', 'pn-tasks-manager') . '</p>';
 
 		return $content;
@@ -377,6 +416,8 @@ class PN_TASKS_MANAGER_Email_Templates {
 
 		$content .= '</div>';
 
+		$content .= self::pn_tasks_manager_features_html($context, 'video');
+		$content .= self::pn_tasks_manager_features_html($context, 'ics');
 		$content .= '<p>' . esc_html__('You will receive a reminder 24 hours before your appointment.', 'pn-tasks-manager') . '</p>';
 		$content .= '<p>' . esc_html__('If you need to cancel or reschedule, please contact us as soon as possible.', 'pn-tasks-manager') . '</p>';
 

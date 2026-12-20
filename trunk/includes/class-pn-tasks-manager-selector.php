@@ -31,6 +31,10 @@ class PN_TASKS_MANAGER_Selector {
     }
 
     public function enqueue_scripts() {
+        // Only where the Tasks assets load: own admin screens / Tasks pages.
+        if (class_exists('PN_TASKS_MANAGER_Common') && !PN_TASKS_MANAGER_Common::pn_tasks_manager_should_enqueue()) {
+            return;
+        }
         wp_enqueue_style(
             'pn-tasks-manager-selector',
             plugin_dir_url(__FILE__) . 'assets/css/pn-tasks-manager-selector.css',

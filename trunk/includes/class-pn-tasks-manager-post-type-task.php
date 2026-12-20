@@ -26,6 +26,7 @@ class PN_TASKS_MANAGER_Post_Type_Task {
       'post_type' => 'page',
       'post_status' => 'publish',
       'numberposts' => -1,
+      'no_found_rows' => true,
       'fields' => 'ids',
     ]);
     if (!empty($pages)) {
@@ -233,6 +234,27 @@ class PN_TASKS_MANAGER_Post_Type_Task {
           'label' => __('Repeat until', 'pn-tasks-manager'),
           'placeholder' => __('Repeat until', 'pn-tasks-manager'),
         ];
+        $pn_tasks_manager_fields_meta['pn_tasks_manager_task_repeat_limit'] = [
+          'id' => 'pn_tasks_manager_task_repeat_limit',
+          'class' => 'pn-tasks-manager-input pn-tasks-manager-width-100-percent',
+          'input' => 'input',
+          'type' => 'number',
+          'min' => 0,
+          'max' => 1000,
+          'parent' => 'pn_tasks_manager_task_repeat',
+          'parent_option' => 'on',
+          'label' => __('Maximum occurrences (0 = no limit)', 'pn-tasks-manager'),
+          'placeholder' => '0',
+          'description' => __('Completing a repeating task creates the next occurrence (daily, weekly or monthly). Stop after this many occurrences in total; the repeat-until date also applies.', 'pn-tasks-manager'),
+        ];
+      $pn_tasks_manager_fields_meta['pn_tasks_manager_task_parent'] = [
+        'id' => 'pn_tasks_manager_task_parent',
+        'class' => 'pn-tasks-manager-select pn-tasks-manager-width-100-percent',
+        'input' => 'select',
+        'label' => __('Parent task (subtask of)', 'pn-tasks-manager'),
+        'description' => __('Make this task a subtask of another task you can edit. The parent shows a checklist with progress.', 'pn-tasks-manager'),
+        'options' => class_exists('PN_TASKS_MANAGER_Phase2') ? PN_TASKS_MANAGER_Phase2::parent_task_options($task_id) : ['' => __('No parent task', 'pn-tasks-manager')],
+      ];
       $pn_tasks_manager_fields_meta['pn_tasks_manager_task_owners'] = [
         'id' => 'pn_tasks_manager_task_owners',
         'class' => 'pn-tasks-manager-select pn-tasks-manager-width-100-percent',
@@ -424,7 +446,7 @@ class PN_TASKS_MANAGER_Post_Type_Task {
       'edit_item'           => esc_html(__('Edit Task', 'pn-tasks-manager')),
       'update_item'         => esc_html(__('Update Task', 'pn-tasks-manager')),
       'search_items'        => esc_html(__('Search Tasks', 'pn-tasks-manager')),
-      'not_found'           => esc_html(__('Not Task found', 'pn-tasks-manager')),
+      'not_found'           => esc_html(__('No tasks yet. Create your first task to get started.', 'pn-tasks-manager')),
       'not_found_in_trash'  => esc_html(__('Not Task found in Trash', 'pn-tasks-manager')),
     ];
 
@@ -458,6 +480,94 @@ class PN_TASKS_MANAGER_Post_Type_Task {
   }
 
   /**
+   * Add Due date / Status columns to the tasks list in wp-admin
+   * and drop the native Comments column (task comments live in
+   * post meta, not in WP comments, so that column is always empty).
+   *
+   * @since 1.0.85
+   */
+  public function pn_tasks_manager_task_custom_columns($columns) {
+    unset($columns['comments']);
+    $new_columns = [];
+    foreach ($columns as $key => $label) {
+      $new_columns[$key] = $label;
+      if ($key === 'title') {
+        $new_columns['pn_task_due_date'] = __('Due date', 'pn-tasks-manager');
+        $new_columns['pn_task_status'] = __('Status', 'pn-tasks-manager');
+      }
+    }
+    if (!isset($new_columns['pn_task_due_date'])) {
+      $new_columns['pn_task_due_date'] = __('Due date', 'pn-tasks-manager');
+      $new_columns['pn_task_status'] = __('Status', 'pn-tasks-manager');
+    }
+    return $new_columns;
+  }
+
+  /**
+   * Populate the Due date / Status task columns.
+   *
+   * @since 1.0.85
+   */
+  public function pn_tasks_manager_task_custom_column_content($column, $post_id) {
+    if ($column === 'pn_task_due_date') {
+      $date = get_post_meta($post_id, 'pn_tasks_manager_task_date', true);
+      $time = get_post_meta($post_id, 'pn_tasks_manager_task_time', true);
+      if (!$date) {
+        echo '—';
+        return;
+      }
+      $formatted = date_i18n(get_option('date_format'), strtotime($date));
+      if ($time) {
+        $formatted .= ' ' . $time;
+      }
+      $completed = get_post_meta($post_id, 'pn_tasks_manager_task_completed', true) === 'on';
+      if (!$completed && $date < wp_date('Y-m-d')) {
+        echo '<strong style="color: #d63638;">' . esc_html($formatted) . '</strong>';
+      } else {
+        echo esc_html($formatted);
+      }
+    } elseif ($column === 'pn_task_status') {
+      $completed = get_post_meta($post_id, 'pn_tasks_manager_task_completed', true) === 'on';
+      $date = get_post_meta($post_id, 'pn_tasks_manager_task_date', true);
+      if ($completed) {
+        echo '<span class="dashicons dashicons-yes-alt" style="color: #00a32a;"></span> ';
+        echo '<strong style="color: #00a32a;">' . esc_html__('Completed', 'pn-tasks-manager') . '</strong>';
+      } elseif ($date && $date < wp_date('Y-m-d')) {
+        echo '<span class="dashicons dashicons-warning" style="color: #d63638;"></span> ';
+        echo '<strong style="color: #d63638;">' . esc_html__('Overdue', 'pn-tasks-manager') . '</strong>';
+      } else {
+        echo '<span class="dashicons dashicons-clock" style="color: #dba617;"></span> ';
+        echo esc_html__('Pending', 'pn-tasks-manager');
+      }
+    }
+  }
+
+  /**
+   * Make the Due date task column sortable.
+   *
+   * @since 1.0.85
+   */
+  public function pn_tasks_manager_task_sortable_columns($columns) {
+    $columns['pn_task_due_date'] = 'pn_task_due_date';
+    return $columns;
+  }
+
+  /**
+   * Sort tasks by due date meta when the column is clicked.
+   *
+   * @since 1.0.85
+   */
+  public function pn_tasks_manager_task_orderby($query) {
+    if (!is_admin() || !$query->is_main_query() || $query->get('post_type') !== 'pn_tasks_task') {
+      return;
+    }
+    if ($query->get('orderby') === 'pn_task_due_date') {
+      $query->set('meta_key', 'pn_tasks_manager_task_date');
+      $query->set('orderby', 'meta_value');
+    }
+  }
+
+  /**
    * Add Task dashboard metabox.
    *
    * @since    1.0.0
@@ -471,7 +581,7 @@ class PN_TASKS_MANAGER_Post_Type_Task {
    * but allow Gutenberg/editor to function for logged-in users.
    */
   public function pn_tasks_manager_hide_task_rest_endpoints($endpoints) {
-    if (is_user_logged_in()) {
+    if (current_user_can('edit_posts')) {
       return $endpoints;
     }
 
@@ -801,7 +911,7 @@ class PN_TASKS_MANAGER_Post_Type_Task {
                     $task_comments = [];
                   }
 
-                  $timestamp = current_time('timestamp');
+                  $timestamp = time();
                   $task_comments[$timestamp] = [
                     'comment' => $comment,
                     'user_id' => get_current_user_id(),
@@ -981,7 +1091,7 @@ class PN_TASKS_MANAGER_Post_Type_Task {
     ?>
       <div class="pn-tasks-manager-cpt-list pn-tasks-manager-pn_tasks_task-list pn-tasks-manager-mb-100 pn-tasks-manager-pb-100 pn-tasks-manager-max-width-700 pn-tasks-manager-margin-auto">
         <?php if (!is_user_logged_in()): ?>
-          <?php echo do_shortcode('[pn-tasks-manager-call-to-action pn_tasks_manager_call_to_action_icon="error_outline" pn_tasks_manager_call_to_action_title="' . esc_html__('Access denied', 'pn-tasks-manager') . '" pn_tasks_manager_call_to_action_content="' . esc_html__('Log in or create an account to create and manage tasks.', 'pn-tasks-manager') . '" pn_tasks_manager_call_to_action_button_text="' . esc_html__('Create account', 'pn-tasks-manager') . '" pn_tasks_manager_call_to_action_button_link="' . esc_url(wp_registration_url()) . '"]'); ?>
+          <?php echo wp_kses_post(do_shortcode('[pn-tasks-manager-call-to-action pn_tasks_manager_call_to_action_icon="error_outline" pn_tasks_manager_call_to_action_title="' . esc_html__('Access denied', 'pn-tasks-manager') . '" pn_tasks_manager_call_to_action_content="' . esc_html__('Log in or create an account to create and manage tasks.', 'pn-tasks-manager') . '" pn_tasks_manager_call_to_action_button_text="' . esc_html__('Create account', 'pn-tasks-manager') . '" pn_tasks_manager_call_to_action_button_link="' . esc_url(wp_registration_url()) . '"]')); ?>
         <?php else: ?>
           <div class="pn-tasks-manager-cpt-search-container pn-tasks-manager-mb-20 pn-tasks-manager-text-align-right">
             <div class="pn-tasks-manager-cpt-search-wrapper pn-tasks-manager-pn_tasks_task-search-wrapper">
@@ -1020,8 +1130,9 @@ class PN_TASKS_MANAGER_Post_Type_Task {
     $task_atts = [
       'fields' => 'ids',
       'numberposts' => -1,
+      'no_found_rows' => true,
       'post_type' => 'pn_tasks_task',
-      'post_status' => 'any', 
+      'post_status' => 'any',
       'orderby' => $orderby === 'title' ? 'title' : 'date',
       'order' => $orderby === 'title' ? 'ASC' : 'DESC',
       'meta_query' => [
@@ -1093,6 +1204,22 @@ class PN_TASKS_MANAGER_Post_Type_Task {
                     <?php endif; ?>
                     <span><?php echo esc_html(get_the_title($task_id)); ?></span>
                   </a>
+                  <?php
+                  $pn_subtask_progress = class_exists('PN_TASKS_MANAGER_Phase2') ? PN_TASKS_MANAGER_Phase2::subtask_progress($task_id) : null;
+                  if ($pn_subtask_progress && $pn_subtask_progress['total'] > 0): ?>
+                    <div class="pn-tasks-manager-task-list-meta">
+                      <small class="pn-tasks-manager-task-list-meta-subtasks">
+                        <i class="material-icons-outlined" style="font-size: 14px; vertical-align: text-bottom;">checklist</i>
+                        <?php echo esc_html(sprintf(
+                          /* translators: 1: done, 2: total, 3: percent */
+                          __('Subtasks: %1$d/%2$d (%3$d%%)', 'pn-tasks-manager'),
+                          $pn_subtask_progress['done'],
+                          $pn_subtask_progress['total'],
+                          $pn_subtask_progress['percent']
+                        )); ?>
+                      </small>
+                    </div>
+                  <?php endif; ?>
                   <?php if (!empty($task_date) || !empty($task_owners_names)): ?>
                     <div class="pn-tasks-manager-task-list-meta">
                       <?php if (!empty($task_date)): ?>
@@ -1247,6 +1374,17 @@ class PN_TASKS_MANAGER_Post_Type_Task {
       $is_owner = in_array($current_user_id, $task_owners);
     }
 
+    // Visibility mirrors the calendar: administrators and assigned
+    // owners see the task; anyone else only when the task is explicitly
+    // public and published. This view is reachable through the nopriv
+    // AJAX dispatcher, so without this check any visitor could read
+    // private tasks by enumerating IDs.
+    $is_public_task = get_post_meta($task_id, 'pn_tasks_manager_task_public', true) === 'on'
+      && $task->post_status === 'publish';
+    if (!$is_administrator && !$is_owner && !$is_public_task) {
+      return '<div class="pn_tasks_manager_task-view pn-tasks-manager-p-30"><p class="pn-tasks-manager-text-align-center">' . esc_html__('Task not found', 'pn-tasks-manager') . '</p></div>';
+    }
+
     // Always show view-only mode for pn_tasks_manager_task_view
     // The completion form (pn_tasks_manager_task_check) is accessed separately via the menu
     
@@ -1295,7 +1433,7 @@ class PN_TASKS_MANAGER_Post_Type_Task {
                   continue;
                 }
                 
-                if (empty($pn_tasks_manager_field['id']) || in_array($pn_tasks_manager_field['id'], ['pn_tasks_manager_task_title', 'pn_tasks_manager_task_description', 'pn_tasks_manager_ajax_nonce', 'pn_tasks_manager_task_form'])) {
+                if (empty($pn_tasks_manager_field['id']) || in_array($pn_tasks_manager_field['id'], ['pn_tasks_manager_task_title', 'pn_tasks_manager_task_description', 'pn_tasks_manager_ajax_nonce', 'pn_tasks_manager_task_form', 'pn_tasks_manager_task_parent'])) {
                   continue;
                 }
                 
@@ -1378,6 +1516,12 @@ class PN_TASKS_MANAGER_Post_Type_Task {
           }
           ?>
 
+          <?php
+          // Subtask checklist with progress (editors of the parent only).
+          if (class_exists('PN_TASKS_MANAGER_Phase2')) {
+            echo wp_kses(PN_TASKS_MANAGER_Phase2::render_subtask_checklist($task_id), PN_TASKS_MANAGER_KSES);
+          }
+          ?>
           <?php if ($is_owner || $is_administrator): ?>
             <div class="pn-tasks-manager-text-align-right pn-tasks-manager-task" data-pn_tasks_manager_task-id="<?php echo esc_attr($task_id); ?>">
               <a href="#" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-popup-open-ajax" data-pn-tasks-manager-popup-id="pn-tasks-manager-popup-pn_tasks_task-edit" data-pn-tasks-manager-ajax-type="pn_tasks_manager_task_edit"><?php esc_html_e('Edit Task', 'pn-tasks-manager'); ?></a>
@@ -1475,6 +1619,17 @@ class PN_TASKS_MANAGER_Post_Type_Task {
     if ($current_user_id > 0) {
       $task_owners = $this->pn_tasks_manager_task_owners($task_id);
       $is_owner = in_array($current_user_id, $task_owners);
+    }
+
+    // Visibility mirrors the calendar: administrators and assigned
+    // owners see the task; anyone else only when the task is explicitly
+    // public and published. This view is reachable through the nopriv
+    // AJAX dispatcher, so without this check any visitor could read
+    // private tasks by enumerating IDs.
+    $is_public_task = get_post_meta($task_id, 'pn_tasks_manager_task_public', true) === 'on'
+      && $task->post_status === 'publish';
+    if (!$is_administrator && !$is_owner && !$is_public_task) {
+      return '<div class="pn_tasks_manager_task-view pn-tasks-manager-p-30"><p class="pn-tasks-manager-text-align-center">' . esc_html__('Task not found', 'pn-tasks-manager') . '</p></div>';
     }
     
     $can_edit = $is_administrator || $is_owner;
@@ -1766,6 +1921,7 @@ class PN_TASKS_MANAGER_Post_Type_Task {
       'post_type' => 'pn_tasks_task',
       'post_status' => 'publish',
       'numberposts' => -1,
+      'no_found_rows' => true,
       'meta_query' => [
         [
           'key' => 'pn_tasks_manager_task_repeat',
@@ -1779,9 +1935,19 @@ class PN_TASKS_MANAGER_Post_Type_Task {
       return;
     }
 
-    $current_time = current_time('timestamp');
-    
+    $current_time = time();
+
     foreach ($repeated_tasks as $task_id) {
+      // Phase 2: completing a repeating task already generated the
+      // next occurrence and stopped this one repeating, so anything
+      // still repeating + completed here predates that (or was
+      // completed without the meta hook). Generate its next
+      // occurrence instead of resurrecting the completed task.
+      if (class_exists('PN_TASKS_MANAGER_Phase2')
+        && get_post_meta($task_id, 'pn_tasks_manager_task_completed', true) === 'on') {
+        PN_TASKS_MANAGER_Phase2::maybe_generate_next_occurrence($task_id);
+        continue;
+      }
       $task_date = get_post_meta($task_id, 'pn_tasks_manager_task_date', true);
       $task_time = get_post_meta($task_id, 'pn_tasks_manager_task_time', true);
       $task_completed = get_post_meta($task_id, 'pn_tasks_manager_task_completed', true);

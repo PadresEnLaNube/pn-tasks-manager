@@ -167,6 +167,62 @@ class PN_TASKS_MANAGER_Settings
       'parent_option' => 'on',
     ];
 
+    $pn_tasks_manager_options['pn_tasks_manager_booking_buffer_before'] = [
+      'id' => 'pn_tasks_manager_booking_buffer_before',
+      'class' => 'pn-tasks-manager-input pn-tasks-manager-width-100-percent',
+      'input' => 'input',
+      'type' => 'number',
+      'min' => 0,
+      'max' => 240,
+      'label' => __('Buffer before appointment (minutes)', 'pn-tasks-manager'),
+      'placeholder' => '0',
+      'description' => __('Preparation time blocked before each appointment. Slots that would eat into this buffer are shown as unavailable and rejected on booking. 0 disables it. Each booking instance can override this in its own configuration.', 'pn-tasks-manager'),
+      'parent' => 'pn_tasks_manager_booking_enabled',
+      'parent_option' => 'on',
+    ];
+
+    $pn_tasks_manager_options['pn_tasks_manager_booking_buffer_after'] = [
+      'id' => 'pn_tasks_manager_booking_buffer_after',
+      'class' => 'pn-tasks-manager-input pn-tasks-manager-width-100-percent',
+      'input' => 'input',
+      'type' => 'number',
+      'min' => 0,
+      'max' => 240,
+      'label' => __('Buffer after appointment (minutes)', 'pn-tasks-manager'),
+      'placeholder' => '0',
+      'description' => __('Wrap-up time blocked after each appointment. Slots that would eat into this buffer are shown as unavailable and rejected on booking. 0 disables it. Each booking instance can override this in its own configuration.', 'pn-tasks-manager'),
+      'parent' => 'pn_tasks_manager_booking_enabled',
+      'parent_option' => 'on',
+    ];
+
+    $pn_tasks_manager_options['pn_tasks_manager_booking_min_notice_hours'] = [
+      'id' => 'pn_tasks_manager_booking_min_notice_hours',
+      'class' => 'pn-tasks-manager-input pn-tasks-manager-width-100-percent',
+      'input' => 'input',
+      'type' => 'number',
+      'min' => 0,
+      'max' => 720,
+      'label' => __('Minimum booking notice (hours)', 'pn-tasks-manager'),
+      'placeholder' => '0',
+      'description' => __('Appointments must start at least this many hours from now. Earlier slots are hidden and rejected on booking. 0 disables it. Each booking instance can override this in its own configuration.', 'pn-tasks-manager'),
+      'parent' => 'pn_tasks_manager_booking_enabled',
+      'parent_option' => 'on',
+    ];
+
+    $pn_tasks_manager_options['pn_tasks_manager_booking_max_advance_days'] = [
+      'id' => 'pn_tasks_manager_booking_max_advance_days',
+      'class' => 'pn-tasks-manager-input pn-tasks-manager-width-100-percent',
+      'input' => 'input',
+      'type' => 'number',
+      'min' => 0,
+      'max' => 730,
+      'label' => __('Maximum booking advance (days)', 'pn-tasks-manager'),
+      'placeholder' => '0',
+      'description' => __('Appointments can be booked at most this many days ahead. Later dates are shown as unavailable and rejected on booking. 0 means no limit. Each booking instance can override this in its own configuration.', 'pn-tasks-manager'),
+      'parent' => 'pn_tasks_manager_booking_enabled',
+      'parent_option' => 'on',
+    ];
+
     $pn_tasks_manager_options['pn_tasks_manager_booking_welcome_image'] = [
       'id' => 'pn_tasks_manager_booking_welcome_image',
       'input' => 'image',
@@ -362,8 +418,459 @@ class PN_TASKS_MANAGER_Settings
       'parent_option' => 'on',
     ];
 
+    // WhatsApp reminders + video calls subsection
+    $pn_tasks_manager_options['pn_tasks_manager_features_section_start'] = [
+      'id' => 'pn_tasks_manager_features_section_start',
+      'section' => 'start',
+      'label' => __('WhatsApp Reminders & Video Calls', 'pn-tasks-manager'),
+      'description' => __('Automatic WhatsApp reminders use the official WhatsApp Cloud API and an approved template message; they are off until you save your credentials below. Without them nothing can be sent automatically: set your business WhatsApp number and clients get a pre-filled wa.me link in the reminder email and on their appointment management page instead. Video-call links are generated when an appointment is confirmed.', 'pn-tasks-manager'),
+      'parent' => 'pn_tasks_manager_booking_enabled',
+      'parent_option' => 'on',
+    ];
+
+    $pn_tasks_manager_options['pn_tasks_manager_whatsapp_enabled'] = [
+      'id' => 'pn_tasks_manager_whatsapp_enabled',
+      'class' => 'pn-tasks-manager-input pn-tasks-manager-width-100-percent',
+      'input' => 'select',
+      'value' => 'off',
+      'options' => [
+        'off' => __('Disabled', 'pn-tasks-manager'),
+        'on' => __('Enabled', 'pn-tasks-manager'),
+      ],
+      'label' => __('WhatsApp appointment reminders', 'pn-tasks-manager'),
+      'description' => __('Send a WhatsApp template reminder before each confirmed appointment. Requires the Cloud API settings below; clients must opt in on the booking form and give their number in international format (+country code).', 'pn-tasks-manager'),
+      'parent' => 'pn_tasks_manager_booking_enabled',
+      'parent_option' => 'on',
+    ];
+
+    $pn_tasks_manager_options['pn_tasks_manager_whatsapp_phone_number_id'] = [
+      'id' => 'pn_tasks_manager_whatsapp_phone_number_id',
+      'class' => 'pn-tasks-manager-input pn-tasks-manager-width-100-percent',
+      'input' => 'input',
+      'type' => 'text',
+      'label' => __('WhatsApp phone number ID', 'pn-tasks-manager'),
+      'placeholder' => '123456789012345',
+      'description' => __('The phone number ID from your Meta app (WhatsApp > API Setup), not the phone number itself.', 'pn-tasks-manager'),
+      'parent' => 'pn_tasks_manager_booking_enabled',
+      'parent_option' => 'on',
+    ];
+
+    $pn_tasks_manager_options['pn_tasks_manager_whatsapp_access_token'] = [
+      'id' => 'pn_tasks_manager_whatsapp_access_token',
+      'class' => 'pn-tasks-manager-input pn-tasks-manager-width-100-percent',
+      'input' => 'input',
+      'type' => 'password',
+      'label' => __('WhatsApp access token', 'pn-tasks-manager'),
+      'placeholder' => __('Permanent access token', 'pn-tasks-manager'),
+      'description' => __('Stored encrypted (requires the PHP sodium extension), shown masked, and never included in settings export/import. Leave the masked value untouched to keep the current token; clear the field to remove it. Use a permanent token from a Meta system user, not the temporary 24-hour token.', 'pn-tasks-manager'),
+      'parent' => 'pn_tasks_manager_booking_enabled',
+      'parent_option' => 'on',
+    ];
+
+    $pn_tasks_manager_options['pn_tasks_manager_whatsapp_template_name'] = [
+      'id' => 'pn_tasks_manager_whatsapp_template_name',
+      'class' => 'pn-tasks-manager-input pn-tasks-manager-width-100-percent',
+      'input' => 'input',
+      'type' => 'text',
+      'label' => __('WhatsApp template name', 'pn-tasks-manager'),
+      'placeholder' => 'appointment_reminder',
+      'description' => __('Name of your approved template in Meta Business Manager. The template body must have exactly four variables: {{1}} client name, {{2}} date, {{3}} time, {{4}} video-call or management link. Example: "Hello {{1}}, this is a reminder about your appointment on {{2}} at {{3}}. Join or manage it here: {{4}}"', 'pn-tasks-manager'),
+      'parent' => 'pn_tasks_manager_booking_enabled',
+      'parent_option' => 'on',
+    ];
+
+    $pn_tasks_manager_options['pn_tasks_manager_whatsapp_template_language'] = [
+      'id' => 'pn_tasks_manager_whatsapp_template_language',
+      'class' => 'pn-tasks-manager-input pn-tasks-manager-width-100-percent',
+      'input' => 'input',
+      'type' => 'text',
+      'value' => 'en_US',
+      'label' => __('WhatsApp template language', 'pn-tasks-manager'),
+      'placeholder' => 'en_US',
+      'description' => __('Language code of the approved template, exactly as registered in Meta (e.g. en_US, es, es_ES).', 'pn-tasks-manager'),
+      'parent' => 'pn_tasks_manager_booking_enabled',
+      'parent_option' => 'on',
+    ];
+
+    $pn_tasks_manager_options['pn_tasks_manager_whatsapp_reminder_hours'] = [
+      'id' => 'pn_tasks_manager_whatsapp_reminder_hours',
+      'class' => 'pn-tasks-manager-input pn-tasks-manager-width-100-percent',
+      'input' => 'input',
+      'type' => 'number',
+      'min' => 1,
+      'max' => 168,
+      'value' => '24',
+      'label' => __('WhatsApp reminder hours before appointment', 'pn-tasks-manager'),
+      'placeholder' => '24',
+      'description' => __('Send the WhatsApp reminder this many hours before the appointment (default: 24). Appointments booked inside that window are reminded a few minutes after booking.', 'pn-tasks-manager'),
+      'parent' => 'pn_tasks_manager_booking_enabled',
+      'parent_option' => 'on',
+    ];
+
+    $pn_tasks_manager_options['pn_tasks_manager_whatsapp_api_version'] = [
+      'id' => 'pn_tasks_manager_whatsapp_api_version',
+      'class' => 'pn-tasks-manager-input pn-tasks-manager-width-100-percent',
+      'input' => 'input',
+      'type' => 'text',
+      'value' => 'v21.0',
+      'label' => __('WhatsApp Graph API version', 'pn-tasks-manager'),
+      'placeholder' => 'v21.0',
+      'description' => __('Graph API version used for sending. Leave as is unless Meta tells you to move to a newer version.', 'pn-tasks-manager'),
+      'parent' => 'pn_tasks_manager_booking_enabled',
+      'parent_option' => 'on',
+    ];
+
+    $pn_tasks_manager_options['pn_tasks_manager_whatsapp_business_number'] = [
+      'id' => 'pn_tasks_manager_whatsapp_business_number',
+      'class' => 'pn-tasks-manager-input pn-tasks-manager-width-100-percent',
+      'input' => 'input',
+      'type' => 'text',
+      'label' => __('Business WhatsApp number (wa.me fallback)', 'pn-tasks-manager'),
+      'placeholder' => '+34612345678',
+      'description' => __('Your WhatsApp number in international format, including country code. Clients get a pre-filled wa.me link to this number in the reminder email and on their appointment management page. This link works without Cloud API credentials, but the client has to tap it: it cannot send anything by itself.', 'pn-tasks-manager'),
+      'parent' => 'pn_tasks_manager_booking_enabled',
+      'parent_option' => 'on',
+    ];
+
+    $pn_tasks_manager_options['pn_tasks_manager_video_provider'] = [
+      'id' => 'pn_tasks_manager_video_provider',
+      'class' => 'pn-tasks-manager-input pn-tasks-manager-width-100-percent',
+      'input' => 'select',
+      'value' => 'jitsi',
+      'options' => [
+        'jitsi' => __('Jitsi (automatic unique room, no keys needed)', 'pn-tasks-manager'),
+        'zoom' => __('Zoom (manual link below)', 'pn-tasks-manager'),
+        'meet' => __('Google Meet (manual link below)', 'pn-tasks-manager'),
+        'custom' => __('Custom (manual link below)', 'pn-tasks-manager'),
+        'none' => __('Disabled', 'pn-tasks-manager'),
+      ],
+      'label' => __('Video-call provider', 'pn-tasks-manager'),
+      'description' => __('A video-call link is generated when an appointment is confirmed and included in the confirmation and reminder emails, the calendar (.ics) file and the appointment management page. Jitsi creates a unique room per appointment with no account or keys. Zoom and Google Meet use the single manual link below for every appointment: creating unique meetings would need OAuth access to your Zoom/Google account, which this plugin does not collect.', 'pn-tasks-manager'),
+      'parent' => 'pn_tasks_manager_booking_enabled',
+      'parent_option' => 'on',
+    ];
+
+    $pn_tasks_manager_options['pn_tasks_manager_video_jitsi_domain'] = [
+      'id' => 'pn_tasks_manager_video_jitsi_domain',
+      'class' => 'pn-tasks-manager-input pn-tasks-manager-width-100-percent',
+      'input' => 'input',
+      'type' => 'text',
+      'value' => 'meet.jit.si',
+      'label' => __('Jitsi domain', 'pn-tasks-manager'),
+      'placeholder' => 'meet.jit.si',
+      'description' => __('Public Jitsi server, or your own self-hosted Jitsi domain.', 'pn-tasks-manager'),
+      'parent' => 'pn_tasks_manager_booking_enabled',
+      'parent_option' => 'on',
+    ];
+
+    $pn_tasks_manager_options['pn_tasks_manager_video_manual_url'] = [
+      'id' => 'pn_tasks_manager_video_manual_url',
+      'class' => 'pn-tasks-manager-input pn-tasks-manager-width-100-percent',
+      'input' => 'input',
+      'type' => 'url',
+      'label' => __('Manual video-call link (Zoom / Meet / custom)', 'pn-tasks-manager'),
+      'placeholder' => 'https://zoom.us/j/1234567890',
+      'description' => __('HTTPS link used for every appointment when the provider is Zoom, Google Meet or custom (for example your Zoom personal meeting room). It is copied onto each appointment when it is confirmed, so changing it later does not break links already sent.', 'pn-tasks-manager'),
+      'parent' => 'pn_tasks_manager_booking_enabled',
+      'parent_option' => 'on',
+    ];
+
+    $pn_tasks_manager_options['pn_tasks_manager_features_section_end'] = [
+      'id' => 'pn_tasks_manager_features_section_end',
+      'section' => 'end',
+      'parent' => 'pn_tasks_manager_booking_enabled',
+      'parent_option' => 'on',
+    ];
+
+    // External calendar sync + waitlist subsection
+    $pn_tasks_manager_options['pn_tasks_manager_phase2_section_start'] = [
+      'id' => 'pn_tasks_manager_phase2_section_start',
+      'section' => 'start',
+      'label' => __('External Calendar Sync & Waitlist', 'pn-tasks-manager'),
+      'description' => __('Block booking slots with the busy times from your own calendar (read-only: nothing is written back, and only busy start/end times are stored, never event titles or attendees). Sync runs hourly by WP Cron; the last result and any error are shown at the top of this screen. The waitlist lets visitors join a queue for a full slot and emails the first person when a cancellation frees it, holding the slot until the offer expires.', 'pn-tasks-manager'),
+      'parent' => 'pn_tasks_manager_booking_enabled',
+      'parent_option' => 'on',
+    ];
+
+    $pn_tasks_manager_options['pn_tasks_manager_external_calendar_enabled'] = [
+      'id' => 'pn_tasks_manager_external_calendar_enabled',
+      'class' => 'pn-tasks-manager-input pn-tasks-manager-width-100-percent',
+      'input' => 'select',
+      'value' => 'off',
+      'options' => [
+        'off' => __('Disabled', 'pn-tasks-manager'),
+        'on' => __('Enabled', 'pn-tasks-manager'),
+      ],
+      'label' => __('External calendar sync (read-only)', 'pn-tasks-manager'),
+      'description' => __('Busy times from the calendar(s) below block booking availability. Requires at least one source below and WP Cron running.', 'pn-tasks-manager'),
+      'parent' => 'pn_tasks_manager_booking_enabled',
+      'parent_option' => 'on',
+    ];
+
+    $pn_tasks_manager_options['pn_tasks_manager_external_calendar_ical_url'] = [
+      'id' => 'pn_tasks_manager_external_calendar_ical_url',
+      'class' => 'pn-tasks-manager-input pn-tasks-manager-width-100-percent',
+      'input' => 'input',
+      'type' => 'password',
+      'label' => __('Private iCal URL (Google / Outlook)', 'pn-tasks-manager'),
+      'placeholder' => 'https://calendar.google.com/calendar/ical/.../basic.ics',
+      'description' => __('Google Calendar: Settings > your calendar > Integrate calendar > "Secret address in iCal format". Outlook: Settings > Calendar > Shared calendars > Publish a calendar > ICS link. Anyone with this URL can read that calendar, so it is stored encrypted (requires the PHP sodium extension), shown masked, and never included in settings export/import. Leave the masked value untouched to keep it; clear the field to remove it. HTTPS only.', 'pn-tasks-manager'),
+      'parent' => 'pn_tasks_manager_booking_enabled',
+      'parent_option' => 'on',
+    ];
+
+    $pn_tasks_manager_options['pn_tasks_manager_external_calendar_caldav_url'] = [
+      'id' => 'pn_tasks_manager_external_calendar_caldav_url',
+      'class' => 'pn-tasks-manager-input pn-tasks-manager-width-100-percent',
+      'input' => 'input',
+      'type' => 'password',
+      'label' => __('CalDAV calendar URL (optional)', 'pn-tasks-manager'),
+      'placeholder' => 'https://nextcloud.example.com/remote.php/dav/calendars/user/personal/',
+      'description' => __('Direct URL of one CalDAV calendar collection, with the username and an app password below (basic auth: Nextcloud, ownCloud, Fastmail, ...). There is no CalDAV discovery and no OAuth, so Google, Outlook and iCloud calendars must use the private iCal URL above instead. Stored encrypted and masked like the iCal URL. HTTPS only, port 443.', 'pn-tasks-manager'),
+      'parent' => 'pn_tasks_manager_booking_enabled',
+      'parent_option' => 'on',
+    ];
+
+    $pn_tasks_manager_options['pn_tasks_manager_external_calendar_caldav_username'] = [
+      'id' => 'pn_tasks_manager_external_calendar_caldav_username',
+      'class' => 'pn-tasks-manager-input pn-tasks-manager-width-100-percent',
+      'input' => 'input',
+      'type' => 'text',
+      'label' => __('CalDAV username', 'pn-tasks-manager'),
+      'parent' => 'pn_tasks_manager_booking_enabled',
+      'parent_option' => 'on',
+    ];
+
+    $pn_tasks_manager_options['pn_tasks_manager_external_calendar_caldav_password'] = [
+      'id' => 'pn_tasks_manager_external_calendar_caldav_password',
+      'class' => 'pn-tasks-manager-input pn-tasks-manager-width-100-percent',
+      'input' => 'input',
+      'type' => 'password',
+      'label' => __('CalDAV app password', 'pn-tasks-manager'),
+      'description' => __('Use an app password, not your main account password. Stored encrypted, shown masked, and never included in settings export/import.', 'pn-tasks-manager'),
+      'parent' => 'pn_tasks_manager_booking_enabled',
+      'parent_option' => 'on',
+    ];
+
+    $pn_tasks_manager_options['pn_tasks_manager_waitlist_enabled'] = [
+      'id' => 'pn_tasks_manager_waitlist_enabled',
+      'class' => 'pn-tasks-manager-input pn-tasks-manager-width-100-percent',
+      'input' => 'select',
+      'value' => 'on',
+      'options' => [
+        'on' => __('Enabled', 'pn-tasks-manager'),
+        'off' => __('Disabled', 'pn-tasks-manager'),
+      ],
+      'label' => __('Booking waitlist', 'pn-tasks-manager'),
+      'description' => __('Visitors can join the waitlist for a full slot with their email and explicit consent. When a cancellation frees the slot, the first person is emailed an offer link and the slot is held for them until the offer expires; then the next person is offered. Entries are visible under Booking Waitlist and deleted 30 days after the slot. Offer emails require email notifications to be enabled.', 'pn-tasks-manager'),
+      'parent' => 'pn_tasks_manager_booking_enabled',
+      'parent_option' => 'on',
+    ];
+
+    $pn_tasks_manager_options['pn_tasks_manager_waitlist_offer_hours'] = [
+      'id' => 'pn_tasks_manager_waitlist_offer_hours',
+      'class' => 'pn-tasks-manager-input pn-tasks-manager-width-100-percent',
+      'input' => 'input',
+      'type' => 'number',
+      'min' => 1,
+      'max' => 72,
+      'value' => '12',
+      'label' => __('Waitlist offer expiry (hours)', 'pn-tasks-manager'),
+      'placeholder' => '12',
+      'description' => __('How long an offered slot is held for the first person on the waitlist before it is offered to the next (never past the slot start).', 'pn-tasks-manager'),
+      'parent' => 'pn_tasks_manager_booking_enabled',
+      'parent_option' => 'on',
+    ];
+
+    // WooCommerce paid bookings subsection
+    $pn_tasks_manager_options['pn_tasks_manager_woo_section_start'] = [
+      'id' => 'pn_tasks_manager_woo_section_start',
+      'section' => 'start',
+      'label' => __('Paid Bookings (WooCommerce)', 'pn-tasks-manager'),
+      'description' => __('Charge for appointments with WooCommerce: the visitor picks date and time in the calendar, reviews the booking, then pays in the cart/checkout as the last step. The slot is held while they pay and confirmed when the order is paid. Session packs grant credits the client spends on later bookings. Requires WooCommerce; without it bookings stay free as before.', 'pn-tasks-manager'),
+      'parent' => 'pn_tasks_manager_booking_enabled',
+      'parent_option' => 'on',
+    ];
+
+    $pn_tasks_manager_options['pn_tasks_manager_woo_payments_enabled'] = [
+      'id' => 'pn_tasks_manager_woo_payments_enabled',
+      'class' => 'pn-tasks-manager-input pn-tasks-manager-width-100-percent',
+      'input' => 'select',
+      'value' => 'off',
+      'options' => [
+        'off' => __('Disabled (free bookings)', 'pn-tasks-manager'),
+        'on' => __('Enabled (payment required)', 'pn-tasks-manager'),
+      ],
+      'label' => __('Require WooCommerce payment to book', 'pn-tasks-manager'),
+      'description' => __('When enabled and a session product is set below, every booking must be paid (single session, pack or credit) before it is confirmed.', 'pn-tasks-manager'),
+      'parent' => 'pn_tasks_manager_booking_enabled',
+      'parent_option' => 'on',
+    ];
+
+    $pn_tasks_manager_options['pn_tasks_manager_woo_product_id'] = [
+      'id' => 'pn_tasks_manager_woo_product_id',
+      'class' => 'pn-tasks-manager-input pn-tasks-manager-width-100-percent',
+      'input' => 'input',
+      'type' => 'number',
+      'min' => 0,
+      'label' => __('Single-session WooCommerce product ID', 'pn-tasks-manager'),
+      'placeholder' => '123',
+      'description' => __('ID of the WooCommerce product that pays for one session (create it under Products; a virtual product works best). Its price is shown in the booking calendar and charged in the cart.', 'pn-tasks-manager'),
+      'parent' => 'pn_tasks_manager_booking_enabled',
+      'parent_option' => 'on',
+    ];
+
+    $pn_tasks_manager_options['pn_tasks_manager_woo_service_products'] = [
+      'id' => 'pn_tasks_manager_woo_service_products',
+      'class' => 'pn-tasks-manager-input pn-tasks-manager-width-100-percent',
+      'input' => 'input',
+      'type' => 'textarea',
+      'label' => __('Product per booking instance (optional)', 'pn-tasks-manager'),
+      'placeholder' => 'booking_12_abcd=123',
+      'description' => __('One per line: shortcode_id=product_id, to charge a different product (service) per booking calendar. Instances not listed use the single-session product above.', 'pn-tasks-manager'),
+      'parent' => 'pn_tasks_manager_booking_enabled',
+      'parent_option' => 'on',
+    ];
+
+    $pn_tasks_manager_options['pn_tasks_manager_woo_pack_products'] = [
+      'id' => 'pn_tasks_manager_woo_pack_products',
+      'class' => 'pn-tasks-manager-input pn-tasks-manager-width-100-percent',
+      'input' => 'input',
+      'type' => 'textarea',
+      'label' => __('Session pack products (optional)', 'pn-tasks-manager'),
+      'placeholder' => '124=5:90',
+      'description' => __('One per line: product_id=credits or product_id=credits:expiry_days (for example 124=5:90 grants 5 credits valid 90 days). Packs are offered in the booking review step and can also be bought in the shop; credits are granted when the order is paid. You can also set credits on the product itself under Products > General > PN session credits.', 'pn-tasks-manager'),
+      'parent' => 'pn_tasks_manager_booking_enabled',
+      'parent_option' => 'on',
+    ];
+
+    $pn_tasks_manager_options['pn_tasks_manager_woo_allow_credit_booking'] = [
+      'id' => 'pn_tasks_manager_woo_allow_credit_booking',
+      'class' => 'pn-tasks-manager-input pn-tasks-manager-width-100-percent',
+      'input' => 'select',
+      'value' => 'on',
+      'options' => [
+        'on' => __('Enabled', 'pn-tasks-manager'),
+        'off' => __('Disabled', 'pn-tasks-manager'),
+      ],
+      'label' => __('Book with session credits', 'pn-tasks-manager'),
+      'description' => __('Logged-in clients with credits can book spending one credit instead of paying. Show the balance anywhere with the [pn-tasks-manager-session-credits] shortcode.', 'pn-tasks-manager'),
+      'parent' => 'pn_tasks_manager_booking_enabled',
+      'parent_option' => 'on',
+    ];
+
+    $pn_tasks_manager_options['pn_tasks_manager_woo_hold_minutes'] = [
+      'id' => 'pn_tasks_manager_woo_hold_minutes',
+      'class' => 'pn-tasks-manager-input pn-tasks-manager-width-100-percent',
+      'input' => 'input',
+      'type' => 'number',
+      'min' => 5,
+      'max' => 1440,
+      'value' => '30',
+      'label' => __('Payment hold (minutes)', 'pn-tasks-manager'),
+      'placeholder' => '30',
+      'description' => __('How long the slot is held while the visitor pays. If the order is not paid in time (or fails/is cancelled), the appointment is released and the slot opens again.', 'pn-tasks-manager'),
+      'parent' => 'pn_tasks_manager_booking_enabled',
+      'parent_option' => 'on',
+    ];
+
+    $pn_tasks_manager_options['pn_tasks_manager_woo_checkout_redirect'] = [
+      'id' => 'pn_tasks_manager_woo_checkout_redirect',
+      'class' => 'pn-tasks-manager-input pn-tasks-manager-width-100-percent',
+      'input' => 'select',
+      'value' => 'checkout',
+      'options' => [
+        'checkout' => __('Straight to checkout', 'pn-tasks-manager'),
+        'cart' => __('To the cart first', 'pn-tasks-manager'),
+      ],
+      'label' => __('After adding the session to the cart', 'pn-tasks-manager'),
+      'description' => __('Where the visitor lands as the last step of the booking flow.', 'pn-tasks-manager'),
+      'parent' => 'pn_tasks_manager_booking_enabled',
+      'parent_option' => 'on',
+    ];
+
+    $pn_tasks_manager_options['pn_tasks_manager_woo_section_end'] = [
+      'id' => 'pn_tasks_manager_woo_section_end',
+      'section' => 'end',
+      'parent' => 'pn_tasks_manager_booking_enabled',
+      'parent_option' => 'on',
+    ];
+
+    $pn_tasks_manager_options['pn_tasks_manager_phase2_section_end'] = [
+      'id' => 'pn_tasks_manager_phase2_section_end',
+      'section' => 'end',
+      'parent' => 'pn_tasks_manager_booking_enabled',
+      'parent_option' => 'on',
+    ];
+
     $pn_tasks_manager_options['pn_tasks_manager_booking_section_end'] = [
       'id' => 'pn_tasks_manager_booking_section_end',
+      'section' => 'end',
+    ];
+
+    // AI integrations section
+    $pn_tasks_manager_options['pn_tasks_manager_ai_section_start'] = [
+      'id' => 'pn_tasks_manager_ai_section_start',
+      'section' => 'start',
+      'label' => __('AI integrations', 'pn-tasks-manager'),
+      'description' => __('Let AI agents and automation tools discover and safely use bookings and tasks: WordPress Abilities API, REST endpoints under /wp-json/pn/v1 (discovery at /wp-json/pn/v1/abilities, OpenAPI at /wp-json/pn/v1/openapi.json), /llms.txt and a signed booking.created webhook. Write operations always require an authenticated user (Application Password) with the matching capability. AI crawlers are not blocked by default; to opt out, disallow them in your robots.txt and switch public read off here.', 'pn-tasks-manager'),
+    ];
+
+    $pn_tasks_manager_options['pn_tasks_manager_ai_enabled'] = [
+      'id' => 'pn_tasks_manager_ai_enabled',
+      'class' => 'pn-tasks-manager-input pn-tasks-manager-width-100-percent',
+      'input' => 'select',
+      'value' => 'on',
+      'options' => [
+        'on' => __('Enabled', 'pn-tasks-manager'),
+        'off' => __('Disabled', 'pn-tasks-manager'),
+      ],
+      'label' => __('AI integrations', 'pn-tasks-manager'),
+      'parent' => 'this',
+      'description' => __('Master switch for abilities, REST endpoints, llms.txt, booking structured data and the outgoing webhook.', 'pn-tasks-manager'),
+    ];
+
+    $pn_tasks_manager_options['pn_tasks_manager_ai_public_read'] = [
+      'id' => 'pn_tasks_manager_ai_public_read',
+      'class' => 'pn-tasks-manager-input pn-tasks-manager-width-100-percent',
+      'input' => 'select',
+      'value' => 'on',
+      'options' => [
+        'on' => __('Public (no login)', 'pn-tasks-manager'),
+        'off' => __('Authenticated users only', 'pn-tasks-manager'),
+      ],
+      'label' => __('Public AI read access', 'pn-tasks-manager'),
+      'description' => __('Booking availability (free slots only, never personal data), the abilities index and /llms.txt. Turn off to require authentication for all of them.', 'pn-tasks-manager'),
+      'parent' => 'pn_tasks_manager_ai_enabled',
+      'parent_option' => 'on',
+    ];
+
+    $pn_tasks_manager_options['pn_tasks_manager_ai_webhook_url'] = [
+      'id' => 'pn_tasks_manager_ai_webhook_url',
+      'class' => 'pn-tasks-manager-input pn-tasks-manager-width-100-percent',
+      'input' => 'input',
+      'type' => 'url',
+      'label' => __('Booking webhook URL', 'pn-tasks-manager'),
+      'placeholder' => 'https://example.com/webhooks/pn',
+      'description' => __('HTTPS endpoint that receives a signed POST when a booking is created (event booking.created, header X-PN-Signature: sha256=<HMAC of the JSON body>). The payload contains no personal data. Requires the secret below; leave empty to disable.', 'pn-tasks-manager'),
+      'parent' => 'pn_tasks_manager_ai_enabled',
+      'parent_option' => 'on',
+    ];
+
+    $pn_tasks_manager_options['pn_tasks_manager_ai_webhook_secret'] = [
+      'id' => 'pn_tasks_manager_ai_webhook_secret',
+      'class' => 'pn-tasks-manager-input pn-tasks-manager-width-100-percent',
+      'input' => 'input',
+      'type' => 'password',
+      'label' => __('Booking webhook secret', 'pn-tasks-manager'),
+      'placeholder' => __('Shared secret for signing', 'pn-tasks-manager'),
+      'description' => __('Secret used to sign webhook deliveries. Stored encrypted, shown masked, and never included in settings export/import. Leave the masked value untouched to keep the current secret; clear the field to remove it.', 'pn-tasks-manager'),
+      'parent' => 'pn_tasks_manager_ai_enabled',
+      'parent_option' => 'on',
+    ];
+
+    $pn_tasks_manager_options['pn_tasks_manager_ai_section_end'] = [
+      'id' => 'pn_tasks_manager_ai_section_end',
       'section' => 'end',
     ];
 
@@ -371,16 +878,6 @@ class PN_TASKS_MANAGER_Settings
       'id' => 'pn_tasks_manager_system_section_start',
       'section' => 'start',
       'label' => __('System', 'pn-tasks-manager'),
-    ];
-
-    $pn_tasks_manager_options['pn_tasks_manager_show_banner'] = [
-      'id' => 'pn_tasks_manager_show_banner',
-      'class' => 'pn-tasks-manager-input pn-tasks-manager-width-100-percent',
-      'input' => 'input',
-      'type' => 'checkbox',
-      'label' => __('Show settings banner image', 'pn-tasks-manager'),
-      'description' => __('Show the banner image at the top of the settings page.', 'pn-tasks-manager'),
-      'default' => 'on',
     ];
 
     // Colors subsection
@@ -557,13 +1054,17 @@ class PN_TASKS_MANAGER_Settings
    */
   public function pn_tasks_manager_admin_menu()
   {
+    // PN suite menu block (keep consecutive in every PN plugin):
+    // 80.1 PN Customers Manager, 80.2 MailPN, 80.3 UsersPN,
+    // 80.4 PN Tasks Manager, 80.5 PN Cookies Manager, 80.6 PN Learning Manager.
     add_menu_page(
-      esc_html__('PN Tasks Manager', 'pn-tasks-manager'),
-      esc_html__('PN Tasks Manager', 'pn-tasks-manager'),
+      esc_html__('Tasks Manager', 'pn-tasks-manager'),
+      esc_html__('Tasks Manager', 'pn-tasks-manager'),
       'administrator',
       'pn_tasks_manager_options',
       [$this, 'pn_tasks_manager_options'],
-      esc_url(PN_TASKS_MANAGER_URL . 'assets/media/pn-tasks-manager-menu-icon.svg')
+      esc_url(PN_TASKS_MANAGER_URL . 'assets/media/pn-tasks-manager-menu-icon.svg'),
+      80.4
     );
 
     // Add Settings submenu at position 0 to appear first
@@ -578,23 +1079,58 @@ class PN_TASKS_MANAGER_Settings
     );
   }
 
+  /**
+   * Render the "Suite Pro" section at the bottom of the settings screen.
+   *
+   * Upsell only, on this plugin's own settings screen: no locked or
+   * time/quota-limited features, no Pro code, no tracking, and this
+   * plugin never downloads, installs or updates Pro (WordPress.org
+   * guidelines 5, 8 and 11). When the separate PN Suite Pro add-on is
+   * active it defines PN_SUITE_PRO_VERSION / PN_SUITE_PRO_ACTIVE or the
+   * PN_Suite_Pro class, and this section just reports "Pro active".
+   *
+   * @since 1.0.89
+   */
+  private function pn_tasks_manager_render_suite_pro_section()
+  {
+    if (!current_user_can('manage_options')) {
+      return;
+    }
+    $pn_tasks_manager_suite_pro_active = (defined('PN_SUITE_PRO_VERSION') && PN_SUITE_PRO_VERSION)
+      || (defined('PN_SUITE_PRO_ACTIVE') && PN_SUITE_PRO_ACTIVE)
+      || class_exists('PN_Suite_Pro', false);
+    ?>
+    <section class="pn-tasks-manager-suite-pro" style="background:#fff;border:1px solid #dcdcde;border-radius:8px;padding:20px 24px;margin:0 0 30px;">
+      <h2 style="margin:0 0 8px;"><?php esc_html_e('Suite Pro', 'pn-tasks-manager'); ?></h2>
+      <?php if ($pn_tasks_manager_suite_pro_active): ?>
+        <p><strong><?php esc_html_e('Pro active', 'pn-tasks-manager'); ?></strong></p>
+        <p><?php esc_html_e('PN Suite Pro is active on this site, so there is nothing to upgrade here.', 'pn-tasks-manager'); ?></p>
+      <?php else: ?>
+        <p><?php esc_html_e('PN Suite Pro is a separate add-on for the whole PN suite, sold and installed outside WordPress.org. For PN Tasks Manager it adds:', 'pn-tasks-manager'); ?></p>
+        <ul style="list-style:disc;padding-left:20px;">
+          <li><?php esc_html_e('Conditional CRM automations (conditions and trigger-wide gates) across the suite', 'pn-tasks-manager'); ?></li>
+          <li><?php esc_html_e('Agency reports and white-label branding across the suite', 'pn-tasks-manager'); ?></li>
+          <li><?php esc_html_e('One licence for the whole suite (1, 5 or unlimited sites), with signed updates from padresenlanube.com', 'pn-tasks-manager'); ?></li>
+          <li><?php esc_html_e('Priority support', 'pn-tasks-manager'); ?></li>
+        </ul>
+        <p><a class="button button-secondary" href="<?php echo esc_url('https://padresenlanube.com/'); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e('See PN Suite Pro at padresenlanube.com', 'pn-tasks-manager'); ?></a></p>
+        <p><em><?php esc_html_e('Pricing placeholder: plans and pricing will be published at padresenlanube.com.', 'pn-tasks-manager'); ?></em></p>
+      <?php endif; ?>
+      <p><?php esc_html_e('PN Tasks Manager free stays complete: every current feature keeps working without Pro, with nothing locked, time-limited or quota-limited.', 'pn-tasks-manager'); ?></p>
+    </section>
+    <?php
+  }
+
   public function pn_tasks_manager_options()
   {
     ?>
     <div
       class="pn-tasks-manager-options pn-tasks-manager-max-width-1000 pn-tasks-manager-margin-auto pn-tasks-manager-mt-50 pn-tasks-manager-mb-50">
-      <?php if (get_option('pn_tasks_manager_show_banner', 'on') === 'on'): ?>
-      <div class="pn-tasks-manager-banner-wrapper">
-        <img src="<?php echo esc_url(PN_TASKS_MANAGER_URL . 'assets/media/banner-1544x500.png'); ?>"
-          alt="<?php esc_html_e('Plugin main Banner', 'pn-tasks-manager'); ?>"
-          title="<?php esc_html_e('Plugin main Banner', 'pn-tasks-manager'); ?>"
-          class="pn-tasks-manager-width-100-percent pn-tasks-manager-border-radius-20 pn-tasks-manager-mb-30">
-        <button type="button" id="pn-tasks-manager-banner-hide-btn" class="pn-tasks-manager-banner-hide-btn pn-tasks-manager-tooltip" title="<?php esc_attr_e('Hide image', 'pn-tasks-manager'); ?>">
-          <i class="material-icons-outlined">close</i>
-        </button>
-      </div>
-      <?php endif; ?>
-      <h1 class="pn-tasks-manager-mb-30"><?php esc_html_e('PN Tasks Manager Settings', 'pn-tasks-manager'); ?></h1>
+      <img src="<?php echo esc_url(PN_TASKS_MANAGER_URL . 'assets/media/banner-1544x500.png'); ?>"
+        alt="<?php esc_html_e('Plugin main Banner', 'pn-tasks-manager'); ?>"
+        title="<?php esc_html_e('Plugin main Banner', 'pn-tasks-manager'); ?>"
+        class="pn-tasks-manager-width-100-percent pn-tasks-manager-border-radius-20 pn-tasks-manager-mb-30">
+      <h1 class="pn-tasks-manager-mb-30"><?php esc_html_e('Tasks Manager Settings', 'pn-tasks-manager'); ?></h1>
       <div class="pn-tasks-manager-options-fields pn-tasks-manager-mb-30 pn-tasks-manager-settings-pb-80">
         <form action="" method="post" id="pn-tasks-manager-form-setting"
           class="pn-tasks-manager-form pn-tasks-manager-p-30">
@@ -613,6 +1149,7 @@ class PN_TASKS_MANAGER_Settings
             value="<?php esc_attr_e('Save options', 'pn-tasks-manager'); ?>">
         </form>
       </div>
+      <?php $this->pn_tasks_manager_render_suite_pro_section(); ?>
     </div>
 
     <?php
@@ -639,12 +1176,26 @@ class PN_TASKS_MANAGER_Settings
         'settings_page' => 'userspn_options',
         'desc' => __('User management and registration forms.', 'pn-tasks-manager'),
       ],
+      'pn-tasks-manager' => [
+        'name' => 'PN Tasks Manager',
+        'file' => 'pn-tasks-manager/pn-tasks-manager.php',
+        'icon' => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V10h14v10zM5 8V6h14v2H5z" fill="#b84a00"/></svg>',
+        'settings_page' => 'pn_tasks_manager_options',
+        'desc' => __('Bookings, appointments and team tasks.', 'pn-tasks-manager'),
+      ],
       'pn-cookies-manager' => [
         'name' => 'PN Cookies Manager',
         'file' => 'pn-cookies-manager/pn-cookies-manager.php',
         'icon' => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M480-80Q397-80 324-111.5 251-143 197-197 143-251 111.5-324 80-397 80-480q0-75 29-147 29-72 81-128.5 52-56.5 125-91 73-34.5 160-34.5 21 0 43 2 22 2 45 7-9 45 6 85 15 40 45 66.5 30 26.5 71.5 36.5 41.5 10 85.5-5-26 59 7.5 113 33.5 54 99.5 56 1 11 1.5 20.5.5 9.5.5 20.5 0 82-31.5 154.5-31.5 72.5-85.5 127-54 54.5-127 86Q563-80 480-80Zm-60-480q25 0 42.5-17.5Q480-595 480-620q0-25-17.5-42.5T420-680q-25 0-42.5 17.5T360-620q0 25 17.5 42.5T420-560Zm-80 200q25 0 42.5-17.5Q400-395 400-420q0-25-17.5-42.5T340-480q-25 0-42.5 17.5T280-420q0 25 17.5 42.5T340-360Zm260 40q17 0 28.5-11.5Q640-343 640-360q0-17-11.5-28.5T600-400q-17 0-28.5 11.5T560-360q0 17 11.5 28.5T600-320ZM480-160q122 0 216.5-84 94.5-84 103.5-214-50-22-78.5-60-28.5-38-38.5-85-77-11-132-66-55-55-68-132-80-2-140.5 29-60.5 31-101 79.5-40.5 48.5-61 105.5-20.5 57-20.5 107 0 133 93.5 226.5T480-160Zm0-324Z" fill="#803300"/></svg>',
         'settings_page' => 'pn_cookies_manager_options',
         'desc' => __('Cookie consent and GDPR compliance.', 'pn-tasks-manager'),
+      ],
+      'pn-learning-manager' => [
+        'name' => 'PN Learning Manager',
+        'file' => 'pn-learning-manager/pn-learning-manager.php',
+        'icon' => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.9V17h2V9L12 3zM5 13.2V18c0 1.7 3.1 3 7 3s7-1.3 7-3v-4.8l-7 3.8-7-3.8z" fill="#7c3aed"/></svg>',
+        'settings_page' => 'pn-learning-manager-options',
+        'desc' => __('LMS: online courses, quizzes and certificates.', 'pn-tasks-manager'),
       ],
     ];
     $pn_recommended = ['mailpn', 'userspn'];
@@ -664,14 +1215,18 @@ class PN_TASKS_MANAGER_Settings
     <div id="pn-tasks-manager-settings-footer" class="pn-tasks-manager-settings-footer">
       <div class="pn-tasks-manager-settings-footer-inner">
         <div class="pn-tasks-manager-settings-footer-left">
-          <span class="pn-tasks-manager-settings-footer-plugin-name">Tasks Manager - PN</span>
+          <span class="pn-tasks-manager-settings-footer-plugin-name">PN Tasks Manager</span>
           <span class="pn-tasks-manager-settings-footer-version">v<?php echo esc_html(PN_TASKS_MANAGER_VERSION); ?></span>
+          <a class="pn-tasks-manager-settings-footer-link" href="<?php echo esc_url(admin_url('admin.php?page=pn_tasks_manager_options&pn_tasks_manager_tutorial=1')); ?>"><?php esc_html_e('Replay tutorial', 'pn-tasks-manager'); ?></a>
+          <a class="pn-tasks-manager-settings-footer-link" href="https://padresenlanube.com/plugins/pn-tasks-manager/" target="_blank" rel="noopener noreferrer"><?php esc_html_e('Documentation', 'pn-tasks-manager'); ?></a>
+          <a class="pn-tasks-manager-settings-footer-link" href="https://wordpress.org/support/plugin/pn-tasks-manager/" target="_blank" rel="noopener noreferrer"><?php esc_html_e('Support', 'pn-tasks-manager'); ?></a>
         </div>
         <div class="pn-tasks-manager-settings-footer-right">
           <button type="button" id="pn-tasks-manager-settings-recommended"
             class="pn-tasks-manager-settings-footer-icon-btn pn-tasks-manager-rp-btn pn-tasks-manager-tooltip"
-            title="<?php esc_attr_e('Recommended plugins', 'pn-tasks-manager'); ?>">
+            title="<?php esc_attr_e('Recommended plugins', 'pn-tasks-manager'); ?>" aria-label="<?php esc_attr_e('Recommended plugins', 'pn-tasks-manager'); ?>">
             <span class="material-icons-outlined">add</span>
+            <span class="pn-tasks-manager-settings-footer-btn-label"><?php esc_html_e('Recommended plugins', 'pn-tasks-manager'); ?></span>
             <?php if ($pn_rp_badge > 0): ?>
               <span class="pn-tasks-manager-rp-badge"><?php echo (int) $pn_rp_badge; ?></span>
             <?php endif; ?>
@@ -680,13 +1235,15 @@ class PN_TASKS_MANAGER_Settings
             accept=".json">
           <button type="button" id="pn-tasks-manager-settings-import"
             class="pn-tasks-manager-settings-footer-icon-btn pn-tasks-manager-tooltip"
-            title="<?php esc_attr_e('Import settings', 'pn-tasks-manager'); ?>">
+            title="<?php esc_attr_e('Import settings', 'pn-tasks-manager'); ?>" aria-label="<?php esc_attr_e('Import settings', 'pn-tasks-manager'); ?>">
             <span class="material-icons-outlined">file_upload</span>
+            <span class="pn-tasks-manager-settings-footer-btn-label"><?php esc_html_e('Import', 'pn-tasks-manager'); ?></span>
           </button>
           <button type="button" id="pn-tasks-manager-settings-export"
             class="pn-tasks-manager-settings-footer-icon-btn pn-tasks-manager-tooltip"
-            title="<?php esc_attr_e('Export settings', 'pn-tasks-manager'); ?>">
+            title="<?php esc_attr_e('Export settings', 'pn-tasks-manager'); ?>" aria-label="<?php esc_attr_e('Export settings', 'pn-tasks-manager'); ?>">
             <span class="material-icons-outlined">file_download</span>
+            <span class="pn-tasks-manager-settings-footer-btn-label"><?php esc_html_e('Export', 'pn-tasks-manager'); ?></span>
           </button>
           <button type="button" id="pn-tasks-manager-settings-save" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini">
             <?php esc_html_e('Save options', 'pn-tasks-manager'); ?>
@@ -712,7 +1269,7 @@ class PN_TASKS_MANAGER_Settings
             $pn_is_rec = in_array($pn_slug, $pn_recommended, true);
             ?>
             <div class="pn-tasks-manager-rp-card" data-slug="<?php echo esc_attr($pn_slug); ?>">
-              <div class="pn-tasks-manager-rp-icon"><?php echo wp_kses_post($pn_pl['icon']); ?></div>
+              <div class="pn-tasks-manager-rp-icon"><?php echo wp_kses($pn_pl['icon'], ['svg' => ['xmlns' => [], 'viewbox' => [], 'viewBox' => []], 'path' => ['d' => [], 'fill' => []]]); ?></div>
               <div class="pn-tasks-manager-rp-info">
                 <div class="pn-tasks-manager-rp-name">
                   <?php echo esc_html($pn_pl['name']); ?>
@@ -770,16 +1327,15 @@ class PN_TASKS_MANAGER_Settings
       'nonce' => wp_create_nonce('pn-tasks-manager-nonce'),
       'settingsPages' => $pn_rp_settings,
       'i18n' => [
-        'confirmHideBanner' => __('Are you sure you want to hide the banner image? You can re-enable it in System settings.', 'pn-tasks-manager'),
         'confirmImport' => __('This will overwrite your current settings. Continue?', 'pn-tasks-manager'),
         'importSuccess' => __('Settings imported successfully. Reloading...', 'pn-tasks-manager'),
-        'importError' => __('Error importing settings.', 'pn-tasks-manager'),
+        'importError' => __('Error importing settings. Please check the file and try again.', 'pn-tasks-manager'),
         'invalidFile' => __('Invalid JSON file.', 'pn-tasks-manager'),
-        'exportError' => __('Error exporting settings.', 'pn-tasks-manager'),
+        'exportError' => __('Error exporting settings. Please try again.', 'pn-tasks-manager'),
         'installing' => __('Installing...', 'pn-tasks-manager'),
         'activating' => __('Activating...', 'pn-tasks-manager'),
-        'installError' => __('Error installing plugin.', 'pn-tasks-manager'),
-        'activateError' => __('Error activating plugin.', 'pn-tasks-manager'),
+        'installError' => __('Error installing plugin. Please try again.', 'pn-tasks-manager'),
+        'activateError' => __('Error activating plugin. Please try again.', 'pn-tasks-manager'),
         'active' => __('Active', 'pn-tasks-manager'),
         'activate' => __('Activate', 'pn-tasks-manager'),
       ],
@@ -857,6 +1413,46 @@ class PN_TASKS_MANAGER_Settings
         exit;
       }
     }
+  }
+
+  /**
+   * Empty-state call to action on the Tasks / Appointments list screens:
+   * when there is nothing yet, point straight at creating the first one.
+   */
+  public function pn_tasks_manager_empty_state_notice()
+  {
+    $screen = function_exists('get_current_screen') ? get_current_screen() : null;
+    if (!$screen || !in_array($screen->id, ['edit-pn_tasks_task', 'edit-pn_tasks_appointment'], true)) {
+      return;
+    }
+    $post_type = ($screen->id === 'edit-pn_tasks_task') ? 'pn_tasks_task' : 'pn_tasks_appointment';
+    if (!current_user_can('edit_' . $post_type)) {
+      return;
+    }
+    $counts = wp_count_posts($post_type);
+    $total = 0;
+    foreach ((array) $counts as $status => $count) {
+      if (!in_array($status, ['trash', 'auto-draft'], true)) {
+        $total += (int) $count;
+      }
+    }
+    if ($total > 0) {
+      return;
+    }
+    $is_task = ($post_type === 'pn_tasks_task');
+    ?>
+    <div class="notice notice-info">
+      <p>
+        <strong><?php echo esc_html($is_task ? __('No tasks yet.', 'pn-tasks-manager') : __('No appointments yet.', 'pn-tasks-manager')); ?></strong>
+        <?php echo esc_html($is_task
+          ? __('Create your first task, assign it to your team and track it on the calendar.', 'pn-tasks-manager')
+          : __('Create your first appointment, or share your booking page so visitors can book online.', 'pn-tasks-manager')); ?>
+        <a class="button button-primary" href="<?php echo esc_url(admin_url('post-new.php?post_type=' . $post_type)); ?>">
+          <?php echo esc_html($is_task ? __('Create your first task', 'pn-tasks-manager') : __('Create your first appointment', 'pn-tasks-manager')); ?>
+        </a>
+      </p>
+    </div>
+    <?php
   }
 
   /**

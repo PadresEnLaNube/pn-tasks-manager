@@ -1560,10 +1560,6 @@ header .wp-block-navigation .wp-block-navigation-item__content.wp-block-navigati
   display: none;
 }
 
-.pn-tasks-manager-cpt-list-wrapper {
-  padding-bottom: 50px;
-}
-
 .pn-tasks-manager-menu-more-overlay {
   display: none;
   width: 100%;
@@ -1578,13 +1574,10 @@ header .wp-block-navigation .wp-block-navigation-item__content.wp-block-navigati
   position: absolute;
   right: 0;
   min-width: 250px;
-  max-height: 70vh;
-  overflow-y: auto;
   background-color: #ffffff;
   border-radius: 10px;
   box-shadow: 0 8px 24px #00000033;
   border: 1px solid #00000012;
-  z-index: 100;
 }
 
 .pn-tasks-manager-menu-more ul {
@@ -2000,7 +1993,7 @@ header .wp-block-navigation .wp-block-navigation-item__content.wp-block-navigati
 }
 
 .pn-tasks-manager-input-range:focus {
-  outline: none;
+  outline:2px solid currentColor;outline-offset:2px;
 }
 
 .pn-tasks-manager-input-range::-webkit-slider-runnable-track {
@@ -2513,7 +2506,7 @@ input:checked+.pn-tasks-manager-slider:before {
 }
 
 .pn-tasks-manager-no-file {
-  color: #999;
+  color: #767676;
   font-style: italic;
 }
 
@@ -2588,7 +2581,7 @@ input:checked+.pn-tasks-manager-slider:before {
 }
 
 .pn-tasks-manager-text-value.pn-tasks-manager-empty-value {
-  color: #999;
+  color: #767676;
   font-style: italic;
 }
 
@@ -2602,7 +2595,7 @@ input:checked+.pn-tasks-manager-slider:before {
 }
 
 .pn-tasks-manager-select-empty {
-  color: #999;
+  color: #767676;
   font-style: italic;
 }
 
@@ -2640,7 +2633,7 @@ input:checked+.pn-tasks-manager-slider:before {
 }
 
 .pn-tasks-manager-no-image {
-  color: #999;
+  color: #767676;
   font-style: italic;
 }
 
@@ -2676,7 +2669,7 @@ input:checked+.pn-tasks-manager-slider:before {
 .pn-tasks-manager-cpt-search-wrapper {
   padding: 8px 15px;
   transition: all 0.3s ease;
-  margin-left: auto;
+  width: 100%;
 }
 
 .pn-tasks-manager-cpt-search-toggle {
@@ -2689,10 +2682,6 @@ input:checked+.pn-tasks-manager-slider:before {
 .pn-tasks-manager-cpt-search-toggle:hover {
   color: var(--pn-tasks-manager-formpage-color-secondary-dark);
   transform: scale(1.1);
-}
-
-.pn-tasks-manager-cpt-search-wrapper a {
-  margin-right: 10px;
 }
 
 .pn-tasks-manager-cpt-search-input {
@@ -2712,7 +2701,7 @@ input:checked+.pn-tasks-manager-slider:before {
 }
 
 .pn-tasks-manager-cpt-search-input::placeholder {
-  color: #999;
+  color: #767676;
   font-style: italic;
 }
 
@@ -2939,4 +2928,39 @@ input:checked+.pn-tasks-manager-slider:before {
 .pn-tasks-manager-toggle-completed {
   text-decoration: none !important;
   box-shadow: none !important;
+}
+
+/* PN mobile/tablet usability pass (360/768/1024) */
+/* Visible keyboard focus (scoped to this plugin's controls). */
+.pn-tasks-manager-btn:focus-visible, .pn-tasks-manager-btn-mini:focus-visible,
+.pn-tasks-manager-tabs a:focus-visible, .pn-tasks-manager-tabs button:focus-visible,
+.pn-tasks-manager-navigation a:focus-visible, .pn-tasks-manager-input:focus-visible,
+.pn-tasks-manager-cpt-search-input:focus-visible {
+  outline: 3px solid #8a3400; outline-offset: 2px;
+}
+@media (max-width: 1024px) {
+  .pn-tasks-manager-btn, .pn-tasks-manager-btn-mini, .pn-tasks-manager-tabs a, .pn-tasks-manager-tabs button,
+  .pn-tasks-manager-navigation a {
+    min-height: 44px; display: inline-flex; align-items: center;
+    justify-content: center; box-sizing: border-box; touch-action: manipulation;
+  }
+  .pn-tasks-manager-input, .pn-tasks-manager-cpt-search-input, .pn-tasks-manager-tags-input {
+    min-height: 44px; font-size: 16px; max-width: 100%; box-sizing: border-box;
+  }
+  .pn-tasks-manager-tabs, .pn-tasks-manager-navigation {
+    display: flex; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden;
+    -webkit-overflow-scrolling: touch; scrollbar-width: thin; max-width: 100%;
+  }
+  .pn-tasks-manager-tabs > *, .pn-tasks-manager-navigation > * { flex: 0 0 auto; }
+}
+@media (max-width: 768px) {
+  .pn-tasks-manager-btn { min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pn-tasks-manager-btn, .pn-tasks-manager-tabs a, .pn-tasks-manager-navigation a { transition: none !important; animation: none !important; }
+}
+
+@media (max-width: 768px) {
+  .pn-tasks-manager-input-wrapper, .pn-tasks-manager-input-range-wrapper { max-width: 100%; box-sizing: border-box; }
+  .pn-tasks-manager-input-star { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
 }

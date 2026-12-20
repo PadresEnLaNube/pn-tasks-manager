@@ -11,6 +11,10 @@ if ( ! defined( 'ABSPATH' ) ) exit;
  * @package    PN_TASKS_MANAGER
  * @subpackage pn-tasks-manager/public/templates
  */
+
+if (!defined('ABSPATH')) {
+	exit; // Exit if accessed directly.
+}
 ?>
 
 <!-- This file should primarily consist of HTML with a little bit of PHP. -->

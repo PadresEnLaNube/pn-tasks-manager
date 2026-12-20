@@ -87,7 +87,7 @@ class PN_TASKS_MANAGER_Forms {
     // Get the current value using the new function
     $pn_tasks_manager_value = self::pn_tasks_manager_get_field_value($pn_tasks_manager_input['id'], $pn_tasks_manager_type, $pn_tasks_manager_id, $pn_tasks_manager_meta_array, $pn_tasks_manager_array_index, $pn_tasks_manager_input);
 
-    $pn_tasks_manager_parent_block = (!empty($pn_tasks_manager_input['parent']) ? 'data-pn-tasks-manager-parent="' . $pn_tasks_manager_input['parent'] . '"' : '') . ' ' . (!empty($pn_tasks_manager_input['parent_option']) ? 'data-pn-tasks-manager-parent-option="' . $pn_tasks_manager_input['parent_option'] . '"' : '');
+    $pn_tasks_manager_parent_block = (!empty($pn_tasks_manager_input['parent']) ? 'data-pn-tasks-manager-parent="' . esc_attr($pn_tasks_manager_input['parent']) . '"' : '') . ' ' . (!empty($pn_tasks_manager_input['parent_option']) ? 'data-pn-tasks-manager-parent-option="' . esc_attr($pn_tasks_manager_input['parent_option']) . '"' : '');
 
     switch ($pn_tasks_manager_input['input']) {
       case 'input':        
@@ -495,13 +495,13 @@ class PN_TASKS_MANAGER_Forms {
                 </div>
 
                 <div class="pn-tasks-manager-text-align-right">
-                  <a href="#" class="pn-tasks-manager-html-multi-remove-btn pn-tasks-manager-tooltip" title="<?php esc_html_e('Remove element', 'pn-tasks-manager'); ?>"><i class="material-icons-outlined pn-tasks-manager-cursor-pointer">remove</i></a>
+                  <a href="#" class="pn-tasks-manager-html-multi-remove-btn pn-tasks-manager-tooltip" title="<?php esc_html_e('Remove element', 'pn-tasks-manager'); ?>" aria-label="<?php esc_html_e('Remove element', 'pn-tasks-manager'); ?>"><i class="material-icons-outlined pn-tasks-manager-cursor-pointer">remove</i></a>
                 </div>
               </div>
             <?php endif ?>
 
             <div class="pn-tasks-manager-text-align-right">
-              <a href="#" class="pn-tasks-manager-html-multi-add-btn pn-tasks-manager-tooltip" title="<?php esc_html_e('Add element', 'pn-tasks-manager'); ?>"><i class="material-icons-outlined pn-tasks-manager-cursor-pointer pn-tasks-manager-font-size-40">add</i></a>
+              <a href="#" class="pn-tasks-manager-html-multi-add-btn pn-tasks-manager-tooltip" title="<?php esc_html_e('Add element', 'pn-tasks-manager'); ?>" aria-label="<?php esc_html_e('Add element', 'pn-tasks-manager'); ?>"><i class="material-icons-outlined pn-tasks-manager-cursor-pointer pn-tasks-manager-font-size-40">add</i></a>
             </div>
           </div>
         <?php
@@ -649,7 +649,7 @@ class PN_TASKS_MANAGER_Forms {
           <input type="hidden" 
             id="<?php echo esc_attr($pn_tasks_manager_input['id']); ?>_tags_array" 
             name="<?php echo esc_attr($pn_tasks_manager_input['id']); ?>_tags_array" 
-            value="<?php echo esc_attr(json_encode($tags_array)); ?>" />
+            value="<?php echo esc_attr(wp_json_encode($tags_array)); ?>" />
         </div>
         <?php
         break;
@@ -758,16 +758,16 @@ class PN_TASKS_MANAGER_Forms {
         ?>
         <div class="pn-tasks-manager-page-manager-wrapper" data-page-option="<?php echo esc_attr($page_option); ?>" data-block-name="<?php echo esc_attr($block_name); ?>">
           <?php if ($page_exists): ?>
-            <div class="pn-tasks-manager-page-manager-info">
-              <div class="pn-tasks-manager-page-manager-status pn-tasks-manager-mb-10">
-                <i class="material-icons-outlined pn-tasks-manager-vertical-align-middle pn-tasks-manager-color-green">check_circle</i>
-                <strong><?php echo esc_html($page->post_title); ?></strong>
-                <span class="pn-tasks-manager-page-manager-badge pn-tasks-manager-ml-10"><?php echo esc_html(ucfirst($page->post_status)); ?></span>
+            <div class="pn-tasks-manager-page-manager-info pn-tasks-manager-display-flex pn-tasks-manager-align-items-center">
+              <div class="pn-tasks-manager-page-manager-status pn-tasks-manager-display-flex pn-tasks-manager-align-items-center pn-tasks-manager-flex-1">
+                <i class="material-icons-outlined pn-tasks-manager-vertical-align-middle pn-tasks-manager-color-green pn-tasks-manager-mr-10">check_circle</i>
+                <strong class="pn-tasks-manager-mr-10"><?php echo esc_html($page->post_title); ?></strong>
+                <span class="pn-tasks-manager-page-manager-badge"><?php echo esc_html(ucfirst($page->post_status)); ?></span>
               </div>
-              <div class="pn-tasks-manager-page-manager-actions">
-                <a href="<?php echo esc_url(get_permalink($page_id)); ?>" target="_blank" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-btn-transparent pn-tasks-manager-mr-20"><i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">visibility</i> <?php esc_html_e('View', 'pn-tasks-manager'); ?></a>
-                <a href="<?php echo esc_url(get_edit_post_link($page_id)); ?>" target="_blank" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-btn-transparent pn-tasks-manager-mr-20"><i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">edit</i> <?php esc_html_e('Edit', 'pn-tasks-manager'); ?></a>
-                <button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-btn-transparent pn-tasks-manager-page-manager-unlink-btn"><i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">link_off</i> <?php esc_html_e('Unlink', 'pn-tasks-manager'); ?></button>
+              <div class="pn-tasks-manager-page-manager-actions pn-tasks-manager-display-flex pn-tasks-manager-gap-10">
+                <a href="<?php echo esc_url(get_permalink($page_id)); ?>" target="_blank" class="pn-tasks-manager-tooltip" title="<?php esc_attr_e('View page', 'pn-tasks-manager'); ?>"><i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">visibility</i></a>
+                <a href="<?php echo esc_url(get_edit_post_link($page_id)); ?>" target="_blank" class="pn-tasks-manager-tooltip" title="<?php esc_attr_e('Edit page', 'pn-tasks-manager'); ?>"><i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">edit</i></a>
+                <a href="#" class="pn-tasks-manager-page-manager-unlink-btn pn-tasks-manager-tooltip" title="<?php esc_attr_e('Unlink page', 'pn-tasks-manager'); ?>"><i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">link_off</i></a>
               </div>
             </div>
           <?php elseif (!empty($available_pages)): ?>
@@ -779,12 +779,12 @@ class PN_TASKS_MANAGER_Forms {
               <div class="pn-tasks-manager-available-pages-list pn-tasks-manager-mb-15">
                 <?php foreach ($available_pages as $avail_page): ?>
                   <div class="pn-tasks-manager-available-page-item pn-tasks-manager-bordered pn-tasks-manager-border-radius-5 pn-tasks-manager-p-10 pn-tasks-manager-mb-10">
-                    <div class="pn-tasks-manager-display-table pn-tasks-manager-width-100-percent">
-                      <div class="pn-tasks-manager-display-inline-table pn-tasks-manager-width-70-percent">
+                    <div class="pn-tasks-manager-display-flex pn-tasks-manager-align-items-center">
+                      <div class="pn-tasks-manager-flex-1">
                         <strong><?php echo esc_html($avail_page->post_title); ?></strong>
                         <span class="pn-tasks-manager-page-manager-badge pn-tasks-manager-ml-10"><?php echo esc_html(ucfirst($avail_page->post_status)); ?></span>
                       </div>
-                      <div class="pn-tasks-manager-display-inline-table pn-tasks-manager-width-30-percent pn-tasks-manager-text-align-right">
+                      <div>
                         <button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-btn-transparent pn-tasks-manager-page-manager-link-btn" data-page-id="<?php echo esc_attr($avail_page->ID); ?>">
                           <i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">link</i> <?php esc_html_e('Link', 'pn-tasks-manager'); ?>
                         </button>
@@ -794,16 +794,18 @@ class PN_TASKS_MANAGER_Forms {
                 <?php endforeach; ?>
               </div>
               <div class="pn-tasks-manager-divider pn-tasks-manager-mb-15"><span><?php esc_html_e('Or create a new page', 'pn-tasks-manager'); ?></span></div>
-              <div class="pn-tasks-manager-page-manager-create-form">
-                <input type="text" class="pn-tasks-manager-input pn-tasks-manager-page-manager-title-input pn-tasks-manager-width-100-percent pn-tasks-manager-mb-10" placeholder="<?php esc_attr_e('Page title', 'pn-tasks-manager'); ?>" value="<?php echo esc_attr(isset($pn_tasks_manager_input['label']) ? $pn_tasks_manager_input['label'] : ''); ?>">
-                <button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-btn-transparent pn-tasks-manager-page-manager-create-btn"><i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">add_circle</i> <?php esc_html_e('Create new page', 'pn-tasks-manager'); ?></button>
+              <div class="pn-tasks-manager-page-manager-create-form pn-tasks-manager-display-flex pn-tasks-manager-gap-10" style="position:relative;">
+                <input type="text" class="pn-tasks-manager-input pn-tasks-manager-page-manager-title-input pn-tasks-manager-flex-1" placeholder="<?php esc_attr_e('Page title', 'pn-tasks-manager'); ?>" value="<?php echo esc_attr(isset($pn_tasks_manager_input['label']) ? $pn_tasks_manager_input['label'] : ''); ?>" autocomplete="off">
+                <div class="pn-tasks-manager-page-manager-suggestions" style="display:none;"></div>
+                <button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-transparent pn-tasks-manager-page-manager-create-btn"><?php esc_html_e('Create page', 'pn-tasks-manager'); ?></button>
               </div>
             </div>
           <?php else: ?>
             <div class="pn-tasks-manager-page-manager-create">
-              <div class="pn-tasks-manager-page-manager-create-form">
-                <input type="text" class="pn-tasks-manager-input pn-tasks-manager-page-manager-title-input pn-tasks-manager-width-100-percent pn-tasks-manager-mb-10" placeholder="<?php esc_attr_e('Page title', 'pn-tasks-manager'); ?>" value="<?php echo esc_attr(isset($pn_tasks_manager_input['label']) ? $pn_tasks_manager_input['label'] : ''); ?>">
-                <button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-btn-transparent pn-tasks-manager-page-manager-create-btn"><i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">add_circle</i> <?php esc_html_e('Create page', 'pn-tasks-manager'); ?></button>
+              <div class="pn-tasks-manager-page-manager-create-form pn-tasks-manager-display-flex pn-tasks-manager-gap-10" style="position:relative;">
+                <input type="text" class="pn-tasks-manager-input pn-tasks-manager-page-manager-title-input pn-tasks-manager-flex-1" placeholder="<?php esc_attr_e('Page title', 'pn-tasks-manager'); ?>" value="<?php echo esc_attr(isset($pn_tasks_manager_input['label']) ? $pn_tasks_manager_input['label'] : ''); ?>" autocomplete="off">
+                <div class="pn-tasks-manager-page-manager-suggestions" style="display:none;"></div>
+                <button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-transparent pn-tasks-manager-page-manager-create-btn"><?php esc_html_e('Create page', 'pn-tasks-manager'); ?></button>
               </div>
             </div>
           <?php endif; ?>
@@ -824,19 +826,19 @@ class PN_TASKS_MANAGER_Forms {
         <div class="pn-tasks-manager-user-role-selector-wrapper" <?php echo wp_kses_post($pn_tasks_manager_parent_block); ?>>
           <?php if (!empty($users_with_role)): ?>
             <div class="pn-tasks-manager-mb-20 pn-tasks-manager-p-15 pn-tasks-manager-users-with-role-box">
-              <?php /* translators: %s: the role label name */ ?>
-              <h4 class="pn-tasks-manager-mb-10"><?php echo esc_html(sprintf(__('Users with %s Role', 'pn-tasks-manager'), $role_label)); ?> <span class="pn-tasks-manager-role-badge"><?php echo count($users_with_role); ?></span></h4>
+              <h4 class="pn-tasks-manager-mb-10"><?php /* translators: %s: Role label */ echo esc_html(sprintf(__('Users with %s Role', 'pn-tasks-manager'), $role_label)); ?> <span class="pn-tasks-manager-role-badge"><?php echo esc_html(count($users_with_role)); ?></span></h4>
               <div class="pn-tasks-manager-users-with-role-list">
                 <?php foreach ($users_with_role as $user): ?>
+                  <div class="pn-tasks-manager-user-role-item"><i class="material-icons-outlined">person</i> <strong><?php echo esc_html($user->display_name); ?></strong> <span class="pn-tasks-manager-color-gray">(<?php echo esc_html($user->user_email); ?>)</span></div>
                   <div class="pn-tasks-manager-user-role-item"><i class="material-icons-outlined">person</i> <strong><?php echo esc_html($user->display_name); ?></strong> <span class="pn-tasks-manager-color-gray">(<?php echo esc_html($user->user_email); ?>)</span></div>
                 <?php endforeach; ?>
               </div>
             </div>
           <?php else: ?>
-            <?php /* translators: %s: the role label name */ ?>
-            <div class="pn-tasks-manager-mb-20 pn-tasks-manager-p-15 pn-tasks-manager-alert-warning"><p><i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">info</i> <?php echo esc_html(sprintf(__('No users currently have the %s role.', 'pn-tasks-manager'), $role_label)); ?></p></div>
+            <div class="pn-tasks-manager-mb-20 pn-tasks-manager-p-15 pn-tasks-manager-alert-warning"><p><i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">info</i> <?php /* translators: %s: Role label */ echo esc_html(sprintf(__('No users currently have the %s role.', 'pn-tasks-manager'), $role_label)); ?></p></div>
           <?php endif; ?>
           <div class="pn-tasks-manager-mb-20">
+            <label for="pn_tasks_manager_user_select_<?php echo esc_attr($pn_tasks_manager_input['id']); ?>" class="pn-tasks-manager-mb-10 pn-tasks-manager-display-block"><?php esc_html_e('Select Users', 'pn-tasks-manager'); ?></label>
             <label for="pn_tasks_manager_user_select_<?php echo esc_attr($pn_tasks_manager_input['id']); ?>" class="pn-tasks-manager-mb-10 pn-tasks-manager-display-block"><?php esc_html_e('Select Users', 'pn-tasks-manager'); ?></label>
             <select id="pn_tasks_manager_user_select_<?php echo esc_attr($pn_tasks_manager_input['id']); ?>" class="pn-tasks-manager-select pn-tasks-manager-width-100-percent pn-tasks-manager-user-role-select" multiple size="10" data-role="<?php echo esc_attr($target_role); ?>" data-role-label="<?php echo esc_attr($role_label); ?>">
               <?php foreach ($users as $user): $has_role = in_array($target_role, (array) $user->roles); ?>
@@ -846,11 +848,11 @@ class PN_TASKS_MANAGER_Forms {
           </div>
           <div class="pn-tasks-manager-role-actions pn-tasks-manager-mb-20">
             <input type="hidden" class="pn-tasks-manager-role-nonce" value="<?php echo esc_attr(wp_create_nonce('pn-tasks-manager-role-assignment')); ?>">
-            <?php /* translators: %s: the role label name */ ?>
-            <div class="pn-tasks-manager-display-inline-block pn-tasks-manager-mr-10"><button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-assign-role-btn" data-input-id="<?php echo esc_attr($pn_tasks_manager_input['id']); ?>"><i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">person_add</i> <?php echo esc_html(sprintf(__('Assign %s Role', 'pn-tasks-manager'), $role_label)); ?></button></div>
-            <?php /* translators: %s: the role label name */ ?>
-            <div class="pn-tasks-manager-display-inline-block"><button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-remove-role-btn" data-input-id="<?php echo esc_attr($pn_tasks_manager_input['id']); ?>"><i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">person_remove</i> <?php echo esc_html(sprintf(__('Remove %s Role', 'pn-tasks-manager'), $role_label)); ?></button></div>
+            <div class="pn-tasks-manager-display-inline-block pn-tasks-manager-mr-10"><button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-assign-role-btn" data-input-id="<?php echo esc_attr($pn_tasks_manager_input['id']); ?>"><i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">person_add</i> <?php /* translators: %s: Role label */ echo esc_html(sprintf(__('Assign %s Role', 'pn-tasks-manager'), $role_label)); ?></button></div>
+            <div class="pn-tasks-manager-display-inline-block"><button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-remove-role-btn" data-input-id="<?php echo esc_attr($pn_tasks_manager_input['id']); ?>"><i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">person_remove</i> <?php /* translators: %s: Role label */ echo esc_html(sprintf(__('Remove %s Role', 'pn-tasks-manager'), $role_label)); ?></button></div>
           </div>
+          <div class="pn-tasks-manager-role-message pn-tasks-manager-mt-20 pn-tasks-manager-display-none-soft"></div>
+        </div>
           <div class="pn-tasks-manager-role-message pn-tasks-manager-mt-20 pn-tasks-manager-display-none-soft"></div>
         </div>
         <?php

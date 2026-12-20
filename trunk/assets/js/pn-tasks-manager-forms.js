@@ -704,11 +704,15 @@
 
     var pn_tasks_manager_toggle = $(this);
 
-    if (pn_tasks_manager_toggle.find('i').length) {
+    var $arrowIcon = pn_tasks_manager_toggle.find('i.pntm-config-block-arrow');
+    if (!$arrowIcon.length) {
+      $arrowIcon = pn_tasks_manager_toggle.children('i').last();
+    }
+    if ($arrowIcon.length && ($arrowIcon.text() === 'add' || $arrowIcon.text() === 'clear')) {
       if (pn_tasks_manager_toggle.siblings('.pn-tasks-manager-toggle-content').is(':visible')) {
-        pn_tasks_manager_toggle.find('i').text('add');
+        $arrowIcon.text('add');
       } else {
-        pn_tasks_manager_toggle.find('i').text('clear');
+        $arrowIcon.text('clear');
       }
     }
 
@@ -736,8 +740,9 @@
 
         if ($content.length && $content.is(':hidden')) {
           $content.removeClass('pn-tasks-manager-display-none-soft').show();
-          if ($toggle.find('i').length) {
-            $toggle.find('i').first().text('clear');
+          var $autoArrow = $toggle.find('i.pntm-config-block-arrow');
+          if ($autoArrow.length) {
+            $autoArrow.text('clear');
           }
         }
 
@@ -773,6 +778,117 @@
       complete: function () { $button.prop('disabled', false); }
     });
   });
+  // PAGE MANAGER: Search pages on input
+  var pnTmPageSearchTimer = null;
+  $(document).on('input', '.pn-tasks-manager-page-manager-title-input', function () {
+    var $input = $(this);
+    var $wrapper = $input.closest('.pn-tasks-manager-page-manager-wrapper');
+    var $suggestions = $wrapper.find('.pn-tasks-manager-page-manager-suggestions');
+    var query = $input.val().trim();
+
+    clearTimeout(pnTmPageSearchTimer);
+
+    if (query.length < 2) {
+      $suggestions.hide().empty();
+      return;
+    }
+
+    pnTmPageSearchTimer = setTimeout(function () {
+      $.ajax({
+        url: pn_tasks_manager_ajax.ajax_url,
+        type: 'POST',
+        data: {
+          action: 'pn_tasks_manager_ajax',
+          pn_tasks_manager_ajax_type: 'pn_tasks_manager_search_pages',
+          pn_tasks_manager_ajax_nonce: $('#pn_tasks_manager_nonce').val(),
+          search_term: query
+        },
+        dataType: 'json',
+        success: function (data) {
+          if (data.results && data.results.length > 0) {
+            var html = '';
+            for (var i = 0; i < data.results.length; i++) {
+              var r = data.results[i];
+              html += '<div class="pn-tasks-manager-page-manager-suggestion-item" data-page-id="' + r.id + '">' +
+                '<i class="material-icons-outlined">description</i> ' +
+                '<span>' + r.title + '</span>' +
+                '<small>' + r.status + '</small>' +
+              '</div>';
+            }
+            $suggestions.html(html).show();
+          } else {
+            $suggestions.hide().empty();
+          }
+        }
+      });
+    }, 300);
+  });
+
+  // PAGE MANAGER: Select existing page from suggestions
+  $(document).on('click', '.pn-tasks-manager-page-manager-suggestion-item', function (e) {
+    e.preventDefault();
+    e.stopPropagation();
+    var $item = $(this);
+    var $wrapper = $item.closest('.pn-tasks-manager-page-manager-wrapper');
+    var $message = $wrapper.find('.pn-tasks-manager-page-manager-message');
+    var $suggestions = $wrapper.find('.pn-tasks-manager-page-manager-suggestions');
+    var pageId = $item.data('page-id');
+    var pageOption = $wrapper.data('page-option');
+
+    $suggestions.hide();
+    $message.removeClass('pn-tasks-manager-display-none-soft').html('<p>Linking page…</p>');
+
+    $.ajax({
+      url: pn_tasks_manager_ajax.ajax_url,
+      type: 'POST',
+      data: {
+        action: 'pn_tasks_manager_ajax',
+        pn_tasks_manager_ajax_type: 'pn_tasks_manager_link_plugin_page',
+        pn_tasks_manager_ajax_nonce: $('#pn_tasks_manager_nonce').val(),
+        page_id: pageId,
+        page_option: pageOption
+      },
+      dataType: 'json',
+      success: function (response) {
+        try {
+          var data = typeof response === 'string' ? JSON.parse(response) : response;
+          if (data.success) {
+            $wrapper.find('.pn-tasks-manager-page-manager-create').replaceWith(
+              '<div class="pn-tasks-manager-page-manager-info pn-tasks-manager-display-flex pn-tasks-manager-align-items-center">' +
+                '<div class="pn-tasks-manager-page-manager-status pn-tasks-manager-display-flex pn-tasks-manager-align-items-center pn-tasks-manager-flex-1">' +
+                  '<i class="material-icons-outlined pn-tasks-manager-vertical-align-middle pn-tasks-manager-color-green pn-tasks-manager-mr-10">check_circle</i> ' +
+                  '<strong class="pn-tasks-manager-mr-10">' + data.page_title + '</strong>' +
+                  '<span class="pn-tasks-manager-page-manager-badge">' + data.page_status + '</span>' +
+                '</div>' +
+                '<div class="pn-tasks-manager-page-manager-actions pn-tasks-manager-display-flex pn-tasks-manager-gap-10">' +
+                  '<a href="' + data.page_url + '" target="_blank" class="pn-tasks-manager-tooltip" title="' + ((typeof pn_tasks_manager_i18n !== 'undefined' && pn_tasks_manager_i18n.view_page) ? pn_tasks_manager_i18n.view_page : 'View page') + '"><i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">visibility</i></a>' +
+                  '<a href="' + data.edit_url + '" target="_blank" class="pn-tasks-manager-tooltip" title="' + ((typeof pn_tasks_manager_i18n !== 'undefined' && pn_tasks_manager_i18n.edit_page) ? pn_tasks_manager_i18n.edit_page : 'Edit page') + '"><i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">edit</i></a>' +
+                  '<a href="#" class="pn-tasks-manager-page-manager-unlink-btn pn-tasks-manager-tooltip" title="' + ((typeof pn_tasks_manager_i18n !== 'undefined' && pn_tasks_manager_i18n.unlink_page) ? pn_tasks_manager_i18n.unlink_page : 'Unlink page') + '"><i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">link_off</i></a>' +
+                '</div>' +
+              '</div>'
+            );
+            $message.html('<p class="pn-tasks-manager-color-green">' + data.message + '</p>');
+            setTimeout(function () { $message.addClass('pn-tasks-manager-display-none-soft'); }, 3000);
+          } else {
+            $message.html('<p class="pn-tasks-manager-color-red">' + (data.message || 'Error linking page.') + '</p>');
+          }
+        } catch (err) {
+          $message.html('<p class="pn-tasks-manager-color-red">Error parsing server response.</p>');
+        }
+      },
+      error: function () {
+        $message.html('<p class="pn-tasks-manager-color-red">Connection error.</p>');
+      }
+    });
+  });
+
+  // PAGE MANAGER: Hide suggestions on click outside
+  $(document).on('click', function (e) {
+    if (!$(e.target).closest('.pn-tasks-manager-page-manager-create-form').length) {
+      $('.pn-tasks-manager-page-manager-suggestions').hide();
+    }
+  });
+
   // PAGE MANAGER: Create page
   $(document).on('click', '.pn-tasks-manager-page-manager-create-btn', function (e) {
     e.preventDefault(); e.stopPropagation();
@@ -808,16 +924,16 @@
             $message.removeClass('pn-tasks-manager-display-none-soft').html('<p class="pn-tasks-manager-color-green">' + data.message + '</p>');
             // Replace form with page info
             $wrapper.find('.pn-tasks-manager-page-manager-create').replaceWith(
-              '<div class="pn-tasks-manager-page-manager-info">' +
-                '<div class="pn-tasks-manager-page-manager-status pn-tasks-manager-mb-10">' +
-                  '<i class="material-icons-outlined pn-tasks-manager-vertical-align-middle pn-tasks-manager-color-green">check_circle</i> ' +
-                  '<strong>' + data.page_title + '</strong>' +
-                  '<span class="pn-tasks-manager-page-manager-badge pn-tasks-manager-ml-10">Publish</span>' +
+              '<div class="pn-tasks-manager-page-manager-info pn-tasks-manager-display-flex pn-tasks-manager-align-items-center">' +
+                '<div class="pn-tasks-manager-page-manager-status pn-tasks-manager-display-flex pn-tasks-manager-align-items-center pn-tasks-manager-flex-1">' +
+                  '<i class="material-icons-outlined pn-tasks-manager-vertical-align-middle pn-tasks-manager-color-green pn-tasks-manager-mr-10">check_circle</i> ' +
+                  '<strong class="pn-tasks-manager-mr-10">' + data.page_title + '</strong>' +
+                  '<span class="pn-tasks-manager-page-manager-badge">Publish</span>' +
                 '</div>' +
-                '<div class="pn-tasks-manager-page-manager-actions">' +
-                  '<a href="' + data.page_url + '" target="_blank" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-btn-transparent pn-tasks-manager-mr-20"><i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">visibility</i> ' + ((typeof pn_tasks_manager_i18n !== 'undefined' && pn_tasks_manager_i18n.view) ? pn_tasks_manager_i18n.view : 'View') + '</a>' +
-                  '<a href="' + data.edit_url + '" target="_blank" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-btn-transparent pn-tasks-manager-mr-20"><i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">edit</i> ' + ((typeof pn_tasks_manager_i18n !== 'undefined' && pn_tasks_manager_i18n.edit) ? pn_tasks_manager_i18n.edit : 'Edit') + '</a>' +
-                  '<button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-btn-transparent pn-tasks-manager-page-manager-unlink-btn"><i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">link_off</i> ' + ((typeof pn_tasks_manager_i18n !== 'undefined' && pn_tasks_manager_i18n.unlink) ? pn_tasks_manager_i18n.unlink : 'Unlink') + '</button>' +
+                '<div class="pn-tasks-manager-page-manager-actions pn-tasks-manager-display-flex pn-tasks-manager-gap-10">' +
+                  '<a href="' + data.page_url + '" target="_blank" class="pn-tasks-manager-tooltip" title="' + ((typeof pn_tasks_manager_i18n !== 'undefined' && pn_tasks_manager_i18n.view_page) ? pn_tasks_manager_i18n.view_page : 'View page') + '"><i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">visibility</i></a>' +
+                  '<a href="' + data.edit_url + '" target="_blank" class="pn-tasks-manager-tooltip" title="' + ((typeof pn_tasks_manager_i18n !== 'undefined' && pn_tasks_manager_i18n.edit_page) ? pn_tasks_manager_i18n.edit_page : 'Edit page') + '"><i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">edit</i></a>' +
+                  '<a href="#" class="pn-tasks-manager-page-manager-unlink-btn pn-tasks-manager-tooltip" title="' + ((typeof pn_tasks_manager_i18n !== 'undefined' && pn_tasks_manager_i18n.unlink_page) ? pn_tasks_manager_i18n.unlink_page : 'Unlink page') + '"><i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">link_off</i></a>' +
                 '</div>' +
               '</div>'
             );
@@ -863,9 +979,10 @@
             // Replace info with create form
             $wrapper.find('.pn-tasks-manager-page-manager-info').replaceWith(
               '<div class="pn-tasks-manager-page-manager-create">' +
-                '<div class="pn-tasks-manager-page-manager-create-form">' +
-                  '<input type="text" class="pn-tasks-manager-input pn-tasks-manager-page-manager-title-input pn-tasks-manager-width-100-percent pn-tasks-manager-mb-10" placeholder="' + ((typeof pn_tasks_manager_i18n !== 'undefined' && pn_tasks_manager_i18n.page_title) ? pn_tasks_manager_i18n.page_title : 'Page title') + '" value="' + label + '">' +
-                  '<button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-btn-transparent pn-tasks-manager-page-manager-create-btn"><i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">add_circle</i> ' + ((typeof pn_tasks_manager_i18n !== 'undefined' && pn_tasks_manager_i18n.create_page) ? pn_tasks_manager_i18n.create_page : 'Create page') + '</button>' +
+                '<div class="pn-tasks-manager-page-manager-create-form pn-tasks-manager-display-flex pn-tasks-manager-gap-10" style="position:relative;">' +
+                  '<input type="text" class="pn-tasks-manager-input pn-tasks-manager-page-manager-title-input pn-tasks-manager-flex-1" placeholder="' + ((typeof pn_tasks_manager_i18n !== 'undefined' && pn_tasks_manager_i18n.page_title) ? pn_tasks_manager_i18n.page_title : 'Page title') + '" value="' + label + '" autocomplete="off">' +
+                  '<div class="pn-tasks-manager-page-manager-suggestions" style="display:none;"></div>' +
+                  '<button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-transparent pn-tasks-manager-page-manager-create-btn">' + ((typeof pn_tasks_manager_i18n !== 'undefined' && pn_tasks_manager_i18n.create_page) ? pn_tasks_manager_i18n.create_page : 'Create page') + '</button>' +
                 '</div>' +
               '</div>'
             );
@@ -909,16 +1026,16 @@
             $message.removeClass('pn-tasks-manager-display-none-soft').html('<p class="pn-tasks-manager-color-green">' + data.message + '</p>');
             // Replace available pages with page info
             $wrapper.find('.pn-tasks-manager-page-manager-available').replaceWith(
-              '<div class="pn-tasks-manager-page-manager-info">' +
-                '<div class="pn-tasks-manager-page-manager-status pn-tasks-manager-mb-10">' +
-                  '<i class="material-icons-outlined pn-tasks-manager-vertical-align-middle pn-tasks-manager-color-green">check_circle</i> ' +
-                  '<strong>' + data.page_title + '</strong>' +
-                  '<span class="pn-tasks-manager-page-manager-badge pn-tasks-manager-ml-10">' + data.page_status + '</span>' +
+              '<div class="pn-tasks-manager-page-manager-info pn-tasks-manager-display-flex pn-tasks-manager-align-items-center">' +
+                '<div class="pn-tasks-manager-page-manager-status pn-tasks-manager-display-flex pn-tasks-manager-align-items-center pn-tasks-manager-flex-1">' +
+                  '<i class="material-icons-outlined pn-tasks-manager-vertical-align-middle pn-tasks-manager-color-green pn-tasks-manager-mr-10">check_circle</i> ' +
+                  '<strong class="pn-tasks-manager-mr-10">' + data.page_title + '</strong>' +
+                  '<span class="pn-tasks-manager-page-manager-badge">' + data.page_status + '</span>' +
                 '</div>' +
-                '<div class="pn-tasks-manager-page-manager-actions">' +
-                  '<a href="' + data.page_url + '" target="_blank" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-btn-transparent pn-tasks-manager-mr-20"><i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">visibility</i> ' + ((typeof pn_tasks_manager_i18n !== 'undefined' && pn_tasks_manager_i18n.view) ? pn_tasks_manager_i18n.view : 'View') + '</a>' +
-                  '<a href="' + data.edit_url + '" target="_blank" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-btn-transparent pn-tasks-manager-mr-20"><i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">edit</i> ' + ((typeof pn_tasks_manager_i18n !== 'undefined' && pn_tasks_manager_i18n.edit) ? pn_tasks_manager_i18n.edit : 'Edit') + '</a>' +
-                  '<button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-btn-transparent pn-tasks-manager-page-manager-unlink-btn"><i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">link_off</i> ' + ((typeof pn_tasks_manager_i18n !== 'undefined' && pn_tasks_manager_i18n.unlink) ? pn_tasks_manager_i18n.unlink : 'Unlink') + '</button>' +
+                '<div class="pn-tasks-manager-page-manager-actions pn-tasks-manager-display-flex pn-tasks-manager-gap-10">' +
+                  '<a href="' + data.page_url + '" target="_blank" class="pn-tasks-manager-tooltip" title="' + ((typeof pn_tasks_manager_i18n !== 'undefined' && pn_tasks_manager_i18n.view_page) ? pn_tasks_manager_i18n.view_page : 'View page') + '"><i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">visibility</i></a>' +
+                  '<a href="' + data.edit_url + '" target="_blank" class="pn-tasks-manager-tooltip" title="' + ((typeof pn_tasks_manager_i18n !== 'undefined' && pn_tasks_manager_i18n.edit_page) ? pn_tasks_manager_i18n.edit_page : 'Edit page') + '"><i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">edit</i></a>' +
+                  '<a href="#" class="pn-tasks-manager-page-manager-unlink-btn pn-tasks-manager-tooltip" title="' + ((typeof pn_tasks_manager_i18n !== 'undefined' && pn_tasks_manager_i18n.unlink_page) ? pn_tasks_manager_i18n.unlink_page : 'Unlink page') + '"><i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">link_off</i></a>' +
                 '</div>' +
               '</div>'
             );
