@@ -196,11 +196,12 @@ class PN_TASKS_MANAGER_Shortcodes {
    * Usage: [pn-tasks-manager-booking]
    */
   public function pn_tasks_manager_booking($atts) {
-    $atts = shortcode_atts(['mode' => 'default'], $atts);
+    $atts = shortcode_atts(['mode' => 'default', 'calendar' => ''], $atts);
 
     // Generate unique shortcode ID
     global $post;
-    $shortcode_id = 'booking_' . ($post ? $post->ID : 'global') . '_' . md5(serialize($atts));
+    $calendar_slug = sanitize_key($atts['calendar'] ?? '');
+    $shortcode_id = $calendar_slug !== '' ? 'booking_calendar_' . $calendar_slug : 'booking_' . ($post ? $post->ID : 'global') . '_' . md5(serialize($atts));
 
     // Get shortcode configuration
     $pn_tasks_manager_shortcode_config = PN_TASKS_MANAGER_Shortcode_Config::get_config($shortcode_id);
@@ -220,7 +221,7 @@ class PN_TASKS_MANAGER_Shortcodes {
       'pn-tasks-manager-booking',
       PN_TASKS_MANAGER_URL . 'assets/css/pn-tasks-manager-booking.css',
       [],
-      PN_TASKS_MANAGER_VERSION
+      (defined('PN_TASKS_MANAGER_DIR') && file_exists(PN_TASKS_MANAGER_DIR . 'assets/css/pn-tasks-manager-booking.css') ? filemtime(PN_TASKS_MANAGER_DIR . 'assets/css/pn-tasks-manager-booking.css') : PN_TASKS_MANAGER_VERSION)
     );
 
     wp_enqueue_script(
@@ -231,12 +232,21 @@ class PN_TASKS_MANAGER_Shortcodes {
       true
     );
 
+    // Plugin popup system (fixed header/footer) for the fields manager.
+    if (!wp_style_is('pn-tasks-manager-popups', 'enqueued')) {
+      wp_enqueue_style('pn-tasks-manager-popups', PN_TASKS_MANAGER_URL . 'assets/css/pn-tasks-manager-popups.css', [], (defined('PN_TASKS_MANAGER_DIR') && file_exists(PN_TASKS_MANAGER_DIR . 'assets/css/pn-tasks-manager-popups.css') ? filemtime(PN_TASKS_MANAGER_DIR . 'assets/css/pn-tasks-manager-popups.css') : PN_TASKS_MANAGER_VERSION));
+    }
+    if (!wp_script_is('pn-tasks-manager-popups', 'enqueued')) {
+      wp_enqueue_script('pn-tasks-manager-popups', PN_TASKS_MANAGER_URL . 'assets/js/pn-tasks-manager-popups.js', ['jquery'], (defined('PN_TASKS_MANAGER_DIR') && file_exists(PN_TASKS_MANAGER_DIR . 'assets/js/pn-tasks-manager-popups.js') ? filemtime(PN_TASKS_MANAGER_DIR . 'assets/js/pn-tasks-manager-popups.js') : PN_TASKS_MANAGER_VERSION), true);
+      wp_localize_script('pn-tasks-manager-popups', 'pnTasksManagerPopups', ['close' => __('Close', 'pn-tasks-manager')]);
+    }
+
     // Enqueue custom fields script for all users (renders custom fields in the form)
     wp_enqueue_script(
       'pn-tasks-manager-custom-fields',
       PN_TASKS_MANAGER_URL . 'assets/js/admin/pn-tasks-manager-custom-fields.js',
-      ['jquery', 'pn-tasks-manager-booking'],
-      PN_TASKS_MANAGER_VERSION,
+      ['jquery', 'pn-tasks-manager-booking', 'pn-tasks-manager-popups'],
+      (defined('PN_TASKS_MANAGER_DIR') && file_exists(PN_TASKS_MANAGER_DIR . 'assets/js/admin/pn-tasks-manager-custom-fields.js') ? filemtime(PN_TASKS_MANAGER_DIR . 'assets/js/admin/pn-tasks-manager-custom-fields.js') : PN_TASKS_MANAGER_VERSION),
       true
     );
 
@@ -263,7 +273,7 @@ class PN_TASKS_MANAGER_Shortcodes {
         'fieldPlaceholderPlaceholder' => __('Enter placeholder text', 'pn-tasks-manager'),
         'fieldPlaceholderDesc' => __('Optional placeholder text shown inside the field.', 'pn-tasks-manager'),
         'fieldOptions' => __('Options (for select fields)', 'pn-tasks-manager'),
-        'fieldOptionsPlaceholder' => __('Option 1' . "\n" . 'Option 2' . "\n" . 'Option 3', 'pn-tasks-manager'),
+        'fieldOptionsPlaceholder' => __("Option 1\nOption 2\nOption 3", 'pn-tasks-manager'),
         'fieldOptionsDesc' => __('Enter one option per line for select dropdowns.', 'pn-tasks-manager'),
         'addOption' => __('Add Option', 'pn-tasks-manager'),
         'enterOptionLabel' => __('Enter option label:', 'pn-tasks-manager'),
@@ -286,6 +296,7 @@ class PN_TASKS_MANAGER_Shortcodes {
         'update' => __('Update', 'pn-tasks-manager'),
         'close' => __('Close', 'pn-tasks-manager'),
         'saveChanges' => __('Save Changes', 'pn-tasks-manager'),
+        'save' => __('Save', 'pn-tasks-manager'),
         'saving' => __('Saving...', 'pn-tasks-manager'),
         'changesSaved' => __('Changes saved successfully!', 'pn-tasks-manager'),
         'errorSaving' => __('Error saving changes. Please try again.', 'pn-tasks-manager'),
@@ -302,8 +313,8 @@ class PN_TASKS_MANAGER_Shortcodes {
       wp_enqueue_style(
         'pn-tasks-manager-custom-fields',
         PN_TASKS_MANAGER_URL . 'assets/css/admin/pn-tasks-manager-custom-fields.css',
-        [],
-        PN_TASKS_MANAGER_VERSION
+        ['pn-tasks-manager-popups'],
+        (defined('PN_TASKS_MANAGER_DIR') && file_exists(PN_TASKS_MANAGER_DIR . 'assets/css/admin/pn-tasks-manager-custom-fields.css') ? filemtime(PN_TASKS_MANAGER_DIR . 'assets/css/admin/pn-tasks-manager-custom-fields.css') : PN_TASKS_MANAGER_VERSION)
       );
     }
 
@@ -319,8 +330,8 @@ class PN_TASKS_MANAGER_Shortcodes {
       'ajaxUrl' => admin_url('admin-ajax.php'),
       'nonce' => wp_create_nonce('pn-tasks-manager-nonce'),
       'locale' => get_locale(),
-      'rangeMode' => get_option('pn_tasks_manager_booking_range_mode', 'months'),
-      'rangeValue' => intval(get_option('pn_tasks_manager_booking_range_value', 3)),
+      'rangeMode' => PN_TASKS_MANAGER_Shortcode_Config::resolve_calendar_range($pn_tasks_manager_shortcode_config)['mode'],
+      'rangeValue' => PN_TASKS_MANAGER_Shortcode_Config::resolve_calendar_range($pn_tasks_manager_shortcode_config)['value'],
       'holidays' => $holidays,
       'waitlistEnabled' => class_exists('PN_TASKS_MANAGER_Phase2') && PN_TASKS_MANAGER_Phase2::waitlist_enabled(),
       'payment' => class_exists('PN_TASKS_MANAGER_WooCommerce') ? PN_TASKS_MANAGER_WooCommerce::payment_options($shortcode_id) : null,
@@ -405,10 +416,18 @@ class PN_TASKS_MANAGER_Shortcodes {
           __('FRI', 'pn-tasks-manager'),
           __('SAT', 'pn-tasks-manager'),
         ],
-        'approve' => __('Approve', 'pn-tasks-manager'),
-        'reject' => __('Reject', 'pn-tasks-manager'),
-        'cancel' => __('Cancel', 'pn-tasks-manager'),
-        'setPending' => __('Set Pending', 'pn-tasks-manager'),
+        'approve' => __('Approve appointment', 'pn-tasks-manager'),
+        'reject' => __('Reject appointment', 'pn-tasks-manager'),
+        'cancel' => __('Cancel Appointment', 'pn-tasks-manager'),
+        'setPending' => __('Set appointment as pending', 'pn-tasks-manager'),
+        'deleteAppointment' => __('Delete appointment permanently', 'pn-tasks-manager'),
+        'deleteAppointmentWarning' => __('Delete this appointment permanently? This cannot be undone.', 'pn-tasks-manager'),
+        'appointmentDeleted' => __('Appointment deleted permanently.', 'pn-tasks-manager'),
+        'errorDeletingAppointment' => __('Error deleting appointment. Please try again.', 'pn-tasks-manager'),
+        'statusPending' => __('Pending', 'pn-tasks-manager'),
+        'statusConfirmed' => __('Confirmed', 'pn-tasks-manager'),
+        'statusCancelled' => __('Cancelled', 'pn-tasks-manager'),
+        'statusPaymentPending' => __('Payment pending', 'pn-tasks-manager'),
         'noAppointments' => __('No appointments yet. Share your booking page to receive your first appointment.', 'pn-tasks-manager'),
         'appointmentApproved' => __('Appointment approved successfully.', 'pn-tasks-manager'),
         'joinVideoCall' => __('Join video call', 'pn-tasks-manager'),

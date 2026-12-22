@@ -12,8 +12,8 @@
  * @wordpress-plugin
  * Plugin Name:       PN Tasks Manager – Booking & Appointments
  * Plugin URI:        https://padresenlanube.com/plugins/pn-tasks-manager/
- * Description:       Bookings, appointments and tasks for WordPress: online scheduling, calendar sync, reminders and team task management.
- * Version:           1.0.100
+ * Description:       Bookings, appointments and tasks for WordPress: multi-calendar scheduling, external calendar sync, WhatsApp and email reminders, video-call links, WooCommerce paid bookings, pre-session intake forms, AI integrations and team task management with subtasks, recurring tasks and session credits.
+ * Version:           1.0.141
  * Requires at least: 5.9
  * Requires PHP:      7.2
  * Author:            Padres en la Nube
@@ -34,7 +34,7 @@ if (!defined('WPINC')) {
  * Start at version 1.0.0 and use SemVer - https://semver.org
  * Rename this for your plugin and update it as you release new versions.
  */
-define('PN_TASKS_MANAGER_VERSION', '1.0.100');
+define('PN_TASKS_MANAGER_VERSION', '1.0.141');
 define('PN_TASKS_MANAGER_DIR', plugin_dir_path(__FILE__));
 define('PN_TASKS_MANAGER_URL', plugin_dir_url(__FILE__));
 define('PN_TASKS_MANAGER_CPTS', [
@@ -88,7 +88,7 @@ foreach (PN_TASKS_MANAGER_CPTS as $pn_tasks_manager_cpt_key => $pn_tasks_manager
  */
 $pn_tasks_manager_kses = [
 	// Basic text elements
-	'div' => ['id' => [], 'class' => [], 'style' => [], 'data-pn-tasks-manager-parent-id' => []],
+	'div' => ['id' => [], 'class' => [], 'style' => [], 'data-day' => [], 'data-pn-tasks-manager-parent-id' => []],
 	'section' => ['id' => [], 'class' => []],
 	'article' => ['id' => [], 'class' => []],
 	'aside' => ['id' => [], 'class' => []],
@@ -138,6 +138,7 @@ $pn_tasks_manager_kses = [
 		'src' => [],
 		'alt' => [],
 		'title' => [],
+		'style' => [],
 	],
 	'i' => [
 		'id' => [],
@@ -170,6 +171,7 @@ $pn_tasks_manager_kses = [
 		'data-pn-tasks-manager-subtype' => [],
 		'data-pn-tasks-manager-user-id' => [],
 		'data-pn-tasks-manager-post-id' => [],
+		'data-day' => [],
 	],
 	'select' => [
 		'name' => [],
@@ -215,6 +217,7 @@ $pn_tasks_manager_kses = [
 		'id' => [],
 		'class' => [],
 		'type' => [],
+		'data-day' => [],
 	],
 ];
 

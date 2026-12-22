@@ -111,13 +111,17 @@ class PN_TASKS_MANAGER_Tutorial
           <li><i class="material-icons-outlined">check_circle</i> <?php esc_html_e('Email notifications and reminders', 'pn-tasks-manager'); ?></li>
           <li><i class="material-icons-outlined">check_circle</i> <?php esc_html_e('Customizable colors and pages', 'pn-tasks-manager'); ?></li>
           <li><i class="material-icons-outlined">check_circle</i> <?php esc_html_e('WhatsApp reminders, video calls and booking waitlist', 'pn-tasks-manager'); ?></li>
+          <li><i class="material-icons-outlined">check_circle</i> <?php esc_html_e('Multi-calendar support with per-professional owner assignment', 'pn-tasks-manager'); ?></li>
+          <li><i class="material-icons-outlined">check_circle</i> <?php esc_html_e('External calendar sync (Google, Outlook, iCloud, CalDAV)', 'pn-tasks-manager'); ?></li>
+          <li><i class="material-icons-outlined">check_circle</i> <?php esc_html_e('Pre-session intake forms for therapy/coaching workflows', 'pn-tasks-manager'); ?></li>
+          <li><i class="material-icons-outlined">check_circle</i> <?php esc_html_e('WooCommerce session packs with credits', 'pn-tasks-manager'); ?></li>
           <li><i class="material-icons-outlined">check_circle</i> <?php esc_html_e('Subtasks, recurring tasks and WooCommerce paid bookings', 'pn-tasks-manager'); ?></li>
         </ul>
       </div>
       <div class="pn-tasks-manager-tutorial-footer">
         <?php self::render_progress(1, 5); ?>
         <button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-tutorial-next">
-          <?php esc_html_e('Get Started', 'pn-tasks-manager'); ?> <i class="material-icons-outlined">arrow_forward</i>
+          <?php esc_html_e('Get Started', 'pn-tasks-manager'); ?> 
         </button>
       </div>
     </div>
@@ -176,6 +180,10 @@ class PN_TASKS_MANAGER_Tutorial
           <li><i class="material-icons-outlined">admin_panel_settings</i> <?php esc_html_e('Admin mode toggle on the booking calendar', 'pn-tasks-manager'); ?></li>
           <li><i class="material-icons-outlined">event_busy</i> <?php esc_html_e('Import holidays automatically from API', 'pn-tasks-manager'); ?></li>
           <li><i class="material-icons-outlined">email</i> <?php esc_html_e('Send automatic email notifications', 'pn-tasks-manager'); ?></li>
+          <li><i class="material-icons-outlined">sync</i> <?php esc_html_e('Per-calendar personal calendar sync', 'pn-tasks-manager'); ?></li>
+          <li><i class="material-icons-outlined">rule</i> <?php esc_html_e('Booking rules: buffers, minimum notice, maximum advance', 'pn-tasks-manager'); ?></li>
+          <li><i class="material-icons-outlined">videocam</i> <?php esc_html_e('Video-call links and WhatsApp reminders', 'pn-tasks-manager'); ?></li>
+          <li><i class="material-icons-outlined">shopping_cart</i> <?php esc_html_e('Paid bookings with WooCommerce product selector', 'pn-tasks-manager'); ?></li>
         </ul>
       </div>
       <div class="pn-tasks-manager-tutorial-footer">
@@ -248,10 +256,10 @@ class PN_TASKS_MANAGER_Tutorial
         <?php self::render_progress(5, 5); ?>
         <div class="pn-tasks-manager-tutorial-navigation">
           <button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-btn-transparent pn-tasks-manager-tutorial-prev">
-            <i class="material-icons-outlined">arrow_back</i> <?php esc_html_e('Back', 'pn-tasks-manager'); ?>
+             <?php esc_html_e('Back', 'pn-tasks-manager'); ?>
           </button>
           <button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-tutorial-finish">
-            <?php esc_html_e('Finish Tutorial', 'pn-tasks-manager'); ?> <i class="material-icons-outlined">done</i>
+            <?php esc_html_e('Finish Tutorial', 'pn-tasks-manager'); ?> 
           </button>
         </div>
       </div>
@@ -290,10 +298,10 @@ class PN_TASKS_MANAGER_Tutorial
     ?>
     <div class="pn-tasks-manager-tutorial-navigation">
       <button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-btn-transparent pn-tasks-manager-tutorial-prev">
-        <i class="material-icons-outlined">arrow_back</i> <?php esc_html_e('Back', 'pn-tasks-manager'); ?>
+         <?php esc_html_e('Back', 'pn-tasks-manager'); ?>
       </button>
       <button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-tutorial-next">
-        <?php esc_html_e('Next', 'pn-tasks-manager'); ?> <i class="material-icons-outlined">arrow_forward</i>
+        <?php esc_html_e('Next', 'pn-tasks-manager'); ?> 
       </button>
     </div>
     <?php

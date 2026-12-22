@@ -69,6 +69,10 @@ class PN_TASKS_MANAGER_Phase2
 	const OPTION_EXT_CALDAV_PASS = 'pn_tasks_manager_external_calendar_caldav_password';
 	const OPTION_EXT_CACHE = 'pn_tasks_manager_external_calendar_cache';
 	const OPTION_EXT_STATUS = 'pn_tasks_manager_external_calendar_status';
+	// Per-booking-calendar personal calendars: shortcode_id =>
+	// encrypted sources + busy cache + status. Secrets never live
+	// in the shortcode config (that array is embedded in the page).
+	const OPTION_EXT_INSTANCES = 'pn_tasks_manager_external_calendar_instances';
 
 	const OPTION_WAITLIST_ENABLED = 'pn_tasks_manager_waitlist_enabled';
 	const OPTION_WAITLIST_OFFER_HOURS = 'pn_tasks_manager_waitlist_offer_hours';
@@ -160,7 +164,7 @@ class PN_TASKS_MANAGER_Phase2
 
 	private static function ensure_crons()
 	{
-		if (self::external_sync_enabled()) {
+		if (self::external_sync_enabled() || !empty(self::personal_instance_ids())) {
 			if (!wp_next_scheduled(self::CRON_SYNC)) {
 				wp_schedule_event(time() + 300, 'hourly', self::CRON_SYNC);
 			}
@@ -228,20 +232,153 @@ class PN_TASKS_MANAGER_Phase2
 		return $sources;
 	}
 
+	/** Booking calendars set to sync their own personal calendar. */
+	public static function personal_instance_ids()
+	{
+		$configs = get_option('pn_tasks_manager_shortcode_configs', []);
+		$ids = [];
+		if (is_array($configs)) {
+			foreach ($configs as $id => $config) {
+				if (is_array($config) && ($config['external_calendar_mode'] ?? '') === 'personal') {
+					$ids[] = (string) $id;
+				}
+			}
+		}
+		return $ids;
+	}
+
+	private static function instance_entry($shortcode_id)
+	{
+		$all = get_option(self::OPTION_EXT_INSTANCES, []);
+		$entry = (is_array($all) && isset($all[$shortcode_id]) && is_array($all[$shortcode_id]))
+			? $all[$shortcode_id] : [];
+		return wp_parse_args($entry, [
+			'ical_url' => '', 'caldav_url' => '', 'caldav_username' => '',
+			'caldav_password' => '', 'cache' => [], 'status' => [],
+		]);
+	}
+
+	private static function store_instance_entry($shortcode_id, $entry)
+	{
+		$all = get_option(self::OPTION_EXT_INSTANCES, []);
+		if (!is_array($all)) {
+			$all = [];
+		}
+		$all[$shortcode_id] = $entry;
+		self::store_option(self::OPTION_EXT_INSTANCES, $all);
+	}
+
+	/**
+	 * Non-secret summary for the configuration popup: which sources
+	 * are configured (masked in the UI) and the last sync result.
+	 */
+	public static function instance_external_summary($shortcode_id)
+	{
+		$entry = self::instance_entry($shortcode_id);
+		$status = is_array($entry['status']) ? $entry['status'] : [];
+		return [
+			'external_calendar_ical_configured' => $entry['ical_url'] !== '' ? '1' : '',
+			'external_calendar_caldav_configured' => $entry['caldav_url'] !== '' ? '1' : '',
+			'external_calendar_caldav_username' => (string) $entry['caldav_username'],
+			'external_calendar_password_configured' => $entry['caldav_password'] !== '' ? '1' : '',
+			'external_calendar_last_success' => isset($status['last_success']) ? (int) $status['last_success'] : 0,
+			'external_calendar_last_error' => isset($status['last_error']) ? (string) $status['last_error'] : '',
+			'external_calendar_event_count' => isset($status['event_count']) ? (int) $status['event_count'] : 0,
+		];
+	}
+
+	/**
+	 * Save one calendar's personal sources. Masked value = keep,
+	 * empty = remove, anything else replaces (encrypted, HTTPS only
+	 * for URLs). Schedules a first sync about a minute later.
+	 */
+	public static function save_instance_external_calendar($shortcode_id, $values)
+	{
+		$entry = self::instance_entry($shortcode_id);
+		$map = [
+			'external_calendar_ical_url' => ['ical_url', self::OPTION_EXT_ICAL_URL],
+			'external_calendar_caldav_url' => ['caldav_url', self::OPTION_EXT_CALDAV_URL],
+			'external_calendar_caldav_password' => ['caldav_password', self::OPTION_EXT_CALDAV_PASS],
+		];
+		foreach ($map as $input => $target) {
+			if (!array_key_exists($input, $values)) {
+				continue;
+			}
+			$value = is_string($values[$input]) ? trim($values[$input]) : '';
+			if ($value === self::SECRET_MASK) {
+				continue;
+			}
+			$entry[$target[0]] = $value === ''
+				? '' : self::encrypt_secret(self::sanitize_secret_value($value, $target[1]));
+		}
+		if (array_key_exists('external_calendar_caldav_username', $values)) {
+			$entry['caldav_username'] = substr(sanitize_text_field((string) $values['external_calendar_caldav_username']), 0, 254);
+		}
+		self::store_instance_entry($shortcode_id, $entry);
+		self::ensure_crons();
+		if (!wp_next_scheduled(self::CRON_SYNC, ['once'])) {
+			wp_schedule_single_event(time() + 60, self::CRON_SYNC, ['once']);
+		}
+	}
+
+	public static function delete_instance_external_calendar($shortcode_id)
+	{
+		$all = get_option(self::OPTION_EXT_INSTANCES, []);
+		if (is_array($all) && isset($all[$shortcode_id])) {
+			unset($all[$shortcode_id]);
+			self::store_option(self::OPTION_EXT_INSTANCES, $all);
+		}
+	}
+
+	private static function instance_sources($shortcode_id)
+	{
+		$entry = self::instance_entry($shortcode_id);
+		$sources = [];
+		$ical_url = trim((string) self::decrypt_secret($entry['ical_url']));
+		if ($ical_url !== '') {
+			$sources[] = ['type' => 'ical', 'url' => $ical_url];
+		}
+		$caldav_url = trim((string) self::decrypt_secret($entry['caldav_url']));
+		$caldav_pass = (string) self::decrypt_secret($entry['caldav_password']);
+		if ($caldav_url !== '' && $entry['caldav_username'] !== '' && $caldav_pass !== '') {
+			$sources[] = ['type' => 'caldav', 'url' => $caldav_url,
+				'username' => $entry['caldav_username'], 'password' => $caldav_pass];
+		}
+		return $sources;
+	}
+
 	/**
 	 * Busy intervals from the external calendar cache overlapping a
 	 * date, in the shape the availability code expects. Only
 	 * timestamps are cached, never event titles or attendees.
 	 *
 	 * @param string $date YYYY-MM-DD (site timezone).
+	 * @param string $shortcode_id Booking calendar instance, if any.
 	 * @return array List of ['expanded_start'=>int,'expanded_end'=>int].
 	 */
-	public static function external_busy_intervals($date)
+	public static function external_busy_intervals($date, $shortcode_id = '')
 	{
-		if (!self::external_sync_enabled()) {
-			return [];
+		// Per-calendar mode: 'off' never blocks here, 'personal'
+		// blocks from that calendar's own sync only, '' inherits
+		// the global sync (which blocks every calendar).
+		$cache = null;
+		if ($shortcode_id !== '') {
+			$config = PN_TASKS_MANAGER_Shortcode_Config::get_config($shortcode_id);
+			$mode = (string) ($config['external_calendar_mode'] ?? '');
+			if ($mode === 'off') {
+				return [];
+			}
+			if ($mode === 'personal') {
+				$entry = self::instance_entry($shortcode_id);
+				$cache = is_array($entry['cache']) ? $entry['cache'] : [];
+			}
 		}
-		$cache = get_option(self::OPTION_EXT_CACHE, []);
+		if ($cache === null) {
+			if (!self::external_sync_enabled()) {
+				return [];
+			}
+			$cache = get_option(self::OPTION_EXT_CACHE, []);
+		}
 		if (!is_array($cache) || empty($cache['intervals']) || !is_array($cache['intervals'])) {
 			return [];
 		}
@@ -282,9 +419,81 @@ class PN_TASKS_MANAGER_Phase2
 	 */
 	public static function sync_external_calendars()
 	{
-		if (!self::external_sync_enabled()) {
+		if (self::external_sync_enabled()) {
+			self::sync_global_calendar();
+		}
+		foreach (self::personal_instance_ids() as $shortcode_id) {
+			self::sync_instance_calendar($shortcode_id);
+		}
+	}
+
+	private static function sync_instance_calendar($shortcode_id)
+	{
+		$entry = self::instance_entry($shortcode_id);
+		$status = is_array($entry['status']) ? $entry['status'] : [];
+		$status['last_attempt'] = time();
+		$sources = self::instance_sources($shortcode_id);
+		if (empty($sources)) {
+			$entry['cache'] = [];
+			$status['last_error'] = 'not_configured';
+			$status['event_count'] = 0;
+			$entry['status'] = $status;
+			self::store_instance_entry($shortcode_id, $entry);
 			return;
 		}
+		list($unique, $errors) = self::fetch_sources($sources);
+		if (!empty($errors) && count($errors) === count($sources)) {
+			$status['last_error'] = implode(', ', $errors);
+			$entry['status'] = $status;
+			self::store_instance_entry($shortcode_id, $entry);
+			return;
+		}
+		$entry['cache'] = [
+			'fetched_at' => time(),
+			'expires_at' => time() + HOUR_IN_SECONDS,
+			'intervals' => $unique,
+		];
+		$status['last_success'] = time();
+		$status['last_error'] = implode(', ', $errors);
+		$status['event_count'] = count($unique);
+		$entry['status'] = $status;
+		self::store_instance_entry($shortcode_id, $entry);
+	}
+
+	/** Fetch + merge + dedupe busy intervals from any source list. */
+	private static function fetch_sources($sources)
+	{
+		$window_start = time() - 2 * DAY_IN_SECONDS;
+		$window_end = time() + 370 * DAY_IN_SECONDS;
+		$intervals = [];
+		$errors = [];
+		foreach ($sources as $source) {
+			$result = ($source['type'] === 'caldav')
+				? self::fetch_caldav($source, $window_start, $window_end)
+				: self::fetch_ical($source['url'], $window_start, $window_end);
+			if (is_wp_error($result)) {
+				$errors[] = $source['type'] . ':' . $result->get_error_code();
+			} else {
+				$intervals = array_merge($intervals, $result);
+			}
+		}
+		$seen = [];
+		$unique = [];
+		foreach ($intervals as $interval) {
+			$key = $interval[0] . '-' . $interval[1];
+			if (!isset($seen[$key]) && $interval[1] > $interval[0]) {
+				$seen[$key] = true;
+				$unique[] = [(int) $interval[0], (int) $interval[1]];
+			}
+		}
+		usort($unique, function ($a, $b) {
+			return $a[0] <=> $b[0];
+		});
+		return [array_slice($unique, 0, 5000), $errors];
+	}
+
+	private static function sync_global_calendar()
+	{
 		$status = get_option(self::OPTION_EXT_STATUS, []);
 		if (!is_array($status)) {
 			$status = [];
@@ -300,20 +509,7 @@ class PN_TASKS_MANAGER_Phase2
 			return;
 		}
 
-		$window_start = time() - 2 * DAY_IN_SECONDS;
-		$window_end = time() + 370 * DAY_IN_SECONDS;
-		$intervals = [];
-		$errors = [];
-		foreach ($sources as $source) {
-			$result = ($source['type'] === 'caldav')
-				? self::fetch_caldav($source, $window_start, $window_end)
-				: self::fetch_ical($source['url'], $window_start, $window_end);
-			if (is_wp_error($result)) {
-				$errors[] = $source['type'] . ':' . $result->get_error_code();
-			} else {
-				$intervals = array_merge($intervals, $result);
-			}
-		}
+		list($unique, $errors) = self::fetch_sources($sources);
 
 		if (!empty($errors) && count($errors) === count($sources)) {
 			// Every source failed: keep the stale cache.
@@ -321,21 +517,6 @@ class PN_TASKS_MANAGER_Phase2
 			self::store_option(self::OPTION_EXT_STATUS, $status);
 			return;
 		}
-
-		// Dedupe + sort + cap.
-		$seen = [];
-		$unique = [];
-		foreach ($intervals as $interval) {
-			$key = $interval[0] . '-' . $interval[1];
-			if (!isset($seen[$key]) && $interval[1] > $interval[0]) {
-				$seen[$key] = true;
-				$unique[] = [(int) $interval[0], (int) $interval[1]];
-			}
-		}
-		usort($unique, function ($a, $b) {
-			return $a[0] <=> $b[0];
-		});
-		$unique = array_slice($unique, 0, 5000);
 
 		self::store_option(self::OPTION_EXT_CACHE, [
 			'fetched_at' => time(),

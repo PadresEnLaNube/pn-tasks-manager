@@ -1,3 +1,4 @@
+#
 #, fuzzy
 msgid ""
 msgstr ""
@@ -8,13 +9,13 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: \n"
 "Language: \n"
-"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+"X-Domain: pn-tasks-manager\n"
 "X-Generator: Loco https://localise.biz/\n"
 "X-Loco-Version: 2.5.2; wp-5.7.1\n"
-"X-Domain: pn-tasks-manager"
 
 #: includes/class-pn-tasks-manager-calendar.php:719
 msgid "%d event"
@@ -692,8 +693,8 @@ msgstr ""
 msgid ""
 "Comprehensive task and appointment management plugin with smart page "
 "detection and interactive onboarding. Features include: Calendly-style "
-"appointment booking system (v1.0.14), interactive calendar views (day, week, "
-"month, year), recurring tasks, task categories, public joinable tasks, ICS "
+"appointment booking system (v1.0.14), interactive calendar views (day, week,"
+" month, year), recurring tasks, task categories, public joinable tasks, ICS "
 "export, user rankings, Gutenberg blocks, email notifications, shortcodes, "
 "multilingual support, and role-based permissions."
 msgstr ""
@@ -722,8 +723,8 @@ msgstr ""
 #: includes/class-pn-tasks-manager-settings.php:211
 msgid ""
 "Configure available days and time slots for appointment scheduling. You can "
-"add multiple time slots per day (e.g., morning 9:00-13:00 and afternoon 15:"
-"00-19:00)."
+"add multiple time slots per day (e.g., morning 9:00-13:00 and afternoon "
+"15:00-19:00)."
 msgstr ""
 
 #: templates/booking-interface.php:55
@@ -1453,8 +1454,8 @@ msgstr ""
 #: includes/class-pn-tasks-manager-email-templates.php:304
 #: templates/emails/cancellation.php:30
 msgid ""
-"If you did not request this cancellation or would like to reschedule, please "
-"contact us."
+"If you did not request this cancellation or would like to reschedule, please"
+" contact us."
 msgstr ""
 
 #: includes/class-pn-tasks-manager-email-templates.php:248
@@ -2589,8 +2590,8 @@ msgstr ""
 
 #: includes/class-pn-tasks-manager-post-type-task.php:262
 msgid ""
-"Select a Material Icons icon to display in the calendar view. Leave empty to "
-"use default."
+"Select a Material Icons icon to display in the calendar view. Leave empty to"
+" use default."
 msgstr ""
 
 #: templates/booking-interface.php:223
@@ -3020,8 +3021,8 @@ msgstr ""
 
 #: includes/class-pn-tasks-manager-forms.php:1409
 msgid ""
-"The following plugin pages have not been detected. You can create them below "
-"or assign them manually in the Pages section."
+"The following plugin pages have not been detected. You can create them below"
+" or assign them manually in the Pages section."
 msgstr ""
 
 #: includes/class-pn-tasks-manager-shortcodes.php:263
@@ -3069,8 +3070,8 @@ msgstr ""
 
 #: includes/class-pn-tasks-manager-settings.php:504
 msgid ""
-"This option sets the slug of the main Task archive page, and the Task pages. "
-"By default they will be:"
+"This option sets the slug of the main Task archive page, and the Task pages."
+" By default they will be:"
 msgstr ""
 
 #: includes/class-pn-tasks-manager-post-type-appointment.php:500
@@ -3488,7 +3489,8 @@ msgstr ""
 
 #: includes/class-pn-tasks-manager-email-templates.php:195
 #: templates/emails/appointment-request.php:21
-msgid "You have received a new appointment request with the following details:"
+msgid ""
+"You have received a new appointment request with the following details:"
 msgstr ""
 
 #: includes/class-pn-tasks-manager-ajax.php:726
@@ -3570,4 +3572,225 @@ msgstr ""
 
 #: templates/booking-interface.php:178
 msgid "Your Timezone"
+msgstr ""
+
+msgid "Replay tutorial"
+msgstr ""
+
+msgid "Documentation"
+msgstr ""
+
+msgid "Support"
+msgstr ""
+
+msgid "Import"
+msgstr ""
+
+msgid "Export"
+msgstr ""
+
+msgid "No tasks yet."
+msgstr ""
+
+msgid "No appointments yet."
+msgstr ""
+
+msgid ""
+"Create your first task, assign it to your team and track it on the calendar."
+msgstr ""
+
+msgid ""
+"Create your first appointment, or share your booking page so visitors can "
+"book online."
+msgstr ""
+
+msgid "Create your first task"
+msgstr ""
+
+msgid "Create your first appointment"
+msgstr ""
+
+msgid "Bookings, appointments and team tasks."
+msgstr ""
+
+msgid "LMS: online courses, quizzes and certificates."
+msgstr ""
+
+msgid "You can replay this tutorial any time from the settings footer."
+msgstr ""
+
+msgid ""
+"Are you sure you want to skip the tutorial? You can replay it any time from "
+"the settings footer."
+msgstr ""
+
+msgid ""
+"Sample task created by PN Tasks Manager as a draft. Edit it, publish it, or "
+"delete it — it is not visible to your visitors until you publish it."
+msgstr ""
+
+msgid "No tasks yet. Create your first task to get started."
+msgstr ""
+
+msgid ""
+"No appointments yet. Share your booking page to receive your first "
+"appointment."
+msgstr ""
+
+#. translators: %d: number of session credits
+#: includes/class-pn-tasks-manager-woocommerce.php:922
+#: templates/booking-interface.php:196
+msgid "You have %d session credit."
+msgid_plural "You have %d session credits."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid ""
+"Option 1\n"
+"Option 2\n"
+"Option 3"
+msgstr ""
+
+msgid "Approve appointment"
+msgstr ""
+
+msgid "Reject appointment"
+msgstr ""
+
+msgid "Set appointment as pending"
+msgstr ""
+
+msgid "Delete appointment permanently"
+msgstr ""
+
+msgid "Delete this appointment permanently? This cannot be undone."
+msgstr ""
+
+msgid "Appointment deleted permanently."
+msgstr ""
+
+msgid "Error deleting appointment. Please try again."
+msgstr ""
+
+msgid "You do not have permission to delete appointments."
+msgstr ""
+
+msgid "Payment pending"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid ""
+"The value shown in each field is the inherited global value. Leave a field "
+"empty to use it, or enter 0 to disable that rule for this booking instance "
+"only."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid "Inherit global setting: %s"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid "Each booking instance can override this in its own configuration."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid ""
+"Leave empty to use the global value shown in the field. With \"Days ahead\","
+" enter 1-365 days; with \"Complete months\", enter 1-12 months."
+msgstr ""
+
+msgid "Configuration"
+msgstr ""
+
+msgid "Calendar unit"
+msgstr ""
+
+msgid "Choose days or months first; the number below uses that unit."
+msgstr ""
+
+msgid "Number of days to show"
+msgstr ""
+
+msgid "Number of months to show"
+msgstr ""
+
+msgid ""
+"Leave empty to use the global value shown in the field. Enter 1-365 days."
+msgstr ""
+
+msgid ""
+"Leave empty to use the global value shown in the field. Enter 1-12 months."
+msgstr ""
+
+msgid "Number to show (in the unit above)"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid "Personal calendar sync"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid "Personal calendar for this booking calendar"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid "Do not block from an external calendar"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid ""
+"Sync a personal calendar (Google, Outlook, iCloud or CalDAV) with this "
+"booking calendar: its busy times block only this calendar, so a collision "
+"cannot be booked. Read-only; only busy start/end times are stored, never "
+"event titles. Sync runs hourly and shortly after saving."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid "Private iCal URL for this calendar (Google / Outlook / iCloud)"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid ""
+"Google Calendar: Settings > your calendar > Integrate calendar > \"Secret "
+"address in iCal format\". Outlook: Settings > Calendar > Shared calendars > "
+"Publish a calendar > ICS link. Stored encrypted and shown masked; leave the "
+"masked value untouched to keep it, clear the field to remove it. HTTPS only."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid "CalDAV calendar URL for this calendar (optional)"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid ""
+"Direct URL of one CalDAV calendar collection, with the username and an app "
+"password below (Nextcloud, ownCloud, Fastmail, ...). Google, Outlook and "
+"iCloud must use the private iCal URL above. Stored encrypted and masked. "
+"HTTPS only, port 443."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid "Personal calendar sync status"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid "Not synced yet. Save and the first sync runs within about a minute."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid "Last synced %1$s, %2$d busy periods cached for this calendar."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid ""
+"Last error: %s. Check the URL/credentials; the previous busy times keep "
+"blocking until a sync succeeds."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid ""
+"Busy times from the calendar(s) below block every booking calendar. Each "
+"booking calendar can instead sync its own personal calendar, or opt out, in "
+"its configuration popup. Requires at least one source below and WP Cron "
+"running."
 msgstr ""

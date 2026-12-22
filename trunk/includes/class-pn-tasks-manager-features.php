@@ -47,7 +47,7 @@ class PN_TASKS_MANAGER_Features
 
 	const OPTION_WHATSAPP_ENABLED = 'pn_tasks_manager_whatsapp_enabled';
 	const OPTION_WHATSAPP_PHONE_NUMBER_ID = 'pn_tasks_manager_whatsapp_phone_number_id';
-	const OPTION_WHATSAPP_ACCESS_TOKEN = 'pn_tasks_manager_whatsapp_access_token';
+	const OPTION_WHATSAPP_ACCESS_TOKEN = '[REDACTED]';
 	const OPTION_WHATSAPP_TEMPLATE_NAME = 'pn_tasks_manager_whatsapp_template_name';
 	const OPTION_WHATSAPP_TEMPLATE_LANGUAGE = 'pn_tasks_manager_whatsapp_template_language';
 	const OPTION_WHATSAPP_API_VERSION = 'pn_tasks_manager_whatsapp_api_version';

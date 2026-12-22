@@ -12,6 +12,15 @@
  */
 class PN_TASKS_MANAGER_Ajax
 {
+          private function pn_tasks_manager_can_manage_appointment($appointment_id = 0) {
+            if (current_user_can('manage_options')) return true;
+            if ($appointment_id > 0) {
+              $owner = (int) get_post_meta($appointment_id, 'pn_tasks_manager_appointment_owner_user_id', true);
+              return $owner > 0 && get_current_user_id() === $owner;
+            }
+            return false;
+          }
+
   /**
    * Load ajax functions.
    *
@@ -128,6 +137,24 @@ class PN_TASKS_MANAGER_Ajax
       }
 
       switch ($pn_tasks_manager_ajax_type) {
+        case 'pn_tasks_manager_settings_section_load':
+          if (!current_user_can('manage_options')) {
+            echo wp_json_encode(['error_key' => 'pn_tasks_manager_settings_section_load_unauthorized', 'error_content' => esc_html__('You are not authorized to perform this action.', 'pn-tasks-manager')]);
+            exit();
+          }
+          $pn_tasks_manager_section_id = isset($_POST['pn_tasks_manager_section_id']) ? sanitize_text_field(wp_unslash($_POST['pn_tasks_manager_section_id'])) : '';
+          $pn_tasks_manager_settings_obj = new PN_TASKS_MANAGER_Settings();
+          $pn_tasks_manager_all_options = $pn_tasks_manager_settings_obj->pn_tasks_manager_get_options();
+          $pn_tasks_manager_section_html = PN_TASKS_MANAGER_Forms::pn_tasks_manager_render_settings_section($pn_tasks_manager_all_options, $pn_tasks_manager_section_id);
+          if ($pn_tasks_manager_section_html === null) {
+            echo wp_json_encode(['error_key' => 'pn_tasks_manager_settings_section_not_found', 'error_content' => esc_html__('The requested settings section could not be found.', 'pn-tasks-manager')]);
+            exit();
+          }
+          echo wp_json_encode([
+            'error_key' => '',
+            'html' => $pn_tasks_manager_section_html,
+          ]);
+          exit();
         case 'pn_tasks_manager_assign_role':
           if (!current_user_can('manage_options')) {
             echo wp_json_encode([
@@ -683,7 +710,7 @@ class PN_TASKS_MANAGER_Ajax
             $current_user_id = get_current_user_id();
             $is_admin = current_user_can('administrator') || current_user_can('manage_options');
             $user = wp_get_current_user();
-            $is_owner = $current_user_id > 0 && $user && $user->user_email === $appointment['user_email'];
+            $is_owner = $current_user_id > 0 && $user && ($user->user_email === $appointment['user_email'] || (int) ($appointment['owner_user_id'] ?? 0) === $current_user_id);
 
             if (!$is_admin && !$is_owner) {
               echo wp_json_encode([
@@ -786,6 +813,16 @@ class PN_TASKS_MANAGER_Ajax
                 }
                 ?>
 
+                <?php if (!empty($appointment['intake'])): ?>
+                  <hr style="margin: 15px 0; border: none; border-top: 1px solid #e5e7eb;">
+                  <h4 style="margin: 0 0 10px; font-size: 14px; color: #374151;"><?php esc_html_e('Pre-session Intake', 'pn-tasks-manager'); ?></h4>
+                  <div class="pn-tasks-manager-appointment-info">
+                    <div class="pn-tasks-manager-appointment-info-row"><strong><?php esc_html_e('Age range:', 'pn-tasks-manager'); ?></strong><span><?php echo esc_html($appointment['intake']['age_range']); ?></span></div>
+                    <div class="pn-tasks-manager-appointment-info-row"><strong><?php esc_html_e('Occupation:', 'pn-tasks-manager'); ?></strong><span><?php echo esc_html($appointment['intake']['occupation']); ?></span></div>
+                    <div class="pn-tasks-manager-appointment-info-row"><strong><?php esc_html_e('What brings you to Reset & Grow?', 'pn-tasks-manager'); ?></strong><span><?php echo nl2br(esc_html($appointment['intake']['reason'])); ?></span></div>
+                    <div class="pn-tasks-manager-appointment-info-row"><strong><?php esc_html_e('What would you like to take away from the session?', 'pn-tasks-manager'); ?></strong><span><?php echo nl2br(esc_html($appointment['intake']['goal'])); ?></span></div>
+                  </div>
+                <?php endif; ?>
                 <?php
                 // Show admin notes if current user is admin
                 if ($is_admin) {
@@ -1144,12 +1181,157 @@ class PN_TASKS_MANAGER_Ajax
               continue;
             }
             if (in_array($key, $allowed)) {
-              update_option($key, sanitize_text_field($value));
+              // Checkbox options use the plugin-wide 'on' convention:
+              // normalize any truthy imported value ('1', 'on', 'yes',
+              // true) to 'on' and anything else to '', matching what
+              // pn_tasks_manager_settings_save stores.
+              if (isset($options[$key]['type']) && $options[$key]['type'] === 'checkbox') {
+                update_option($key, in_array($value, ['on', '1', 'yes', 'true', 1, true], true) ? 'on' : '');
+              } else {
+                update_option($key, sanitize_text_field($value));
+              }
               $count++;
             }
           }
 
           echo wp_json_encode(['error_key' => '', 'count' => $count]);
+          exit;
+          break;
+
+        case 'pn_tasks_manager_settings_save':
+          // Dedicated settings save (1.0.125). The settings screen used to
+          // save through the public generic form handler, which rebuilds
+          // every field server-side and aborts all-or-nothing with the
+          // generic error key. This endpoint reads the posted fields
+          // directly, allowlists them against the registered options and
+          // saves field by field with each field's own sanitization, so
+          // one bad field (e.g. an invalid JSON schedule) is skipped and
+          // reported by name instead of losing the whole save.
+          if (!current_user_can('manage_options')) {
+            echo wp_json_encode(['error_key' => 'permission_denied', 'error_content' => esc_html(__('You do not have permission to save settings.', 'pn-tasks-manager'))]);
+            exit;
+          }
+
+          $pn_tm_settings = new PN_TASKS_MANAGER_Settings();
+          $pn_tm_options = $pn_tm_settings->pn_tasks_manager_get_options();
+
+          // Allowlist: registered options that render a real field, plus
+          // the subfield ids of html_multi fields.
+          $pn_tm_allowed = [];
+          foreach ($pn_tm_options as $pn_tm_key => $pn_tm_config) {
+            if (!is_array($pn_tm_config) || isset($pn_tm_config['section'])) {
+              continue;
+            }
+            if (isset($pn_tm_config['input']) && $pn_tm_config['input'] === 'html_multi' && !empty($pn_tm_config['html_multi_fields']) && is_array($pn_tm_config['html_multi_fields'])) {
+              foreach ($pn_tm_config['html_multi_fields'] as $pn_tm_sub) {
+                if (isset($pn_tm_sub['id'])) {
+                  $pn_tm_allowed[$pn_tm_sub['id']] = $pn_tm_sub;
+                }
+              }
+              continue;
+            }
+            if (!isset($pn_tm_config['input'])) {
+              continue;
+            }
+            if (isset($pn_tm_config['type']) && in_array($pn_tm_config['type'], ['nonce', 'submit'], true)) {
+              continue;
+            }
+            $pn_tm_allowed[$pn_tm_key] = $pn_tm_config;
+          }
+
+          $pn_tm_saved = [];
+          $pn_tm_skipped = [];
+
+          foreach ($pn_tm_allowed as $pn_tm_key => $pn_tm_config) {
+            $pn_tm_input = isset($pn_tm_config['input']) ? $pn_tm_config['input'] : 'input';
+            $pn_tm_type = isset($pn_tm_config['type']) ? $pn_tm_config['type'] : 'text';
+            $pn_tm_present = isset($_POST[$pn_tm_key]);
+
+            try {
+              // Unchecked checkboxes are not posted: save them as off.
+              if (!$pn_tm_present) {
+                if ($pn_tm_type === 'checkbox' && $pn_tm_input === 'input') {
+                  update_option($pn_tm_key, '');
+                  $pn_tm_saved[$pn_tm_key] = '';
+                }
+                continue;
+              }
+
+              $pn_tm_raw = wp_unslash($_POST[$pn_tm_key]); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized per field type below.
+
+              if ($pn_tm_type === 'checkbox' && $pn_tm_input === 'input') {
+                // The Forms class renders checkboxes with value="1", so a
+                // ticked box posts '1'. The plugin-wide convention for a
+                // switched-on option is 'on' (every reader compares the
+                // option against 'on'), so normalize here or the setting
+                // looks saved but never takes effect. Unticked checkboxes
+                // are not posted and are stored as '' above.
+                $pn_tm_value = 'on';
+              } elseif (in_array($pn_tm_input, ['custom_availability_schedule', 'custom_holidays_manager'], true)) {
+                // JSON fields: validate and store normalized verbatim.
+                $pn_tm_json = is_string($pn_tm_raw) ? json_decode($pn_tm_raw, true) : $pn_tm_raw;
+                if (!is_array($pn_tm_json)) {
+                  $pn_tm_skipped[] = isset($pn_tm_config['label']) ? $pn_tm_config['label'] : $pn_tm_key;
+                  continue;
+                }
+                $pn_tm_value = wp_json_encode($pn_tm_json);
+              } elseif ($pn_tm_type === 'color') {
+                $pn_tm_value = is_string($pn_tm_raw) ? sanitize_hex_color($pn_tm_raw) : null;
+                if ($pn_tm_value === null) {
+                  $pn_tm_skipped[] = isset($pn_tm_config['label']) ? $pn_tm_config['label'] : $pn_tm_key;
+                  continue;
+                }
+              } elseif ($pn_tm_input === 'editor' || $pn_tm_type === 'editor') {
+                $pn_tm_value = wp_kses_post(is_string($pn_tm_raw) ? $pn_tm_raw : '');
+              } elseif ($pn_tm_type === 'textarea') {
+                $pn_tm_value = sanitize_textarea_field(is_string($pn_tm_raw) ? $pn_tm_raw : '');
+              } elseif ($pn_tm_input === 'select') {
+                $pn_tm_value = is_array($pn_tm_raw) ? array_map('sanitize_key', $pn_tm_raw) : sanitize_key(is_string($pn_tm_raw) ? $pn_tm_raw : '');
+              } elseif ($pn_tm_input === 'user_role_selector') {
+                $pn_tm_value = is_array($pn_tm_raw) ? array_values(array_map('sanitize_key', $pn_tm_raw)) : sanitize_key(is_string($pn_tm_raw) ? $pn_tm_raw : '');
+              } elseif ($pn_tm_type === 'number') {
+                $pn_tm_value = is_numeric($pn_tm_raw) ? $pn_tm_raw + 0 : '';
+              } elseif ($pn_tm_type === 'email') {
+                $pn_tm_value = sanitize_email(is_string($pn_tm_raw) ? $pn_tm_raw : '');
+              } elseif ($pn_tm_type === 'url') {
+                $pn_tm_value = esc_url_raw(is_string($pn_tm_raw) ? $pn_tm_raw : '');
+              } elseif (is_array($pn_tm_raw)) {
+                $pn_tm_value = array_values(map_deep($pn_tm_raw, 'sanitize_text_field'));
+                // Generic normalization: ints if all numeric, unique.
+                $pn_tm_nums = array_filter($pn_tm_value, function ($v) { return $v !== '' && $v !== null; });
+                if (!empty($pn_tm_nums) && count(array_filter($pn_tm_nums, 'is_numeric')) === count($pn_tm_nums)) {
+                  $pn_tm_value = array_map('intval', $pn_tm_value);
+                }
+                $pn_tm_value = array_values(array_unique($pn_tm_value));
+              } else {
+                $pn_tm_value = sanitize_text_field(is_string($pn_tm_raw) ? $pn_tm_raw : '');
+              }
+
+              // Secrets keep flowing through the pre_update_option_*
+              // mask/encrypt filters, exactly as with the legacy save.
+              update_option($pn_tm_key, $pn_tm_value);
+              $pn_tm_saved[$pn_tm_key] = $pn_tm_value;
+            } catch (\Throwable $pn_tm_e) {
+              $pn_tm_skipped[] = isset($pn_tm_config['label']) ? $pn_tm_config['label'] : $pn_tm_key;
+            }
+          }
+
+          if (empty($pn_tm_saved)) {
+            echo wp_json_encode([
+              'error_key' => 'pn_tasks_manager_settings_save_error',
+              'error_content' => esc_html(__('An error has occurred. Please try again in a few minutes.', 'pn-tasks-manager')),
+              'skipped' => $pn_tm_skipped,
+            ]);
+            exit;
+          }
+
+          do_action('pn_tasks_manager_form_save', 0, $pn_tm_saved, 'option', 'option', '');
+
+          echo wp_json_encode([
+            'error_key' => '',
+            'saved' => count($pn_tm_saved),
+            'skipped' => $pn_tm_skipped,
+          ]);
           exit;
           break;
 
@@ -1183,6 +1365,8 @@ class PN_TASKS_MANAGER_Ajax
             'require_approval' => !empty($_POST['require_approval']) ? '1' : '',
             'notify_admin_email' => !empty($_POST['notify_admin_email']) ? '1' : '',
             'admin_email' => !empty($_POST['admin_email']) ? sanitize_email(wp_unslash($_POST['admin_email'])) : '',
+            'owner_user_id' => !empty($_POST['owner_user_id']) ? absint($_POST['owner_user_id']) : 0,
+            'intake_enabled' => !empty($_POST['intake_enabled']) ? '1' : '',
             'custom_slots_enabled' => !empty($_POST['custom_slots_enabled']) ? '1' : '',
             'custom_duration' => !empty($_POST['custom_duration']) ? absint($_POST['custom_duration']) : 0,
             'custom_breaks_enabled' => !empty($_POST['custom_breaks_enabled']) ? '1' : '',
@@ -1196,9 +1380,18 @@ class PN_TASKS_MANAGER_Ajax
             'custom_buffer_after' => isset($_POST['custom_buffer_after']) ? sanitize_text_field(wp_unslash($_POST['custom_buffer_after'])) : '',
             'custom_min_notice_hours' => isset($_POST['custom_min_notice_hours']) ? sanitize_text_field(wp_unslash($_POST['custom_min_notice_hours'])) : '',
             'custom_max_advance_days' => isset($_POST['custom_max_advance_days']) ? sanitize_text_field(wp_unslash($_POST['custom_max_advance_days'])) : '',
-            'payment_enabled' => !empty($_POST['payment_enabled']) ? '1' : '',
+            'custom_calendar_range_mode' => isset($_POST['custom_calendar_range_mode']) ? sanitize_text_field(wp_unslash($_POST['custom_calendar_range_mode'])) : '',
+            'custom_calendar_range_value' => isset($_POST['custom_calendar_range_value']) ? sanitize_text_field(wp_unslash($_POST['custom_calendar_range_value'])) : '',
+            'external_calendar_mode' => isset($_POST['external_calendar_mode']) ? sanitize_text_field(wp_unslash($_POST['external_calendar_mode'])) : '',
+            'external_calendar_ical_url' => isset($_POST['external_calendar_ical_url']) ? sanitize_text_field(wp_unslash($_POST['external_calendar_ical_url'])) : '',
+            'external_calendar_caldav_url' => isset($_POST['external_calendar_caldav_url']) ? sanitize_text_field(wp_unslash($_POST['external_calendar_caldav_url'])) : '',
+            'external_calendar_caldav_username' => isset($_POST['external_calendar_caldav_username']) ? sanitize_text_field(wp_unslash($_POST['external_calendar_caldav_username'])) : '',
+            'external_calendar_caldav_password' => isset($_POST['external_calendar_caldav_password']) ? sanitize_text_field(wp_unslash($_POST['external_calendar_caldav_password'])) : '',
+            // '' inherits, '1' requires, '0' never requires.
+            'payment_enabled' => isset($_POST['payment_enabled']) ? sanitize_text_field(wp_unslash($_POST['payment_enabled'])) : '',
             'payment_price' => isset($_POST['payment_price']) ? sanitize_text_field(wp_unslash($_POST['payment_price'])) : '',
-            'payment_product_id' => !empty($_POST['payment_product_id']) ? absint($_POST['payment_product_id']) : 0,
+            // pn-booking-popup-forms-woo-selector-20261220: '' inherits, '0' means no product.
+            'payment_product_id' => isset($_POST['payment_product_id']) && $_POST['payment_product_id'] !== '' ? absint($_POST['payment_product_id']) : '',
           ];
 
           if (empty($shortcode_id)) {
@@ -1226,7 +1419,7 @@ class PN_TASKS_MANAGER_Ajax
           break;
 
         case 'approve_appointment':
-          if (!current_user_can('manage_options')) {
+          if (!$this->pn_tasks_manager_can_manage_appointment(!empty($_POST['appointment_id']) ? absint(wp_unslash($_POST['appointment_id'])) : 0)) {
             echo wp_json_encode([
               'success' => false,
               'message' => esc_html__('You do not have permission to approve appointments.', 'pn-tasks-manager'),
@@ -1273,7 +1466,7 @@ class PN_TASKS_MANAGER_Ajax
           break;
 
         case 'reject_appointment':
-          if (!current_user_can('manage_options')) {
+          if (!$this->pn_tasks_manager_can_manage_appointment(!empty($_POST['appointment_id']) ? absint(wp_unslash($_POST['appointment_id'])) : 0)) {
             echo wp_json_encode([
               'success' => false,
               'message' => esc_html__('You do not have permission to reject appointments.', 'pn-tasks-manager'),
@@ -1320,7 +1513,7 @@ class PN_TASKS_MANAGER_Ajax
           break;
 
         case 'set_appointment_pending':
-          if (!current_user_can('manage_options')) {
+          if (!$this->pn_tasks_manager_can_manage_appointment(!empty($_POST['appointment_id']) ? absint(wp_unslash($_POST['appointment_id'])) : 0)) {
             echo wp_json_encode([
               'success' => false,
               'message' => esc_html__('You do not have permission to modify appointments.', 'pn-tasks-manager'),
@@ -1361,8 +1554,34 @@ class PN_TASKS_MANAGER_Ajax
           exit;
           break;
 
+        case 'delete_appointment':
+          // pn-tasks-appointment-delete-tooltip-20261220
+          $appointment_id = !empty($_POST['appointment_id']) ? absint(wp_unslash($_POST['appointment_id'])) : 0;
+          if (!$this->pn_tasks_manager_can_manage_appointment($appointment_id)) {
+            echo wp_json_encode(['success' => false, 'message' => esc_html__('You do not have permission to delete appointments.', 'pn-tasks-manager')]);
+            exit;
+          }
+          $appointment = $appointment_id ? get_post($appointment_id) : null;
+          if (!$appointment || $appointment->post_type !== 'pn_tasks_appointment') {
+            echo wp_json_encode(['success' => false, 'message' => esc_html__('Appointment not found.', 'pn-tasks-manager')]);
+            exit;
+          }
+          // A session credit spent on this appointment goes back to the
+          // client unless cancellation already restored it (idempotent).
+          if (class_exists('PN_TASKS_MANAGER_WooCommerce')) {
+            PN_TASKS_MANAGER_WooCommerce::on_appointment_cancelled($appointment_id);
+          }
+          $result = PN_TASKS_MANAGER_Appointment_Manager::pn_tasks_manager_delete_appointment($appointment_id, true);
+          if (is_wp_error($result)) {
+            echo wp_json_encode(['success' => false, 'message' => esc_html__('Error deleting appointment. Please try again.', 'pn-tasks-manager')]);
+            exit;
+          }
+          echo wp_json_encode(['success' => true, 'message' => esc_html__('Appointment deleted permanently.', 'pn-tasks-manager')]);
+          exit;
+          break;
+
         case 'get_appointments_list':
-          if (!current_user_can('manage_options')) {
+          if (!current_user_can('manage_options') && !is_user_logged_in()) {
             echo wp_json_encode([
               'success' => false,
               'message' => esc_html__('You do not have permission to view appointments.', 'pn-tasks-manager'),
@@ -1391,6 +1610,9 @@ class PN_TASKS_MANAGER_Ajax
             ];
           }
 
+          if (!current_user_can('manage_options')) {
+            $meta_query[] = ['key' => 'pn_tasks_manager_appointment_owner_user_id', 'value' => get_current_user_id(), 'compare' => '='];
+          }
           $args = [
             'post_type' => 'pn_tasks_appointment',
             'post_status' => 'publish',

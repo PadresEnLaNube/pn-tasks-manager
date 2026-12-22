@@ -420,6 +420,11 @@
 
     if($('.pn-tasks-manager-close-icon').length){
       $(document).on('click','.pn-tasks-manager-close-icon',function(e){
+        if ($(this).closest('.pn-tasks-manager-popup').length) {
+          e.preventDefault();
+          PN_TASKS_MANAGER_Popups.close($(this).closest('.pn-tasks-manager-popup'));
+          return;
+        }
         e.preventDefault();
         $(this).closest('div').fadeOut('slow');
       });
@@ -428,7 +433,7 @@
     if($('.pn-tasks-manager-popup-close').length){
       $(document).on('click', '.pn-tasks-manager-popup-close', function(e){
         e.preventDefault();
-        PN_TASKS_MANAGER_Popups.close();
+        PN_TASKS_MANAGER_Popups.close($(this).closest('.pn-tasks-manager-popup'));
       });
     }
 
@@ -544,12 +549,12 @@
 
           var tab_previous = tab_link_active.prev();
           if (tab_previous.length) {
-            tab_wrapper.find('.pn-tasks-manager-navigator-previous').html('<a href="#" class="pn-tasks-manager-tab-btn pn-tasks-manager-text-decoration-none" data-pn-tasks-manager-id="' + tab_previous.attr('data-pn-tasks-manager-id') + '"><i class="material-icons-outlined pn-tasks-manager-vertical-align-middle pn-tasks-manager-mr-10">chevron_left</i>' + tab_previous.text() + '</a>');
+            tab_wrapper.find('.pn-tasks-manager-navigator-previous').html('<a href="#" class="pn-tasks-manager-tab-btn pn-tasks-manager-text-decoration-none" data-pn-tasks-manager-id="' + tab_previous.attr('data-pn-tasks-manager-id') + '">' + tab_previous.text() + '</a>');
           }
 
           var tab_next = tab_link_active.next();
           if (tab_next.length) {
-            tab_wrapper.find('.pn-tasks-manager-navigator-next').html('<a href="#" class="pn-tasks-manager-tab-btn pn-tasks-manager-text-decoration-none" data-pn-tasks-manager-id="' + tab_next.attr('data-pn-tasks-manager-id') + '">' + tab_next.text() + '<i class="material-icons-outlined pn-tasks-manager-vertical-align-middle pn-tasks-manager-ml-10">chevron_right</i></a>');
+            tab_wrapper.find('.pn-tasks-manager-navigator-next').html('<a href="#" class="pn-tasks-manager-tab-btn pn-tasks-manager-text-decoration-none" data-pn-tasks-manager-id="' + tab_next.attr('data-pn-tasks-manager-id') + '">' + tab_next.text() + '</a>');
           }
 
           if (clicked) {            

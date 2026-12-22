@@ -37,16 +37,16 @@ class PN_TASKS_MANAGER_Selector {
         }
         wp_enqueue_style(
             'pn-tasks-manager-selector',
-            plugin_dir_url(__FILE__) . 'assets/css/pn-tasks-manager-selector.css',
+            ( defined( 'PN_TASKS_MANAGER_URL' ) ? PN_TASKS_MANAGER_URL : plugin_dir_url( __FILE__ ) ) . 'assets/css/pn-tasks-manager-selector.css',
             array(),
-            '1.0.0'
+            ( defined( 'PN_TASKS_MANAGER_DIR' ) && file_exists( PN_TASKS_MANAGER_DIR . 'assets/css/pn-tasks-manager-selector.css' ) ? filemtime( PN_TASKS_MANAGER_DIR . 'assets/css/pn-tasks-manager-selector.css' ) : ( '1.0.0' ) )
         );
 
         wp_enqueue_script(
             'pn-tasks-manager-selector',
-            plugin_dir_url(__FILE__) . 'assets/js/pn-tasks-manager-selector.js',
+            ( defined( 'PN_TASKS_MANAGER_URL' ) ? PN_TASKS_MANAGER_URL : plugin_dir_url( __FILE__ ) ) . 'assets/js/pn-tasks-manager-selector.js',
             array('jquery'),
-            '1.0.0',
+            ( defined( 'PN_TASKS_MANAGER_DIR' ) && file_exists( PN_TASKS_MANAGER_DIR . 'assets/js/pn-tasks-manager-selector.js' ) ? filemtime( PN_TASKS_MANAGER_DIR . 'assets/js/pn-tasks-manager-selector.js' ) : ( '1.0.0' ) ),
             true
         );
 

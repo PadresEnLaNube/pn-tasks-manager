@@ -36,6 +36,29 @@ if (!defined('ABSPATH')) {
 
 class PN_TASKS_MANAGER_WooCommerce
 {
+	/**
+	 * WooCommerce price as plain text for labels and JS strings.
+	 *
+	 * get_price_html() returns markup such as
+	 * <span class="woocommerce-Price-amount amount"><bdi>95,00&nbsp;<span
+	 * class="woocommerce-Price-currencySymbol">&euro;</span></bdi></span>.
+	 * wp_strip_all_tags() alone leaves "&nbsp;&euro;" as literal text,
+	 * which the booking UI then shows verbatim (it inserts prices with
+	 * text()/esc_html()). Decode the entities and normalise whitespace
+	 * so the result reads "95,00 €".
+	 *
+	 * @since 1.0.122
+	 */
+	public static function price_text($product)
+	{
+		if (!$product) {
+			return '';
+		}
+		$text = html_entity_decode(wp_strip_all_tags($product->get_price_html()), ENT_QUOTES, 'UTF-8');
+		$text = str_replace("\xc2\xa0", ' ', $text);
+		return trim((string) preg_replace('/\s+/u', ' ', $text));
+	}
+
 	const META_PREFIX = 'pn_tasks_manager_appointment_payment_';
 	const CREDITS_META = 'pn_tasks_manager_session_credit_batches';
 	const LEDGER_META = 'pn_tasks_manager_session_credit_ledger';
@@ -130,8 +153,86 @@ class PN_TASKS_MANAGER_WooCommerce
 	 * Product that pays for one session of this booking instance:
 	 * per-instance map first, then the generic session product.
 	 */
+	// pn-booking-popup-forms-woo-selector-20261220: product selector for the booking popup and settings.
+	// Options carry the price in data attributes so the UI can show
+	// it without asking anyone to type an ID or a price by hand.
+	public static function product_options_for_select()
+	{
+		$options = [];
+		if (!self::woo_active()) {
+			return $options;
+		}
+		$products = get_posts([
+			'post_type' => 'product',
+			'post_status' => 'publish',
+			'posts_per_page' => 500,
+			'orderby' => 'title',
+			'order' => 'ASC',
+			'fields' => 'ids',
+		]);
+		foreach ($products as $product_id) {
+			$product = wc_get_product($product_id);
+			if (!$product) {
+				continue;
+			}
+			if ($product->is_type('variable')) {
+				foreach ($product->get_children() as $variation_id) {
+					$variation = wc_get_product($variation_id);
+					if ($variation && $variation->is_purchasable()) {
+						$options[$variation_id] = self::product_option($variation);
+					}
+				}
+			} elseif ($product->is_purchasable()) {
+				$options[$product_id] = self::product_option($product);
+			}
+		}
+		return $options;
+	}
+
+	private static function product_option($product)
+	{
+		$price_html = self::price_text($product);
+		$label = $product->get_name();
+		if ($price_html !== '') {
+			$label .= ' — ' . $price_html;
+		}
+		return [
+			'label' => $label,
+			'data' => [
+				'price' => $product->get_price(),
+				'price-html' => $price_html,
+			],
+		];
+	}
+
+	/** Price straight from WooCommerce, or null when not a product. */
+	public static function product_price($product_id)
+	{
+		if (!self::woo_active() || (int) $product_id <= 0) {
+			return null;
+		}
+		$product = wc_get_product((int) $product_id);
+		return $product ? (string) $product->get_price() : null;
+	}
+
+	/** Per-instance popup config, or [] when there is none. */
+	private static function instance_config($shortcode_id)
+	{
+		if ($shortcode_id === '' || !class_exists('PN_TASKS_MANAGER_Shortcode_Config')) {
+			return [];
+		}
+		$config = PN_TASKS_MANAGER_Shortcode_Config::get_config($shortcode_id);
+		return is_array($config) ? $config : [];
+	}
+
 	public static function session_product_id($shortcode_id = '')
 	{
+		// Product picked in this calendar's own configuration popup
+		// wins; '' inherits, 0 means no product for this calendar.
+		$config = self::instance_config($shortcode_id);
+		if (array_key_exists('payment_product_id', $config) && $config['payment_product_id'] !== '' && $config['payment_product_id'] !== null) {
+			return (int) $config['payment_product_id'];
+		}
 		$map = self::parse_id_map(get_option('pn_tasks_manager_woo_service_products', ''));
 		if ($shortcode_id !== '' && isset($map[$shortcode_id])) {
 			return (int) $map[$shortcode_id];
@@ -202,7 +303,18 @@ class PN_TASKS_MANAGER_WooCommerce
 	 */
 	public static function payment_options($shortcode_id = '')
 	{
-		if (!self::enabled()) {
+		// '' inherits the global setting, '1' always requires
+		// payment on this calendar, '0' never does.
+		$config = self::instance_config($shortcode_id);
+		$instance_payment = isset($config['payment_enabled']) ? (string) $config['payment_enabled'] : '';
+		if ($instance_payment === '0') {
+			return null;
+		}
+		if ($instance_payment === '1') {
+			if (!self::woo_active() || get_option('pn_tasks_manager_booking_enabled', '') !== 'on') {
+				return null;
+			}
+		} elseif (!self::enabled()) {
 			return null;
 		}
 		$product_id = self::session_product_id($shortcode_id);
@@ -217,7 +329,7 @@ class PN_TASKS_MANAGER_WooCommerce
 				$packs[] = [
 					'product_id' => $pack_id,
 					'name' => $pack_product->get_name(),
-					'price_html' => wp_strip_all_tags($pack_product->get_price_html()),
+					'price_html' => self::price_text($pack_product),
 					'credits' => $pack['credits'],
 					'expiry_days' => $pack['expiry_days'],
 				];
@@ -227,7 +339,7 @@ class PN_TASKS_MANAGER_WooCommerce
 		return [
 			'product_id' => $product_id,
 			'product_name' => $product->get_name(),
-			'price_html' => wp_strip_all_tags($product->get_price_html()),
+			'price_html' => self::price_text($product),
 			'packs' => $packs,
 			'credits_balance' => $user_id > 0 ? self::credit_balance($user_id) : 0,
 			'allow_credit' => get_option('pn_tasks_manager_woo_allow_credit_booking', 'on') === 'on',
@@ -456,7 +568,10 @@ class PN_TASKS_MANAGER_WooCommerce
 			// Unique per appointment so two bookings never merge.
 			'unique_key' => md5('pn_tasks_' . $appointment_id . '_' . wp_generate_password(8, false)),
 		];
-		$added = WC()->cart->add_to_cart((int) $product_id, 1, 0, [], $cart_item_data);
+		$cart_product = wc_get_product((int) $product_id);
+		$parent_id = $cart_product && $cart_product->is_type('variation') ? $cart_product->get_parent_id() : (int) $product_id;
+		$variation_id = $cart_product && $cart_product->is_type('variation') ? (int) $product_id : 0;
+		$added = WC()->cart->add_to_cart($parent_id, 1, $variation_id, [], $cart_item_data);
 		if (!$added) {
 			return new WP_Error('cart_failed', __('We could not add the session to your cart. Please try again.', 'pn-tasks-manager'));
 		}

@@ -177,27 +177,28 @@
 	 */
 	function showFieldsManagerPanel() {
 		const panelHtml = `
-			<div class="pn-tasks-manager-modal-overlay">
-				<div class="pn-tasks-manager-modal pn-tasks-manager-fields-manager-modal">
-					<div class="pn-tasks-manager-modal-header">
-						<h2>${pnTasksManagerCustomFields.i18n.manageCustomFields || 'Manage Custom Fields'}</h2>
-						<button type="button" class="pn-tasks-manager-modal-close">
-							<i class="material-icons-outlined">close</i>
+			<div class="pn-tasks-manager-popup pn-tasks-manager-popup-size-medium pn-tasks-manager-custom-fields-popup" data-pn-tasks-manager-remove-on-close="true">
+				<div class="pn-tasks-manager-popup-overlay"></div>
+				<div class="pn-tasks-manager-popup-content">
+					<div class="pn-tasks-manager-popup-header">
+						<div class="pn-tasks-manager-popup-title">
+							<h2>${pnTasksManagerCustomFields.i18n.manageCustomFields || 'Manage Custom Fields'}</h2>
+						</div>
+						<button type="button" class="pn-tasks-manager-popup-close-wrapper" aria-label="${pnTasksManagerCustomFields.i18n.close || 'Close'}" title="${pnTasksManagerCustomFields.i18n.close || 'Close'}">
+							<i class="material-icons-outlined" aria-hidden="true">close</i>
 						</button>
 					</div>
-					<div class="pn-tasks-manager-modal-body">
+					<div class="pn-tasks-manager-popup-body">
 						<div class="pn-tasks-manager-booking-fields-list"></div>
-						<button type="button" id="pn-tasks-manager-add-booking-field-btn" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-btn-primary" style="margin-top: 15px;">
-							<i class="material-icons-outlined" style="vertical-align: middle; font-size: 18px;">add</i>
-							${pnTasksManagerCustomFields.i18n.addCustomField || 'Add Custom Field'}
+						<button type="button" id="pn-tasks-manager-add-booking-field-btn" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-btn-primary" style="margin-top: 15px;">${pnTasksManagerCustomFields.i18n.addCustomField || 'Add Custom Field'}
 						</button>
 					</div>
-					<div class="pn-tasks-manager-modal-footer">
-						<button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-secondary pn-tasks-manager-modal-close">
+					<div class="pn-tasks-manager-popup-footer">
+						<button type="button" class="pn-tasks-manager-custom-fields-close pn-tasks-manager-popup-close pn-tasks-manager-popup-close-link">
 							${pnTasksManagerCustomFields.i18n.close || 'Close'}
 						</button>
 						<button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-primary pn-tasks-manager-save-all-fields-btn">
-							${pnTasksManagerCustomFields.i18n.saveChanges || 'Save Changes'}
+							<span class="pn-tasks-manager-save-label-full">${pnTasksManagerCustomFields.i18n.saveChanges || 'Save Changes'}</span><span class="pn-tasks-manager-save-label-short">${pnTasksManagerCustomFields.i18n.save || 'Save'}</span>
 						</button>
 					</div>
 				</div>
@@ -205,10 +206,11 @@
 		`;
 
 		$('body').append(panelHtml);
+		PN_TASKS_MANAGER_Popups.open($('.pn-tasks-manager-custom-fields-popup').last());
 		renderFieldsList();
 
 		// Bind events
-		$('.pn-tasks-manager-modal-close').on('click', closeModal);
+		$('.pn-tasks-manager-custom-fields-close').on('click', closeModal);
 		$('.pn-tasks-manager-save-all-fields-btn').on('click', saveAllFields);
 	}
 
@@ -217,7 +219,7 @@
 	 */
 	function saveAllFields() {
 		const button = $('.pn-tasks-manager-save-all-fields-btn');
-		const originalText = button.text();
+		const originalHtml = button.html();
 		button.prop('disabled', true).text(pnTasksManagerCustomFields.i18n.saving || 'Saving...');
 
 		$.ajax({
@@ -238,12 +240,12 @@
 					alert(pnTasksManagerCustomFields.i18n.changesSaved || 'Changes saved successfully!');
 				} else {
 					alert(pnTasksManagerCustomFields.i18n.errorSaving || 'Error saving changes.');
-					button.prop('disabled', false).text(originalText);
+					button.prop('disabled', false).html(originalHtml);
 				}
 			},
 			error: function() {
 				alert(pnTasksManagerCustomFields.i18n.errorSaving || 'Error saving changes.');
-				button.prop('disabled', false).text(originalText);
+				button.prop('disabled', false).html(originalHtml);
 			}
 		});
 	}
@@ -322,15 +324,18 @@
 		};
 
 		const modalHtml = `
-			<div class="pn-tasks-manager-modal-overlay">
-				<div class="pn-tasks-manager-modal pn-tasks-manager-custom-field-modal">
-					<div class="pn-tasks-manager-modal-header">
-						<h2>${isEdit ? pnTasksManagerCustomFields.i18n.editField : pnTasksManagerCustomFields.i18n.addField}</h2>
-						<button type="button" class="pn-tasks-manager-modal-close">
-							<i class="material-icons-outlined">close</i>
+			<div class="pn-tasks-manager-popup pn-tasks-manager-popup-size-medium pn-tasks-manager-custom-fields-popup" data-pn-tasks-manager-remove-on-close="true">
+				<div class="pn-tasks-manager-popup-overlay"></div>
+				<div class="pn-tasks-manager-popup-content">
+					<div class="pn-tasks-manager-popup-header">
+						<div class="pn-tasks-manager-popup-title">
+							<h2>${isEdit ? pnTasksManagerCustomFields.i18n.editField : pnTasksManagerCustomFields.i18n.addField}</h2>
+						</div>
+						<button type="button" class="pn-tasks-manager-popup-close-wrapper" aria-label="${pnTasksManagerCustomFields.i18n.close || 'Close'}" title="${pnTasksManagerCustomFields.i18n.close || 'Close'}">
+							<i class="material-icons-outlined" aria-hidden="true">close</i>
 						</button>
 					</div>
-					<div class="pn-tasks-manager-modal-body">
+					<div class="pn-tasks-manager-popup-body">
 						<div class="pn-tasks-manager-form-group">
 							<label for="field-label">${pnTasksManagerCustomFields.i18n.fieldLabel} <span class="required">*</span></label>
 							<input type="text" id="field-label" class="pn-tasks-manager-field" value="${escapeHtml(field.label)}"
@@ -370,8 +375,7 @@
 						<div class="pn-tasks-manager-form-group field-options-group" style="${field.type === 'select' ? '' : 'display: none;'}">
 							<label>${pnTasksManagerCustomFields.i18n.fieldOptions}</label>
 							<div id="field-options-manager" class="pn-tasks-manager-options-manager"></div>
-							<button type="button" id="add-option-btn" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-btn-transparent">
-								<i class="material-icons-outlined">add</i> ${pnTasksManagerCustomFields.i18n.addOption || 'Add Option'}
+							<button type="button" id="add-option-btn" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-btn-transparent">${pnTasksManagerCustomFields.i18n.addOption || 'Add Option'}
 							</button>
 							<p class="description">${pnTasksManagerCustomFields.i18n.fieldOptionsDesc}</p>
 						</div>
@@ -384,8 +388,8 @@
 							<p class="description">${pnTasksManagerCustomFields.i18n.fieldRequiredDesc}</p>
 						</div>
 					</div>
-					<div class="pn-tasks-manager-modal-footer">
-						<button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-secondary pn-tasks-manager-modal-cancel">
+					<div class="pn-tasks-manager-popup-footer">
+						<button type="button" class="pn-tasks-manager-custom-fields-cancel pn-tasks-manager-popup-close pn-tasks-manager-popup-close-link">
 							${pnTasksManagerCustomFields.i18n.cancel}
 						</button>
 						<button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-primary pn-tasks-manager-save-field-btn">
@@ -397,9 +401,10 @@
 		`;
 
 		$('body').append(modalHtml);
+		PN_TASKS_MANAGER_Popups.open($('.pn-tasks-manager-custom-fields-popup').last());
 
 		// Bind modal events
-		$('.pn-tasks-manager-modal-close, .pn-tasks-manager-modal-cancel').on('click', closeModal);
+		$('.pn-tasks-manager-custom-fields-cancel').on('click', closeModal);
 		$('.pn-tasks-manager-save-field-btn').on('click', saveField);
 
 		// Auto-generate ID from label
@@ -428,8 +433,10 @@
 		// Add option button
 		$('#add-option-btn').on('click', addOption);
 
-		// Focus first field
-		setTimeout(() => $('#field-label').focus(), 100);
+		// Focus first field only where it will not open an on-screen keyboard over the footer.
+		if (window.matchMedia('(min-width: 769px) and (pointer: fine)').matches) {
+			setTimeout(() => $('#field-label').focus(), 100);
+		}
 	}
 
 	/**
@@ -529,7 +536,8 @@
 	 * Close the modal
 	 */
 	function closeModal() {
-		$('.pn-tasks-manager-modal-overlay').last().remove();
+		// Close only the top custom-fields popup (add/edit over the manager).
+		PN_TASKS_MANAGER_Popups.close($('.pn-tasks-manager-custom-fields-popup').last());
 	}
 
 	/**
@@ -678,6 +686,7 @@
 		};
 		return String(text).replace(/[&<>"']/g, m => map[m]);
 	}
+
 
 	// Initialize when DOM is ready
 	$(document).ready(init);

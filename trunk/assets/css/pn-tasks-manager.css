@@ -1038,27 +1038,28 @@ input:checked+.pn-tasks-manager-slider:before {
 }
 
 .pn-tasks-manager-btn {
-  background-color: var(--pn-tasks-manager-color-main);
-  color: #fff;
+  background-color: var(--pn-tasks-manager-color-main) !important;
+  color: #fff !important;
   display: inline-block;
   margin: auto;
-  font-size: var(--wp--preset--font-size--normal);
-  font-family: var(--wp--preset--font-family--manrope);
-  font-weight: var(--wp--preset--font-weight--normal);
-  border-radius: 4px;
-  height: auto;
+  font-size: var(--wp--preset--font-size--normal) !important;
+  font-family: var(--wp--preset--font-family--manrope) !important;
+  font-weight: var(--wp--preset--font-weight--normal) !important;
+  border-radius: 4px !important;
+  height: auto !important;
   text-align: center;
   box-shadow: none;
-  line-height: 20px;
-  border: none;
-  padding: 15px 35px;
+  line-height: 20px !important;
+  border: none !important;
+  padding: 15px 35px !important;
   -webkit-transition: all 0.5s ease-in-out;
   -moz-transition: all 0.5s ease-in-out;
   -ms-transition: all 0.5s ease-in-out;
   -o-transition: all 0.5s ease-in-out;
   transition: all 0.5s ease-in-out;
-  cursor: pointer;
-  text-decoration: none;
+  cursor: pointer !important;
+  text-decoration: none !important;
+  text-shadow: none !important;
 }
 
 .pn-tasks-manager-btn:hover {
@@ -1072,9 +1073,9 @@ input:checked+.pn-tasks-manager-slider:before {
 }
 
 .pn-tasks-manager-btn-transparent {
-  background-color: transparent;
-  color: var(--pn-tasks-manager-color-main);
-  border: 1px solid var(--pn-tasks-manager-color-main);
+  background-color: transparent !important;
+  color: var(--pn-tasks-manager-color-main) !important;
+  border: 1px solid var(--pn-tasks-manager-color-main) !important;
 }
 
 .pn-tasks-manager-btn-transparent:hover {
@@ -2964,3 +2965,44 @@ input:checked+.pn-tasks-manager-slider:before {
   .pn-tasks-manager-input-wrapper, .pn-tasks-manager-input-range-wrapper { max-width: 100%; box-sizing: border-box; }
   .pn-tasks-manager-input-star { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
 }
+
+/* pn-suite-selector-overflow-fix: selectors/forms never exceed their container (mobile) */
+[class*="-input-wrapper"],[class*="-selector"],[class*="-selector__control"],[class*="-selector__menu"]{box-sizing:border-box;max-width:100%;min-width:0}
+[class*="-input-wrapper"] select,[class*="-input-wrapper"] textarea,[class*="-input-wrapper"] input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]){box-sizing:border-box;width:100%;max-width:100%;min-width:0}
+[class*="-input-wrapper"] select,select[class*="-field"]{box-sizing:border-box;max-width:100%;min-width:0;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+[class*="-selector__value-container"]{box-sizing:border-box;min-width:0;max-width:100%}
+[class*="-selector__single-value"],[class*="-selector__placeholder"],[class*="-selector__multi-value__label"]{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+[class*="-selector__input"]{box-sizing:border-box;min-width:0!important;max-width:100%}
+[class*="-selector__menu"]{left:0;right:auto;width:100%;overflow-x:hidden}
+[class*="-selector__option"]{box-sizing:border-box;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+[class*="-selector__search"] input{box-sizing:border-box;width:100%;max-width:100%;min-width:0}
+@media (max-width:782px){[class*="-input-wrapper"] select,[class*="-input-wrapper"] textarea,[class*="-input-wrapper"] input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]){font-size:16px}}
+
+/* pn-suite-popup-zindex-20261220: suite popups above cookies button/banner (999900-999930) */
+.pn-tasks-manager-popup-overlay{z-index:1000000!important}
+.pn-tasks-manager-popup{z-index:1000010!important}
+.pn-tasks-manager-popup-content{z-index:1000020!important}
+.pn-tasks-manager-tooltip-box,.hostpn-tooltip-box{z-index:1000100!important}
+.pn-tasks-manager-tutorial-overlay{z-index:1000200!important}
+.pn-tasks-manager-tutorial-spotlight{z-index:1000210!important}
+.pn-tasks-manager-tutorial-box{z-index:1000220!important}
+.pn-tasks-manager-main-message{z-index:1000300!important}
+
+/* pn-suite-button-flex-stretch-guard-20261220: action buttons can never be inflated by a flex column
+   (flex-basis becomes height) or by theme button rules. */
+.pn-tasks-manager-btn, .pn-tasks-manager-btn-mini { height: auto !important; max-height: 72px; box-sizing: border-box;text-shadow:none !important;}
+
+/* pn-suite-no-icons-in-text-buttons-20261220: buttons carry text only; decorative icons inside text
+   buttons are hidden. Icon-only buttons (aria-label/title) keep theirs. */
+button:not([aria-label]):not([title]) > .material-icons-outlined:not(:only-child),
+button:not([aria-label]):not([title]) > .material-symbols-outlined:not(:only-child),
+button:not([aria-label]):not([title]) > .material-icons:not(:only-child),
+a[class*="-btn"]:not([aria-label]):not([title]) > .material-icons-outlined:not(:only-child),
+a[class*="-btn"]:not([aria-label]):not([title]) > .material-symbols-outlined:not(:only-child),
+a[class*="-btn"]:not([aria-label]):not([title]) > .material-icons:not(:only-child) { display: none !important; }
+/* pn-suite-slider-align-fix-20261220: knob centred on the track in every switch variant.
+   The knob uses top:50% and a negative margin-top of half its height
+   instead of bottom offsets, so it stays centred whatever the track
+   height; switches never shrink inside flex rows. */
+.pn-tasks-manager-switch { box-sizing: border-box; flex-shrink: 0; }
+.pn-tasks-manager-slider:before { top: 50%; bottom: auto; margin-top: -9px; }

@@ -618,29 +618,21 @@ class PN_TASKS_MANAGER_Calendar {
         <div class="pn-tasks-manager-calendar-footer-buttons">
           <?php if (!empty($add_task_url) || is_user_logged_in()): ?>
             <?php if (!empty($add_task_url)): ?>
-              <a href="<?php echo esc_url($add_task_url); ?>" class="pn-tasks-manager-btn pn-tasks-manager-btn-transparent pn-tasks-manager-btn-mini pn-tasks-manager-mr-10">
-                <i class="material-icons-outlined pn-tasks-manager-vertical-align-middle pn-tasks-manager-mr-10">add</i>
-                <?php esc_html_e('Add new Task', 'pn-tasks-manager'); ?>
+              <a href="<?php echo esc_url($add_task_url); ?>" class="pn-tasks-manager-btn pn-tasks-manager-btn-transparent pn-tasks-manager-btn-mini pn-tasks-manager-mr-10"><?php esc_html_e('Add new Task', 'pn-tasks-manager'); ?>
               </a>
             <?php elseif (is_user_logged_in()): ?>
-              <a href="#" class="pn-tasks-manager-btn pn-tasks-manager-btn-transparent pn-tasks-manager-btn-mini pn-tasks-manager-popup-open-ajax pn-tasks-manager-mr-10" data-pn-tasks-manager-popup-id="pn-tasks-manager-popup-pn_tasks_task-add" data-pn-tasks-manager-ajax-type="pn_tasks_manager_task_new">
-                <i class="material-icons-outlined pn-tasks-manager-vertical-align-middle pn-tasks-manager-mr-10">add</i>
-                <?php esc_html_e('Add new Task', 'pn-tasks-manager'); ?>
+              <a href="#" class="pn-tasks-manager-btn pn-tasks-manager-btn-transparent pn-tasks-manager-btn-mini pn-tasks-manager-popup-open-ajax pn-tasks-manager-mr-10" data-pn-tasks-manager-popup-id="pn-tasks-manager-popup-pn_tasks_task-add" data-pn-tasks-manager-ajax-type="pn_tasks_manager_task_new"><?php esc_html_e('Add new Task', 'pn-tasks-manager'); ?>
               </a>
             <?php endif; ?>
           <?php endif; ?>
 
           <?php if (!empty($task_list_page_url)): ?>
-            <a href="<?php echo esc_url($task_list_page_url); ?>" class="pn-tasks-manager-btn pn-tasks-manager-btn-secondary pn-tasks-manager-btn-mini pn-tasks-manager-mr-10 pn-tasks-manager-tooltip" title="<?php esc_attr_e('View task list', 'pn-tasks-manager'); ?>" aria-label="<?php esc_attr_e('View task list', 'pn-tasks-manager'); ?>">
-              <i class="material-icons-outlined pn-tasks-manager-vertical-align-middle pn-tasks-manager-mr-10">list_alt</i>
-              <?php esc_html_e('Task List', 'pn-tasks-manager'); ?>
+            <a href="<?php echo esc_url($task_list_page_url); ?>" class="pn-tasks-manager-btn pn-tasks-manager-btn-secondary pn-tasks-manager-btn-mini pn-tasks-manager-mr-10 pn-tasks-manager-tooltip" title="<?php esc_attr_e('View task list', 'pn-tasks-manager'); ?>" aria-label="<?php esc_attr_e('View task list', 'pn-tasks-manager'); ?>"><?php esc_html_e('Task List', 'pn-tasks-manager'); ?>
             </a>
           <?php endif; ?>
 
           <?php if (is_user_logged_in()): ?>
-          <a href="<?php echo esc_url(admin_url('admin-ajax.php?action=pn_tasks_manager_download_ics&nonce=' . wp_create_nonce('pn-tasks-manager-download-ics'))); ?>" class="pn-tasks-manager-btn pn-tasks-manager-btn-secondary pn-tasks-manager-download-ics-btn pn-tasks-manager-btn-mini">
-            <i class="material-icons-outlined pn-tasks-manager-vertical-align-middle pn-tasks-manager-mr-10">download</i>
-            <?php esc_html_e('Download ICS', 'pn-tasks-manager'); ?>
+          <a href="<?php echo esc_url(admin_url('admin-ajax.php?action=pn_tasks_manager_download_ics&nonce=' . wp_create_nonce('pn-tasks-manager-download-ics'))); ?>" class="pn-tasks-manager-btn pn-tasks-manager-btn-secondary pn-tasks-manager-download-ics-btn pn-tasks-manager-btn-mini"><?php esc_html_e('Download ICS', 'pn-tasks-manager'); ?>
           </a>
           <?php endif; ?>
         </div>

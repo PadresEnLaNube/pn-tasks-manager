@@ -17,6 +17,9 @@ class PN_TASKS_MANAGER_Templates {
 	 * @since    1.0.0
 	 */
 	public function load_plugin_templates() {
+		if (is_admin() && (!class_exists('PN_TASKS_MANAGER_Common') || !PN_TASKS_MANAGER_Common::pn_tasks_manager_is_own_admin_screen())) {
+			return;
+		}
 		if (!is_admin() && !$this->pn_tasks_manager_should_load_templates()) {
 			return;
 		}

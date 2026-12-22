@@ -12,6 +12,21 @@
  */
 class PN_TASKS_MANAGER_Settings
 {
+  /**
+   * Enqueue the lazy settings-sections script (settings page only).
+   */
+  public function pn_tasks_manager_enqueue_settings_lazy() {
+    wp_enqueue_script('pn-tasks-manager-settings-lazy', PN_TASKS_MANAGER_URL . 'assets/js/pn-tasks-manager-settings-lazy.js', ['jquery'], PN_TASKS_MANAGER_VERSION, true);
+    wp_localize_script('pn-tasks-manager-settings-lazy', 'pn_tasks_managerSettingsLazy', [
+      'ajaxUrl' => admin_url('admin-ajax.php'),
+      'nonce' => wp_create_nonce('pn-tasks-manager-nonce'),
+      'mode' => 'dispatcher',
+      'prefix' => 'pn_tasks_manager',
+      'slug' => 'pn-tasks-manager',
+      'errorMessage' => __('An error has occurred. Please try again in a few minutes.', 'pn-tasks-manager'),
+    ]);
+  }
+
   public function pn_tasks_manager_get_options()
   {
     $pn_tasks_manager_options = [];
@@ -128,11 +143,11 @@ class PN_TASKS_MANAGER_Settings
       'input' => 'select',
       'value' => 'months',
       'options' => [
-        'days' => __('Days ahead', 'pn-tasks-manager'),
-        'months' => __('Complete months', 'pn-tasks-manager'),
+        'days' => __('Days', 'pn-tasks-manager'),
+        'months' => __('Months', 'pn-tasks-manager'),
       ],
-      'label' => __('Calendar display mode', 'pn-tasks-manager'),
-      'description' => __('Choose how to display the booking calendar: by specific days ahead or by complete months.', 'pn-tasks-manager'),
+      'label' => __('Calendar unit', 'pn-tasks-manager'),
+      'description' => __('Choose how to display the booking calendar: by specific days ahead or by complete months.', 'pn-tasks-manager') . ' ' . __('Each booking instance can override this in its own configuration.', 'pn-tasks-manager'),
       'parent' => 'pn_tasks_manager_booking_enabled',
       'parent_option' => 'on',
     ];
@@ -145,9 +160,9 @@ class PN_TASKS_MANAGER_Settings
       'min' => 1,
       'max' => 365,
       'value' => '3',
-      'label' => __('Number of days/months to show', 'pn-tasks-manager'),
+      'label' => __('Number to show (in the unit above)', 'pn-tasks-manager'),
       'placeholder' => '3',
-      'description' => __('If "Days ahead": enter days (1-365). If "Complete months": enter months (1-12). The calendar will show complete months starting from the current month.', 'pn-tasks-manager'),
+      'description' => __('If "Days ahead": enter days (1-365). If "Complete months": enter months (1-12). The calendar will show complete months starting from the current month.', 'pn-tasks-manager') . ' ' . __('Each booking instance can override this in its own configuration.', 'pn-tasks-manager'),
       'parent' => 'pn_tasks_manager_booking_enabled',
       'parent_option' => 'on',
     ];
@@ -602,7 +617,7 @@ class PN_TASKS_MANAGER_Settings
         'on' => __('Enabled', 'pn-tasks-manager'),
       ],
       'label' => __('External calendar sync (read-only)', 'pn-tasks-manager'),
-      'description' => __('Busy times from the calendar(s) below block booking availability. Requires at least one source below and WP Cron running.', 'pn-tasks-manager'),
+      'description' => __('Busy times from the calendar(s) below block every booking calendar. Each booking calendar can instead sync its own personal calendar, or opt out, in its configuration popup. Requires at least one source below and WP Cron running.', 'pn-tasks-manager'),
       'parent' => 'pn_tasks_manager_booking_enabled',
       'parent_option' => 'on',
     ];
@@ -707,15 +722,18 @@ class PN_TASKS_MANAGER_Settings
       'parent_option' => 'on',
     ];
 
+    // pn-booking-popup-forms-woo-selector-20261220: pick the product, price and ID come from WooCommerce.
+    $pn_tasks_manager_woo_product_options = ['' => __('Select a WooCommerce product', 'pn-tasks-manager')];
+    if (class_exists('PN_TASKS_MANAGER_WooCommerce')) {
+      $pn_tasks_manager_woo_product_options += PN_TASKS_MANAGER_WooCommerce::product_options_for_select();
+    }
     $pn_tasks_manager_options['pn_tasks_manager_woo_product_id'] = [
       'id' => 'pn_tasks_manager_woo_product_id',
       'class' => 'pn-tasks-manager-input pn-tasks-manager-width-100-percent',
-      'input' => 'input',
-      'type' => 'number',
-      'min' => 0,
-      'label' => __('Single-session WooCommerce product ID', 'pn-tasks-manager'),
-      'placeholder' => '123',
-      'description' => __('ID of the WooCommerce product that pays for one session (create it under Products; a virtual product works best). Its price is shown in the booking calendar and charged in the cart.', 'pn-tasks-manager'),
+      'input' => 'select',
+      'options' => $pn_tasks_manager_woo_product_options,
+      'label' => __('Single-session WooCommerce product', 'pn-tasks-manager'),
+      'description' => __('Select the WooCommerce product that pays for one session (create it under Products; a virtual product works best). Its price is taken from WooCommerce, shown in the booking calendar and charged in the cart.', 'pn-tasks-manager'),
       'parent' => 'pn_tasks_manager_booking_enabled',
       'parent_option' => 'on',
     ];
@@ -1137,14 +1155,17 @@ class PN_TASKS_MANAGER_Settings
           <?php
           $options = self::pn_tasks_manager_get_options();
 
-          foreach ($options as $pn_tasks_manager_option) {
+          PN_TASKS_MANAGER_Forms::pn_tasks_manager_set_deferred_sections(true);
+                              $this->pn_tasks_manager_enqueue_settings_lazy();
+                              foreach ($options as $pn_tasks_manager_option) {
             // Use full width for specific fields inside subsections
             $full_width_fields = ['pn_tasks_manager_booking_timeslots', 'pn_tasks_manager_booking_holidays'];
             $width = (isset($pn_tasks_manager_option['id']) && in_array($pn_tasks_manager_option['id'], $full_width_fields)) ? 'full' : 'half';
             PN_TASKS_MANAGER_Forms::pn_tasks_manager_input_wrapper_builder($pn_tasks_manager_option, 'option', 0, 0, $width);
           }
           ?>
-          <input type="submit" name="pn_tasks_manager_submit" id="pn_tasks_manager_submit"
+          <?php PN_TASKS_MANAGER_Forms::pn_tasks_manager_set_deferred_sections(false); ?>
+                              <input type="submit" name="pn_tasks_manager_submit" id="pn_tasks_manager_submit"
             class="pn-tasks-manager-settings-hidden-submit" data-pn-tasks-manager-type="option"
             value="<?php esc_attr_e('Save options', 'pn-tasks-manager'); ?>">
         </form>
@@ -1165,7 +1186,7 @@ class PN_TASKS_MANAGER_Settings
       'mailpn' => [
         'name' => 'MailPN',
         'file' => 'mailpn/mailpn.php',
-        'icon' => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 840 720"><path d="m558-240-170-170 56-56 114 114 226-226 56 56zM400-680 720-880H80zm0 80-320-200v400h206l80 80H80Q47-320 23.5-343.5 0-367 0-400V-880Q0-913 23.5-936.5 47-960 80-960h640q33 0 56.5 23.5 23.5 23.5 23.5 56.5v174l-80 80v-174zm0 0zm0-80zm0 80z" fill="#ffcc00"/></svg>',
+        'icon' => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 840 720"><path d="m558-240-170-170 56-56 114 114 226-226 56 56zM400-680 720-880H80zm0 80-320-200v400h206l80 80H80Q47-320 23.5-343.5 0-367 0-400V-880Q0-913 23.5-936.5 47-960 80-960h640q33 0 56.5 23.5 23.5 23.5 56.5v174l-80 80v-174zm0 0zm0-80zm0 80z" fill="#ffcc00"/></svg>',
         'settings_page' => 'mailpn_options',
         'desc' => __('Email marketing and newsletter campaigns.', 'pn-tasks-manager'),
       ],
@@ -1179,7 +1200,7 @@ class PN_TASKS_MANAGER_Settings
       'pn-tasks-manager' => [
         'name' => 'PN Tasks Manager',
         'file' => 'pn-tasks-manager/pn-tasks-manager.php',
-        'icon' => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V10h14v10zM5 8V6h14v2H5z" fill="#b84a00"/></svg>',
+        'icon' => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="m438-240 226-226-58-58-169 169-84-84-57 57 142 142ZM240-80q-33 0-56.5-23.5T160-160v-640q0-33 23.5-56.5T240-880h320l240 240v480q0 33-23.5 56.5T720-80H240Zm280-520v-200H240v640h480v-440H520ZM240-800v200-200 640-640Z" fill="#552200"/></svg>',
         'settings_page' => 'pn_tasks_manager_options',
         'desc' => __('Bookings, appointments and team tasks.', 'pn-tasks-manager'),
       ],
@@ -1193,7 +1214,7 @@ class PN_TASKS_MANAGER_Settings
       'pn-learning-manager' => [
         'name' => 'PN Learning Manager',
         'file' => 'pn-learning-manager/pn-learning-manager.php',
-        'icon' => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.9V17h2V9L12 3zM5 13.2V18c0 1.7 3.1 3 7 3s7-1.3 7-3v-4.8l-7 3.8-7-3.8z" fill="#7c3aed"/></svg>',
+        'icon' => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3 1 9l11 6 9-4.91V17h2V9L12 3z" fill="#16ecff"/></svg>',
         'settings_page' => 'pn-learning-manager-options',
         'desc' => __('LMS: online courses, quizzes and certificates.', 'pn-tasks-manager'),
       ],
@@ -1218,15 +1239,14 @@ class PN_TASKS_MANAGER_Settings
           <span class="pn-tasks-manager-settings-footer-plugin-name">PN Tasks Manager</span>
           <span class="pn-tasks-manager-settings-footer-version">v<?php echo esc_html(PN_TASKS_MANAGER_VERSION); ?></span>
           <a class="pn-tasks-manager-settings-footer-link" href="<?php echo esc_url(admin_url('admin.php?page=pn_tasks_manager_options&pn_tasks_manager_tutorial=1')); ?>"><?php esc_html_e('Replay tutorial', 'pn-tasks-manager'); ?></a>
-          <a class="pn-tasks-manager-settings-footer-link" href="https://padresenlanube.com/plugins/pn-tasks-manager/" target="_blank" rel="noopener noreferrer"><?php esc_html_e('Documentation', 'pn-tasks-manager'); ?></a>
-          <a class="pn-tasks-manager-settings-footer-link" href="https://wordpress.org/support/plugin/pn-tasks-manager/" target="_blank" rel="noopener noreferrer"><?php esc_html_e('Support', 'pn-tasks-manager'); ?></a>
+          <a class="pn-tasks-manager-settings-footer-link pn-tasks-manager-settings-footer-icon-btn pn-tasks-manager-tooltip" href="https://padresenlanube.com/plugins/pn-tasks-manager/" target="_blank" rel="noopener noreferrer" title="<?php esc_attr_e('Documentation', 'pn-tasks-manager'); ?>" aria-label="<?php esc_attr_e('Documentation', 'pn-tasks-manager'); ?>"><span class="material-icons-outlined" aria-hidden="true">menu_book</span></a>
+          <a class="pn-tasks-manager-settings-footer-link pn-tasks-manager-settings-footer-icon-btn pn-tasks-manager-tooltip" href="https://wordpress.org/support/plugin/pn-tasks-manager/" target="_blank" rel="noopener noreferrer" title="<?php esc_attr_e('Support', 'pn-tasks-manager'); ?>" aria-label="<?php esc_attr_e('Support', 'pn-tasks-manager'); ?>"><span class="material-icons-outlined" aria-hidden="true">support_agent</span></a>
         </div>
         <div class="pn-tasks-manager-settings-footer-right">
           <button type="button" id="pn-tasks-manager-settings-recommended"
             class="pn-tasks-manager-settings-footer-icon-btn pn-tasks-manager-rp-btn pn-tasks-manager-tooltip"
             title="<?php esc_attr_e('Recommended plugins', 'pn-tasks-manager'); ?>" aria-label="<?php esc_attr_e('Recommended plugins', 'pn-tasks-manager'); ?>">
-            <span class="material-icons-outlined">add</span>
-            <span class="pn-tasks-manager-settings-footer-btn-label"><?php esc_html_e('Recommended plugins', 'pn-tasks-manager'); ?></span>
+            
             <?php if ($pn_rp_badge > 0): ?>
               <span class="pn-tasks-manager-rp-badge"><?php echo (int) $pn_rp_badge; ?></span>
             <?php endif; ?>
@@ -1237,31 +1257,32 @@ class PN_TASKS_MANAGER_Settings
             class="pn-tasks-manager-settings-footer-icon-btn pn-tasks-manager-tooltip"
             title="<?php esc_attr_e('Import settings', 'pn-tasks-manager'); ?>" aria-label="<?php esc_attr_e('Import settings', 'pn-tasks-manager'); ?>">
             <span class="material-icons-outlined">file_upload</span>
-            <span class="pn-tasks-manager-settings-footer-btn-label"><?php esc_html_e('Import', 'pn-tasks-manager'); ?></span>
           </button>
           <button type="button" id="pn-tasks-manager-settings-export"
             class="pn-tasks-manager-settings-footer-icon-btn pn-tasks-manager-tooltip"
             title="<?php esc_attr_e('Export settings', 'pn-tasks-manager'); ?>" aria-label="<?php esc_attr_e('Export settings', 'pn-tasks-manager'); ?>">
             <span class="material-icons-outlined">file_download</span>
-            <span class="pn-tasks-manager-settings-footer-btn-label"><?php esc_html_e('Export', 'pn-tasks-manager'); ?></span>
           </button>
           <button type="button" id="pn-tasks-manager-settings-save" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini">
-            <?php esc_html_e('Save options', 'pn-tasks-manager'); ?>
+            <?php esc_html_e('Save', 'pn-tasks-manager'); ?>
           </button>
         </div>
       </div>
     </div>
 
     <!-- Recommended plugins popup -->
-    <div class="pn-tasks-manager-popup-overlay pn-tasks-manager-display-none-soft" style="z-index:1000000;"></div>
+    <div class="pn-tasks-manager-popup-overlay pn-tasks-manager-display-none-soft"></div>
     <div id="pn-tasks-manager-recommended-plugins"
-      class="pn-tasks-manager-popup pn-tasks-manager-popup-size-medium pn-tasks-manager-display-none-soft"
-      style="z-index:1000001;">
-      <div class="pn-tasks-manager-popup-content" style="padding:30px;">
-        <h3 style="margin:0 0 8px;"><?php esc_html_e('Recommended Plugins', 'pn-tasks-manager'); ?></h3>
-        <p style="color:#787c82;margin:0 0 20px;">
-          <?php esc_html_e('Enhance your workflow with these companion plugins.', 'pn-tasks-manager'); ?>
-        </p>
+      class="pn-tasks-manager-popup pn-tasks-manager-popup-size-medium pn-tasks-manager-display-none-soft">
+      <div class="pn-tasks-manager-popup-content">
+        <div class="pn-tasks-manager-popup-header">
+          <div class="pn-tasks-manager-popup-title">
+            <h3><?php esc_html_e('Recommended Plugins', 'pn-tasks-manager'); ?></h3>
+            <p><?php esc_html_e('Enhance your workflow with these companion plugins.', 'pn-tasks-manager'); ?></p>
+          </div>
+          <button type="button" class="pn-tasks-manager-popup-close-wrapper" aria-label="<?php esc_attr_e('Close', 'pn-tasks-manager'); ?>" title="<?php esc_attr_e('Close', 'pn-tasks-manager'); ?>"><i class="material-icons-outlined" aria-hidden="true">close</i></button>
+        </div>
+        <div class="pn-tasks-manager-popup-body">
         <div class="pn-tasks-manager-rp-list">
           <?php foreach ($pn_family as $pn_slug => $pn_pl):
             $pn_is_installed = isset($pn_installed[$pn_pl['file']]);
@@ -1295,12 +1316,14 @@ class PN_TASKS_MANAGER_Settings
             </div>
           <?php endforeach; ?>
         </div>
+        </div>
       </div>
     </div>
 
     <?php
-    wp_enqueue_style('pn-tasks-manager-popups', PN_TASKS_MANAGER_URL . 'assets/css/pn-tasks-manager-popups.css', [], PN_TASKS_MANAGER_VERSION);
-    wp_enqueue_script('pn-tasks-manager-popups', PN_TASKS_MANAGER_URL . 'assets/js/pn-tasks-manager-popups.js', ['jquery'], PN_TASKS_MANAGER_VERSION, true);
+    wp_enqueue_style('pn-tasks-manager-popups', PN_TASKS_MANAGER_URL . 'assets/css/pn-tasks-manager-popups.css', [], (defined('PN_TASKS_MANAGER_DIR') && file_exists(PN_TASKS_MANAGER_DIR . 'assets/css/pn-tasks-manager-popups.css') ? filemtime(PN_TASKS_MANAGER_DIR . 'assets/css/pn-tasks-manager-popups.css') : PN_TASKS_MANAGER_VERSION));
+    wp_enqueue_script('pn-tasks-manager-popups', PN_TASKS_MANAGER_URL . 'assets/js/pn-tasks-manager-popups.js', ['jquery'], (defined('PN_TASKS_MANAGER_DIR') && file_exists(PN_TASKS_MANAGER_DIR . 'assets/js/pn-tasks-manager-popups.js') ? filemtime(PN_TASKS_MANAGER_DIR . 'assets/js/pn-tasks-manager-popups.js') : PN_TASKS_MANAGER_VERSION), true);
+    wp_localize_script('pn-tasks-manager-popups', 'pnTasksManagerPopups', ['close' => __('Close', 'pn-tasks-manager')]);
 
     wp_enqueue_style('pn-tasks-manager-tooltips', PN_TASKS_MANAGER_URL . 'assets/css/pn-tasks-manager-tooltips.css', [], PN_TASKS_MANAGER_VERSION);
     wp_enqueue_script('pn-tasks-manager-tooltips', PN_TASKS_MANAGER_URL . 'assets/js/pn-tasks-manager-tooltips.js', ['jquery'], PN_TASKS_MANAGER_VERSION, true);
@@ -1332,6 +1355,8 @@ class PN_TASKS_MANAGER_Settings
         'importError' => __('Error importing settings. Please check the file and try again.', 'pn-tasks-manager'),
         'invalidFile' => __('Invalid JSON file.', 'pn-tasks-manager'),
         'exportError' => __('Error exporting settings. Please try again.', 'pn-tasks-manager'),
+        'saveError' => __('An error has occurred. Please try again in a few minutes.', 'pn-tasks-manager'),
+        'savedSuccessfully' => __('Changes saved successfully!', 'pn-tasks-manager'),
         'installing' => __('Installing...', 'pn-tasks-manager'),
         'activating' => __('Activating...', 'pn-tasks-manager'),
         'installError' => __('Error installing plugin. Please try again.', 'pn-tasks-manager'),

@@ -11,6 +11,83 @@
  * @author     Padres en la Nube
  */
 class PN_TASKS_MANAGER_Forms {
+  // -- Lazy settings sections (AJAX on first open) -------------------------
+  // Opt-in mode used only by settings pages: when enabled, the wrapper
+  // renders each top-level collapsible section as header + official loader
+  // and skips its fields; the fields are rendered later, per section, by
+  // pn_tasks_manager_render_settings_section() in reply to the
+  // 'pn_tasks_manager_settings_section_load' AJAX action. Default off, so every other
+  // form (frontend, popups) renders exactly as before.
+  public static $pn_tasks_manager_deferred_sections = false;
+  public static $pn_tasks_manager_deferred_depth = 0;
+  public static $pn_tasks_manager_deferred_top = 0;
+  public static $pn_tasks_manager_deferred_current = '';
+  public static $pn_tasks_manager_deferred_autoload = false;
+
+  public static function pn_tasks_manager_set_deferred_sections($on) {
+    self::$pn_tasks_manager_deferred_sections = (bool) $on;
+    self::$pn_tasks_manager_deferred_depth = 0;
+    self::$pn_tasks_manager_deferred_top = 0;
+    self::$pn_tasks_manager_deferred_current = '';
+    self::$pn_tasks_manager_deferred_autoload = false;
+  }
+
+  /**
+   * Render only the fields of one top-level settings section (the slice
+   * between its 'start' marker and its matching 'end', nested sections
+   * included), with the normal wrapper machinery and saved values.
+   */
+  public static function pn_tasks_manager_render_settings_section($options, $section_id) {
+    $previous = self::$pn_tasks_manager_deferred_sections;
+    self::$pn_tasks_manager_deferred_sections = false;
+    $html = '';
+    $depth = 0;
+    $inside = false;
+    $top = 0;
+    $found = false;
+    foreach ((array) $options as $option) {
+      if (!is_array($option)) {
+        continue;
+      }
+      $marker = isset($option['section']) ? $option['section'] : '';
+      if (!$inside) {
+        if ($marker === 'start') {
+          if ($depth === 0) {
+            $top++;
+            $effective_id = isset($option['id']) && $option['id'] !== '' ? $option['id'] : 'pn_tasks_manager_auto_section_' . $top;
+            if ($effective_id === $section_id) {
+              $inside = true;
+              $found = true;
+              $depth = 1;
+              continue;
+            }
+          }
+          $depth++;
+        } elseif ($marker === 'end' && $depth > 0) {
+          $depth--;
+        }
+        continue;
+      }
+      if ($marker === 'start') {
+        $depth++;
+      } elseif ($marker === 'end') {
+        $depth--;
+        if ($depth === 0) {
+          break;
+        }
+      }
+      ob_start();
+      $returned = self::pn_tasks_manager_input_wrapper_builder($option, 'option', 0, 0, 'half');
+      $captured = ob_get_clean();
+      $html .= $captured;
+      if (is_string($returned)) {
+        $html .= $returned;
+      }
+    }
+    self::$pn_tasks_manager_deferred_sections = $previous;
+    return $found ? $html : null;
+  }
+
   /**
    * Plaform forms.
    *
@@ -29,6 +106,12 @@ class PN_TASKS_MANAGER_Forms {
    * @return mixed The current value of the field
    */
   public static function pn_tasks_manager_get_field_value($field_id, $pn_tasks_manager_type, $pn_tasks_manager_id = 0, $pn_tasks_manager_meta_array = 0, $pn_tasks_manager_array_index = 0, $pn_tasks_manager_input = []) {
+    // pn-booking-popup-forms-woo-selector-20261220: callers that keep values outside post/user/option
+    // storage (e.g. the booking shortcode config popup) pass the
+    // current value explicitly.
+    if (is_array($pn_tasks_manager_input) && array_key_exists('current_value', $pn_tasks_manager_input)) {
+      return $pn_tasks_manager_input['current_value'];
+    }
     $current_value = '';
 
     if ($pn_tasks_manager_meta_array) {
@@ -87,6 +170,14 @@ class PN_TASKS_MANAGER_Forms {
     // Get the current value using the new function
     $pn_tasks_manager_value = self::pn_tasks_manager_get_field_value($pn_tasks_manager_input['id'], $pn_tasks_manager_type, $pn_tasks_manager_id, $pn_tasks_manager_meta_array, $pn_tasks_manager_array_index, $pn_tasks_manager_input);
 
+    $pn_tasks_manager_html_id = !empty($pn_tasks_manager_input['html_id']) ? $pn_tasks_manager_input['html_id'] : $pn_tasks_manager_input['id'];
+    $pn_tasks_manager_name = !empty($pn_tasks_manager_input['name']) ? $pn_tasks_manager_input['name'] : $pn_tasks_manager_input['id'];
+    $pn_tasks_manager_data_attrs = '';
+    if (!empty($pn_tasks_manager_input['data']) && is_array($pn_tasks_manager_input['data'])) {
+      foreach ($pn_tasks_manager_input['data'] as $data_key => $data_value) {
+        $pn_tasks_manager_data_attrs .= ' data-' . esc_attr($data_key) . '="' . esc_attr($data_value) . '"';
+      }
+    }
     $pn_tasks_manager_parent_block = (!empty($pn_tasks_manager_input['parent']) ? 'data-pn-tasks-manager-parent="' . esc_attr($pn_tasks_manager_input['parent']) . '"' : '') . ' ' . (!empty($pn_tasks_manager_input['parent_option']) ? 'data-pn-tasks-manager-parent-option="' . esc_attr($pn_tasks_manager_input['parent_option']) . '"' : '');
 
     switch ($pn_tasks_manager_input['input']) {
@@ -120,7 +211,7 @@ class PN_TASKS_MANAGER_Forms {
           case 'checkbox':
             ?>
               <label class="pn-tasks-manager-switch">
-                <input id="<?php echo esc_attr($pn_tasks_manager_input['id']) . ((array_key_exists('multiple', $pn_tasks_manager_input) && $pn_tasks_manager_input['multiple']) ? '[]' : ''); ?>" name="<?php echo esc_attr($pn_tasks_manager_input['id']) . ((array_key_exists('multiple', $pn_tasks_manager_input) && $pn_tasks_manager_input['multiple']) ? '[]' : ''); ?>" class="<?php echo array_key_exists('class', $pn_tasks_manager_input) ? esc_attr($pn_tasks_manager_input['class']) : ''; ?> pn-tasks-manager-checkbox pn-tasks-manager-checkbox-switch pn-tasks-manager-field" type="<?php echo esc_attr($pn_tasks_manager_input['type']); ?>" <?php echo $pn_tasks_manager_value == 'on' ? 'checked="checked"' : ''; ?> <?php echo (((array_key_exists('disabled', $pn_tasks_manager_input) && $pn_tasks_manager_input['disabled'] == 'true') || $disabled) ? 'disabled' : ''); ?> <?php echo ((array_key_exists('required', $pn_tasks_manager_input) && $pn_tasks_manager_input['required'] == true) ? 'required' : ''); ?> <?php echo (array_key_exists('multiple', $pn_tasks_manager_input) && $pn_tasks_manager_input['multiple'] ? 'multiple' : ''); ?> <?php echo wp_kses_post($pn_tasks_manager_parent_block); ?>>
+                <input id="<?php echo esc_attr($pn_tasks_manager_html_id) . ((array_key_exists('multiple', $pn_tasks_manager_input) && $pn_tasks_manager_input['multiple']) ? '[]' : ''); ?>" name="<?php echo esc_attr($pn_tasks_manager_name) . ((array_key_exists('multiple', $pn_tasks_manager_input) && $pn_tasks_manager_input['multiple']) ? '[]' : ''); ?>" value="1" class="<?php echo array_key_exists('class', $pn_tasks_manager_input) ? esc_attr($pn_tasks_manager_input['class']) : ''; ?> pn-tasks-manager-checkbox pn-tasks-manager-checkbox-switch pn-tasks-manager-field" type="<?php echo esc_attr($pn_tasks_manager_input['type']); ?>" <?php echo in_array($pn_tasks_manager_value, ['on', '1', 1, true], true) ? 'checked="checked"' : ''; ?> <?php echo (((array_key_exists('disabled', $pn_tasks_manager_input) && $pn_tasks_manager_input['disabled'] == 'true') || $disabled) ? 'disabled' : ''); ?> <?php echo ((array_key_exists('required', $pn_tasks_manager_input) && $pn_tasks_manager_input['required'] == true) ? 'required' : ''); ?> <?php echo (array_key_exists('multiple', $pn_tasks_manager_input) && $pn_tasks_manager_input['multiple'] ? 'multiple' : ''); ?> <?php echo wp_kses_post($pn_tasks_manager_parent_block); ?><?php echo $pn_tasks_manager_data_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built with esc_attr above. ?>>
                 <span class="pn-tasks-manager-slider pn-tasks-manager-round"></span>
               </label>
             <?php
@@ -258,8 +349,8 @@ class PN_TASKS_MANAGER_Forms {
             ?>
               <input 
                 <?php /* ID and name attributes */ ?>
-                id="<?php echo esc_attr($pn_tasks_manager_input['id']) . ((array_key_exists('multiple', $pn_tasks_manager_input) && $pn_tasks_manager_input['multiple']) ? '[]' : ''); ?>" 
-                name="<?php echo esc_attr($pn_tasks_manager_input['id']) . ((array_key_exists('multiple', $pn_tasks_manager_input) && $pn_tasks_manager_input['multiple']) ? '[]' : ''); ?>"
+                id="<?php echo esc_attr($pn_tasks_manager_html_id) . ((array_key_exists('multiple', $pn_tasks_manager_input) && $pn_tasks_manager_input['multiple']) ? '[]' : ''); ?>"
+                name="<?php echo esc_attr($pn_tasks_manager_name) . ((array_key_exists('multiple', $pn_tasks_manager_input) && $pn_tasks_manager_input['multiple']) ? '[]' : ''); ?>"
                 
                 <?php /* Type and styling */ ?>
                 class="pn-tasks-manager-field <?php echo array_key_exists('class', $pn_tasks_manager_input) ? esc_attr($pn_tasks_manager_input['class']) : ''; ?>" 
@@ -280,12 +371,13 @@ class PN_TASKS_MANAGER_Forms {
 
                 <?php /* Content attributes */ ?>
                 <?php if ($pn_tasks_manager_input['type'] !== 'file'): ?>
-                value="<?php echo (!empty($pn_tasks_manager_input['button_text']) ? esc_html($pn_tasks_manager_input['button_text']) : esc_html($pn_tasks_manager_value)); ?>"
+                value="<?php echo (!empty($pn_tasks_manager_input['button_text']) ? esc_attr($pn_tasks_manager_input['button_text']) : esc_attr(is_scalar($pn_tasks_manager_value) ? $pn_tasks_manager_value : '')); ?>"
                 <?php endif; ?>
-                placeholder="<?php echo (array_key_exists('placeholder', $pn_tasks_manager_input) ? esc_html($pn_tasks_manager_input['placeholder']) : ''); ?>"
-                
+                placeholder="<?php echo (array_key_exists('placeholder', $pn_tasks_manager_input) ? esc_attr($pn_tasks_manager_input['placeholder']) : ''); ?>"
+                <?php echo !empty($pn_tasks_manager_input['readonly']) ? 'readonly' : ''; ?>
+
                 <?php /* Custom data attributes */ ?>
-                <?php echo wp_kses_post($pn_tasks_manager_parent_block); ?>
+                <?php echo wp_kses_post($pn_tasks_manager_parent_block); ?><?php echo $pn_tasks_manager_data_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built with esc_attr above. ?>
               />
             <?php
             break;
@@ -294,41 +386,61 @@ class PN_TASKS_MANAGER_Forms {
       case 'select':
         if (!empty($pn_tasks_manager_input['options']) && is_array($pn_tasks_manager_input['options'])) {
           ?>
-          <select 
-            id="<?php echo esc_attr($pn_tasks_manager_input['id']); ?>" 
-            name="<?php echo esc_attr($pn_tasks_manager_input['id']) . ((array_key_exists('multiple', $pn_tasks_manager_input) && $pn_tasks_manager_input['multiple']) ? '[]' : ''); ?>" 
+          <select
+            id="<?php echo esc_attr($pn_tasks_manager_html_id); ?>"
+            name="<?php echo esc_attr($pn_tasks_manager_name) . ((array_key_exists('multiple', $pn_tasks_manager_input) && $pn_tasks_manager_input['multiple']) ? '[]' : ''); ?>"
             class="pn-tasks-manager-field <?php echo array_key_exists('class', $pn_tasks_manager_input) ? esc_attr($pn_tasks_manager_input['class']) : ''; ?>"
             <?php echo (array_key_exists('multiple', $pn_tasks_manager_input) && $pn_tasks_manager_input['multiple']) ? 'multiple' : ''; ?>
             <?php echo ((array_key_exists('required', $pn_tasks_manager_input) && $pn_tasks_manager_input['required'] == true) ? 'required' : ''); ?>
             <?php echo (((array_key_exists('disabled', $pn_tasks_manager_input) && $pn_tasks_manager_input['disabled'] == 'true') || $disabled) ? 'disabled' : ''); ?>
-            <?php echo wp_kses_post($pn_tasks_manager_parent_block); ?>
+            <?php echo wp_kses_post($pn_tasks_manager_parent_block); ?><?php echo $pn_tasks_manager_data_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built with esc_attr above. ?>
           >
             <?php if (array_key_exists('placeholder', $pn_tasks_manager_input) && !empty($pn_tasks_manager_input['placeholder'])): ?>
               <option value=""><?php echo esc_html($pn_tasks_manager_input['placeholder']); ?></option>
             <?php endif; ?>
-            
-            <?php 
-            $selected_values = array_key_exists('multiple', $pn_tasks_manager_input) && $pn_tasks_manager_input['multiple'] ? 
-              (is_array($pn_tasks_manager_value) ? $pn_tasks_manager_value : array()) : 
+
+            <?php
+            $selected_values = array_key_exists('multiple', $pn_tasks_manager_input) && $pn_tasks_manager_input['multiple'] ?
+              (is_array($pn_tasks_manager_value) ? $pn_tasks_manager_value : array()) :
               array($pn_tasks_manager_value);
-            
-            foreach ($pn_tasks_manager_input['options'] as $value => $label): 
-              $is_selected = in_array($value, $selected_values);
-            ?>
-              <option 
+            $render_option = function ($value, $label) use ($selected_values) {
+              $option_data = '';
+              if (is_array($label)) {
+                if (!empty($label['data']) && is_array($label['data'])) {
+                  foreach ($label['data'] as $data_key => $data_value) {
+                    $option_data .= ' data-' . esc_attr($data_key) . '="' . esc_attr($data_value) . '"';
+                  }
+                }
+                $label = isset($label['label']) ? $label['label'] : '';
+              }
+              $is_selected = in_array($value, $selected_values) || in_array((string) $value, array_map('strval', $selected_values), true);
+              ?>
+              <option
                 value="<?php echo esc_attr($value); ?>"
-                <?php echo $is_selected ? 'selected="selected"' : ''; ?>
+                <?php echo $is_selected ? 'selected="selected"' : ''; ?><?php echo $option_data; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built with esc_attr above. ?>
               >
                 <?php echo esc_html($label); ?>
               </option>
-            <?php endforeach; ?>
+              <?php
+            };
+            foreach ($pn_tasks_manager_input['options'] as $value => $label):
+              if (is_array($label) && isset($label['options']) && is_array($label['options'])):
+                ?>
+                <optgroup label="<?php echo esc_attr(isset($label['label']) ? $label['label'] : $value); ?>">
+                  <?php foreach ($label['options'] as $option_value => $option_label) { $render_option($option_value, $option_label); } ?>
+                </optgroup>
+                <?php
+              else:
+                $render_option($value, $label);
+              endif;
+            endforeach; ?>
           </select>
           <?php
         }
         break;
       case 'textarea':
         ?>
-          <textarea id="<?php echo esc_attr($pn_tasks_manager_input['id']) . ((array_key_exists('multiple', $pn_tasks_manager_input) && $pn_tasks_manager_input['multiple']) ? '[]' : ''); ?>" name="<?php echo esc_attr($pn_tasks_manager_input['id']) . ((array_key_exists('multiple', $pn_tasks_manager_input) && $pn_tasks_manager_input['multiple']) ? '[]' : ''); ?>" <?php echo wp_kses_post($pn_tasks_manager_parent_block); ?> class="pn-tasks-manager-field <?php echo array_key_exists('class', $pn_tasks_manager_input) ? esc_attr($pn_tasks_manager_input['class']) : ''; ?>" <?php echo ((array_key_exists('required', $pn_tasks_manager_input) && $pn_tasks_manager_input['required'] == true) ? 'required' : ''); ?> <?php echo (((array_key_exists('disabled', $pn_tasks_manager_input) && $pn_tasks_manager_input['disabled'] == 'true') || $disabled) ? 'disabled' : ''); ?> <?php echo (array_key_exists('multiple', $pn_tasks_manager_input) && $pn_tasks_manager_input['multiple'] ? 'multiple' : ''); ?> placeholder="<?php echo (array_key_exists('placeholder', $pn_tasks_manager_input) ? esc_attr($pn_tasks_manager_input['placeholder']) : ''); ?>"><?php echo esc_html($pn_tasks_manager_value); ?></textarea>
+          <textarea id="<?php echo esc_attr($pn_tasks_manager_html_id) . ((array_key_exists('multiple', $pn_tasks_manager_input) && $pn_tasks_manager_input['multiple']) ? '[]' : ''); ?>" name="<?php echo esc_attr($pn_tasks_manager_name) . ((array_key_exists('multiple', $pn_tasks_manager_input) && $pn_tasks_manager_input['multiple']) ? '[]' : ''); ?>" <?php echo wp_kses_post($pn_tasks_manager_parent_block); ?><?php echo $pn_tasks_manager_data_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built with esc_attr above. ?> class="pn-tasks-manager-field <?php echo array_key_exists('class', $pn_tasks_manager_input) ? esc_attr($pn_tasks_manager_input['class']) : ''; ?>" <?php echo ((array_key_exists('required', $pn_tasks_manager_input) && $pn_tasks_manager_input['required'] == true) ? 'required' : ''); ?> <?php echo (((array_key_exists('disabled', $pn_tasks_manager_input) && $pn_tasks_manager_input['disabled'] == 'true') || $disabled) ? 'disabled' : ''); ?> <?php echo (array_key_exists('multiple', $pn_tasks_manager_input) && $pn_tasks_manager_input['multiple'] ? 'multiple' : ''); ?> <?php echo !empty($pn_tasks_manager_input['rows']) ? 'rows="' . esc_attr($pn_tasks_manager_input['rows']) . '"' : ''; ?> placeholder="<?php echo (array_key_exists('placeholder', $pn_tasks_manager_input) ? esc_attr($pn_tasks_manager_input['placeholder']) : ''); ?>"><?php echo esc_textarea(is_scalar($pn_tasks_manager_value) ? $pn_tasks_manager_value : ''); ?></textarea>
         <?php
         break;
       case 'custom_availability_schedule':
@@ -343,7 +455,7 @@ class PN_TASKS_MANAGER_Forms {
           <input type="hidden" id="<?php echo esc_attr($pn_tasks_manager_input['id']); ?>" name="<?php echo esc_attr($pn_tasks_manager_input['id']); ?>" class="pn-tasks-manager-field" value="<?php echo esc_attr($pn_tasks_manager_value); ?>" <?php echo wp_kses_post($pn_tasks_manager_parent_block); ?> />
           <div class="pn-tasks-manager-field" style="margin-top: 15px;" <?php echo wp_kses_post($pn_tasks_manager_parent_block); ?>>
             <button type="button" id="pn-tasks-manager-import-holidays-btn" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-btn-transparent">
-              <i class="material-icons-outlined" style="vertical-align: middle; font-size: 18px;">download</i>
+              
               <?php esc_html_e('Import Holidays from API', 'pn-tasks-manager'); ?>
             </button>
             <p class="description"><?php esc_html_e('Import public holidays for the selected country from Nager.Date API.', 'pn-tasks-manager'); ?></p>
@@ -527,14 +639,14 @@ class PN_TASKS_MANAGER_Forms {
               <div class="pn-tasks-manager-display-table pn-tasks-manager-width-100-percent">
                 <div class="pn-tasks-manager-display-inline-table pn-tasks-manager-width-50-percent pn-tasks-manager-tablet-display-block pn-tasks-manager-tablet-width-100-percent pn-tasks-manager-text-align-center pn-tasks-manager-mb-20">
                   <button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-transparent pn-tasks-manager-start-recording" <?php echo (((array_key_exists('disabled', $pn_tasks_manager_input) && $pn_tasks_manager_input['disabled'] == 'true') || $disabled) ? 'disabled' : ''); ?>>
-                    <i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">mic</i>
+                    
                     <?php esc_html_e('Start recording', 'pn-tasks-manager'); ?>
                   </button>
                 </div>
 
                 <div class="pn-tasks-manager-display-inline-table pn-tasks-manager-width-50-percent pn-tasks-manager-tablet-display-block pn-tasks-manager-tablet-width-100-percent pn-tasks-manager-text-align-center pn-tasks-manager-mb-20">
                   <button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-secondary pn-tasks-manager-stop-recording" style="display: none;" <?php echo (((array_key_exists('disabled', $pn_tasks_manager_input) && $pn_tasks_manager_input['disabled'] == 'true') || $disabled) ? 'disabled' : ''); ?>>
-                    <i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">stop</i>
+                    
                     <?php esc_html_e('Stop recording', 'pn-tasks-manager'); ?>
                   </button>
                 </div>
@@ -543,14 +655,14 @@ class PN_TASKS_MANAGER_Forms {
               <div class="pn-tasks-manager-display-table pn-tasks-manager-width-100-percent">
                 <div class="pn-tasks-manager-display-inline-table pn-tasks-manager-width-50-percent pn-tasks-manager-tablet-display-block pn-tasks-manager-tablet-width-100-percent pn-tasks-manager-text-align-center pn-tasks-manager-mb-20">
                   <button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-secondary pn-tasks-manager-play-audio" style="display: none;" <?php echo (((array_key_exists('disabled', $pn_tasks_manager_input) && $pn_tasks_manager_input['disabled'] == 'true') || $disabled) ? 'disabled' : ''); ?>>
-                    <i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">play_arrow</i>
+                    
                     <?php esc_html_e('Play audio', 'pn-tasks-manager'); ?>
                   </button>
                 </div>
 
                 <div class="pn-tasks-manager-display-inline-table pn-tasks-manager-width-50-percent pn-tasks-manager-tablet-display-block pn-tasks-manager-tablet-width-100-percent pn-tasks-manager-text-align-center pn-tasks-manager-mb-20">
                   <button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-secondary pn-tasks-manager-stop-audio" style="display: none;" <?php echo (((array_key_exists('disabled', $pn_tasks_manager_input) && $pn_tasks_manager_input['disabled'] == 'true') || $disabled) ? 'disabled' : ''); ?>>
-                    <i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">stop</i>
+                    
                     <?php esc_html_e('Stop audio', 'pn-tasks-manager'); ?>
                   </button>
                 </div>
@@ -568,14 +680,14 @@ class PN_TASKS_MANAGER_Forms {
             <div class="pn-tasks-manager-audio-transcription-controls pn-tasks-manager-display-none-soft pn-tasks-manager-display-table pn-tasks-manager-width-100-percent pn-tasks-manager-mb-20">
               <div class="pn-tasks-manager-display-inline-table pn-tasks-manager-width-50-percent pn-tasks-manager-tablet-display-block pn-tasks-manager-tablet-width-100-percent pn-tasks-manager-text-align-center">
                 <button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-transparent pn-tasks-manager-transcribe-audio" <?php echo (((array_key_exists('disabled', $pn_tasks_manager_input) && $pn_tasks_manager_input['disabled'] == 'true') || $disabled) ? 'disabled' : ''); ?>>
-                  <i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">translate</i>
+                  
                   <?php esc_html_e('Transcribe Audio', 'pn-tasks-manager'); ?>
                 </button>
               </div>
 
               <div class="pn-tasks-manager-display-inline-table pn-tasks-manager-width-50-percent pn-tasks-manager-tablet-display-block pn-tasks-manager-tablet-width-100-percent pn-tasks-manager-text-align-center">
                 <button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-secondary pn-tasks-manager-clear-transcription" <?php echo (((array_key_exists('disabled', $pn_tasks_manager_input) && $pn_tasks_manager_input['disabled'] == 'true') || $disabled) ? 'disabled' : ''); ?>>
-                  <i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">clear</i>
+                  
                   <?php esc_html_e('Clear', 'pn-tasks-manager'); ?>
                 </button>
               </div>
@@ -786,7 +898,7 @@ class PN_TASKS_MANAGER_Forms {
                       </div>
                       <div>
                         <button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-btn-transparent pn-tasks-manager-page-manager-link-btn" data-page-id="<?php echo esc_attr($avail_page->ID); ?>">
-                          <i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">link</i> <?php esc_html_e('Link', 'pn-tasks-manager'); ?>
+                           <?php esc_html_e('Link', 'pn-tasks-manager'); ?>
                         </button>
                       </div>
                     </div>
@@ -818,10 +930,17 @@ class PN_TASKS_MANAGER_Forms {
           ?><div class="pn-tasks-manager-field"><p class="pn-tasks-manager-color-error"><?php esc_html_e('You do not have permission to manage user roles.', 'pn-tasks-manager'); ?></p></div><?php
           break;
         }
-        $users = get_users(['orderby' => 'display_name', 'order' => 'ASC']);
+        // Light query on purpose: this selector lists every user, so
+        // only the columns the template prints are requested. Loading
+        // full WP_User objects (with all their usermeta) for the whole
+        // user base exhausted the memory limit on large sites when
+        // opening Settings (same pattern as PN Learning Manager 1.0.76).
+        // Role membership comes from a separate ids-only query.
+        $users = get_users(['fields' => ['ID', 'display_name', 'user_email'], 'orderby' => 'display_name', 'order' => 'ASC']);
         $target_role = isset($pn_tasks_manager_input['role']) ? $pn_tasks_manager_input['role'] : 'pn_tasks_manager_role_manager';
         $role_label = isset($pn_tasks_manager_input['role_label']) ? $pn_tasks_manager_input['role_label'] : __('PN Tasks Manager', 'pn-tasks-manager');
-        $users_with_role = array_filter($users, function ($user) use ($target_role) { return in_array($target_role, (array) $user->roles); });
+        $role_user_ids = array_map('absint', (array) get_users(['fields' => 'ids', 'number' => -1, 'role' => $target_role]));
+        $users_with_role = array_filter($users, function ($user) use ($role_user_ids) { return in_array((int) $user->ID, $role_user_ids, true); });
         ?>
         <div class="pn-tasks-manager-user-role-selector-wrapper" <?php echo wp_kses_post($pn_tasks_manager_parent_block); ?>>
           <?php if (!empty($users_with_role)): ?>
@@ -841,15 +960,15 @@ class PN_TASKS_MANAGER_Forms {
             <label for="pn_tasks_manager_user_select_<?php echo esc_attr($pn_tasks_manager_input['id']); ?>" class="pn-tasks-manager-mb-10 pn-tasks-manager-display-block"><?php esc_html_e('Select Users', 'pn-tasks-manager'); ?></label>
             <label for="pn_tasks_manager_user_select_<?php echo esc_attr($pn_tasks_manager_input['id']); ?>" class="pn-tasks-manager-mb-10 pn-tasks-manager-display-block"><?php esc_html_e('Select Users', 'pn-tasks-manager'); ?></label>
             <select id="pn_tasks_manager_user_select_<?php echo esc_attr($pn_tasks_manager_input['id']); ?>" class="pn-tasks-manager-select pn-tasks-manager-width-100-percent pn-tasks-manager-user-role-select" multiple size="10" data-role="<?php echo esc_attr($target_role); ?>" data-role-label="<?php echo esc_attr($role_label); ?>">
-              <?php foreach ($users as $user): $has_role = in_array($target_role, (array) $user->roles); ?>
+              <?php foreach ($users as $user): $has_role = in_array((int) $user->ID, $role_user_ids, true); ?>
                 <option value="<?php echo esc_attr($user->ID); ?>" <?php echo $has_role ? 'data-has-role="true"' : ''; ?>><?php echo esc_html($user->display_name . ' (' . $user->user_email . ')'); ?><?php if ($has_role): ?> ✓<?php endif; ?></option>
               <?php endforeach; ?>
             </select>
           </div>
           <div class="pn-tasks-manager-role-actions pn-tasks-manager-mb-20">
             <input type="hidden" class="pn-tasks-manager-role-nonce" value="<?php echo esc_attr(wp_create_nonce('pn-tasks-manager-role-assignment')); ?>">
-            <div class="pn-tasks-manager-display-inline-block pn-tasks-manager-mr-10"><button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-assign-role-btn" data-input-id="<?php echo esc_attr($pn_tasks_manager_input['id']); ?>"><i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">person_add</i> <?php /* translators: %s: Role label */ echo esc_html(sprintf(__('Assign %s Role', 'pn-tasks-manager'), $role_label)); ?></button></div>
-            <div class="pn-tasks-manager-display-inline-block"><button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-remove-role-btn" data-input-id="<?php echo esc_attr($pn_tasks_manager_input['id']); ?>"><i class="material-icons-outlined pn-tasks-manager-vertical-align-middle">person_remove</i> <?php /* translators: %s: Role label */ echo esc_html(sprintf(__('Remove %s Role', 'pn-tasks-manager'), $role_label)); ?></button></div>
+            <div class="pn-tasks-manager-display-inline-block pn-tasks-manager-mr-10"><button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-assign-role-btn" data-input-id="<?php echo esc_attr($pn_tasks_manager_input['id']); ?>"> <?php /* translators: %s: Role label */ echo esc_html(sprintf(__('Assign %s Role', 'pn-tasks-manager'), $role_label)); ?></button></div>
+            <div class="pn-tasks-manager-display-inline-block"><button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-remove-role-btn" data-input-id="<?php echo esc_attr($pn_tasks_manager_input['id']); ?>"> <?php /* translators: %s: Role label */ echo esc_html(sprintf(__('Remove %s Role', 'pn-tasks-manager'), $role_label)); ?></button></div>
           </div>
           <div class="pn-tasks-manager-role-message pn-tasks-manager-mt-20 pn-tasks-manager-display-none-soft"></div>
         </div>
@@ -861,6 +980,39 @@ class PN_TASKS_MANAGER_Forms {
   }
 
   public static function pn_tasks_manager_input_wrapper_builder($input_array, $type, $pn_tasks_manager_id = 0, $disabled = 0, $pn_tasks_manager_format = 'half'){
+    // Lazy settings sections: skip everything inside a deferred section.
+    $pn_tasks_manager_section_marker = (is_array($input_array) && isset($input_array['section'])) ? $input_array['section'] : '';
+    if (self::$pn_tasks_manager_deferred_sections) {
+      if ($pn_tasks_manager_section_marker === 'start') {
+        if (self::$pn_tasks_manager_deferred_depth > 0) {
+          self::$pn_tasks_manager_deferred_depth++;
+          return;
+        }
+        self::$pn_tasks_manager_deferred_depth = 1;
+        self::$pn_tasks_manager_deferred_top++;
+        self::$pn_tasks_manager_deferred_current = isset($input_array['id']) && $input_array['id'] !== '' ? $input_array['id'] : 'pn_tasks_manager_auto_section_' . self::$pn_tasks_manager_deferred_top;
+        self::$pn_tasks_manager_deferred_autoload = (self::$pn_tasks_manager_deferred_top === 1);
+      } elseif ($pn_tasks_manager_section_marker === 'end') {
+        if (self::$pn_tasks_manager_deferred_depth > 1) {
+          self::$pn_tasks_manager_deferred_depth--;
+          return;
+        }
+        if (self::$pn_tasks_manager_deferred_depth === 1) {
+          self::$pn_tasks_manager_deferred_depth = 0;
+          // The matching deferred 'start' already printed its closing
+          // markup decision: fall through and print the end markup, then
+          // clear the current-section flag below.
+        }
+      } elseif ($pn_tasks_manager_section_marker === 'label') {
+        if (self::$pn_tasks_manager_deferred_depth > 0) {
+          return;
+        }
+      } else {
+        if (self::$pn_tasks_manager_deferred_depth > 0) {
+          return;
+        }
+      }
+    }
     // Build parent block attributes for sections and regular fields
     $pn_tasks_manager_parent_block = (!empty($input_array['parent']) ? 'data-pn-tasks-manager-parent="' . $input_array['parent'] . '"' : '') . ' ' . (!empty($input_array['parent_option']) ? 'data-pn-tasks-manager-parent-option="' . $input_array['parent_option'] . '"' : '');
     ?>
@@ -875,6 +1027,7 @@ class PN_TASKS_MANAGER_Forms {
           <div
             class="pn-tasks-manager-toggle-wrapper pn-tasks-manager-section-wrapper pn-tasks-manager-position-relative pn-tasks-manager-input-wrapper pn-tasks-manager-field pn-tasks-manager-mb-10 <?php echo $section_color ? 'pn-tasks-manager-section-colored' : ''; ?> <?php echo array_key_exists('class', $input_array) ? esc_attr($input_array['class']) : ''; ?>"
             id="<?php echo array_key_exists('id', $input_array) ? esc_attr($input_array['id']) : ''; ?>"
+            <?php echo (self::$pn_tasks_manager_deferred_sections && self::$pn_tasks_manager_deferred_current !== '') ? ' data-pn_tasks_manager-section-lazy="' . esc_attr(self::$pn_tasks_manager_deferred_current) . '"' . (self::$pn_tasks_manager_deferred_autoload ? ' data-pn_tasks_manager-section-autoload="1"' : '') : ''; ?>
             <?php echo $section_color ? 'style="--pn-tasks-manager-section-color: ' . esc_attr($section_color) . '"' : ''; ?>
             <?php echo wp_kses_post($pn_tasks_manager_parent_block); ?>>
             <a href="#" class="pn-tasks-manager-toggle pn-tasks-manager-width-100-percent pn-tasks-manager-text-decoration-none">
@@ -896,6 +1049,9 @@ class PN_TASKS_MANAGER_Forms {
             </a>
 
             <div class="pn-tasks-manager-content pn-tasks-manager-pl-10 pn-tasks-manager-toggle-content pn-tasks-manager-mb-20 pn-tasks-manager-display-none-soft">
+              <?php if (self::$pn_tasks_manager_deferred_sections && self::$pn_tasks_manager_deferred_current !== ''): ?>
+                <div class="pn_tasks_manager-section-lazy-placeholder" data-pn_tasks_manager-section-lazy-placeholder="<?php echo esc_attr(self::$pn_tasks_manager_deferred_current); ?>"><?php PN_TASKS_MANAGER_Data::pn_tasks_manager_loader(true); ?></div>
+              <?php endif; ?>
               <?php if (array_key_exists('description', $input_array) && !empty($input_array['description'])): ?>
                 <div class="pn-tasks-manager-section-info-block pn-tasks-manager-mb-20">
                   <i class="material-icons-outlined pn-tasks-manager-section-info-icon">info</i>
@@ -907,14 +1063,14 @@ class PN_TASKS_MANAGER_Forms {
           </div>
         <?php endif ?>
       <?php else: ?>
-        <div class="pn-tasks-manager-input-wrapper <?php echo esc_attr($input_array['id']); ?> <?php echo !empty($input_array['tabs']) ? 'pn-tasks-manager-input-tabbed' : ''; ?> pn-tasks-manager-input-field-<?php echo esc_attr($input_array['input']); ?> <?php echo (!empty($input_array['required']) && $input_array['required'] == true) ? 'pn-tasks-manager-input-field-required' : ''; ?> <?php echo ($disabled) ? 'pn-tasks-manager-input-field-disabled' : ''; ?> pn-tasks-manager-mb-10">
+        <div class="pn-tasks-manager-input-wrapper <?php echo esc_attr($input_array['id']); ?> <?php echo !empty($input_array['tabs']) ? 'pn-tasks-manager-input-tabbed' : ''; ?> pn-tasks-manager-input-field-<?php echo esc_attr($input_array['input']); ?> <?php echo (!empty($input_array['required']) && $input_array['required'] == true) ? 'pn-tasks-manager-input-field-required' : ''; ?> <?php echo ($disabled) ? 'pn-tasks-manager-input-field-disabled' : ''; ?> <?php echo !empty($input_array['wrapper_class']) ? esc_attr($input_array['wrapper_class']) : ''; ?> pn-tasks-manager-mb-10"<?php echo !empty($input_array['wrapper_style']) ? ' style="' . esc_attr($input_array['wrapper_style']) . '"' : ''; ?>>
           <?php if (array_key_exists('label', $input_array) && !empty($input_array['label'])): ?>
             <div class="pn-tasks-manager-display-inline-table <?php echo (($pn_tasks_manager_format == 'half' && !(array_key_exists('type', $input_array) && $input_array['type'] == 'submit') && !(array_key_exists('input', $input_array) && $input_array['input'] == 'button')) ? 'pn-tasks-manager-width-40-percent' : 'pn-tasks-manager-width-100-percent'); ?> pn-tasks-manager-tablet-display-block pn-tasks-manager-tablet-width-100-percent pn-tasks-manager-vertical-align-top">
               <div class="pn-tasks-manager-p-10 <?php echo (array_key_exists('parent', $input_array) && !empty($input_array['parent']) && $input_array['parent'] != 'this') ? 'pn-tasks-manager-pl-30' : ''; ?>">
-                <label class="pn-tasks-manager-vertical-align-middle pn-tasks-manager-display-block <?php echo (array_key_exists('description', $input_array) && !empty($input_array['description'])) ? 'pn-tasks-manager-toggle' : ''; ?>" for="<?php echo esc_attr($input_array['id']); ?>"><?php echo wp_kses($input_array['label'], PN_TASKS_MANAGER_KSES); ?> <?php echo (array_key_exists('required', $input_array) && !empty($input_array['required']) && $input_array['required'] == true) ? '<span class="pn-tasks-manager-tooltip" title="' . esc_html(__('Required field', 'pn-tasks-manager')) . '">*</span>' : ''; ?><?php echo (array_key_exists('description', $input_array) && !empty($input_array['description'])) ? '<i class="material-icons-outlined pn-tasks-manager-cursor-pointer pn-tasks-manager-float-right">add</i>' : ''; ?></label>
+                <label class="pn-tasks-manager-vertical-align-middle pn-tasks-manager-display-block <?php echo (array_key_exists('description', $input_array) && !empty($input_array['description']) && empty($input_array['description_visible'])) ? 'pn-tasks-manager-toggle' : ''; ?>" for="<?php echo esc_attr(!empty($input_array['html_id']) ? $input_array['html_id'] : $input_array['id']); ?>"><?php echo wp_kses($input_array['label'], PN_TASKS_MANAGER_KSES); ?> <?php echo (array_key_exists('required', $input_array) && !empty($input_array['required']) && $input_array['required'] == true) ? '<span class="pn-tasks-manager-tooltip" title="' . esc_html(__('Required field', 'pn-tasks-manager')) . '">*</span>' : ''; ?><?php echo (array_key_exists('description', $input_array) && !empty($input_array['description']) && empty($input_array['description_visible'])) ? '<i class="material-icons-outlined pn-tasks-manager-cursor-pointer pn-tasks-manager-float-right">add</i>' : ''; ?></label>
 
                 <?php if (array_key_exists('description', $input_array) && !empty($input_array['description'])): ?>
-                  <div class="pn-tasks-manager-toggle-content pn-tasks-manager-display-none-soft">
+                  <div class="<?php echo !empty($input_array['description_visible']) ? 'pn-tasks-manager-field-description-visible' : 'pn-tasks-manager-toggle-content pn-tasks-manager-display-none-soft'; ?>">
                     <small><?php echo wp_kses_post(wp_specialchars_decode($input_array['description'])); ?></small>
                   </div>
                 <?php endif ?>

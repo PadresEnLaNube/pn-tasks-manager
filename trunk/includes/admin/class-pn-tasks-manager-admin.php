@@ -51,7 +51,7 @@ class PN_TASKS_MANAGER_Admin {
 		if (!$this->pn_tasks_manager_is_plugin_admin_page() && !(class_exists('PN_TASKS_MANAGER_Common') && PN_TASKS_MANAGER_Common::pn_tasks_manager_is_own_admin_screen())) {
 			return;
 		}
-		wp_enqueue_style($this->plugin_name . '-admin', PN_TASKS_MANAGER_URL . 'assets/css/admin/pn-tasks-manager-admin.css', [], $this->version, 'all');
+		wp_enqueue_style($this->plugin_name . '-admin', PN_TASKS_MANAGER_URL . 'assets/css/admin/pn-tasks-manager-admin.css', [], ( defined( 'PN_TASKS_MANAGER_DIR' ) && file_exists( PN_TASKS_MANAGER_DIR . 'assets/css/admin/pn-tasks-manager-admin.css' ) ? filemtime( PN_TASKS_MANAGER_DIR . 'assets/css/admin/pn-tasks-manager-admin.css' ) : ( $this->version ) ), 'all');
 	}
 
 	/**

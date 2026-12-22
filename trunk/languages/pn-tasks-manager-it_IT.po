@@ -931,7 +931,7 @@ msgstr "Giorno"
 
 #: includes/class-pn-tasks-manager-post-type-task.php:221
 msgid "Days"
-msgstr "giorni"
+msgstr "Giorni"
 
 #: includes/class-pn-tasks-manager-settings.php:131
 msgid "Days ahead"
@@ -1865,7 +1865,7 @@ msgstr "Mese"
 
 #: includes/class-pn-tasks-manager-post-type-task.php:223
 msgid "Months"
-msgstr "mesi"
+msgstr "Mesi"
 
 #: templates/public/single-pn-tasks-manager_task.php:48
 msgid "More tasks"
@@ -3801,3 +3801,1825 @@ msgstr "Responsabile della formazione"
 
 msgid "Tasks Manager Settings"
 msgstr "Impostazioni del gestore attività"
+
+msgid ""
+"Automatic sending is off: enable WhatsApp and save the Cloud API credentials"
+" and an approved template in settings. Without them, use the manual link "
+"below."
+msgstr ""
+"L'invio automatico è disattivato: attiva WhatsApp e salva nelle impostazioni"
+" le credenziali dell'API Cloud e un modello approvato. Senza di essi, "
+"utilizzare il collegamento manuale riportato di seguito."
+
+msgid "Booking webhook URL"
+msgstr "URL del webhook di prenotazione"
+
+msgid "Booking waitlist"
+msgstr "Lista d'attesa per la prenotazione"
+
+msgid ""
+"Conditional CRM automations (conditions and trigger-wide gates) across the "
+"suite"
+msgstr ""
+"Automazioni CRM condizionali (condizioni e gate a livello di trigger) in "
+"tutta la suite"
+
+msgid "To the cart first"
+msgstr "Prima al carrello"
+
+msgid ""
+"last synced %1$s, %2$d busy periods cached. Only busy times are stored, "
+"never event titles."
+msgstr ""
+"ultimi periodi %1$s sincronizzati, %2$d occupati memorizzati nella cache. "
+"Vengono memorizzati solo gli orari di punta, mai i titoli degli eventi."
+
+msgid "Could not join the waitlist. Please try again."
+msgstr "Impossibile iscriversi alla lista d'attesa. Per favore riprova."
+
+msgid "Parent task (subtask of)"
+msgstr "Attività principale (sottoattività di)"
+
+msgid "Manual video-call link (Zoom / Meet / custom)"
+msgstr "Collegamento videochiamata manuale (Zoom/Meet/personalizzato)"
+
+msgid "Your booking for %s was created."
+msgstr "La tua prenotazione per %s è stata creata."
+
+msgid ""
+"Your slot is held while you pay. You will be taken to the cart to complete "
+"the payment; the appointment is confirmed once the order is paid."
+msgstr ""
+"Il tuo slot viene bloccato mentre paghi. Verrai portato al carrello per "
+"completare il pagamento; l'appuntamento viene confermato una volta "
+"effettuato il pagamento dell'ordine."
+
+msgid "No link yet. For Zoom/Meet/custom, check the manual link in settings."
+msgstr ""
+"Nessun collegamento ancora. Per Zoom/Meet/personalizzato, controlla il "
+"collegamento manuale nelle impostazioni."
+
+msgid ""
+"Session credits are only available when you are logged in. Please pay for "
+"this session instead."
+msgstr ""
+"I crediti per la sessione sono disponibili solo quando hai effettuato "
+"l'accesso. Si prega di pagare invece per questa sessione."
+
+msgid "Appointment set to pending."
+msgstr "Appuntamento impostato come in sospeso."
+
+msgid "WhatsApp phone number ID"
+msgstr "ID del numero di telefono di WhatsApp"
+
+msgid ""
+"PN Suite Pro is a separate add-on for the whole PN suite, sold and installed"
+" outside WordPress.org. For PN Tasks Manager it adds:"
+msgstr ""
+"PN Suite Pro è un componente aggiuntivo separato per l'intera suite PN, "
+"venduto e installato all'esterno di WordPress.org. Per PN Task Manager "
+"aggiunge:"
+
+msgid "Status must be \"publish\" or \"draft\"."
+msgstr "Lo stato deve essere \"pubblicato\" o \"bozza\"."
+
+msgid "Book this slot"
+msgstr "Prenota questo slot"
+
+msgid "Complete your payment to confirm your appointment"
+msgstr "Completa il pagamento per confermare l'appuntamento"
+
+msgid "Appointments can be booked at most %d days in advance."
+msgstr ""
+"Gli appuntamenti possono essere prenotati al massimo %d giorni in anticipo."
+
+msgid "Booking availability is not public on this site; authenticate first."
+msgstr ""
+"La disponibilità delle prenotazioni non è pubblica su questo sito; "
+"autenticarsi prima."
+
+msgid ""
+"Last error: %s. Check the URL/credentials; the previous busy times keep "
+"blocking until a sync succeeds."
+msgstr ""
+"Ultimo errore: %s. Controlla URL/credenziali; gli orari occupati precedenti "
+"continuano a bloccare finché una sincronizzazione riesce."
+
+msgid "Booking"
+msgstr "Prenotazione"
+
+msgid ""
+"Optional. Use international format with country code (for example +34 612 "
+"345 678) if you want a WhatsApp reminder."
+msgstr ""
+"Facoltativo. Utilizza il formato internazionale con il prefisso "
+"internazionale (ad esempio +34 612 345 678) se desideri un promemoria "
+"WhatsApp."
+
+msgid ""
+"PN Tasks Manager free stays complete: every current feature keeps working "
+"without Pro, with nothing locked, time-limited or quota-limited."
+msgstr ""
+"PN Tasks Manager gratuito rimane completo: tutte le funzionalità attuali "
+"continuano a funzionare senza Pro, senza blocchi, limiti di tempo o quote."
+
+msgid ""
+"Sessions this product grants as booking credits when bought (for example 5 "
+"or 10). Leave empty for a normal product. A single-session product needs no "
+"credits: link it in Tasks Manager settings instead."
+msgstr ""
+"Sessioni che questo prodotto concede come crediti di prenotazione al momento"
+" dell'acquisto (ad esempio 5 o 10). Lasciare vuoto per un prodotto normale. "
+"Un prodotto a sessione singola non necessita di crediti: collegalo invece "
+"nelle impostazioni di Task Manager."
+
+msgid "Please tick the consent box so we can email you if a slot opens up."
+msgstr ""
+"Seleziona la casella di consenso in modo che possiamo inviarti un'e-mail se "
+"si libera uno spazio."
+
+msgid "External calendar sync (read-only)"
+msgstr "Sincronizzazione del calendario esterno (sola lettura)"
+
+msgid "Disabled"
+msgstr "Disabilitato"
+
+msgid "You do not have permission to do this."
+msgstr "Non hai il permesso per farlo."
+
+msgid ""
+"I agree that my therapist may read these answers to prepare my session. I "
+"understand this does not replace medical care."
+msgstr ""
+"Accetto che il mio terapista possa leggere queste risposte per preparare la "
+"mia sessione. Capisco che questo non sostituisce le cure mediche."
+
+msgid "Join the video call here: %s"
+msgstr "Partecipa alla videochiamata qui: %s"
+
+msgid "You do not have permission to add subtasks here."
+msgstr "Non hai l'autorizzazione per aggiungere attività secondarie qui."
+
+msgid "Suite Pro"
+msgstr "Suite Pro"
+
+msgid "AI integrations"
+msgstr "Integrazioni IA"
+
+msgid "Your booking request was received and is awaiting approval."
+msgstr ""
+"La tua richiesta di prenotazione è stata ricevuta ed è in attesa di "
+"approvazione."
+
+msgid ""
+"Calendly-style appointment booking interface with availability calendar and "
+"time slots."
+msgstr ""
+"Interfaccia di prenotazione appuntamenti in stile Calendly con calendario "
+"delle disponibilità e fasce orarie."
+
+msgid "CalDAV calendar URL (optional)"
+msgstr "URL del calendario CalDAV (facoltativo)"
+
+msgid "Minimum Booking Notice (hours)"
+msgstr "Avviso minimo di prenotazione (ore)"
+
+msgid "Displays the task list."
+msgstr "Visualizza l'elenco delle attività."
+
+msgid "PN Suite"
+msgstr "Suite PN"
+
+msgid "External Calendar Sync & Waitlist"
+msgstr "Sincronizzazione calendario esterno e lista d'attesa"
+
+msgid ""
+"List free appointment slots that can still be booked. Use before offering or"
+" booking a time. Provide either \"date\" for one day or \"start_date\" and "
+"\"end_date\" for a range of up to 31 days. Returns only free slots (date, "
+"start and end time) in the site timezone; it never returns booked "
+"appointments or any personal data. Read-only, no side effects, rate-limited "
+"per IP."
+msgstr ""
+"Elenca gli spazi per appuntamenti liberi che possono ancora essere "
+"prenotati. Utilizzare prima di offrire o prenotare un orario. Fornisci "
+"\"data\" per un giorno oppure \"data_inizio\" e \"data_fine\" per un "
+"intervallo massimo di 31 giorni. Restituisce solo gli slot liberi (data, ora"
+" di inizio e fine) nel fuso orario del sito; non restituisce mai gli "
+"appuntamenti prenotati né eventuali dati personali. Sola lettura, senza "
+"effetti collaterali, velocità limitata per IP."
+
+msgid "Online payment is not available right now. Please try again later."
+msgstr ""
+"Il pagamento online non è disponibile al momento. Per favore riprova più "
+"tardi."
+
+msgid "That time slot is not available for the waitlist."
+msgstr "Quella fascia oraria non è disponibile per la lista d'attesa."
+
+msgid "Pay and book"
+msgstr "Paga e prenota"
+
+msgid "Price"
+msgstr "Prezzo"
+
+msgid "The waitlist for that slot is full."
+msgstr "La lista d'attesa per quello slot è piena."
+
+msgid "Order refunded."
+msgstr "Ordine rimborsato."
+
+msgid ""
+"You do not have permission to update this appointment. Please use the link "
+"from your email."
+msgstr ""
+"Non hai l'autorizzazione per aggiornare questo appuntamento. Utilizza il "
+"collegamento presente nella tua email."
+
+msgid "Buffer after appointment (minutes)"
+msgstr "Buffer dopo appuntamento (minuti)"
+
+msgid "Video call:"
+msgstr "Videochiamata:"
+
+msgid "Appointment Booking (PN Tasks Manager)"
+msgstr "Prenotazione appuntamento (Gestione attività PN)"
+
+msgid ""
+"How long an offered slot is held for the first person on the waitlist before"
+" it is offered to the next (never past the slot start)."
+msgstr ""
+"Per quanto tempo uno slot offerto viene trattenuto per la prima persona "
+"nella lista d'attesa prima che venga offerto alla successiva (mai oltre "
+"l'inizio dello slot)."
+
+msgid "Booking webhook secret"
+msgstr "Segreto del webhook di prenotazione"
+
+msgid ""
+"The appointment is confirmed; confirmation and reminder emails follow the "
+"site email settings."
+msgstr ""
+"L'appuntamento è confermato; le email di conferma e promemoria seguono le "
+"impostazioni email del sito."
+
+msgid "The waitlist is not available."
+msgstr "La lista d'attesa non è disponibile."
+
+msgid "Custom (manual link below)"
+msgstr "Personalizzato (link manuale di seguito)"
+
+msgid ""
+"Your appointment on %1$s is held for %2$d minutes while you complete the "
+"payment. If payment is not completed in time, the slot is released."
+msgstr ""
+"Il tuo appuntamento su %1$s viene mantenuto per %2$d minuti mentre completi "
+"il pagamento. Se il pagamento non viene completato in tempo, lo slot viene "
+"rilasciato."
+
+msgid ""
+"This slot is full. Leave your email and we will let you know if it opens up;"
+" the slot will be held for you for a limited time."
+msgstr ""
+"Questo slot è pieno. Lascia la tua email e ti faremo sapere se si apre; lo "
+"slot sarà riservato a te per un periodo limitato."
+
+msgid "Your booking is confirmed."
+msgstr "La tua prenotazione è confermata."
+
+msgid "Send WhatsApp reminder now"
+msgstr "Invia subito un promemoria WhatsApp"
+
+msgid "Product per booking instance (optional)"
+msgstr "Prodotto per istanza di prenotazione (facoltativo)"
+
+msgid "You are on the waitlist. We will email you if this slot opens up."
+msgstr ""
+"Sei in lista d'attesa. Ti invieremo un'e-mail se questo slot si libera."
+
+msgid "Video-call provider"
+msgstr "Fornitore di videochiamate"
+
+msgid "Due date"
+msgstr "Data di scadenza"
+
+msgid "Invalid date or time."
+msgstr "Data o ora non valida."
+
+msgid ""
+"Completing a repeating task creates the next occurrence (daily, weekly or "
+"monthly). Stop after this many occurrences in total; the repeat-until date "
+"also applies."
+msgstr ""
+"Il completamento di un'attività ricorrente crea l'occorrenza successiva "
+"(giornaliera, settimanale o mensile). Stop after this many occurrences in "
+"total; si applica anche la data di ripetizione fino."
+
+msgid "Public (no login)"
+msgstr "Pubblico (nessun accesso)"
+
+msgid "You do not have permission to update this subtask."
+msgstr "Non hai l'autorizzazione per aggiornare questa attività secondaria."
+
+msgid "CalDAV app password"
+msgstr "Password dell'app CalDAV"
+
+msgid ""
+"Abilities provided by the PN suite plugins (CRM, MailPN, UsersPN, Tasks, "
+"Cookies, Learning)."
+msgstr ""
+"Funzionalità fornite dai plugin della suite PN (CRM, MailPN, UsersPN, "
+"Attività, Cookie, Apprendimento)."
+
+msgid ""
+"Language code of the approved template, exactly as registered in Meta (e.g. "
+"en_US, es, es_ES)."
+msgstr ""
+"Codice della lingua del template approvato, esattamente come registrato in "
+"Meta (es. en_US, es, es_ES)."
+
+msgid "You do not have permission to use this ability."
+msgstr "Non hai l'autorizzazione per utilizzare questa capacità."
+
+msgid ""
+"Preparation time blocked before each appointment. Slots that would eat into "
+"this buffer are shown as unavailable and rejected on booking. 0 disables it."
+" Each booking instance can override this in its own configuration."
+msgstr ""
+"Tempo di preparazione bloccato prima di ogni appuntamento. Gli slot che "
+"consumerebbero questo buffer vengono visualizzati come non disponibili e "
+"rifiutati al momento della prenotazione. 0 lo disabilita. Ogni istanza di "
+"prenotazione può sovrascriverlo nella propria configurazione."
+
+msgid "Appointment at %s"
+msgstr "Appuntamento a %s"
+
+msgid ""
+"These answers help your therapist prepare your session. They are private, "
+"are only shared with your therapist and are never used for marketing."
+msgstr ""
+"Queste risposte aiutano il tuo terapista a preparare la tua sessione. Sono "
+"privati, condivisi solo con il tuo terapista e non vengono mai utilizzati "
+"per scopi di marketing."
+
+msgid "You do not have permission to assign task categories."
+msgstr "Non hai l'autorizzazione per assegnare categorie di attività."
+
+msgid ""
+"If you no longer need it, just ignore this email and the slot will be "
+"offered to the next person."
+msgstr ""
+"Se non ne hai più bisogno, ignora semplicemente questa email e lo slot verrà"
+" offerto alla persona successiva."
+
+msgid ""
+"You have no session credits left. Please pay for this session or buy a pack."
+msgstr ""
+"Non ti sono rimasti crediti di sessione. Si prega di pagare per questa "
+"sessione o acquistare un pacchetto."
+
+msgid "%1$s role assigned to %2$d user(s) successfully."
+msgstr "Ruolo%1$s assegnato correttamente agli utenti %2$d."
+
+msgid "disabled."
+msgstr "disabilitato."
+
+msgid "sessions"
+msgstr "sessioni"
+
+msgid "Join waitlist"
+msgstr "Iscriviti alla lista d'attesa"
+
+msgid "The availability range is limited to 31 days."
+msgstr "L'intervallo di disponibilità è limitato a 31 giorni."
+
+msgid "WhatsApp reminder sent."
+msgstr "Promemoria WhatsApp inviato."
+
+msgid "Payment hold expired."
+msgstr "La sospensione del pagamento è scaduta."
+
+msgid "Payment was not completed, so the held slot was released."
+msgstr ""
+"Il pagamento non è stato completato, quindi lo slot bloccato è stato "
+"rilasciato."
+
+msgid "Task (PN Tasks Manager)"
+msgstr "Attività (Gestore attività PN)"
+
+msgid ""
+"Leave a field empty to inherit the global setting, or enter 0 to disable "
+"that rule for this booking instance only."
+msgstr ""
+"Lascia un campo vuoto per ereditare l'impostazione globale oppure inserisci "
+"0 per disabilitare quella regola solo per questa istanza di prenotazione."
+
+msgid "You do not have permission to create bookings."
+msgstr "Non hai il permesso per creare prenotazioni."
+
+msgid "This appointment is already confirmed."
+msgstr "Questo appuntamento è già confermato."
+
+msgid "Public Jitsi server, or your own self-hosted Jitsi domain."
+msgstr "Server Jitsi pubblico o dominio Jitsi ospitato autonomamente."
+
+msgid "Message us on WhatsApp"
+msgstr "Inviaci un messaggio su WhatsApp"
+
+msgid "Joined"
+msgstr "Iscritto"
+
+msgid "Too many attempts. Please try again later."
+msgstr "Troppi tentativi. Per favore riprova più tardi."
+
+msgid ""
+"Name of your approved template in Meta Business Manager. The template body "
+"must have exactly four variables: {{1}} client name, {{2}} date, {{3}} time,"
+" {{4}} video-call or management link. Example: \"Hello {{1}}, this is a "
+"reminder about your appointment on {{2}} at {{3}}. Join or manage it here: "
+"{{4}}\""
+msgstr ""
+"Nome del modello approvato in Meta Business Manager. Il corpo del modello "
+"deve contenere esattamente quattro variabili: {{1}} nome del cliente, {{2}} "
+"data, {{3}} ora, {{4}} collegamento videochiamata o gestione. Esempio: "
+"\"Salve {{1}}, questo è un promemoria del tuo appuntamento il {{2}} alle "
+"{{3}}. Iscriviti o gestiscilo qui: {{4}}\""
+
+msgid "Authenticated users only"
+msgstr "Solo utenti autenticati"
+
+msgid ""
+"Email me if this slot opens up. My email is only used for this waitlist and "
+"deleted 30 days after the slot."
+msgstr ""
+"Inviami un'e-mail se questo slot si libera. La mia email viene utilizzata "
+"solo per questa lista d'attesa e cancellata 30 giorni dopo lo slot."
+
+msgid "%1$s, %2$s–%3$s"
+msgstr "%1$s, %2$s–%3$s"
+
+msgid "Completed"
+msgstr "Finito"
+
+msgid "WhatsApp reminder"
+msgstr "Promemoria WhatsApp"
+
+msgid "Date must be a valid YYYY-MM-DD date."
+msgstr "La data deve essere una data AAAA-MM-GG valida."
+
+msgid "Buffer After Appointment (minutes)"
+msgstr "Buffer dopo la nomina (minuti)"
+
+msgid "Payment hold (minutes)"
+msgstr "Sospensione del pagamento (minuti)"
+
+msgid ""
+"PN Suite Pro is active on this site, so there is nothing to upgrade here."
+msgstr ""
+"PN Suite Pro è attivo su questo sito, quindi non c'è nulla da aggiornare "
+"qui."
+
+msgid "WhatsApp Reminders & Video Calls"
+msgstr "Promemoria e videochiamate WhatsApp"
+
+msgid "Invalid country or year."
+msgstr "Paese o anno non valido."
+
+msgid "Your booking for %s is confirmed."
+msgstr "La tua prenotazione per %s è confermata."
+
+msgid "Step %1$d of %2$d"
+msgstr "Passo %1$d da %2$d"
+
+msgid ""
+"Payment for your appointment on %s was not completed, so the slot has been "
+"released. You can book again whenever you are ready."
+msgstr ""
+"Il pagamento per il tuo appuntamento su %s non è stato completato, quindi lo"
+" slot è stato liberato. Puoi prenotare di nuovo quando sei pronto."
+
+msgid ""
+"Make this task a subtask of another task you can edit. The parent shows a "
+"checklist with progress."
+msgstr ""
+"Rendi questa attività una sottoattività di un'altra attività che puoi "
+"modificare. Il genitore mostra una lista di controllo con i progressi."
+
+msgid "there"
+msgstr "lì"
+
+msgid ""
+"Pricing placeholder: plans and pricing will be published at "
+"padresenlanube.com."
+msgstr ""
+"Segnaposto dei prezzi: piani e prezzi saranno pubblicati su "
+"padresenlanube.com."
+
+msgid "Private iCal URL (Google / Outlook)"
+msgstr "URL iCal privato (Google/Outlook)"
+
+msgid "Pending payment"
+msgstr "Pagamento in sospeso"
+
+msgid ""
+"Automatic WhatsApp reminders use the official WhatsApp Cloud API and an "
+"approved template message; they are off until you save your credentials "
+"below. Without them nothing can be sent automatically: set your business "
+"WhatsApp number and clients get a pre-filled wa.me link in the reminder "
+"email and on their appointment management page instead. Video-call links are"
+" generated when an appointment is confirmed."
+msgstr ""
+"I promemoria automatici di WhatsApp utilizzano l'API ufficiale di WhatsApp "
+"Cloud e un modello di messaggio approvato; sono disattivati ​​finché non "
+"salvi le tue credenziali di seguito. Senza di essi nulla può essere inviato "
+"automaticamente: imposta il tuo numero WhatsApp aziendale e i clienti "
+"riceveranno invece un link wa.me precompilato nell'e-mail di promemoria e "
+"nella pagina di gestione degli appuntamenti. I collegamenti alle "
+"videochiamate vengono generati quando viene confermato un appuntamento."
+
+msgid "Appointments must be booked at least %d hours in advance."
+msgstr ""
+"Gli appuntamenti devono essere prenotati con almeno %d ore in anticipo."
+
+msgid "Hello,"
+msgstr "Ciao,"
+
+msgid "Booking availability"
+msgstr "Disponibilità di prenotazione"
+
+msgid "Video call & WhatsApp"
+msgstr "Videochiamata e WhatsApp"
+
+msgid "Error importing settings. Please check the file and try again."
+msgstr ""
+"Errore durante l'importazione delle impostazioni. Controlla il file e "
+"riprova."
+
+msgid ""
+"Good news: the appointment slot you were waitlisted for, %1$s at %2$s, is "
+"now available. We are holding it for you until %3$s."
+msgstr ""
+"Buone notizie: l'appuntamento per il quale eri in lista d'attesa, %1$s "
+"presso %2$s, è ora disponibile. Lo terremo per te fino al %3$s."
+
+msgid "Agency reports and white-label branding across the suite"
+msgstr "Report dell'agenzia e branding white label in tutta la suite"
+
+msgid ""
+"Send a WhatsApp template reminder before each confirmed appointment. "
+"Requires the Cloud API settings below; clients must opt in on the booking "
+"form and give their number in international format (+country code)."
+msgstr ""
+"Invia un promemoria modello WhatsApp prima di ogni appuntamento confermato. "
+"Richiede le impostazioni dell'API Cloud riportate di seguito; i clienti "
+"devono aderire al modulo di prenotazione e fornire il proprio numero in "
+"formato internazionale (+ codice paese)."
+
+msgid ""
+"The phone number ID from your Meta app (WhatsApp > API Setup), not the phone"
+" number itself."
+msgstr ""
+"L'ID del numero di telefono dalla tua app Meta (WhatsApp > Configurazione "
+"API), non il numero di telefono stesso."
+
+msgid "WhatsApp reminder hours before appointment"
+msgstr "Promemoria WhatsApp ore prima dell'appuntamento"
+
+msgid "Your booking for %s was created and is awaiting payment."
+msgstr ""
+"La tua prenotazione per %s è stata creata ed è in attesa di pagamento."
+
+msgid "A slot opened up: %1$s at %2$s"
+msgstr "Si è liberato uno slot: %1$s su %2$s"
+
+msgid "This appointment cannot be exported."
+msgstr "Questo appuntamento non può essere esportato."
+
+msgid "Option 1"
+msgstr "Opzione 1"
+
+msgid "What would you like to take away from the session?"
+msgstr "Cosa vorresti portare via dalla sessione?"
+
+msgid "That slot is still available: you can book it directly."
+msgstr "Quel posto è ancora disponibile: puoi prenotarlo direttamente."
+
+msgid "Hello, this is %s. I have an appointment with you."
+msgstr "Ciao, sono %s. Ho un appuntamento con te."
+
+msgid "Video call"
+msgstr "Videochiamata"
+
+msgid "Overdue"
+msgstr "In ritardo"
+
+msgid ""
+"A waitlist slot opened up for you and is being held for a limited time. "
+"Complete your details to book it:"
+msgstr ""
+"Si è aperto uno spazio in lista d'attesa per te e sarà mantenuto per un "
+"periodo limitato. Completa i tuoi dati per prenotarlo:"
+
+msgid "Scheduled for %s."
+msgstr "Previsto per %s."
+
+msgid ""
+"HTTPS link used for every appointment when the provider is Zoom, Google Meet"
+" or custom (for example your Zoom personal meeting room). It is copied onto "
+"each appointment when it is confirmed, so changing it later does not break "
+"links already sent."
+msgstr ""
+"Collegamento HTTPS utilizzato per ogni appuntamento quando il fornitore è "
+"Zoom, Google Meet o personalizzato (ad esempio la tua sala riunioni "
+"personale Zoom). Viene copiato su ogni appuntamento al momento della "
+"conferma, quindi modificarlo successivamente non interrompe i collegamenti "
+"già inviati."
+
+msgid "Before your session"
+msgstr "Prima della sessione"
+
+msgid "See PN Suite Pro at padresenlanube.com"
+msgstr "Vedi PN Suite Pro su padresenlanube.com"
+
+msgid "Too many availability requests. Please try again later."
+msgstr "Troppe richieste di disponibilità. Per favore riprova più tardi."
+
+msgid "You have %d session credit."
+msgid_plural "You have %d session credits."
+msgstr[0] "Hai %d credito di sessione."
+msgstr[1] "Hai %d crediti di sessione."
+
+msgid ""
+"Wrap-up time blocked after each appointment. Slots that would eat into this "
+"buffer are shown as unavailable and rejected on booking. 0 disables it. Each"
+" booking instance can override this in its own configuration."
+msgstr ""
+"Tempo di conclusione bloccato dopo ogni appuntamento. Gli slot che "
+"consumerebbero questo buffer vengono visualizzati come non disponibili e "
+"rifiutati al momento della prenotazione. 0 lo disabilita. Ogni istanza di "
+"prenotazione può sovrascriverlo nella propria configurazione."
+
+msgid "not synced yet (runs hourly by WP Cron)."
+msgstr "non ancora sincronizzato (funziona ogni ora da WP Cron)."
+
+msgid "Use 1 session credit"
+msgstr "Utilizza 1 credito di sessione"
+
+msgid "The client did not opt in to WhatsApp reminders."
+msgstr "Il cliente non ha attivato i promemoria di WhatsApp."
+
+msgid "Name (optional)"
+msgstr "Nome (facoltativo)"
+
+msgid "Select a full slot above to join its waitlist."
+msgstr ""
+"Seleziona uno spazio completo qui sopra per iscriverti alla sua lista "
+"d'attesa."
+
+msgid "Your held appointment was released"
+msgstr "L'appuntamento in sospeso è stato rilasciato"
+
+msgid "Disabled (free bookings)"
+msgstr "Disabili (prenotazioni gratuite)"
+
+msgid "Session pack products (optional)"
+msgstr "Prodotti del pacchetto sessione (facoltativo)"
+
+msgid "WhatsApp appointment reminders"
+msgstr "Promemoria appuntamenti WhatsApp"
+
+msgid "Renders the PN Tasks Manager calendar."
+msgstr "Esegue il rendering del calendario di PN Task Manager."
+
+msgid ""
+"Your WhatsApp number in international format, including country code. "
+"Clients get a pre-filled wa.me link to this number in the reminder email and"
+" on their appointment management page. This link works without Cloud API "
+"credentials, but the client has to tap it: it cannot send anything by "
+"itself."
+msgstr ""
+"Il tuo numero WhatsApp in formato internazionale, incluso il prefisso "
+"internazionale. I clienti ricevono un collegamento wa.me precompilato a "
+"questo numero nell'e-mail di promemoria e nella pagina di gestione degli "
+"appuntamenti. Questo collegamento funziona senza credenziali Cloud API, ma "
+"il client deve toccarlo: non può inviare nulla da solo."
+
+msgid "Book with session credits"
+msgstr "Prenota con crediti di sessione"
+
+msgid ""
+"When enabled and a session product is set below, every booking must be paid "
+"(single session, pack or credit) before it is confirmed."
+msgstr ""
+"Quando abilitato e un prodotto sessione è impostato di seguito, ogni "
+"prenotazione deve essere pagata (sessione singola, pacchetto o credito) "
+"prima di essere confermata."
+
+msgid "Too many booking attempts. Please try again later."
+msgstr "Troppi tentativi di prenotazione. Per favore riprova più tardi."
+
+msgid ""
+"Days the granted credits stay valid. Empty or 0 means they never expire."
+msgstr ""
+"Giorni di validità dei crediti concessi. Vuoto o 0 significa che non scadono"
+" mai."
+
+msgid "Payment"
+msgstr "Pagamento"
+
+msgid "Your booking was created."
+msgstr "La tua prenotazione è stata creata."
+
+msgid "Waitlist Entry"
+msgstr "Iscrizione alla lista d'attesa"
+
+msgid "Enabled (payment required)"
+msgstr "Abilitato (è richiesto il pagamento)"
+
+msgid "WhatsApp Graph API version"
+msgstr "Versione dell'API grafico di WhatsApp"
+
+msgid ""
+"One licence for the whole suite (1, 5 or unlimited sites), with signed "
+"updates from padresenlanube.com"
+msgstr ""
+"Una licenza per l'intera suite (1, 5 o siti illimitati), con aggiornamenti "
+"firmati da padresenlanube.com"
+
+msgid "Buy a session pack"
+msgstr "Acquista un pacchetto di sessioni"
+
+msgid "%1$s role removed from %2$d user(s) successfully."
+msgstr "Ruolo%1$s rimosso con successo dagli utenti %2$d."
+
+msgid "end_date must not be before start_date."
+msgstr "end_date non deve essere precedente a start_date."
+
+msgid "Displays a single task contextually."
+msgstr "Visualizza una singola attività contestualmente."
+
+msgid "Subtasks: %1$d/%2$d (%3$d%%)"
+msgstr "Attività secondarie: %1$d/%2$d (%3$d%%)"
+
+msgid "Add a subtask..."
+msgstr "Aggiungi un'attività secondaria..."
+
+msgid ""
+"Appointments can be booked at most this many days ahead. Later dates are "
+"shown as unavailable and rejected on booking. 0 means no limit. Each booking"
+" instance can override this in its own configuration."
+msgstr ""
+"Gli appuntamenti possono essere prenotati al massimo con questi giorni di "
+"anticipo. Le date successive vengono visualizzate come non disponibili e "
+"rifiutate al momento della prenotazione. 0 significa nessun limite. Ogni "
+"istanza di prenotazione può sovrascriverlo nella propria configurazione."
+
+msgid ""
+"Create a PN Tasks Manager task. Use when the user asks to add a task, to-do "
+"or assignment for themselves or their team. Returns the new task id and its "
+"stored fields. Side effects: creates the task and emails the assigned users "
+"(assignment notification). Requires an authenticated user who can create "
+"tasks."
+msgstr ""
+"Creare un'attività di Gestione attività PN. Da utilizzare quando l'utente "
+"chiede di aggiungere un'attività, una cosa da fare o un compito per sé o per"
+" il proprio team. Restituisce il nuovo ID attività e i relativi campi "
+"memorizzati. Effetti collaterali: crea l'attività e invia un'e-mail agli "
+"utenti assegnati (notifica di assegnazione). Richiede un utente autenticato "
+"che possa creare attività."
+
+msgid "Error installing plugin. Please try again."
+msgstr "Errore durante l'installazione del plug-in. Per favore riprova."
+
+msgid "WhatsApp template name"
+msgstr "Nome del modello WhatsApp"
+
+msgid ""
+"One per line: product_id=credits or product_id=credits:expiry_days (for "
+"example 124=5:90 grants 5 credits valid 90 days). Packs are offered in the "
+"booking review step and can also be bought in the shop; credits are granted "
+"when the order is paid. You can also set credits on the product itself under"
+" Products > General > PN session credits."
+msgstr ""
+"Uno per riga: product_id=credits oppure product_id=credits:expiry_days (ad "
+"esempio 124=5:90 garantisce 5 crediti validi 90 giorni). I pacchetti vengono"
+" offerti nella fase di revisione della prenotazione e possono essere "
+"acquistati anche in negozio; i crediti vengono concessi al momento del "
+"pagamento dell'ordine. Puoi anche impostare crediti sul prodotto stesso in "
+"Prodotti > Generale > Crediti sessione PN."
+
+msgid ""
+"A video-call link is generated when an appointment is confirmed and included"
+" in the confirmation and reminder emails, the calendar (.ics) file and the "
+"appointment management page. Jitsi creates a unique room per appointment "
+"with no account or keys. Zoom and Google Meet use the single manual link "
+"below for every appointment: creating unique meetings would need OAuth "
+"access to your Zoom/Google account, which this plugin does not collect."
+msgstr ""
+"Un collegamento alla videochiamata viene generato quando un appuntamento "
+"viene confermato e incluso nelle e-mail di conferma e promemoria, nel file "
+"calendario (.ics) e nella pagina di gestione degli appuntamenti. Jitsi crea "
+"una stanza unica per appuntamento senza account o chiavi. Zoom e Google Meet"
+" utilizzano l'unico collegamento manuale riportato di seguito per ogni "
+"appuntamento: la creazione di riunioni uniche richiederebbe l'accesso OAuth "
+"al tuo account Zoom/Google, che questo plug-in non raccoglie."
+
+msgid "(error: %s)"
+msgstr "(errore: %s)"
+
+msgid "The next credits expire on %s."
+msgstr "I prossimi crediti scadono il %s."
+
+msgid "credits left"
+msgstr "crediti rimasti"
+
+msgid ""
+"Master switch for abilities, REST endpoints, llms.txt, booking structured "
+"data and the outgoing webhook."
+msgstr ""
+"Switch principale per capacità, endpoint REST, llms.txt, dati strutturati di"
+" prenotazione e webhook in uscita."
+
+msgid "Booking Rules for This Instance"
+msgstr "Regole di prenotazione per questa istanza"
+
+msgid "Your booking request for %s was received and is awaiting approval."
+msgstr ""
+"La tua richiesta di prenotazione per %s è stata ricevuta ed è in attesa di "
+"approvazione."
+
+msgid "PN session credits (pack)"
+msgstr "Crediti sessione PN (pacchetto)"
+
+msgid "Admin-only ranking by completed task hours."
+msgstr ""
+"Classifica riservata ai soli amministratori in base alle ore di attività "
+"completate."
+
+msgid ""
+"Could not join the waitlist. Please check your email and consent, and try "
+"again."
+msgstr ""
+"Impossibile iscriversi alla lista d'attesa. Controlla la tua email e il tuo "
+"consenso e riprova."
+
+msgid "Maximum Booking Advance (days)"
+msgstr "Anticipo massimo della prenotazione (giorni)"
+
+msgid "Phone (WhatsApp)"
+msgstr "Telefono (WhatsApp)"
+
+msgid ""
+"Appointments must start at least this many hours from now. Earlier slots are"
+" hidden and rejected on booking. 0 disables it. Each booking instance can "
+"override this in its own configuration."
+msgstr ""
+"Gli appuntamenti devono iniziare almeno così tante ore da adesso. Gli slot "
+"precedenti vengono nascosti e rifiutati al momento della prenotazione. 0 lo "
+"disabilita. Ogni istanza di prenotazione può sovrascriverlo nella propria "
+"configurazione."
+
+msgid "Send me a WhatsApp reminder about this appointment."
+msgstr "Inviami un promemoria WhatsApp su questo appuntamento."
+
+msgid "Create booking"
+msgstr "Crea prenotazione"
+
+msgid ""
+"Charge for appointments with WooCommerce: the visitor picks date and time in"
+" the calendar, reviews the booking, then pays in the cart/checkout as the "
+"last step. The slot is held while they pay and confirmed when the order is "
+"paid. Session packs grant credits the client spends on later bookings. "
+"Requires WooCommerce; without it bookings stay free as before."
+msgstr ""
+"Addebito per gli appuntamenti con WooCommerce: il visitatore sceglie data e "
+"ora nel calendario, rivede la prenotazione, quindi paga nel "
+"carrello/checkout come ultimo passaggio. Lo slot viene mantenuto durante il "
+"pagamento e confermato al momento del pagamento dell'ordine. I pacchetti di "
+"sessione concedono crediti che il cliente spende per prenotazioni "
+"successive. Richiede WooCommerce; senza di essa le prenotazioni restano "
+"gratuite come prima."
+
+msgid "This appointment is already pending."
+msgstr "Questo appuntamento è già in sospeso."
+
+msgid "Booking Waitlist"
+msgstr "Lista d'attesa per la prenotazione"
+
+msgid ""
+"Block booking slots with the busy times from your own calendar (read-only: "
+"nothing is written back, and only busy start/end times are stored, never "
+"event titles or attendees). Sync runs hourly by WP Cron; the last result and"
+" any error are shown at the top of this screen. The waitlist lets visitors "
+"join a queue for a full slot and emails the first person when a cancellation"
+" frees it, holding the slot until the offer expires."
+msgstr ""
+"Blocca gli slot di prenotazione con gli orari di punta dal tuo calendario "
+"(sola lettura: nulla viene riscritto e vengono memorizzati solo gli orari di"
+" inizio/fine occupati, mai i titoli degli eventi o i partecipanti). La "
+"sincronizzazione viene eseguita ogni ora da WP Cron; l'ultimo risultato e "
+"qualsiasi errore vengono visualizzati nella parte superiore di questa "
+"schermata. La lista d'attesa consente ai visitatori di unirsi a una coda per"
+" uno slot completo e invia un'e-mail alla prima persona quando una "
+"cancellazione lo libera, trattenendo lo slot fino alla scadenza "
+"dell'offerta."
+
+msgid "The link is generated when the appointment is confirmed."
+msgstr ""
+"Il collegamento viene generato al momento della conferma dell'appuntamento."
+
+msgid "You do not have permission to assign tasks to other users."
+msgstr "Non hai l'autorizzazione per assegnare attività ad altri utenti."
+
+msgid "Create task"
+msgstr "Crea attività"
+
+msgid "Waitlist: %1$s at %2$s"
+msgstr "Lista d'attesa: %1$s a %2$s"
+
+msgid ""
+"Stored encrypted (requires the PHP sodium extension), shown masked, and "
+"never included in settings export/import. Leave the masked value untouched "
+"to keep the current token; clear the field to remove it. Use a permanent "
+"token from a Meta system user, not the temporary 24-hour token."
+msgstr ""
+"Memorizzati crittografati (richiede l'estensione PHP Sodium), mostrati "
+"mascherati e mai inclusi nelle impostazioni di esportazione/importazione. "
+"Lascia intatto il valore mascherato per mantenere il token corrente; "
+"svuotare il campo per rimuoverlo. Utilizza un token permanente di un utente "
+"del sistema Meta, non il token temporaneo di 24 ore."
+
+msgid "One or more assignee user IDs do not exist."
+msgstr "Uno o più ID utente assegnatario non esistono."
+
+msgid "Button text"
+msgstr "Testo del pulsante"
+
+msgid ""
+"The client phone is not in international format (+country code), so nothing "
+"will be sent."
+msgstr ""
+"Il telefono del cliente non è in formato internazionale (+ prefisso "
+"internazionale), quindi non verrà inviato nulla."
+
+msgid "Last sent %s."
+msgstr "Ultimo inviato %s."
+
+msgid ""
+"Hello %1$s, this is %2$s. This is a reminder about your appointment on %3$s "
+"at %4$s."
+msgstr ""
+"Ciao %1$s, sono %2$s. Questo è un promemoria del tuo appuntamento su %3$s "
+"presso %4$s."
+
+msgid "No parent task"
+msgstr "Nessun compito genitore"
+
+msgid "Time must be HH:MM."
+msgstr "L'ora deve essere HH:MM."
+
+msgid "WhatsApp template language"
+msgstr "Linguaggio del modello WhatsApp"
+
+msgid "Calendar (PN Tasks Manager)"
+msgstr "Calendario (Gestione attività PN)"
+
+msgid ""
+"Secret used to sign webhook deliveries. Stored encrypted, shown masked, and "
+"never included in settings export/import. Leave the masked value untouched "
+"to keep the current secret; clear the field to remove it."
+msgstr ""
+"Segreto utilizzato per firmare le consegne dei webhook. Memorizzati "
+"crittografati, mostrati mascherati e mai inclusi nelle impostazioni di "
+"esportazione/importazione. Lasciare intatto il valore mascherato per "
+"mantenere il segreto corrente; svuotare il campo per rimuoverlo."
+
+msgid "Join video call"
+msgstr "Partecipa alla videochiamata"
+
+msgid "Permanent access token"
+msgstr "Token di accesso permanente"
+
+msgid "Occupation"
+msgstr "Occupazione"
+
+msgid "Message the client on WhatsApp (manual)"
+msgstr "Invia un messaggio al cliente su WhatsApp (manuale)"
+
+msgid "After adding the session to the cart"
+msgstr "Dopo aver aggiunto la sessione al carrello"
+
+msgid "Task category not found."
+msgstr "Categoria di attività non trovata."
+
+msgid "Leave this field empty"
+msgstr "Lascia questo campo vuoto"
+
+msgid "Pro active"
+msgstr "Pro attivo"
+
+msgid ""
+"Book an appointment in a free slot (check pn/booking-availability first). "
+"Side effects: creates the appointment and sends the confirmation/request "
+"emails and reminder configured on the site; if the booking instance requires"
+" approval, the appointment is created as pending and only the admin is "
+"notified. Approval, notification addresses and schedule are resolved server-"
+"side from the saved booking configuration and cannot be set by the caller. "
+"Requires an authenticated user who can create appointments. Rate-limited "
+"like the public booking form."
+msgstr ""
+"Prenota un appuntamento in uno slot libero (verifica prima la disponibilità "
+"del pn/prenotazione). Effetti collaterali: crea l'appuntamento e invia le "
+"email di conferma/richiesta e promemoria configurate nel sito; se l'istanza "
+"di prenotazione richiede l'approvazione, l'appuntamento viene creato come in"
+" sospeso e solo l'amministratore viene informato. L'approvazione, gli "
+"indirizzi di notifica e la pianificazione vengono risolti lato server dalla "
+"configurazione della prenotazione salvata e non possono essere impostati dal"
+" chiamante. Richiede un utente autenticato che possa creare appuntamenti. "
+"Tariffa limitata come il modulo di prenotazione pubblico."
+
+msgid "Select your age range"
+msgstr "Seleziona la tua fascia d'età"
+
+msgid ""
+"You do not have permission to publish tasks; create it as a draft instead."
+msgstr ""
+"Non hai l'autorizzazione per pubblicare attività; crealo invece come bozza."
+
+msgid "Maximum booking advance (days)"
+msgstr "Anticipo massimo di prenotazione (giorni)"
+
+msgid "Buffer Before Appointment (minutes)"
+msgstr "Buffer prima della nomina (minuti)"
+
+msgid "Booking created"
+msgstr "Prenotazione creata"
+
+msgid "WhatsApp access token"
+msgstr "Token di accesso a WhatsApp"
+
+msgid "Appointment booking"
+msgstr "Prenotazione appuntamento"
+
+msgid ""
+"Direct URL of one CalDAV calendar collection, with the username and an app "
+"password below (basic auth: Nextcloud, ownCloud, Fastmail, ...). There is no"
+" CalDAV discovery and no OAuth, so Google, Outlook and iCloud calendars must"
+" use the private iCal URL above instead. Stored encrypted and masked like "
+"the iCal URL. HTTPS only, port 443."
+msgstr ""
+"URL diretto di una raccolta di calendari CalDAV, con il nome utente e la "
+"password dell'app di seguito (autenticazione di base: Nextcloud, ownCloud, "
+"Fastmail, ...). Non è previsto il rilevamento CalDAV né OAuth, quindi i "
+"calendari Google, Outlook e iCloud devono invece utilizzare l'URL iCal "
+"privato riportato sopra. Memorizzato crittografato e mascherato come l'URL "
+"iCal. Solo HTTPS, porta 443."
+
+msgid ""
+"Graph API version used for sending. Leave as is unless Meta tells you to "
+"move to a newer version."
+msgstr ""
+"Versione dell'API Graph utilizzata per l'invio. Lascia così com'è a meno che"
+" Meta non ti dica di passare a una versione più recente."
+
+msgid "Hello, this is %1$s. I have an appointment on %2$s at %3$s."
+msgstr "Ciao, sono %1$s. Ho un appuntamento su %2$s presso %3$s."
+
+msgid "That session pack is not available. Please choose another option."
+msgstr ""
+"Quel pacchetto di sessioni non è disponibile. Scegli un'altra opzione."
+
+msgid "Over 80"
+msgstr "Oltre 80"
+
+msgid "What brings you to Reset & Grow?"
+msgstr "Cosa ti porta a Reset & Grow?"
+
+msgid "Authentication required. Use a WordPress Application Password."
+msgstr ""
+"Autenticazione richiesta. Utilizza una password per l'applicazione "
+"WordPress."
+
+msgid "Age range"
+msgstr "Fascia d'età"
+
+msgid "Displays a list of public tasks users can join."
+msgstr ""
+"Visualizza un elenco di attività pubbliche a cui gli utenti possono "
+"partecipare."
+
+msgid "Add to calendar (.ics)"
+msgstr "Aggiungi al calendario (.ics)"
+
+msgid "Task List (PN Tasks Manager)"
+msgstr "Elenco attività (Gestore attività PN)"
+
+msgid "Dates must be valid YYYY-MM-DD dates."
+msgstr "Le date devono essere valide AAAA-MM-GG."
+
+msgid "You do not have permission to download this appointment."
+msgstr "Non hai il permesso per scaricare questo appuntamento."
+
+msgid "CalDAV username"
+msgstr "Nome utente CalDAV"
+
+msgid ""
+"ID of the WooCommerce product that pays for one session (create it under "
+"Products; a virtual product works best). Its price is shown in the booking "
+"calendar and charged in the cart."
+msgstr ""
+"ID del prodotto WooCommerce che paga per una sessione (crealo in Prodotti; "
+"un prodotto virtuale funziona meglio). Il suo prezzo è indicato nel "
+"calendario delle prenotazioni e addebitato nel carrello."
+
+msgid "PN credit expiry (days)"
+msgstr "Scadenza credito PN (giorni)"
+
+msgid ""
+"Google Calendar: Settings > your calendar > Integrate calendar > \"Secret "
+"address in iCal format\". Outlook: Settings > Calendar > Shared calendars > "
+"Publish a calendar > ICS link. Anyone with this URL can read that calendar, "
+"so it is stored encrypted (requires the PHP sodium extension), shown masked,"
+" and never included in settings export/import. Leave the masked value "
+"untouched to keep it; clear the field to remove it. HTTPS only."
+msgstr ""
+"Google Calendar: Impostazioni > il tuo calendario > Integra calendario > "
+"\"Indirizzo segreto in formato iCal\". Outlook: Impostazioni > Calendario > "
+"Calendari condivisi > Pubblica un calendario > Collegamento ICS. Chiunque "
+"abbia questo URL può leggere il calendario, quindi viene archiviato "
+"crittografato (richiede l'estensione PHP Sodium), mostrato mascherato e mai "
+"incluso nelle impostazioni di esportazione/importazione. Lasciare intatto il"
+" valore mascherato per mantenerlo; svuotare il campo per rimuoverlo. Solo "
+"HTTPS."
+
+msgid "Join the video call: %s"
+msgstr "Partecipa alla videochiamata: %s"
+
+msgid "Video calls are disabled in settings."
+msgstr "Le videochiamate sono disabilitate nelle impostazioni."
+
+msgid "Could not send. Check the status and error code, then reload."
+msgstr ""
+"Impossibile inviare. Controlla lo stato e il codice di errore, quindi "
+"ricarica."
+
+msgid "Go to checkout"
+msgstr "Vai alla cassa"
+
+msgid "Set Pending"
+msgstr "Imposta in sospeso"
+
+msgid ""
+"Use an app password, not your main account password. Stored encrypted, shown"
+" masked, and never included in settings export/import."
+msgstr ""
+"Utilizza la password dell'app, non la password dell'account principale. "
+"Memorizzati crittografati, mostrati mascherati e mai inclusi nelle "
+"impostazioni di esportazione/importazione."
+
+msgid "Manage your appointment: %s"
+msgstr "Gestisci il tuo appuntamento: %s"
+
+msgid "You do not have permission to create tasks."
+msgstr "Non hai l'autorizzazione per creare attività."
+
+msgid "Jitsi domain"
+msgstr "Dominio Jitsi"
+
+msgid "Zoom (manual link below)"
+msgstr "Zoom (link manuale sotto)"
+
+msgid "Booking confirmed"
+msgstr "Prenotazione confermata"
+
+msgid "Public AI read access"
+msgstr "Accesso pubblico in lettura all'IA"
+
+msgid "Sync now"
+msgstr "Sincronizza ora"
+
+msgid "Google Meet (manual link below)"
+msgstr "Google Meet (link manuale di seguito)"
+
+msgid ""
+"Visitors can join the waitlist for a full slot with their email and explicit"
+" consent. When a cancellation frees the slot, the first person is emailed an"
+" offer link and the slot is held for them until the offer expires; then the "
+"next person is offered. Entries are visible under Booking Waitlist and "
+"deleted 30 days after the slot. Offer emails require email notifications to "
+"be enabled."
+msgstr ""
+"I visitatori possono iscriversi alla lista d'attesa per uno spazio completo "
+"con la loro e-mail e il consenso esplicito. Quando una cancellazione libera "
+"lo slot, alla prima persona viene inviato via email un collegamento "
+"all'offerta e lo slot viene trattenuto fino alla scadenza dell'offerta; "
+"quindi viene offerta la persona successiva. Le voci sono visibili nella "
+"lista d'attesa delle prenotazioni e cancellate 30 giorni dopo lo slot. Le "
+"e-mail con le offerte richiedono che le notifiche e-mail siano abilitate."
+
+msgid "Paid Bookings (WooCommerce)"
+msgstr "Prenotazioni a pagamento (WooCommerce)"
+
+msgid "Could not create the subtask."
+msgstr "Impossibile creare l'attività secondaria."
+
+msgid "Waitlist offer expiry (hours)"
+msgstr "Scadenza offerta lista d'attesa (ore)"
+
+msgid ""
+"HTTPS endpoint that receives a signed POST when a booking is created (event "
+"booking.created, header X-PN-Signature: sha256=<HMAC of the JSON body>). The"
+" payload contains no personal data. Requires the secret below; leave empty "
+"to disable."
+msgstr ""
+"Endpoint HTTPS che riceve un POST firmato quando viene creata una "
+"prenotazione (evento booking.created, intestazione X-PN-Signature: "
+"sha256=<HMAC of the JSON body>). Il payload non contiene dati personali. "
+"Richiede il segreto di seguito; lasciare vuoto per disabilitare."
+
+msgid "Business WhatsApp number (wa.me fallback)"
+msgstr "Numero WhatsApp aziendale (wa.me fallback)"
+
+msgid "Appointment on %1$s at %2$s"
+msgstr "Appuntamento su %1$s presso %2$s"
+
+msgid "Joinable Tasks (PN Tasks Manager)"
+msgstr "Attività unibili (Gestione attività PN)"
+
+msgid "Where the visitor lands as the last step of the booking flow."
+msgstr ""
+"Dove arriva il visitatore come ultimo passaggio del flusso di prenotazione."
+
+msgid ""
+"The appointment is pending approval; the admin has been notified and the "
+"visitor will be emailed once it is decided."
+msgstr ""
+"La nomina è in attesa di approvazione; l'amministratore è stato avvisato e "
+"il visitatore verrà inviato via email una volta deciso."
+
+msgid "Hello %1$s, this is %2$s."
+msgstr "Ciao %1$s, sono %2$s."
+
+msgid "Sending..."
+msgstr "Invio..."
+
+msgid "Subtasks"
+msgstr "Attività secondarie"
+
+msgid "Join the waitlist"
+msgstr "Iscriviti alla lista d'attesa"
+
+msgid "Maximum occurrences (0 = no limit)"
+msgstr "Numero massimo di occorrenze (0 = nessun limite)"
+
+msgid "Priority support"
+msgstr "Supporto prioritario"
+
+msgid "Jitsi (automatic unique room, no keys needed)"
+msgstr "Jitsi (stanza unica automatica, non sono necessarie chiavi)"
+
+msgid "Error exporting settings. Please try again."
+msgstr "Errore durante l'esportazione delle impostazioni. Per favore riprova."
+
+msgid "Pay for this session"
+msgstr "Paga per questa sessione"
+
+msgid "Booked under the name %s."
+msgstr "Prenotato con il nome %s."
+
+msgid ""
+"Busy times from the calendar(s) below block booking availability. Requires "
+"at least one source below and WP Cron running."
+msgstr ""
+"Gli orari di punta dai calendari sottostanti bloccano la disponibilità delle"
+" prenotazioni. Richiede almeno una delle fonti riportate di seguito e WP "
+"Cron in esecuzione."
+
+msgid ""
+"One per line: shortcode_id=product_id, to charge a different product "
+"(service) per booking calendar. Instances not listed use the single-session "
+"product above."
+msgstr ""
+"Uno per riga: shortcode_id=product_id, per addebitare un prodotto (servizio)"
+" diverso per calendario di prenotazione. Le istanze non elencate utilizzano "
+"il prodotto a sessione singola sopra."
+
+msgid "%1$d/%2$d done (%3$d%%)"
+msgstr "%1$d/%2$d fatto (%3$d%%)"
+
+msgid "Inherit global"
+msgstr "Eredita globale"
+
+msgid "Require WooCommerce payment to book"
+msgstr "Richiedi il pagamento WooCommerce per prenotare"
+
+msgid "You must be logged in."
+msgstr "Devi essere connesso."
+
+msgid "Users Ranking (PN Tasks Manager)"
+msgstr "Classifica degli utenti (Gestione attività PN)"
+
+msgid "Minimum booking notice (hours)"
+msgstr "Avviso minimo di prenotazione (ore)"
+
+msgid "Slot"
+msgstr "Scanalatura"
+
+msgid "External calendar sync:"
+msgstr "Sincronizzazione del calendario esterno:"
+
+msgid "Buffer before appointment (minutes)"
+msgstr "Buffer prima dell'appuntamento (minuti)"
+
+msgid "Default title"
+msgstr "Titolo predefinito"
+
+msgid "A task title is required."
+msgstr "È richiesto un titolo di attività."
+
+msgid ""
+"Booking availability (free slots only, never personal data), the abilities "
+"index and /llms.txt. Turn off to require authentication for all of them."
+msgstr ""
+"Disponibilità di prenotazione (solo posti liberi, mai dati personali), "
+"indice di capacità e /llms.txt. Disattiva per richiedere l'autenticazione "
+"per tutti."
+
+msgid "Status: %s"
+msgstr "Stato: %s"
+
+msgid "Straight to checkout"
+msgstr "Direttamente alla cassa"
+
+msgid "Shared secret for signing"
+msgstr "Segreto condiviso per la firma"
+
+msgid "Single-session WooCommerce product ID"
+msgstr "ID prodotto WooCommerce a sessione singola"
+
+msgid "This appointment is already cancelled."
+msgstr "Questo appuntamento è già stato cancellato."
+
+msgid "Error activating plugin. Please try again."
+msgstr "Errore durante l'attivazione del plug-in. Per favore riprova."
+
+msgid "Provide \"date\", or both \"start_date\" and \"end_date\"."
+msgstr "Fornisci \"data\" o \"data_inizio\" e \"data_fine\"."
+
+msgid "Your booking was created and is awaiting payment."
+msgstr "La tua prenotazione è stata creata ed è in attesa di pagamento."
+
+msgid "Default content"
+msgstr "Contenuto predefinito"
+
+msgid "You do not have permission to modify appointments."
+msgstr "Non hai il permesso di modificare gli appuntamenti."
+
+msgid ""
+"Let AI agents and automation tools discover and safely use bookings and "
+"tasks: WordPress Abilities API, REST endpoints under /wp-json/pn/v1 "
+"(discovery at /wp-json/pn/v1/abilities, OpenAPI at /wp-"
+"json/pn/v1/openapi.json), /llms.txt and a signed booking.created webhook. "
+"Write operations always require an authenticated user (Application Password)"
+" with the matching capability. AI crawlers are not blocked by default; to "
+"opt out, disallow them in your robots.txt and switch public read off here."
+msgstr ""
+"Consenti agli agenti AI e agli strumenti di automazione di scoprire e "
+"utilizzare in sicurezza prenotazioni e attività: API WordPress Abilities, "
+"endpoint REST in /wp-json/pn/v1 (rilevamento in /wp-json/pn/v1/abilities, "
+"OpenAPI in /wp-json/pn/v1/openapi.json), /llms.txt e un webhook firmato "
+"booking.created. Le operazioni di scrittura richiedono sempre un utente "
+"autenticato (password dell'applicazione) con la capacità di corrispondenza. "
+"I crawler AI non sono bloccati per impostazione predefinita; per "
+"disattivarli, disabilitali nel tuo robots.txt e disattiva la lettura "
+"pubblica qui."
+
+msgid ""
+"Logged-in clients with credits can book spending one credit instead of "
+"paying. Show the balance anywhere with the [pn-tasks-manager-session-"
+"credits] shortcode."
+msgstr ""
+"I clienti registrati con crediti possono prenotare spendendo un credito "
+"invece di pagare. Mostra il saldo ovunque con lo shortcode[pn-tasks-manager-"
+"session-credits]."
+
+msgid ""
+"How long the slot is held while the visitor pays. If the order is not paid "
+"in time (or fails/is cancelled), the appointment is released and the slot "
+"opens again."
+msgstr ""
+"Per quanto tempo lo slot viene mantenuto mentre il visitatore paga. Se "
+"l'ordine non viene pagato in tempo (o fallisce/viene annullato), "
+"l'appuntamento viene rilasciato e lo slot si riapre."
+
+msgid "Invalid subtask."
+msgstr "Attività secondaria non valida."
+
+msgid "We could not add the session to your cart. Please try again."
+msgstr ""
+"Non è stato possibile aggiungere la sessione al carrello. Per favore "
+"riprova."
+
+msgid "Only confirmed appointments get reminders."
+msgstr "Solo gli appuntamenti confermati ricevono promemoria."
+
+msgid "Log in to see your session credits."
+msgstr "Accedi per vedere i crediti della tua sessione."
+
+msgid ""
+"Send the WhatsApp reminder this many hours before the appointment (default: "
+"24). Appointments booked inside that window are reminded a few minutes after"
+" booking."
+msgstr ""
+"Invia il promemoria WhatsApp molte ore prima dell'appuntamento (impostazione"
+" predefinita: 24). Gli appuntamenti prenotati all'interno di quella finestra"
+" vengono ricordati pochi minuti dopo la prenotazione."
+
+msgid "Admin Notes"
+msgstr "Note di amministrazione"
+
+msgid "Admin mode toggle on the booking calendar"
+msgstr "Interruttore modalità amministratore sul calendario prenotazioni"
+
+msgid "Age range:"
+msgstr "Fascia d'età:"
+
+msgid "Appointment Price"
+msgstr "Prezzo dell'appuntamento"
+
+msgid ""
+"Appointments booked here belong to this user. Several calendars can run on "
+"the same site, each with its own owner, schedule and notifications; the "
+"owner only sees their own appointments."
+msgstr ""
+"Gli appuntamenti prenotati qui appartengono a questo utente. Più calendari "
+"possono funzionare sullo stesso sito, ciascuno con proprietario, orari e "
+"notifiche propri; il proprietario vede solo i propri appuntamenti."
+
+msgid ""
+"Ask age range, occupation, reason for coming and what they would like to "
+"take away, with explicit consent. Answers are private and only visible to "
+"admins and the calendar owner."
+msgstr ""
+"Chiedi fascia d'età, occupazione, motivo della visita e cosa vorrebbe "
+"portarsi via, con consenso esplicito. Le risposte sono private e visibili "
+"solo agli amministratori e al proprietario del calendario."
+
+msgid "Available Slots"
+msgstr "Orari disponibili"
+
+msgid "Calendar Owner (Therapist)"
+msgstr "Proprietario del calendario (terapeuta)"
+
+msgid "Custom Fields"
+msgstr "Campi personalizzati"
+
+msgid "Edit page"
+msgstr "Modifica pagina"
+
+msgid "Enable Payment"
+msgstr "Attiva pagamento"
+
+msgid "Global: %s"
+msgstr "Global: %s"
+
+msgid "Global: disabled"
+msgstr "Globale: disattivato"
+
+msgid "Global: enabled"
+msgstr "Globale: attivato"
+
+msgid "Invalid date."
+msgstr "Data non valida."
+
+msgid "No appointments for this date."
+msgstr "Nessun appuntamento per questa data."
+
+msgid "No appointments to export."
+msgstr "Nessun appuntamento da esportare."
+
+msgid "No appointments to sync."
+msgstr "Nessun appuntamento da sincronizzare."
+
+msgid "No available slots for this date."
+msgstr "Nessun orario disponibile per questa data."
+
+msgid "No owner (shared calendar)"
+msgstr "Nessun proprietario (calendario condiviso)"
+
+msgid "Note saved successfully."
+msgstr "Nota salvata correttamente."
+
+msgid "Occupation:"
+msgstr "Occupazione:"
+
+msgid ""
+"Optional. If set, this WC product will be added to the order. Leave 0 for a "
+"fee-based order."
+msgstr ""
+"Facoltativo. Se impostato, questo prodotto WooCommerce sarà aggiunto "
+"all'ordine. Lascia 0 per un ordine con importo libero."
+
+msgid ""
+"Please complete the pre-session form and accept that your therapist may read"
+" your answers."
+msgstr ""
+"Completa il modulo pre-sessione e accetta che il tuo terapeuta possa leggere"
+" le tue risposte."
+
+msgid "Pre-session Intake"
+msgstr "Modulo pre-sessione"
+
+msgid "Pre-session Intake Form"
+msgstr "Modulo pre-sessione"
+
+msgid "Price for this booking instance. Overrides the global setting."
+msgstr ""
+"Prezzo per questa istanza di prenotazione. Sostituisce l'impostazione "
+"globale."
+
+msgid "Require payment via WooCommerce before confirming the appointment."
+msgstr ""
+"Richiedi il pagamento con WooCommerce prima di confermare l'appuntamento."
+
+msgid "Subtasks, recurring tasks and WooCommerce paid bookings"
+msgstr ""
+"Sottoattività, attività ricorrenti e prenotazioni a pagamento WooCommerce"
+
+msgid "Timezone selector with automatic detection"
+msgstr "Selettore fuso orario con rilevamento automatico"
+
+msgid "Unlink page"
+msgstr "Scollega pagina"
+
+msgid "View page"
+msgstr "Visualizza pagina"
+
+msgid "WhatsApp reminders, video calls and booking waitlist"
+msgstr "Promemoria WhatsApp, videochiamate e lista d'attesa prenotazioni"
+
+msgid "WooCommerce Product ID (optional)"
+msgstr "ID prodotto WooCommerce (facoltativo)"
+
+msgid "You do not have permission to create categories."
+msgstr "Non hai il permesso di creare categorie."
+
+msgid "You do not have permission to duplicate tasks."
+msgstr "Non hai il permesso di duplicare attività."
+
+msgid "You do not have permission to edit this task."
+msgstr "Non hai il permesso di modificare questa attività."
+
+msgid "You do not have permission to remove tasks."
+msgstr "Non hai il permesso di eliminare attività."
+
+msgid "You do not have permission to share tasks."
+msgstr "Non hai il permesso di condividere attività."
+
+msgid "You do not have permission to view this information."
+msgstr "Non hai il permesso di visualizzare queste informazioni."
+
+msgid "You must be logged in to edit a task."
+msgstr "Devi accedere per modificare un'attività."
+
+msgid "WooCommerce Product"
+msgstr "Prodotto WooCommerce"
+
+msgid "Inherit global: %s"
+msgstr "Eredita globale: %s"
+
+msgid "Inherit global (no product set)"
+msgstr "Eredita globale (nessun prodotto impostato)"
+
+msgid "No product for this calendar"
+msgstr "Nessun prodotto per questo calendario"
+
+msgid ""
+"Select a product and its price and ID are taken from WooCommerce "
+"automatically. You do not need to enter an ID or a price."
+msgstr ""
+"Seleziona un prodotto e prezzo e ID vengono presi automaticamente da "
+"WooCommerce. Non devi inserire ID né prezzo."
+
+msgid "WooCommerce is not active, so there are no products to select."
+msgstr "WooCommerce non è attivo, quindi non ci sono prodotti da selezionare."
+
+msgid "Price from WooCommerce"
+msgstr "Prezzo da WooCommerce"
+
+msgid "Payment for This Calendar"
+msgstr "Pagamento per questo calendario"
+
+msgid "Inherit global setting"
+msgstr "Eredita impostazione globale"
+
+msgid "Require payment"
+msgstr "Richiedi pagamento"
+
+msgid "Do not require payment"
+msgstr "Non richiedere pagamento"
+
+msgid ""
+"Choose whether this calendar inherits the global payment setting, always "
+"requires payment, or never requires payment."
+msgstr ""
+"Scegli se questo calendario eredita l'impostazione globale di pagamento, "
+"richiede sempre il pagamento o non lo richiede mai."
+
+msgid "Product #%s (unavailable)"
+msgstr "Prodotto #%s (non disponibile)"
+
+msgid "Single-session WooCommerce product"
+msgstr "Prodotto WooCommerce per singola sessione"
+
+msgid "Select a WooCommerce product"
+msgstr "Seleziona un prodotto WooCommerce"
+
+msgid ""
+"Select the WooCommerce product that pays for one session (create it under "
+"Products; a virtual product works best). Its price is taken from "
+"WooCommerce, shown in the booking calendar and charged in the cart."
+msgstr ""
+"Seleziona il prodotto WooCommerce che paga una sessione (crealo in Prodotti;"
+" un prodotto virtuale funziona meglio). Il prezzo viene preso da "
+"WooCommerce, mostrato nel calendario prenotazioni e addebitato nel carrello."
+
+msgid ""
+"Option 1\n"
+"Option 2\n"
+"Option 3"
+msgstr ""
+"Opzione 1\n"
+"Opzione 2\n"
+"Opzione 3"
+
+msgid "Approve appointment"
+msgstr "Approva appuntamento"
+
+msgid "Reject appointment"
+msgstr "Rifiuta appuntamento"
+
+msgid "Set appointment as pending"
+msgstr "Imposta appuntamento in sospeso"
+
+msgid "Delete appointment permanently"
+msgstr "Elimina appuntamento definitivamente"
+
+msgid "Delete this appointment permanently? This cannot be undone."
+msgstr "Eliminare definitivamente questo appuntamento? Non potrai annullarlo."
+
+msgid "Appointment deleted permanently."
+msgstr "Appuntamento eliminato definitivamente."
+
+msgid "Error deleting appointment. Please try again."
+msgstr "Errore durante l'eliminazione dell'appuntamento. Riprova."
+
+msgid "You do not have permission to delete appointments."
+msgstr "Non hai il permesso di eliminare appuntamenti."
+
+msgid "Payment pending"
+msgstr "Pagamento in sospeso"
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid ""
+"The value shown in each field is the inherited global value. Leave a field "
+"empty to use it, or enter 0 to disable that rule for this booking instance "
+"only."
+msgstr ""
+"Il valore mostrato in ogni campo è il valore globale ereditato. Lascia un "
+"campo vuoto per usarlo oppure inserisci 0 per disattivare quella regola solo"
+" per questa istanza di prenotazione."
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid "Inherit global setting: %s"
+msgstr "Eredita impostazione globale: %s"
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid "Each booking instance can override this in its own configuration."
+msgstr ""
+"Ogni istanza di prenotazione può sovrascrivere questa impostazione nella "
+"propria configurazione."
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid ""
+"Leave empty to use the global value shown in the field. With \"Days ahead\","
+" enter 1-365 days; with \"Complete months\", enter 1-12 months."
+msgstr ""
+"Lascia vuoto per usare il valore globale mostrato nel campo. Con «giorni a "
+"venire», inserisci da 1 a 365 giorni; con «Mesi interi», da 1 a 12 mesi."
+
+msgid "Configuration"
+msgstr "Configurazione"
+
+msgid "Calendar unit"
+msgstr "Unità del calendario"
+
+msgid "Choose days or months first; the number below uses that unit."
+msgstr "Scegli prima giorni o mesi; il numero qui sotto usa quell’unità."
+
+msgid "Number of days to show"
+msgstr "Numero di giorni da visualizzare"
+
+msgid "Number of months to show"
+msgstr "Numero di mesi da visualizzare"
+
+msgid ""
+"Leave empty to use the global value shown in the field. Enter 1-365 days."
+msgstr ""
+"Lascia vuoto per usare il valore globale mostrato nel campo. Inserisci da 1 "
+"a 365 giorni."
+
+msgid ""
+"Leave empty to use the global value shown in the field. Enter 1-12 months."
+msgstr ""
+"Lascia vuoto per usare il valore globale mostrato nel campo. Inserisci da 1 "
+"a 12 mesi."
+
+msgid "Number to show (in the unit above)"
+msgstr "Numero da visualizzare (nell’unità qui sopra)"
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid "Personal calendar sync"
+msgstr "Sincronizzazione calendario personale"
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid "Personal calendar for this booking calendar"
+msgstr "Calendario personale di questo calendario prenotazioni"
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid "Do not block from an external calendar"
+msgstr "Non bloccare da un calendario esterno"
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid ""
+"Sync a personal calendar (Google, Outlook, iCloud or CalDAV) with this "
+"booking calendar: its busy times block only this calendar, so a collision "
+"cannot be booked. Read-only; only busy start/end times are stored, never "
+"event titles. Sync runs hourly and shortly after saving."
+msgstr ""
+"Sincronizza un calendario personale (Google, Outlook, iCloud o CalDAV) con "
+"questo calendario prenotazioni: i suoi orari occupati bloccano solo questo "
+"calendario, così una collisione non può essere prenotata. Solo lettura; "
+"vengono salvati solo orari di inizio e fine occupati, mai i titoli degli "
+"eventi. La sincronizzazione avviene ogni ora e poco dopo il salvataggio."
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid "Private iCal URL for this calendar (Google / Outlook / iCloud)"
+msgstr "URL iCal privato di questo calendario (Google / Outlook / iCloud)"
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid ""
+"Google Calendar: Settings > your calendar > Integrate calendar > \"Secret "
+"address in iCal format\". Outlook: Settings > Calendar > Shared calendars > "
+"Publish a calendar > ICS link. Stored encrypted and shown masked; leave the "
+"masked value untouched to keep it, clear the field to remove it. HTTPS only."
+msgstr ""
+"Google Calendar: Impostazioni > il tuo calendario > Integra calendario > "
+"«Indirizzo segreto in formato iCal». Outlook: Impostazioni > Calendario > "
+"Calendari condivisi > Pubblica un calendario > link ICS. Salvato "
+"crittografato e mostrato mascherato; lascia il valore mascherato invariato "
+"per mantenerlo, svuota il campo per rimuoverlo. Solo HTTPS."
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid "CalDAV calendar URL for this calendar (optional)"
+msgstr "URL CalDAV di questo calendario (facoltativo)"
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid ""
+"Direct URL of one CalDAV calendar collection, with the username and an app "
+"password below (Nextcloud, ownCloud, Fastmail, ...). Google, Outlook and "
+"iCloud must use the private iCal URL above. Stored encrypted and masked. "
+"HTTPS only, port 443."
+msgstr ""
+"URL diretto di una raccolta calendario CalDAV, con nome utente e password "
+"app qui sotto (Nextcloud, ownCloud, Fastmail, ...). Google, Outlook e iCloud"
+" devono usare l'URL iCal privato qui sopra. Salvato crittografato e "
+"mascherato. Solo HTTPS, porta 443."
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid "Personal calendar sync status"
+msgstr "Stato sincronizzazione calendario personale"
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid "Not synced yet. Save and the first sync runs within about a minute."
+msgstr ""
+"Non ancora sincronizzato. Salva e la prima sincronizzazione avverrà entro "
+"circa un minuto."
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid "Last synced %1$s, %2$d busy periods cached for this calendar."
+msgstr ""
+"Ultima sincronizzazione %1$s, %2$d periodi occupati salvati per questo "
+"calendario."
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid ""
+"Busy times from the calendar(s) below block every booking calendar. Each "
+"booking calendar can instead sync its own personal calendar, or opt out, in "
+"its configuration popup. Requires at least one source below and WP Cron "
+"running."
+msgstr ""
+"Gli orari occupati dei calendari qui sotto bloccano ogni calendario "
+"prenotazioni. Ogni calendario prenotazioni può invece sincronizzare il "
+"proprio calendario personale, o rinunciare, nel suo popup di configurazione."
+" Richiede almeno una fonte qui sotto e WP Cron attivo."

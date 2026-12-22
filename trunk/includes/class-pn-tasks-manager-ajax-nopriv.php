@@ -744,6 +744,13 @@ class PN_TASKS_MANAGER_Ajax_Nopriv {
           $appointment_data['admin_email_override'] = $config['admin_email'] ?? '';
           $appointment_data['page_url'] = $page_url;
           $appointment_data['waitlist_token'] = isset($_POST['waitlist_token']) ? sanitize_text_field(wp_unslash($_POST['waitlist_token'])) : '';
+          $appointment_data['intake'] = [
+            'age_range' => isset($_POST['intake_age_range']) ? sanitize_text_field(wp_unslash($_POST['intake_age_range'])) : '',
+            'occupation' => isset($_POST['intake_occupation']) ? sanitize_text_field(wp_unslash($_POST['intake_occupation'])) : '',
+            'reason' => isset($_POST['intake_reason']) ? sanitize_textarea_field(wp_unslash($_POST['intake_reason'])) : '',
+            'goal' => isset($_POST['intake_goal']) ? sanitize_textarea_field(wp_unslash($_POST['intake_goal'])) : '',
+            'consent' => (isset($_POST['intake_consent']) && sanitize_text_field(wp_unslash($_POST['intake_consent'])) === 'yes') ? 'yes' : '',
+          ];
 
           // Paid booking (WooCommerce): the choice is read from the
           // request, but product, price and credit balance are all

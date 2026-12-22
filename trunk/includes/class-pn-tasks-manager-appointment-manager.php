@@ -29,6 +29,23 @@ class PN_TASKS_MANAGER_Appointment_Manager {
 		$args['require_approval'] = $config['require_approval'] ?? '';
 		$args['notify_admin_email'] = $config['notify_admin_email'] ?? '';
 		$args['admin_email_override'] = $config['admin_email'] ?? '';
+		$args['owner_user_id'] = absint($config['owner_user_id'] ?? 0);
+		$args['intake_enabled'] = !empty($config['intake_enabled']);
+		if ($args['owner_user_id'] > 0 && empty($args['admin_email_override'])) {
+			$owner = get_userdata($args['owner_user_id']);
+			if ($owner) { $args['admin_email_override'] = $owner->user_email; }
+		}
+		if ($args['intake_enabled']) {
+			$intake = is_array($args['intake'] ?? null) ? $args['intake'] : [];
+			$age_ranges = ['20-30','30-40','40-50','50-60','60-70','70-80','80+'];
+			if (!in_array($intake['age_range'] ?? '', $age_ranges, true)
+				|| trim((string) ($intake['occupation'] ?? '')) === ''
+				|| trim((string) ($intake['reason'] ?? '')) === ''
+				|| trim((string) ($intake['goal'] ?? '')) === ''
+				|| ($intake['consent'] ?? '') !== 'yes') {
+				return new WP_Error('intake_required', __('Please complete the pre-session form and accept that your therapist may read your answers.', 'pn-tasks-manager'));
+			}
+		}
 
 		// Validate data
 		$validated = PN_TASKS_MANAGER_Appointment_Availability::pn_tasks_manager_validate_appointment($args);
@@ -78,6 +95,17 @@ class PN_TASKS_MANAGER_Appointment_Manager {
 			$status = (!empty($args['require_approval']) && $args['require_approval'] === '1') ? 'pending' : 'confirmed';
 		}
 		update_post_meta($appointment_id, 'pn_tasks_manager_appointment_status', $status);
+		if (!empty($args['owner_user_id'])) {
+			update_post_meta($appointment_id, 'pn_tasks_manager_appointment_owner_user_id', absint($args['owner_user_id']));
+		}
+		if (!empty($args['intake_enabled']) && is_array($args['intake'] ?? null)) {
+			$intake = $args['intake'];
+			update_post_meta($appointment_id, 'pn_tasks_manager_intake_age_range', sanitize_text_field($intake['age_range']));
+			update_post_meta($appointment_id, 'pn_tasks_manager_intake_occupation', substr(sanitize_text_field($intake['occupation']), 0, 120));
+			update_post_meta($appointment_id, 'pn_tasks_manager_intake_reason', substr(sanitize_textarea_field($intake['reason']), 0, 2000));
+			update_post_meta($appointment_id, 'pn_tasks_manager_intake_goal', substr(sanitize_textarea_field($intake['goal']), 0, 2000));
+			update_post_meta($appointment_id, 'pn_tasks_manager_intake_consent_at', current_time('mysql'));
+		}
 
 		// Save WordPress user ID if logged in
 		$current_user_id = get_current_user_id();
@@ -177,7 +205,19 @@ class PN_TASKS_MANAGER_Appointment_Manager {
 			'video_url'   => class_exists('PN_TASKS_MANAGER_Features') ? PN_TASKS_MANAGER_Features::get_video_url($appointment_id) : '',
 			'whatsapp_url' => class_exists('PN_TASKS_MANAGER_Features') ? PN_TASKS_MANAGER_Features::get_whatsapp_fallback_url($appointment_id) : '',
 			'ics_url'     => class_exists('PN_TASKS_MANAGER_Features') ? PN_TASKS_MANAGER_Features::get_appointment_ics_url($appointment_id) : '',
+			'owner_user_id' => (int) get_post_meta($appointment_id, 'pn_tasks_manager_appointment_owner_user_id', true),
 		];
+		// Intake answers are sensitive: only admins and the calendar
+		// owner (therapist) ever receive them, never the client token.
+		if (current_user_can('manage_options') || ($data['owner_user_id'] > 0 && get_current_user_id() === $data['owner_user_id'])) {
+			$data['intake'] = [
+				'age_range' => get_post_meta($appointment_id, 'pn_tasks_manager_intake_age_range', true),
+				'occupation' => get_post_meta($appointment_id, 'pn_tasks_manager_intake_occupation', true),
+				'reason' => get_post_meta($appointment_id, 'pn_tasks_manager_intake_reason', true),
+				'goal' => get_post_meta($appointment_id, 'pn_tasks_manager_intake_goal', true),
+				'consent_at' => get_post_meta($appointment_id, 'pn_tasks_manager_intake_consent_at', true),
+			];
+		}
 
 		return $data;
 	}

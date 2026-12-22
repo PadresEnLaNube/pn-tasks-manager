@@ -48,14 +48,6 @@ if (class_exists('PN_TASKS_MANAGER_Appointment_Manager')) {
 		<?php endif; ?>
 	</div>
 <?php endif; ?>
-			/* translators: %s: the previous appointment time */
-			echo esc_html(sprintf(__('From: %s', 'pn-tasks-manager'), $old_start_time)); ?><br>
-			<?php
-			/* translators: %s: the new appointment time */
-			echo esc_html(sprintf(__('To: %s', 'pn-tasks-manager'), $start_time)); ?></p>
-		<?php endif; ?>
-	</div>
-<?php endif; ?>
 
 <div class="appointment-details">
 	<h3><?php esc_html_e('Updated Appointment Details:', 'pn-tasks-manager'); ?></h3>

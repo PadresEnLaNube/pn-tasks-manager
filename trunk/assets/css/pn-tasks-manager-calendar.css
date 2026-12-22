@@ -1029,3 +1029,9 @@
   .pn-tasks-manager-calendar-nav-btn, .pn-tasks-manager-calendar-view-btn,
   .pn-tasks-manager-calendar-day-count { transition: none !important; animation: none !important; }
 }
+
+/* pn-suite-button-flex-stretch-guard-20261220: calendar footer buttons keep natural height in any direction. */
+.pn-tasks-manager-calendar-footer-buttons > * { height: auto; max-height: 64px; box-sizing: border-box; }
+@media (max-width: 768px) {
+  .pn-tasks-manager-calendar-footer-buttons > * { flex: none; }
+}

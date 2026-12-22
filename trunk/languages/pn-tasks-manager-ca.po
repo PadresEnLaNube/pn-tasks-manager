@@ -677,7 +677,7 @@ msgstr "Client"
 
 #: includes/class-pn-tasks-manager-shortcodes.php:294
 msgid "Close"
-msgstr "A prop"
+msgstr "Tanca"
 
 #: includes/class-pn-tasks-manager-settings.php:270
 msgid "Colombia"
@@ -2376,7 +2376,7 @@ msgstr "Banner principal del plugin"
 #: includes/class-pn-tasks-manager-settings.php:551
 #: includes/class-pn-tasks-manager-settings.php:552
 msgid "PN Tasks Manager"
-msgstr "PN Tasks Manager"
+msgstr "Gestor de tasques PN"
 
 #: includes/admin/class-pn-tasks-manager-admin.php:98
 msgid "PN Tasks Manager notice:"
@@ -3797,3 +3797,1814 @@ msgstr "Gestor de formació"
 
 msgid "Tasks Manager Settings"
 msgstr "Configuració del gestor de tasques"
+
+msgid ""
+"Automatic sending is off: enable WhatsApp and save the Cloud API credentials"
+" and an approved template in settings. Without them, use the manual link "
+"below."
+msgstr ""
+"L'enviament automàtic està desactivat: activeu WhatsApp i deseu les "
+"credencials de l'API del núvol i una plantilla aprovada a la configuració. "
+"Sense ells, utilitzeu l'enllaç manual següent."
+
+msgid "Booking webhook URL"
+msgstr "URL del webhook de reserva"
+
+msgid "Booking waitlist"
+msgstr "Llista d'espera de reserva"
+
+msgid ""
+"Conditional CRM automations (conditions and trigger-wide gates) across the "
+"suite"
+msgstr ""
+"Automatitzacions CRM condicionals (condicions i portes d'activació) a tota "
+"la suite"
+
+msgid "To the cart first"
+msgstr "Primer al carro"
+
+msgid ""
+"last synced %1$s, %2$d busy periods cached. Only busy times are stored, "
+"never event titles."
+msgstr ""
+"darrera sincronització %1$s, períodes ocupats %2$d guardats a la memòria "
+"cau. Només s'emmagatzemen les hores ocupades, mai els títols "
+"d'esdeveniments."
+
+msgid "Could not join the waitlist. Please try again."
+msgstr ""
+"No s'ha pogut unir a la llista d'espera. Si us plau, torna-ho a provar."
+
+msgid "Parent task (subtask of)"
+msgstr "Tasca dels pares (subtasques de)"
+
+msgid "Manual video-call link (Zoom / Meet / custom)"
+msgstr "Enllaç manual de videotrucada (Zoom / Meet / personalitzat)"
+
+msgid "Your booking for %s was created."
+msgstr "S'ha creat la teva reserva per a %s."
+
+msgid ""
+"Your slot is held while you pay. You will be taken to the cart to complete "
+"the payment; the appointment is confirmed once the order is paid."
+msgstr ""
+"El vostre espai es manté mentre pagueu. Se us portarà al carretó per "
+"completar el pagament; la cita es confirma un cop pagada la comanda."
+
+msgid "No link yet. For Zoom/Meet/custom, check the manual link in settings."
+msgstr ""
+"Encara no hi ha cap enllaç. Per a Zoom/Meet/personalitzat, comproveu "
+"l'enllaç manual a la configuració."
+
+msgid ""
+"Session credits are only available when you are logged in. Please pay for "
+"this session instead."
+msgstr ""
+"Els crèdits de sessió només estan disponibles quan inicieu sessió. Si us "
+"plau, pagueu per aquesta sessió."
+
+msgid "Appointment set to pending."
+msgstr "Cita fixada com a pendent."
+
+msgid "WhatsApp phone number ID"
+msgstr "ID del número de telèfon de WhatsApp"
+
+msgid ""
+"PN Suite Pro is a separate add-on for the whole PN suite, sold and installed"
+" outside WordPress.org. For PN Tasks Manager it adds:"
+msgstr ""
+"PN Suite Pro és un complement independent per a tota la suite PN, venut i "
+"instal·lat fora de WordPress.org. Per a PN Tasks Manager afegeix:"
+
+msgid "Status must be \"publish\" or \"draft\"."
+msgstr "L'estat ha de ser \"publicar\" o \"esborrany\"."
+
+msgid "Book this slot"
+msgstr "Reserva aquesta ranura"
+
+msgid "Complete your payment to confirm your appointment"
+msgstr "Completa el teu pagament per confirmar la teva cita"
+
+msgid "Appointments can be booked at most %d days in advance."
+msgstr "Les cites es poden reservar com a màxim %d dies d'antelació."
+
+msgid "Booking availability is not public on this site; authenticate first."
+msgstr ""
+"La disponibilitat de reserves no és pública en aquest lloc; autenticar-se "
+"primer."
+
+msgid ""
+"Last error: %s. Check the URL/credentials; the previous busy times keep "
+"blocking until a sync succeeds."
+msgstr ""
+"Últim error: %s. Revisa la URL i les credencials; les hores ocupades "
+"anteriors segueixen bloquejant fins que una sincronització funcioni."
+
+msgid "Booking"
+msgstr "Reserva"
+
+msgid ""
+"Optional. Use international format with country code (for example +34 612 "
+"345 678) if you want a WhatsApp reminder."
+msgstr ""
+"Opcional. Utilitzeu el format internacional amb el codi de país (per exemple"
+" +34 612 345 678) si voleu un recordatori de WhatsApp."
+
+msgid ""
+"PN Tasks Manager free stays complete: every current feature keeps working "
+"without Pro, with nothing locked, time-limited or quota-limited."
+msgstr ""
+"PN Tasks Manager gratuït es manté completa: totes les funcions actuals "
+"segueixen funcionant sense Pro, sense res bloquejat, limitat en el temps o "
+"amb quota limitada."
+
+msgid ""
+"Sessions this product grants as booking credits when bought (for example 5 "
+"or 10). Leave empty for a normal product. A single-session product needs no "
+"credits: link it in Tasks Manager settings instead."
+msgstr ""
+"Sessions que aquest producte concedeix com a crèdits de reserva quan es "
+"compra (per exemple, 5 o 10). Deixar buit per a un producte normal. Un "
+"producte d'una sola sessió no necessita crèdits: enllaça'l a la configuració"
+" del Gestor de tasques."
+
+msgid "Please tick the consent box so we can email you if a slot opens up."
+msgstr ""
+"Marqueu la casella de consentiment perquè us puguem enviar un correu "
+"electrònic si s'obre un espai."
+
+msgid "External calendar sync (read-only)"
+msgstr "Sincronització del calendari extern (només de lectura)"
+
+msgid "Disabled"
+msgstr "Desactivat"
+
+msgid "You do not have permission to do this."
+msgstr "No teniu permís per fer-ho."
+
+msgid ""
+"I agree that my therapist may read these answers to prepare my session. I "
+"understand this does not replace medical care."
+msgstr ""
+"Estic d'acord que el meu terapeuta pugui llegir aquestes respostes per "
+"preparar la meva sessió. Entenc que això no substitueix l'atenció mèdica."
+
+msgid "Join the video call here: %s"
+msgstr "Uneix-te a la videotrucada aquí: %s"
+
+msgid "You do not have permission to add subtasks here."
+msgstr "No teniu permís per afegir subtasques aquí."
+
+msgid "Suite Pro"
+msgstr "Suite Pro"
+
+msgid "AI integrations"
+msgstr "Integracions d'IA"
+
+msgid "Your booking request was received and is awaiting approval."
+msgstr "S'ha rebut la teva sol·licitud de reserva i està pendent d'aprovació."
+
+msgid ""
+"Calendly-style appointment booking interface with availability calendar and "
+"time slots."
+msgstr ""
+"Interfície de reserva de cites d'estil calendari amb calendari de "
+"disponibilitat i franges horàries."
+
+msgid "CalDAV calendar URL (optional)"
+msgstr "URL del calendari CalDAV (opcional)"
+
+msgid "Minimum Booking Notice (hours)"
+msgstr "Avís de reserva mínima (hores)"
+
+msgid "Displays the task list."
+msgstr "Mostra la llista de tasques."
+
+msgid "PN Suite"
+msgstr "Suite PN"
+
+msgid "External Calendar Sync & Waitlist"
+msgstr "Sincronització i llista d'espera del calendari extern"
+
+msgid ""
+"List free appointment slots that can still be booked. Use before offering or"
+" booking a time. Provide either \"date\" for one day or \"start_date\" and "
+"\"end_date\" for a range of up to 31 days. Returns only free slots (date, "
+"start and end time) in the site timezone; it never returns booked "
+"appointments or any personal data. Read-only, no side effects, rate-limited "
+"per IP."
+msgstr ""
+"Enumereu els espais de cites gratuïtes que encara es poden reservar. Fes "
+"servir abans d'oferir o reservar una hora. Proporcioneu \"data\" per a un "
+"dia o \"start_date\" i \"end_date\" durant un interval de fins a 31 dies. "
+"Retorna només els espais lliures (data, hora d'inici i finalització) a la "
+"zona horària del lloc; no retorna mai les cites reservades ni cap dada "
+"personal. Només lectura, sense efectes secundaris, velocitat limitada per "
+"IP."
+
+msgid "Online payment is not available right now. Please try again later."
+msgstr ""
+"El pagament en línia no està disponible ara mateix. Si us plau, torna-ho a "
+"provar més tard."
+
+msgid "That time slot is not available for the waitlist."
+msgstr "Aquesta franja horària no està disponible per a la llista d'espera."
+
+msgid "Pay and book"
+msgstr "Paga i reserva"
+
+msgid "Price"
+msgstr "Preu"
+
+msgid "The waitlist for that slot is full."
+msgstr "La llista d'espera per a aquest espai està plena."
+
+msgid "Order refunded."
+msgstr "Comanda reemborsada."
+
+msgid ""
+"You do not have permission to update this appointment. Please use the link "
+"from your email."
+msgstr ""
+"No teniu permís per actualitzar aquesta cita. Si us plau, utilitzeu l'enllaç"
+" del vostre correu electrònic."
+
+msgid "Buffer after appointment (minutes)"
+msgstr "Buffer després de la cita (minuts)"
+
+msgid "Video call:"
+msgstr "Videotrucada:"
+
+msgid "Appointment Booking (PN Tasks Manager)"
+msgstr "Reserva de cites (gestor de tasques de PN)"
+
+msgid ""
+"How long an offered slot is held for the first person on the waitlist before"
+" it is offered to the next (never past the slot start)."
+msgstr ""
+"Quant de temps es manté una plaça oferta per a la primera persona de la "
+"llista d'espera abans que s'ofereixi a la següent (mai més enllà de l'inici "
+"de l'espai)."
+
+msgid "Booking webhook secret"
+msgstr "Secret del webhook de reserva"
+
+msgid ""
+"The appointment is confirmed; confirmation and reminder emails follow the "
+"site email settings."
+msgstr ""
+"Es confirma la cita; Els correus electrònics de confirmació i recordatori "
+"segueixen la configuració del correu electrònic del lloc."
+
+msgid "The waitlist is not available."
+msgstr "La llista d'espera no està disponible."
+
+msgid "Custom (manual link below)"
+msgstr "Personalitzat (enllaç manual a continuació)"
+
+msgid ""
+"Your appointment on %1$s is held for %2$d minutes while you complete the "
+"payment. If payment is not completed in time, the slot is released."
+msgstr ""
+"La vostra cita a %1$s es manté durant %2$d minuts mentre completeu el "
+"pagament. Si el pagament no es completa a temps, l'espai s'allibera."
+
+msgid ""
+"This slot is full. Leave your email and we will let you know if it opens up;"
+" the slot will be held for you for a limited time."
+msgstr ""
+"Aquesta ranura està plena. Deixa el teu correu electrònic i t'informarem si "
+"s'obre; l'espai es mantindrà durant un temps limitat."
+
+msgid "Your booking is confirmed."
+msgstr "La teva reserva està confirmada."
+
+msgid "Send WhatsApp reminder now"
+msgstr "Envia un recordatori de WhatsApp ara"
+
+msgid "Product per booking instance (optional)"
+msgstr "Producte per instància de reserva (opcional)"
+
+msgid "You are on the waitlist. We will email you if this slot opens up."
+msgstr ""
+"Estàs a la llista d'espera. T'enviarem un correu electrònic si s'obre "
+"aquesta ranura."
+
+msgid "Video-call provider"
+msgstr "Proveïdor de videotrucades"
+
+msgid "Due date"
+msgstr "Data de venciment"
+
+msgid "Invalid date or time."
+msgstr "Data o hora no vàlides."
+
+msgid ""
+"Completing a repeating task creates the next occurrence (daily, weekly or "
+"monthly). Stop after this many occurrences in total; the repeat-until date "
+"also applies."
+msgstr ""
+"Completar una tasca repetida crea la següent ocurrència (diària, setmanal o "
+"mensual). Atureu-vos després d'aquestes moltes ocurrències en total; la data"
+" de repetició fins també s'aplica."
+
+msgid "Public (no login)"
+msgstr "Públic (sense inici de sessió)"
+
+msgid "You do not have permission to update this subtask."
+msgstr "No teniu permís per actualitzar aquesta subtasca."
+
+msgid "CalDAV app password"
+msgstr "Contrasenya de l'aplicació CalDAV"
+
+msgid ""
+"Abilities provided by the PN suite plugins (CRM, MailPN, UsersPN, Tasks, "
+"Cookies, Learning)."
+msgstr ""
+"Habilitats proporcionades pels complements de la suite PN (CRM, MailPN, "
+"UsersPN, Tasks, Cookies, Learning)."
+
+msgid ""
+"Language code of the approved template, exactly as registered in Meta (e.g. "
+"en_US, es, es_ES)."
+msgstr ""
+"Codi d'idioma de la plantilla aprovada, exactament tal com està registrada a"
+" Meta (p. ex. en_US, es, es_ES)."
+
+msgid "You do not have permission to use this ability."
+msgstr "No teniu permís per utilitzar aquesta habilitat."
+
+msgid ""
+"Preparation time blocked before each appointment. Slots that would eat into "
+"this buffer are shown as unavailable and rejected on booking. 0 disables it."
+" Each booking instance can override this in its own configuration."
+msgstr ""
+"Temps de preparació bloquejat abans de cada cita. Les ranures que "
+"s'alimenten d'aquest buffer es mostren com a no disponibles i es rebutgen en"
+" fer la reserva. 0 el desactiva. Cada instància de reserva pot anul·lar-ho "
+"en la seva pròpia configuració."
+
+msgid "Appointment at %s"
+msgstr "Cita a %s"
+
+msgid ""
+"These answers help your therapist prepare your session. They are private, "
+"are only shared with your therapist and are never used for marketing."
+msgstr ""
+"Aquestes respostes ajuden el vostre terapeuta a preparar la vostra sessió. "
+"Són privades, només es comparteixen amb el vostre terapeuta i mai "
+"s'utilitzen per a màrqueting."
+
+msgid "You do not have permission to assign task categories."
+msgstr "No teniu permís per assignar categories de tasques."
+
+msgid ""
+"If you no longer need it, just ignore this email and the slot will be "
+"offered to the next person."
+msgstr ""
+"Si ja no el necessiteu, ignoreu aquest correu electrònic i l'espai s'oferirà"
+" a la següent persona."
+
+msgid ""
+"You have no session credits left. Please pay for this session or buy a pack."
+msgstr ""
+"No et queden cap crèdit de sessió. Si us plau, paga aquesta sessió o compra "
+"un pack."
+
+msgid "%1$s role assigned to %2$d user(s) successfully."
+msgstr "El rol%1$s s'ha assignat correctament als usuaris de %2$d."
+
+msgid "disabled."
+msgstr "discapacitat."
+
+msgid "sessions"
+msgstr "sessions"
+
+msgid "Join waitlist"
+msgstr "Uneix-te a la llista d'espera"
+
+msgid "The availability range is limited to 31 days."
+msgstr "El rang de disponibilitat està limitat a 31 dies."
+
+msgid "WhatsApp reminder sent."
+msgstr "S'ha enviat un recordatori de WhatsApp."
+
+msgid "Payment hold expired."
+msgstr "La retenció de pagament ha caducat."
+
+msgid "Payment was not completed, so the held slot was released."
+msgstr ""
+"El pagament no s'ha completat, de manera que es va alliberar l'espai "
+"retingut."
+
+msgid "Task (PN Tasks Manager)"
+msgstr "Tasca (gestor de tasques de PN)"
+
+msgid ""
+"Leave a field empty to inherit the global setting, or enter 0 to disable "
+"that rule for this booking instance only."
+msgstr ""
+"Deixeu un camp buit per heretar la configuració global o introduïu 0 per "
+"desactivar aquesta regla només per a aquesta instància de reserva."
+
+msgid "You do not have permission to create bookings."
+msgstr "No tens permís per crear reserves."
+
+msgid "This appointment is already confirmed."
+msgstr "Aquesta cita ja està confirmada."
+
+msgid "Public Jitsi server, or your own self-hosted Jitsi domain."
+msgstr "Servidor Jitsi públic o el vostre propi domini Jitsi allotjat."
+
+msgid "Message us on WhatsApp"
+msgstr "Envia'ns un missatge al WhatsApp"
+
+msgid "Joined"
+msgstr "S'ha unit"
+
+msgid "Too many attempts. Please try again later."
+msgstr "Massa intents. Torneu-ho a provar més tard."
+
+msgid ""
+"Name of your approved template in Meta Business Manager. The template body "
+"must have exactly four variables: {{1}} client name, {{2}} date, {{3}} time,"
+" {{4}} video-call or management link. Example: \"Hello {{1}}, this is a "
+"reminder about your appointment on {{2}} at {{3}}. Join or manage it here: "
+"{{4}}\""
+msgstr ""
+"Nom de la vostra plantilla aprovada a Meta Business Manager. El cos de la "
+"plantilla ha de tenir exactament quatre variables: {{1}} nom del client, "
+"{{2}} data, {{3}} hora, {{4}} videotrucada o enllaç de gestió. Exemple: "
+"\"Hola {{1}}, aquest és un recordatori de la vostra cita a {{2}} a {{3}}. "
+"Uneix-te o gestiona'l aquí: {{4}}\""
+
+msgid "Authenticated users only"
+msgstr "Només usuaris autenticats"
+
+msgid ""
+"Email me if this slot opens up. My email is only used for this waitlist and "
+"deleted 30 days after the slot."
+msgstr ""
+"Envieu-me un correu electrònic si s'obre aquesta ranura. El meu correu "
+"electrònic només s'utilitza per a aquesta llista d'espera i s'elimina 30 "
+"dies després de l'espai."
+
+msgid "%1$s, %2$s–%3$s"
+msgstr "%1$s, %2$s–%3$s"
+
+msgid "Completed"
+msgstr "Acabat"
+
+msgid "WhatsApp reminder"
+msgstr "Recordatori de WhatsApp"
+
+msgid "Date must be a valid YYYY-MM-DD date."
+msgstr "La data ha de ser una data vàlida AAAA-MM-DD."
+
+msgid "Buffer After Appointment (minutes)"
+msgstr "Buffer després de la cita (minuts)"
+
+msgid "Payment hold (minutes)"
+msgstr "Retenció de pagament (minuts)"
+
+msgid ""
+"PN Suite Pro is active on this site, so there is nothing to upgrade here."
+msgstr ""
+"PN Suite Pro està actiu en aquest lloc, així que no hi ha res per "
+"actualitzar aquí."
+
+msgid "WhatsApp Reminders & Video Calls"
+msgstr "Recordatoris de WhatsApp i videotrucades"
+
+msgid "Invalid country or year."
+msgstr "País o any no vàlid."
+
+msgid "Your booking for %s is confirmed."
+msgstr "La teva reserva per a %s està confirmada."
+
+msgid "Step %1$d of %2$d"
+msgstr "Pas %1$d de %2$d"
+
+msgid ""
+"Payment for your appointment on %s was not completed, so the slot has been "
+"released. You can book again whenever you are ready."
+msgstr ""
+"El pagament de la vostra cita a %s no s'ha completat, de manera que s'ha "
+"alliberat l'espai. Podeu tornar a reservar quan estigueu preparats."
+
+msgid ""
+"Make this task a subtask of another task you can edit. The parent shows a "
+"checklist with progress."
+msgstr ""
+"Fes d'aquesta tasca una subtasca d'una altra tasca que pots editar. El pare "
+"mostra una llista de verificació amb el progrés."
+
+msgid "there"
+msgstr "allà"
+
+msgid ""
+"Pricing placeholder: plans and pricing will be published at "
+"padresenlanube.com."
+msgstr ""
+"Marcador de posició de preus: els plans i els preus es publicaran a "
+"padresenlanube.com."
+
+msgid "Private iCal URL (Google / Outlook)"
+msgstr "URL privat d'iCal (Google/Outlook)"
+
+msgid "Pending payment"
+msgstr "Pendent de pagament"
+
+msgid ""
+"Automatic WhatsApp reminders use the official WhatsApp Cloud API and an "
+"approved template message; they are off until you save your credentials "
+"below. Without them nothing can be sent automatically: set your business "
+"WhatsApp number and clients get a pre-filled wa.me link in the reminder "
+"email and on their appointment management page instead. Video-call links are"
+" generated when an appointment is confirmed."
+msgstr ""
+"Els recordatoris automàtics de WhatsApp utilitzen l'API oficial de WhatsApp "
+"Cloud i una plantilla de missatge aprovada; estan desactivats fins que deseu"
+" les vostres credencials a continuació. Sense ells, no es pot enviar res "
+"automàticament: configureu el vostre número de WhatsApp empresarial i els "
+"clients rebran un enllaç wa.me preemplenament al correu electrònic de "
+"recordatori i a la pàgina de gestió de cites. Els enllaços de videotrucada "
+"es generen quan es confirma una cita."
+
+msgid "Appointments must be booked at least %d hours in advance."
+msgstr "Les cites s'han de reservar amb almenys %d hores d'antelació."
+
+msgid "Hello,"
+msgstr "hola,"
+
+msgid "Booking availability"
+msgstr "Disponibilitat de reserves"
+
+msgid "Video call & WhatsApp"
+msgstr "Videotrucada i WhatsApp"
+
+msgid "Error importing settings. Please check the file and try again."
+msgstr ""
+"S'ha produït un error en importar la configuració. Comproveu el fitxer i "
+"torneu-ho a provar."
+
+msgid ""
+"Good news: the appointment slot you were waitlisted for, %1$s at %2$s, is "
+"now available. We are holding it for you until %3$s."
+msgstr ""
+"Bones notícies: ja està disponible l'espai per a la cita per al qual estaves"
+" a la llista d'espera, %1$s a %2$s. El tenim per a tu fins a %3$s."
+
+msgid "Agency reports and white-label branding across the suite"
+msgstr "Informes de l'agència i marca blanca a tota la suite"
+
+msgid ""
+"Send a WhatsApp template reminder before each confirmed appointment. "
+"Requires the Cloud API settings below; clients must opt in on the booking "
+"form and give their number in international format (+country code)."
+msgstr ""
+"Envieu un recordatori de plantilla de WhatsApp abans de cada cita "
+"confirmada. Requereix la configuració de l'API del núvol a continuació; els "
+"clients han d'inscriure's al formulari de reserva i donar el seu número en "
+"format internacional (+codi de país)."
+
+msgid ""
+"The phone number ID from your Meta app (WhatsApp > API Setup), not the phone"
+" number itself."
+msgstr ""
+"L'identificador del número de telèfon de la vostra aplicació Meta (WhatsApp "
+"> Configuració de l'API), no el número de telèfon en si."
+
+msgid "WhatsApp reminder hours before appointment"
+msgstr "Recordatori de WhatsApp hores abans de la cita"
+
+msgid "Your booking for %s was created and is awaiting payment."
+msgstr "La teva reserva per a %s s'ha creat i està pendent de pagament."
+
+msgid "A slot opened up: %1$s at %2$s"
+msgstr "S'ha obert una ranura: %1$s a %2$s"
+
+msgid "This appointment cannot be exported."
+msgstr "Aquesta cita no es pot exportar."
+
+msgid "Option 1"
+msgstr "Opció 1"
+
+msgid "What would you like to take away from the session?"
+msgstr "Què t'agradaria treure de la sessió?"
+
+msgid "That slot is still available: you can book it directly."
+msgstr "Aquest espai encara està disponible: podeu reservar-lo directament."
+
+msgid "Hello, this is %s. I have an appointment with you."
+msgstr "Hola, aquest és %s. Tinc una cita amb tu."
+
+msgid "Video call"
+msgstr "Videotrucada"
+
+msgid "Overdue"
+msgstr "Endarrerit"
+
+msgid ""
+"A waitlist slot opened up for you and is being held for a limited time. "
+"Complete your details to book it:"
+msgstr ""
+"S'ha obert una llista d'espera per a tu i es manté durant un temps limitat. "
+"Completa les teves dades per reservar-lo:"
+
+msgid "Scheduled for %s."
+msgstr "Programat per a %s."
+
+msgid ""
+"HTTPS link used for every appointment when the provider is Zoom, Google Meet"
+" or custom (for example your Zoom personal meeting room). It is copied onto "
+"each appointment when it is confirmed, so changing it later does not break "
+"links already sent."
+msgstr ""
+"Enllaç HTTPS utilitzat per a cada cita quan el proveïdor és Zoom, Google "
+"Meet o personalitzat (per exemple, la vostra sala de reunions personal de "
+"Zoom). Es copia a cada cita quan es confirma, de manera que canviar-la més "
+"tard no trenca els enllaços ja enviats."
+
+msgid "Before your session"
+msgstr "Abans de la vostra sessió"
+
+msgid "See PN Suite Pro at padresenlanube.com"
+msgstr "Vegeu PN Suite Pro a padresenlanube.com"
+
+msgid "Too many availability requests. Please try again later."
+msgstr ""
+"Massa sol·licituds de disponibilitat. Si us plau, torna-ho a provar més "
+"tard."
+
+msgid "You have %d session credit."
+msgid_plural "You have %d session credits."
+msgstr[0] "Tens %d crèdit de sessió."
+msgstr[1] "Tens %d crèdits de sessió."
+
+msgid ""
+"Wrap-up time blocked after each appointment. Slots that would eat into this "
+"buffer are shown as unavailable and rejected on booking. 0 disables it. Each"
+" booking instance can override this in its own configuration."
+msgstr ""
+"S'ha bloquejat el temps d'acabament després de cada cita. Les ranures que "
+"s'alimenten d'aquest buffer es mostren com a no disponibles i es rebutgen en"
+" fer la reserva. 0 el desactiva. Cada instància de reserva pot anul·lar-ho "
+"en la seva pròpia configuració."
+
+msgid "not synced yet (runs hourly by WP Cron)."
+msgstr "encara no s'ha sincronitzat (s'executa cada hora per WP Cron)."
+
+msgid "Use 1 session credit"
+msgstr "Utilitza 1 crèdit de sessió"
+
+msgid "The client did not opt in to WhatsApp reminders."
+msgstr "El client no va activar els recordatoris de WhatsApp."
+
+msgid "Name (optional)"
+msgstr "Nom (opcional)"
+
+msgid "Select a full slot above to join its waitlist."
+msgstr ""
+"Seleccioneu un espai complet a dalt per unir-vos a la seva llista d'espera."
+
+msgid "Your held appointment was released"
+msgstr "La teva cita reservada s'ha donat a conèixer"
+
+msgid "Disabled (free bookings)"
+msgstr "Discapacitat (reserves gratuïtes)"
+
+msgid "Session pack products (optional)"
+msgstr "Productes del paquet de sessió (opcional)"
+
+msgid "WhatsApp appointment reminders"
+msgstr "Recordatoris de cites per WhatsApp"
+
+msgid "Renders the PN Tasks Manager calendar."
+msgstr "Mostra el calendari del Gestor de tasques de PN."
+
+msgid ""
+"Your WhatsApp number in international format, including country code. "
+"Clients get a pre-filled wa.me link to this number in the reminder email and"
+" on their appointment management page. This link works without Cloud API "
+"credentials, but the client has to tap it: it cannot send anything by "
+"itself."
+msgstr ""
+"El vostre número de WhatsApp en format internacional, inclòs el codi de "
+"país. Els clients reben un enllaç wa.me emplenat prèviament a aquest número "
+"al correu electrònic de recordatori i a la pàgina de gestió de cites. Aquest"
+" enllaç funciona sense les credencials de l'API de núvol, però el client "
+"l'ha de tocar: no pot enviar res per si mateix."
+
+msgid "Book with session credits"
+msgstr "Reserva amb crèdits de sessió"
+
+msgid ""
+"When enabled and a session product is set below, every booking must be paid "
+"(single session, pack or credit) before it is confirmed."
+msgstr ""
+"Quan està activat i s'estableix un producte de sessió a continuació, cada "
+"reserva s'ha de pagar (sessió única, paquet o crèdit) abans de confirmar-la."
+
+msgid "Too many booking attempts. Please try again later."
+msgstr "Massa intents de reserva. Si us plau, torna-ho a provar més tard."
+
+msgid ""
+"Days the granted credits stay valid. Empty or 0 means they never expire."
+msgstr ""
+"Dies que romanen vàlids els crèdits concedits. Buit o 0 significa que mai "
+"caduquen."
+
+msgid "Payment"
+msgstr "Pagament"
+
+msgid "Your booking was created."
+msgstr "S'ha creat la teva reserva."
+
+msgid "Waitlist Entry"
+msgstr "Entrada a la llista d'espera"
+
+msgid "Enabled (payment required)"
+msgstr "Activat (requereix pagament)"
+
+msgid "WhatsApp Graph API version"
+msgstr "Versió de l'API de WhatsApp Graph"
+
+msgid ""
+"One licence for the whole suite (1, 5 or unlimited sites), with signed "
+"updates from padresenlanube.com"
+msgstr ""
+"Una llicència per a tota la suite (1, 5 o llocs il·limitats), amb "
+"actualitzacions signades de padresenlanube.com"
+
+msgid "Buy a session pack"
+msgstr "Compra un paquet de sessions"
+
+msgid "%1$s role removed from %2$d user(s) successfully."
+msgstr "El rol%1$s s'ha eliminat correctament dels usuaris de %2$d."
+
+msgid "end_date must not be before start_date."
+msgstr "end_date no ha de ser anterior a start_date."
+
+msgid "Displays a single task contextually."
+msgstr "Mostra una única tasca contextualment."
+
+msgid "Subtasks: %1$d/%2$d (%3$d%%)"
+msgstr "Subtasques: %1$d/%2$d (%3$d%%)"
+
+msgid "Add a subtask..."
+msgstr "Afegeix una subtasca..."
+
+msgid ""
+"Appointments can be booked at most this many days ahead. Later dates are "
+"shown as unavailable and rejected on booking. 0 means no limit. Each booking"
+" instance can override this in its own configuration."
+msgstr ""
+"Les cites es poden reservar com a molt amb molts dies d'antelació. Les dates"
+" posteriors es mostren com a no disponibles i es rebutgen a la reserva. 0 "
+"significa sense límit. Cada instància de reserva pot anul·lar-ho en la seva "
+"pròpia configuració."
+
+msgid ""
+"Create a PN Tasks Manager task. Use when the user asks to add a task, to-do "
+"or assignment for themselves or their team. Returns the new task id and its "
+"stored fields. Side effects: creates the task and emails the assigned users "
+"(assignment notification). Requires an authenticated user who can create "
+"tasks."
+msgstr ""
+"Creeu una tasca del gestor de tasques de PN. Utilitzeu-lo quan l'usuari "
+"demani afegir una tasca, una tasca o una tasca per a ell o el seu equip. "
+"Retorna el nou identificador de la tasca i els seus camps emmagatzemats. "
+"Efectes secundaris: crea la tasca i envia un correu electrònic als usuaris "
+"assignats (notificació d'assignació). Requereix un usuari autenticat que "
+"pugui crear tasques."
+
+msgid "Error installing plugin. Please try again."
+msgstr ""
+"S'ha produït un error en instal·lar el connector. Si us plau, torna-ho a "
+"provar."
+
+msgid "WhatsApp template name"
+msgstr "Nom de la plantilla de WhatsApp"
+
+msgid ""
+"One per line: product_id=credits or product_id=credits:expiry_days (for "
+"example 124=5:90 grants 5 credits valid 90 days). Packs are offered in the "
+"booking review step and can also be bought in the shop; credits are granted "
+"when the order is paid. You can also set credits on the product itself under"
+" Products > General > PN session credits."
+msgstr ""
+"Un per línia: product_id=credits o product_id=credits:expiry_days (per "
+"exemple, 124=5:90 atorga 5 crèdits vàlids 90 dies). Els paquets s'ofereixen "
+"en el pas de revisió de la reserva i també es poden comprar a la botiga; Els"
+" crèdits s'atorguen quan es paga la comanda. També podeu establir crèdits al"
+" producte en si a Productes > General > Crèdits de sessió PN."
+
+msgid ""
+"A video-call link is generated when an appointment is confirmed and included"
+" in the confirmation and reminder emails, the calendar (.ics) file and the "
+"appointment management page. Jitsi creates a unique room per appointment "
+"with no account or keys. Zoom and Google Meet use the single manual link "
+"below for every appointment: creating unique meetings would need OAuth "
+"access to your Zoom/Google account, which this plugin does not collect."
+msgstr ""
+"Es genera un enllaç de videotrucada quan es confirma una cita i s'inclou als"
+" correus electrònics de confirmació i recordatori, al fitxer de calendari "
+"(.ics) i a la pàgina de gestió de cites. Jitsi crea una sala única per cita "
+"sense compte ni claus. Zoom i Google Meet utilitzen l'enllaç manual únic a "
+"continuació per a cada cita: la creació de reunions úniques necessitaria "
+"accés OAuth al vostre compte de Zoom/Google, que aquest connector no recull."
+
+msgid "(error: %s)"
+msgstr "(error: %s)"
+
+msgid "The next credits expire on %s."
+msgstr "Els propers crèdits caduquen el %s."
+
+msgid "credits left"
+msgstr "crèdits restants"
+
+msgid ""
+"Master switch for abilities, REST endpoints, llms.txt, booking structured "
+"data and the outgoing webhook."
+msgstr ""
+"Interruptor principal per a habilitats, punts finals REST, llms.txt, dades "
+"estructurades de reserva i el webhook de sortida."
+
+msgid "Booking Rules for This Instance"
+msgstr "Normes de reserva per a aquesta instància"
+
+msgid "Your booking request for %s was received and is awaiting approval."
+msgstr ""
+"S'ha rebut la teva sol·licitud de reserva per a %s i està pendent "
+"d'aprovació."
+
+msgid "PN session credits (pack)"
+msgstr "Crèdits de sessió PN (pack)"
+
+msgid "Admin-only ranking by completed task hours."
+msgstr ""
+"Classificació només per a administradors per hores de tasca completades."
+
+msgid ""
+"Could not join the waitlist. Please check your email and consent, and try "
+"again."
+msgstr ""
+"No s'ha pogut unir a la llista d'espera. Si us plau, comproveu el vostre "
+"correu electrònic i el vostre consentiment i torneu-ho a provar."
+
+msgid "Maximum Booking Advance (days)"
+msgstr "Màxim de reserva anticipada (dies)"
+
+msgid "Phone (WhatsApp)"
+msgstr "Telèfon (WhatsApp)"
+
+msgid ""
+"Appointments must start at least this many hours from now. Earlier slots are"
+" hidden and rejected on booking. 0 disables it. Each booking instance can "
+"override this in its own configuration."
+msgstr ""
+"Les cites han de començar com a mínim a partir d'ara. Els slots anteriors "
+"s'oculten i es rebutgen en fer la reserva. 0 el desactiva. Cada instància de"
+" reserva pot anul·lar-ho en la seva pròpia configuració."
+
+msgid "Send me a WhatsApp reminder about this appointment."
+msgstr "Envia'm un recordatori per WhatsApp sobre aquesta cita."
+
+msgid "Create booking"
+msgstr "Crea una reserva"
+
+msgid ""
+"Charge for appointments with WooCommerce: the visitor picks date and time in"
+" the calendar, reviews the booking, then pays in the cart/checkout as the "
+"last step. The slot is held while they pay and confirmed when the order is "
+"paid. Session packs grant credits the client spends on later bookings. "
+"Requires WooCommerce; without it bookings stay free as before."
+msgstr ""
+"Càrrec per les cites amb WooCommerce: el visitant tria la data i l'hora al "
+"calendari, revisa la reserva i després paga al carretó/pagament com a darrer"
+" pas. L'espai es manté mentre paguen i es confirma quan es paga la comanda. "
+"Els paquets de sessions atorguen crèdits que el client gasta en reserves "
+"posteriors. Requereix WooCommerce; sense ell les reserves queden gratuïtes "
+"com abans."
+
+msgid "This appointment is already pending."
+msgstr "Aquesta cita ja està pendent."
+
+msgid "Booking Waitlist"
+msgstr "Llista d'espera de reserva"
+
+msgid ""
+"Block booking slots with the busy times from your own calendar (read-only: "
+"nothing is written back, and only busy start/end times are stored, never "
+"event titles or attendees). Sync runs hourly by WP Cron; the last result and"
+" any error are shown at the top of this screen. The waitlist lets visitors "
+"join a queue for a full slot and emails the first person when a cancellation"
+" frees it, holding the slot until the offer expires."
+msgstr ""
+"Bloqueja els espais de reserva amb les hores ocupades del teu propi "
+"calendari (només de lectura: no es torna a escriure res i només "
+"s'emmagatzemen les hores d'inici i finalització ocupades, mai els títols "
+"d'esdeveniments ni els assistents). La sincronització s'executa cada hora "
+"per WP Cron; l'últim resultat i qualsevol error es mostren a la part "
+"superior d'aquesta pantalla. La llista d'espera permet als visitants unir-se"
+" a una cua per obtenir un espai complet i enviar un correu electrònic a la "
+"primera persona quan una cancel·lació l'allibera, mantenint l'espai fins que"
+" caduqui l'oferta."
+
+msgid "The link is generated when the appointment is confirmed."
+msgstr "L'enllaç es genera quan es confirma la cita."
+
+msgid "You do not have permission to assign tasks to other users."
+msgstr "No teniu permís per assignar tasques a altres usuaris."
+
+msgid "Create task"
+msgstr "Crea una tasca"
+
+msgid "Waitlist: %1$s at %2$s"
+msgstr "Llista d'espera: %1$s a %2$s"
+
+msgid ""
+"Stored encrypted (requires the PHP sodium extension), shown masked, and "
+"never included in settings export/import. Leave the masked value untouched "
+"to keep the current token; clear the field to remove it. Use a permanent "
+"token from a Meta system user, not the temporary 24-hour token."
+msgstr ""
+"S'emmagatzema xifrat (requereix l'extensió de sodi PHP), es mostra "
+"emmascarat i mai s'inclou a la configuració d'exportació/importació. Deixeu "
+"el valor emmascarat sense tocar per mantenir el testimoni actual; esborra el"
+" camp per eliminar-lo. Utilitzeu un testimoni permanent d'un usuari del "
+"sistema Meta, no el testimoni temporal de 24 hores."
+
+msgid "One or more assignee user IDs do not exist."
+msgstr "No existeixen un o més identificadors d'usuari assignat."
+
+msgid "Button text"
+msgstr "Text del botó"
+
+msgid ""
+"The client phone is not in international format (+country code), so nothing "
+"will be sent."
+msgstr ""
+"El telèfon del client no està en format internacional (+codi de país), així "
+"que no s'enviarà res."
+
+msgid "Last sent %s."
+msgstr "Últim enviament %s."
+
+msgid ""
+"Hello %1$s, this is %2$s. This is a reminder about your appointment on %3$s "
+"at %4$s."
+msgstr ""
+"Hola %1$s, aquest és %2$s. Aquest és un recordatori de la vostra cita a %3$s"
+" a %4$s."
+
+msgid "No parent task"
+msgstr "Cap tasca dels pares"
+
+msgid "Time must be HH:MM."
+msgstr "L'hora ha de ser HH:MM."
+
+msgid "WhatsApp template language"
+msgstr "Idioma de la plantilla de WhatsApp"
+
+msgid "Calendar (PN Tasks Manager)"
+msgstr "Calendari (gestor de tasques de PN)"
+
+msgid ""
+"Secret used to sign webhook deliveries. Stored encrypted, shown masked, and "
+"never included in settings export/import. Leave the masked value untouched "
+"to keep the current secret; clear the field to remove it."
+msgstr ""
+"Secret utilitzat per signar lliuraments de webhook. Emmagatzemat xifrat, "
+"mostrat emmascarat i mai inclòs a la configuració d'exportació/importació. "
+"Deixeu el valor emmascarat sense tocar per mantenir el secret actual; "
+"esborra el camp per eliminar-lo."
+
+msgid "Join video call"
+msgstr "Uneix-te a la videotrucada"
+
+msgid "Permanent access token"
+msgstr "Token d'accés permanent"
+
+msgid "Occupation"
+msgstr "Ocupació"
+
+msgid "Message the client on WhatsApp (manual)"
+msgstr "Envia un missatge al client per WhatsApp (manual)"
+
+msgid "After adding the session to the cart"
+msgstr "Després d'afegir la sessió al carro"
+
+msgid "Task category not found."
+msgstr "No s'ha trobat la categoria de tasca."
+
+msgid "Leave this field empty"
+msgstr "Deixa aquest camp buit"
+
+msgid "Pro active"
+msgstr "Pro actiu"
+
+msgid ""
+"Book an appointment in a free slot (check pn/booking-availability first). "
+"Side effects: creates the appointment and sends the confirmation/request "
+"emails and reminder configured on the site; if the booking instance requires"
+" approval, the appointment is created as pending and only the admin is "
+"notified. Approval, notification addresses and schedule are resolved server-"
+"side from the saved booking configuration and cannot be set by the caller. "
+"Requires an authenticated user who can create appointments. Rate-limited "
+"like the public booking form."
+msgstr ""
+"Reserveu una cita en un espai lliure (consulteu primer PN/booking-"
+"availability). Efectes secundaris: crea la cita i envia els correus "
+"electrònics de confirmació/sol·licitud i el recordatori configurats al lloc;"
+" si la instància de reserva requereix aprovació, la cita es crea com a "
+"pendent i només es notifica a l'administrador. L'aprovació, les adreces de "
+"notificació i la programació es resolen al costat del servidor des de la "
+"configuració de reserva desada i la persona que truca no pot configurar-la. "
+"Requereix un usuari autenticat que pugui crear cites. Tarifa limitada com el"
+" formulari de reserva pública."
+
+msgid "Select your age range"
+msgstr "Seleccioneu el vostre interval d'edat"
+
+msgid ""
+"You do not have permission to publish tasks; create it as a draft instead."
+msgstr "No teniu permís per publicar tasques; creeu-lo com a esborrany."
+
+msgid "Maximum booking advance (days)"
+msgstr "Anticipació màxima de reserva (dies)"
+
+msgid "Buffer Before Appointment (minutes)"
+msgstr "Buffer abans de la cita (minuts)"
+
+msgid "Booking created"
+msgstr "Reserva creada"
+
+msgid "WhatsApp access token"
+msgstr "Token d'accés de WhatsApp"
+
+msgid "Appointment booking"
+msgstr "Reserva de cita"
+
+msgid ""
+"Direct URL of one CalDAV calendar collection, with the username and an app "
+"password below (basic auth: Nextcloud, ownCloud, Fastmail, ...). There is no"
+" CalDAV discovery and no OAuth, so Google, Outlook and iCloud calendars must"
+" use the private iCal URL above instead. Stored encrypted and masked like "
+"the iCal URL. HTTPS only, port 443."
+msgstr ""
+"URL directe d'una col·lecció de calendari CalDAV, amb el nom d'usuari i la "
+"contrasenya de l'aplicació a continuació (autenticació bàsica: Nextcloud, "
+"ownCloud, Fastmail, ...). No hi ha descobriment de CalDAV ni OAuth, de "
+"manera que els calendaris de Google, Outlook i iCloud han d'utilitzar l'URL "
+"privat d'iCal anterior. Emmagatzemat xifrat i emmascarat com l'URL d'iCal. "
+"Només HTTPS, port 443."
+
+msgid ""
+"Graph API version used for sending. Leave as is unless Meta tells you to "
+"move to a newer version."
+msgstr ""
+"Versió de l'API Graph utilitzada per a l'enviament. Deixeu-lo tal com està "
+"tret que Meta us digui que aneu a una versió més nova."
+
+msgid "Hello, this is %1$s. I have an appointment on %2$s at %3$s."
+msgstr "Hola, aquest és %1$s. Tinc una cita a %2$s a %3$s."
+
+msgid "That session pack is not available. Please choose another option."
+msgstr ""
+"Aquest paquet de sessions no està disponible. Si us plau, trieu una altra "
+"opció."
+
+msgid "Over 80"
+msgstr "Més de 80"
+
+msgid "What brings you to Reset & Grow?"
+msgstr "Què et porta a Reset & Grow?"
+
+msgid "Authentication required. Use a WordPress Application Password."
+msgstr "Cal autenticació. Utilitzeu una contrasenya d'aplicació de WordPress."
+
+msgid "Age range"
+msgstr "Rang d'edat"
+
+msgid "Displays a list of public tasks users can join."
+msgstr "Mostra una llista de tasques públiques que els usuaris poden unir."
+
+msgid "Add to calendar (.ics)"
+msgstr "Afegeix al calendari (.ics)"
+
+msgid "Task List (PN Tasks Manager)"
+msgstr "Llista de tasques (Gestor de tasques de PN)"
+
+msgid "Dates must be valid YYYY-MM-DD dates."
+msgstr "Les dates han de ser dates vàlides AAAA-MM-DD."
+
+msgid "You do not have permission to download this appointment."
+msgstr "No teniu permís per descarregar aquesta cita."
+
+msgid "CalDAV username"
+msgstr "Nom d'usuari CalDAV"
+
+msgid ""
+"ID of the WooCommerce product that pays for one session (create it under "
+"Products; a virtual product works best). Its price is shown in the booking "
+"calendar and charged in the cart."
+msgstr ""
+"ID del producte WooCommerce que paga una sessió (creeu-lo a Productes; un "
+"producte virtual funciona millor). El seu preu es mostra al calendari de "
+"reserves i es cobra al carretó."
+
+msgid "PN credit expiry (days)"
+msgstr "Caducitat del crèdit PN (dies)"
+
+msgid ""
+"Google Calendar: Settings > your calendar > Integrate calendar > \"Secret "
+"address in iCal format\". Outlook: Settings > Calendar > Shared calendars > "
+"Publish a calendar > ICS link. Anyone with this URL can read that calendar, "
+"so it is stored encrypted (requires the PHP sodium extension), shown masked,"
+" and never included in settings export/import. Leave the masked value "
+"untouched to keep it; clear the field to remove it. HTTPS only."
+msgstr ""
+"Google Calendar: Configuració > el vostre calendari > Integrar calendari > "
+"\"Adreça secreta en format iCal\". Outlook: Configuració > Calendari > "
+"Calendaris compartits > Publica un calendari > Enllaç ICS. Qualsevol persona"
+" amb aquesta URL pot llegir aquest calendari, de manera que s'emmagatzema "
+"encriptat (requereix l'extensió PHP sodium), es mostra emmascarat i mai "
+"s'inclou a la configuració d'exportació/importació. Deixeu el valor "
+"emmascarat intacte per mantenir-lo; esborra el camp per eliminar-lo. Només "
+"HTTPS."
+
+msgid "Join the video call: %s"
+msgstr "Uneix-te a la videotrucada: %s"
+
+msgid "Video calls are disabled in settings."
+msgstr "Les videotrucades estan desactivades a la configuració."
+
+msgid "Could not send. Check the status and error code, then reload."
+msgstr ""
+"No s'ha pogut enviar. Comproveu l'estat i el codi d'error i, a continuació, "
+"torneu a carregar."
+
+msgid "Go to checkout"
+msgstr "Vés a la caixa"
+
+msgid "Set Pending"
+msgstr "Establir pendent"
+
+msgid ""
+"Use an app password, not your main account password. Stored encrypted, shown"
+" masked, and never included in settings export/import."
+msgstr ""
+"Utilitzeu una contrasenya d'aplicació, no la contrasenya del vostre compte "
+"principal. Emmagatzemat xifrat, mostrat emmascarat i mai inclòs a la "
+"configuració d'exportació/importació."
+
+msgid "Manage your appointment: %s"
+msgstr "Gestiona la teva cita: %s"
+
+msgid "You do not have permission to create tasks."
+msgstr "No teniu permís per crear tasques."
+
+msgid "Jitsi domain"
+msgstr "Domini Jitsi"
+
+msgid "Zoom (manual link below)"
+msgstr "Zoom (enllaç manual a continuació)"
+
+msgid "Booking confirmed"
+msgstr "Reserva confirmada"
+
+msgid "Public AI read access"
+msgstr "Accés públic de lectura d'IA"
+
+msgid "Sync now"
+msgstr "Sincronitza ara"
+
+msgid "Google Meet (manual link below)"
+msgstr "Google Meet (enllaç manual a continuació)"
+
+msgid ""
+"Visitors can join the waitlist for a full slot with their email and explicit"
+" consent. When a cancellation frees the slot, the first person is emailed an"
+" offer link and the slot is held for them until the offer expires; then the "
+"next person is offered. Entries are visible under Booking Waitlist and "
+"deleted 30 days after the slot. Offer emails require email notifications to "
+"be enabled."
+msgstr ""
+"Els visitants poden unir-se a la llista d'espera per obtenir un espai "
+"complet amb el seu correu electrònic i consentiment explícit. Quan una "
+"cancel·lació allibera l'espai, a la primera persona se li envia un enllaç "
+"d'oferta per correu electrònic i l'espai es manté fins que caduca l'oferta; "
+"llavors s'ofereix la següent persona. Les entrades són visibles a la llista "
+"d'espera de reserva i s'eliminen 30 dies després de l'espai. Els correus "
+"electrònics d'oferta requereixen que les notificacions per correu electrònic"
+" estiguin activades."
+
+msgid "Paid Bookings (WooCommerce)"
+msgstr "Reserves de pagament (WooCommerce)"
+
+msgid "Could not create the subtask."
+msgstr "No s'ha pogut crear la subtasca."
+
+msgid "Waitlist offer expiry (hours)"
+msgstr "Caducitat de l'oferta de llista d'espera (hores)"
+
+msgid ""
+"HTTPS endpoint that receives a signed POST when a booking is created (event "
+"booking.created, header X-PN-Signature: sha256=<HMAC of the JSON body>). The"
+" payload contains no personal data. Requires the secret below; leave empty "
+"to disable."
+msgstr ""
+"Punt final HTTPS que rep un POST signat quan es crea una reserva "
+"(esdeveniment booking.created, capçalera X-PN-Signature: sha256=<HMAC of the"
+" JSON body>). La càrrega útil no conté dades personals. Requereix el secret "
+"a continuació; deixar buit per desactivar."
+
+msgid "Business WhatsApp number (wa.me fallback)"
+msgstr "Número de WhatsApp empresarial (wa.me alternativa)"
+
+msgid "Appointment on %1$s at %2$s"
+msgstr "Cita a %1$s a %2$s"
+
+msgid "Joinable Tasks (PN Tasks Manager)"
+msgstr "Tasques que es poden unir (gestor de tasques de PN)"
+
+msgid "Where the visitor lands as the last step of the booking flow."
+msgstr "On aterra el visitant com a darrer pas del flux de reserva."
+
+msgid ""
+"The appointment is pending approval; the admin has been notified and the "
+"visitor will be emailed once it is decided."
+msgstr ""
+"El nomenament està pendent d'aprovació; l'administrador ha estat notificat i"
+" el visitant rebrà un correu electrònic un cop es decideixi."
+
+msgid "Hello %1$s, this is %2$s."
+msgstr "Hola %1$s, aquest és %2$s."
+
+msgid "Sending..."
+msgstr "Enviant..."
+
+msgid "Subtasks"
+msgstr "Subtasques"
+
+msgid "Join the waitlist"
+msgstr "Uneix-te a la llista d'espera"
+
+msgid "Maximum occurrences (0 = no limit)"
+msgstr "Màxim d'ocurrències (0 = sense límit)"
+
+msgid "Priority support"
+msgstr "Suport prioritari"
+
+msgid "Jitsi (automatic unique room, no keys needed)"
+msgstr "Jitsi (habitació única automàtica, no cal clau)"
+
+msgid "Error exporting settings. Please try again."
+msgstr ""
+"S'ha produït un error en exportar la configuració. Si us plau, torna-ho a "
+"provar."
+
+msgid "Pay for this session"
+msgstr "Paga per aquesta sessió"
+
+msgid "Booked under the name %s."
+msgstr "Reservat amb el nom %s."
+
+msgid ""
+"Busy times from the calendar(s) below block booking availability. Requires "
+"at least one source below and WP Cron running."
+msgstr ""
+"Les hores ocupades dels calendaris següents bloquegen la disponibilitat de "
+"reserves. Requereix almenys una font a continuació i WP Cron en "
+"funcionament."
+
+msgid ""
+"One per line: shortcode_id=product_id, to charge a different product "
+"(service) per booking calendar. Instances not listed use the single-session "
+"product above."
+msgstr ""
+"Un per línia: shortcode_id=product_id, per cobrar un producte (servei) "
+"diferent per calendari de reserva. Les instàncies no enumerades utilitzen el"
+" producte d'una sola sessió anterior."
+
+msgid "%1$d/%2$d done (%3$d%%)"
+msgstr "%1$d/%2$d fet (%3$d%%)"
+
+msgid "Inherit global"
+msgstr "Heretar global"
+
+msgid "Require WooCommerce payment to book"
+msgstr "Requereix el pagament de WooCommerce per reservar"
+
+msgid "You must be logged in."
+msgstr "Has d'estar connectat."
+
+msgid "Users Ranking (PN Tasks Manager)"
+msgstr "Classificació d'usuaris (Gestor de tasques PN)"
+
+msgid "Minimum booking notice (hours)"
+msgstr "Avís de reserva mínima (hores)"
+
+msgid "Slot"
+msgstr "Ranura"
+
+msgid "External calendar sync:"
+msgstr "Sincronització del calendari extern:"
+
+msgid "Buffer before appointment (minutes)"
+msgstr "Buffer abans de la cita (minuts)"
+
+msgid "Default title"
+msgstr "Títol per defecte"
+
+msgid "A task title is required."
+msgstr "Cal un títol de tasca."
+
+msgid ""
+"Booking availability (free slots only, never personal data), the abilities "
+"index and /llms.txt. Turn off to require authentication for all of them."
+msgstr ""
+"Disponibilitat de reserves (només espais gratuïts, mai dades personals), "
+"l'índex d'habilitats i /llms.txt. Desactiveu-los per requerir l'autenticació"
+" per a tots ells."
+
+msgid "Status: %s"
+msgstr "Estat: %s"
+
+msgid "Straight to checkout"
+msgstr "Directe a la caixa"
+
+msgid "Shared secret for signing"
+msgstr "Secret compartit per signar"
+
+msgid "Single-session WooCommerce product ID"
+msgstr "Identificador de producte WooCommerce d'una sola sessió"
+
+msgid "This appointment is already cancelled."
+msgstr "Aquesta cita ja està cancel·lada."
+
+msgid "Error activating plugin. Please try again."
+msgstr ""
+"S'ha produït un error en activar el connector. Si us plau, torna-ho a "
+"provar."
+
+msgid "Provide \"date\", or both \"start_date\" and \"end_date\"."
+msgstr "Proporcioneu \"data\" o \"data_inici\" i \"data_final\"."
+
+msgid "Your booking was created and is awaiting payment."
+msgstr "La teva reserva s'ha creat i està pendent de pagament."
+
+msgid "Default content"
+msgstr "Contingut per defecte"
+
+msgid "You do not have permission to modify appointments."
+msgstr "No teniu permís per modificar les cites."
+
+msgid ""
+"Let AI agents and automation tools discover and safely use bookings and "
+"tasks: WordPress Abilities API, REST endpoints under /wp-json/pn/v1 "
+"(discovery at /wp-json/pn/v1/abilities, OpenAPI at /wp-"
+"json/pn/v1/openapi.json), /llms.txt and a signed booking.created webhook. "
+"Write operations always require an authenticated user (Application Password)"
+" with the matching capability. AI crawlers are not blocked by default; to "
+"opt out, disallow them in your robots.txt and switch public read off here."
+msgstr ""
+"Permet que els agents d'IA i les eines d'automatització descobreixin i "
+"utilitzin de manera segura les reserves i les tasques: API de WordPress "
+"Abilities, punts finals REST a /wp-json/pn/v1 (descobriment a /wp-"
+"json/pn/v1/abilities, OpenAPI a /wp-json/pn/v1/openapi.json), /llms signed "
+"booking. Les operacions d'escriptura requereixen sempre un usuari autenticat"
+" (contrasenya d'aplicació) amb la capacitat de concordar. Els rastrejadors "
+"d'IA no estan bloquejats per defecte; per desactivar-lo, no permeteu-los al "
+"vostre robots.txt i desactiveu la lectura pública aquí."
+
+msgid ""
+"Logged-in clients with credits can book spending one credit instead of "
+"paying. Show the balance anywhere with the [pn-tasks-manager-session-"
+"credits] shortcode."
+msgstr ""
+"Els clients registrats amb crèdits poden reservar una despesa en lloc de "
+"pagar. Mostra el saldo a qualsevol lloc amb el codi curt[pn-tasks-manager-"
+"session-credits]."
+
+msgid ""
+"How long the slot is held while the visitor pays. If the order is not paid "
+"in time (or fails/is cancelled), the appointment is released and the slot "
+"opens again."
+msgstr ""
+"Quant de temps es manté la ranura mentre el visitant paga. Si la comanda no "
+"es paga a temps (o falla/s'anul·la), la cita s'allibera i s'obre de nou "
+"l'espai."
+
+msgid "Invalid subtask."
+msgstr "Subtasca no vàlida."
+
+msgid "We could not add the session to your cart. Please try again."
+msgstr ""
+"No hem pogut afegir la sessió al vostre carretó. Si us plau, torna-ho a "
+"provar."
+
+msgid "Only confirmed appointments get reminders."
+msgstr "Només les cites confirmades reben recordatoris."
+
+msgid "Log in to see your session credits."
+msgstr "Inicieu sessió per veure els vostres crèdits de sessió."
+
+msgid ""
+"Send the WhatsApp reminder this many hours before the appointment (default: "
+"24). Appointments booked inside that window are reminded a few minutes after"
+" booking."
+msgstr ""
+"Envieu el recordatori de WhatsApp moltes hores abans de la cita (per "
+"defecte: 24). Les cites reservades dins d'aquesta finestra es recorden uns "
+"minuts després de la reserva."
+
+msgid "Admin Notes"
+msgstr "Notes d'administració"
+
+msgid "Admin mode toggle on the booking calendar"
+msgstr "Interruptor de mode administrador al calendari de reserves"
+
+msgid "Age range:"
+msgstr "Rang d'edat:"
+
+msgid "Appointment Price"
+msgstr "Preu de la cita"
+
+msgid ""
+"Appointments booked here belong to this user. Several calendars can run on "
+"the same site, each with its own owner, schedule and notifications; the "
+"owner only sees their own appointments."
+msgstr ""
+"Les cites reservades aquí pertanyen a aquest usuari. Poden funcionar "
+"diversos calendaris al mateix lloc, cadascun amb la seva propietària, horari"
+" i avisos; la propietària només veu les seves cites."
+
+msgid ""
+"Ask age range, occupation, reason for coming and what they would like to "
+"take away, with explicit consent. Answers are private and only visible to "
+"admins and the calendar owner."
+msgstr ""
+"Pregunta rang d'edat, ocupació, motiu de la visita i què li agradaria "
+"emportar-se, amb consentiment explícit. Les respostes són privades i només "
+"visibles per a administració i la propietària del calendari."
+
+msgid "Available Slots"
+msgstr "Forats disponibles"
+
+msgid "Calendar Owner (Therapist)"
+msgstr "Propietària del calendari (terapeuta)"
+
+msgid "Custom Fields"
+msgstr "Camps personalitzats"
+
+msgid "Edit page"
+msgstr "Edita la pàgina"
+
+msgid "Enable Payment"
+msgstr "Activa el pagament"
+
+msgid "Global: %s"
+msgstr "Global: %s"
+
+msgid "Global: disabled"
+msgstr "Global: desactivat"
+
+msgid "Global: enabled"
+msgstr "Global: activat"
+
+msgid "Invalid date."
+msgstr "Data no vàlida."
+
+msgid "No appointments for this date."
+msgstr "No hi ha cites per a aquesta data."
+
+msgid "No appointments to export."
+msgstr "No hi ha cites per exportar."
+
+msgid "No appointments to sync."
+msgstr "No hi ha cites per sincronitzar."
+
+msgid "No available slots for this date."
+msgstr "No hi ha forats disponibles per a aquesta data."
+
+msgid "No owner (shared calendar)"
+msgstr "Sense propietària (calendari compartit)"
+
+msgid "Note saved successfully."
+msgstr "Nota desada correctament."
+
+msgid "Occupation:"
+msgstr "Ocupació:"
+
+msgid ""
+"Optional. If set, this WC product will be added to the order. Leave 0 for a "
+"fee-based order."
+msgstr ""
+"Opcional. Si ho indiques, aquest producte de WooCommerce s'afegirà a la "
+"comanda. Deixa-ho en 0 per a una comanda amb import lliure."
+
+msgid ""
+"Please complete the pre-session form and accept that your therapist may read"
+" your answers."
+msgstr ""
+"Completa el formulari previ a la sessió i accepta que la teva terapeuta "
+"pugui llegir les teves respostes."
+
+msgid "Pre-session Intake"
+msgstr "Formulari previ a la sessió"
+
+msgid "Pre-session Intake Form"
+msgstr "Formulari previ a la sessió"
+
+msgid "Price for this booking instance. Overrides the global setting."
+msgstr "Preu per a aquesta instància de reserva. Substitueix l'ajust global."
+
+msgid "Require payment via WooCommerce before confirming the appointment."
+msgstr "Exigeix el pagament amb WooCommerce abans de confirmar la cita."
+
+msgid "Subtasks, recurring tasks and WooCommerce paid bookings"
+msgstr "Subtasques, tasques recurrents i reserves pagades amb WooCommerce"
+
+msgid "Timezone selector with automatic detection"
+msgstr "Selector de zona horària amb detecció automàtica"
+
+msgid "Unlink page"
+msgstr "Desvincula la pàgina"
+
+msgid "View page"
+msgstr "Mostra la pàgina"
+
+msgid "WhatsApp reminders, video calls and booking waitlist"
+msgstr ""
+"Recordatoris per WhatsApp, videotrucades i llista d'espera de reserves"
+
+msgid "WooCommerce Product ID (optional)"
+msgstr "ID de producte de WooCommerce (opcional)"
+
+msgid "You do not have permission to create categories."
+msgstr "No tens permís per crear categories."
+
+msgid "You do not have permission to duplicate tasks."
+msgstr "No tens permís per duplicar tasques."
+
+msgid "You do not have permission to edit this task."
+msgstr "No tens permís per editar aquesta tasca."
+
+msgid "You do not have permission to remove tasks."
+msgstr "No tens permís per eliminar tasques."
+
+msgid "You do not have permission to share tasks."
+msgstr "No tens permís per compartir tasques."
+
+msgid "You do not have permission to view this information."
+msgstr "No tens permís per veure aquesta informació."
+
+msgid "You must be logged in to edit a task."
+msgstr "Has d'iniciar sessió per editar una tasca."
+
+msgid "WooCommerce Product"
+msgstr "Producte de WooCommerce"
+
+msgid "Inherit global: %s"
+msgstr "Hereta el global: %s"
+
+msgid "Inherit global (no product set)"
+msgstr "Hereta el global (sense producte definit)"
+
+msgid "No product for this calendar"
+msgstr "Sense producte per a aquest calendari"
+
+msgid ""
+"Select a product and its price and ID are taken from WooCommerce "
+"automatically. You do not need to enter an ID or a price."
+msgstr ""
+"Selecciona un producte i el preu i l'ID es prenen de WooCommerce "
+"automàticament. No cal que introdueixis cap ID ni preu."
+
+msgid "WooCommerce is not active, so there are no products to select."
+msgstr ""
+"WooCommerce no està actiu, així que no hi ha productes per seleccionar."
+
+msgid "Price from WooCommerce"
+msgstr "Preu de WooCommerce"
+
+msgid "Payment for This Calendar"
+msgstr "Pagament per a aquest calendari"
+
+msgid "Inherit global setting"
+msgstr "Hereta l'ajust global"
+
+msgid "Require payment"
+msgstr "Exigeix pagament"
+
+msgid "Do not require payment"
+msgstr "No exigeixis pagament"
+
+msgid ""
+"Choose whether this calendar inherits the global payment setting, always "
+"requires payment, or never requires payment."
+msgstr ""
+"Tria si aquest calendari hereta l'ajust global de pagament, exigeix sempre "
+"el pagament o no l'exigeix mai."
+
+msgid "Product #%s (unavailable)"
+msgstr "Producte #%s (no disponible)"
+
+msgid "Single-session WooCommerce product"
+msgstr "Producte de WooCommerce de sessió individual"
+
+msgid "Select a WooCommerce product"
+msgstr "Selecciona un producte de WooCommerce"
+
+msgid ""
+"Select the WooCommerce product that pays for one session (create it under "
+"Products; a virtual product works best). Its price is taken from "
+"WooCommerce, shown in the booking calendar and charged in the cart."
+msgstr ""
+"Selecciona el producte de WooCommerce que paga una sessió (crea'l a "
+"Productes; un producte virtual funciona millor). El preu es pren de "
+"WooCommerce, es mostra al calendari de reserves i es cobra al carret."
+
+msgid ""
+"Option 1\n"
+"Option 2\n"
+"Option 3"
+msgstr ""
+"Opció 1\n"
+"Opció 2\n"
+"Opció 3"
+
+msgid "Approve appointment"
+msgstr "Aprova la cita"
+
+msgid "Reject appointment"
+msgstr "Rebutja la cita"
+
+msgid "Set appointment as pending"
+msgstr "Marca la cita com a pendent"
+
+msgid "Delete appointment permanently"
+msgstr "Suprimeix la cita definitivament"
+
+msgid "Delete this appointment permanently? This cannot be undone."
+msgstr "Vols suprimir aquesta cita definitivament? No ho podràs desfer."
+
+msgid "Appointment deleted permanently."
+msgstr "Cita suprimida definitivament."
+
+msgid "Error deleting appointment. Please try again."
+msgstr "Error en suprimir la cita. Torna-ho a provar."
+
+msgid "You do not have permission to delete appointments."
+msgstr "No tens permís per suprimir cites."
+
+msgid "Payment pending"
+msgstr "Pagament pendent"
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid ""
+"The value shown in each field is the inherited global value. Leave a field "
+"empty to use it, or enter 0 to disable that rule for this booking instance "
+"only."
+msgstr ""
+"El valor que es mostra a cada camp és el valor global heretat. Deixa un camp"
+" buit per fer-lo servir o introdueix 0 per desactivar aquesta regla només en"
+" aquesta instància de reserva."
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid "Inherit global setting: %s"
+msgstr "Hereta l'ajust global: %s"
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid "Each booking instance can override this in its own configuration."
+msgstr ""
+"Cada instància de reserva pot sobreescriure això en la seva pròpia "
+"configuració."
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid ""
+"Leave empty to use the global value shown in the field. With \"Days ahead\","
+" enter 1-365 days; with \"Complete months\", enter 1-12 months."
+msgstr ""
+"Deixa-ho buit per fer servir el valor global que es mostra al camp. Amb "
+"«Dies al davant», introdueix d'1 a 365 dies; amb «Mesos complets», d'1 a 12 "
+"mesos."
+
+msgid "Configuration"
+msgstr "Configuració"
+
+msgid "Calendar unit"
+msgstr "Unitat del calendari"
+
+msgid "Choose days or months first; the number below uses that unit."
+msgstr "Tria primer dies o mesos; el nombre de sota utilitza aquesta unitat."
+
+msgid "Number of days to show"
+msgstr "Nombre de dies a mostrar"
+
+msgid "Number of months to show"
+msgstr "Nombre de mesos a mostrar"
+
+msgid ""
+"Leave empty to use the global value shown in the field. Enter 1-365 days."
+msgstr ""
+"Deixa-ho buit per utilitzar el valor global que es mostra al camp. "
+"Introdueix d’1 a 365 dies."
+
+msgid ""
+"Leave empty to use the global value shown in the field. Enter 1-12 months."
+msgstr ""
+"Deixa-ho buit per utilitzar el valor global que es mostra al camp. "
+"Introdueix d’1 a 12 mesos."
+
+msgid "Number to show (in the unit above)"
+msgstr "Nombre a mostrar (en la unitat de dalt)"
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid "Personal calendar sync"
+msgstr "Sincronització amb calendari personal"
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid "Personal calendar for this booking calendar"
+msgstr "Calendari personal d'aquest calendari de reserves"
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid "Do not block from an external calendar"
+msgstr "No bloquejar des d'un calendari extern"
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid ""
+"Sync a personal calendar (Google, Outlook, iCloud or CalDAV) with this "
+"booking calendar: its busy times block only this calendar, so a collision "
+"cannot be booked. Read-only; only busy start/end times are stored, never "
+"event titles. Sync runs hourly and shortly after saving."
+msgstr ""
+"Sincronitza un calendari personal (Google, Outlook, iCloud o CalDAV) amb "
+"aquest calendari de reserves: les seves hores ocupades bloquegen només "
+"aquest calendari, així una col·lisió no es pot reservar. Només lectura; "
+"només es guarden hores d'inici i fi ocupades, mai títols d'esdeveniments. La"
+" sincronització és cada hora i poc després de desar."
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid "Private iCal URL for this calendar (Google / Outlook / iCloud)"
+msgstr "URL iCal privada d'aquest calendari (Google / Outlook / iCloud)"
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid ""
+"Google Calendar: Settings > your calendar > Integrate calendar > \"Secret "
+"address in iCal format\". Outlook: Settings > Calendar > Shared calendars > "
+"Publish a calendar > ICS link. Stored encrypted and shown masked; leave the "
+"masked value untouched to keep it, clear the field to remove it. HTTPS only."
+msgstr ""
+"Google Calendar: Configuració > el teu calendari > Integra el calendari > "
+"«Adreça secreta en format iCal». Outlook: Configuració > Calendari > "
+"Calendaris compartits > Publica un calendari > enllaç ICS. Es desa xifrada i"
+" es mostra emmascarada; deixa el valor emmascarat sense tocar per conservar-"
+"lo i buida el camp per treure'l. Només HTTPS."
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid "CalDAV calendar URL for this calendar (optional)"
+msgstr "URL CalDAV d'aquest calendari (opcional)"
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid ""
+"Direct URL of one CalDAV calendar collection, with the username and an app "
+"password below (Nextcloud, ownCloud, Fastmail, ...). Google, Outlook and "
+"iCloud must use the private iCal URL above. Stored encrypted and masked. "
+"HTTPS only, port 443."
+msgstr ""
+"URL directa d'una col·lecció de calendari CalDAV, amb l'usuari i una "
+"contrasenya d'aplicació a sota (Nextcloud, ownCloud, Fastmail...). Google, "
+"Outlook i iCloud han de fer servir la URL iCal privada de dalt. Es desa "
+"xifrada i emmascarada. Només HTTPS, port 443."
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid "Personal calendar sync status"
+msgstr "Estat de la sincronització del calendari personal"
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid "Not synced yet. Save and the first sync runs within about a minute."
+msgstr ""
+"Encara sense sincronitzar. Desa i la primera sincronització es farà en un "
+"minut aproximadament."
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid "Last synced %1$s, %2$d busy periods cached for this calendar."
+msgstr ""
+"Última sincronització %1$s, %2$d períodes ocupats desats per a aquest "
+"calendari."
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid ""
+"Busy times from the calendar(s) below block every booking calendar. Each "
+"booking calendar can instead sync its own personal calendar, or opt out, in "
+"its configuration popup. Requires at least one source below and WP Cron "
+"running."
+msgstr ""
+"Les hores ocupades dels calendaris de sota bloquegen tots els calendaris de "
+"reserves. Cada calendari de reserves pot sincronitzar en el seu lloc el seu "
+"propi calendari personal, o no bloquejar, al seu popup de configuració. "
+"Necessita almenys una font a sota i WP Cron en marxa."

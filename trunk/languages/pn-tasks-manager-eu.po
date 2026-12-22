@@ -925,7 +925,7 @@ msgstr "Eguna"
 
 #: includes/class-pn-tasks-manager-post-type-task.php:221
 msgid "Days"
-msgstr "egunak"
+msgstr "Egunak"
 
 #: includes/class-pn-tasks-manager-settings.php:131
 msgid "Days ahead"
@@ -1857,7 +1857,7 @@ msgstr "Hilabetea"
 
 #: includes/class-pn-tasks-manager-post-type-task.php:223
 msgid "Months"
-msgstr "hilabeteak"
+msgstr "Hilabeteak"
 
 #: templates/public/single-pn-tasks-manager_task.php:48
 msgid "More tasks"
@@ -3783,3 +3783,1805 @@ msgstr "Prestakuntza arduraduna"
 
 msgid "Tasks Manager Settings"
 msgstr "Ataza-kudeatzailearen ezarpenak"
+
+msgid ""
+"Automatic sending is off: enable WhatsApp and save the Cloud API credentials"
+" and an approved template in settings. Without them, use the manual link "
+"below."
+msgstr ""
+"Bidalketa automatikoa desaktibatuta dago: gaitu WhatsApp eta gorde Cloud API"
+" kredentzialak eta onartutako txantiloia ezarpenetan. Horiek gabe, erabili "
+"beheko eskuliburuko esteka."
+
+msgid "Booking webhook URL"
+msgstr "Erreserbaren webhook URLa"
+
+msgid "Booking waitlist"
+msgstr "Erreserba-zerrenda"
+
+msgid ""
+"Conditional CRM automations (conditions and trigger-wide gates) across the "
+"suite"
+msgstr ""
+"CRM baldintzapeko automatizazioak (baldintzak eta abiarazle zabaleko ateak) "
+"suite osoan"
+
+msgid "To the cart first"
+msgstr "Lehenik gurdira"
+
+msgid ""
+"last synced %1$s, %2$d busy periods cached. Only busy times are stored, "
+"never event titles."
+msgstr ""
+"azken sinkronizatuta %1$s, %2$d lanpetuta-aldiak cachean gordeta. Lanpetuta "
+"dauden uneak bakarrik gordetzen dira, inoiz ez gertaeren izenburuak."
+
+msgid "Could not join the waitlist. Please try again."
+msgstr "Ezin izan da itxaron-zerrendan sartu. Mesedez, saiatu berriro."
+
+msgid "Parent task (subtask of)"
+msgstr "Guraso-ataza (en azpiataza)"
+
+msgid "Manual video-call link (Zoom / Meet / custom)"
+msgstr "Eskuzko bideo-deien esteka (Zoom / Ezagutu / pertsonalizatua)"
+
+msgid "Your booking for %s was created."
+msgstr "Zure %s erreserba sortu da."
+
+msgid ""
+"Your slot is held while you pay. You will be taken to the cart to complete "
+"the payment; the appointment is confirmed once the order is paid."
+msgstr ""
+"Zure zirrikitua ordaintzen duzun bitartean mantentzen da. Ordira eramango "
+"zaituzte ordainketa osatzeko; eskaera ordaintzen denean berresten da "
+"hitzordua."
+
+msgid "No link yet. For Zoom/Meet/custom, check the manual link in settings."
+msgstr ""
+"Oraindik ez dago estekarik. Zoom/Meet/Pertsonalizatzeko, egiaztatu eskuzko "
+"esteka ezarpenetan."
+
+msgid ""
+"Session credits are only available when you are logged in. Please pay for "
+"this session instead."
+msgstr ""
+"Saioa hasita zaudenean soilik erabilgarri daude saio-kredituak. Ordaindu "
+"saio hau."
+
+msgid "Appointment set to pending."
+msgstr "Hitzordua pendiente gisa ezarrita."
+
+msgid "WhatsApp phone number ID"
+msgstr "WhatsApp telefono zenbakia ID"
+
+msgid ""
+"PN Suite Pro is a separate add-on for the whole PN suite, sold and installed"
+" outside WordPress.org. For PN Tasks Manager it adds:"
+msgstr ""
+"PN Suite Pro PN suite osorako gehigarri bat da, WordPress.org-etik kanpo "
+"saldu eta instalatuta. PN Tasks Manager-ek honako hau gehitzen du:"
+
+msgid "Status must be \"publish\" or \"draft\"."
+msgstr "Egoerak \"argitaratu\" edo \"zirriborroa\" izan behar du."
+
+msgid "Book this slot"
+msgstr "Erreserbatu zirrikitua"
+
+msgid "Complete your payment to confirm your appointment"
+msgstr "Osatu zure ordainketa zure hitzordua berresteko"
+
+msgid "Appointments can be booked at most %d days in advance."
+msgstr "Hitzorduak gehienez %d egun lehenago erreserbatu daitezke."
+
+msgid "Booking availability is not public on this site; authenticate first."
+msgstr ""
+"Erreserbaren erabilgarritasuna ez da publikoa gune honetan; autentifikatu "
+"lehenik."
+
+msgid ""
+"Last error: %s. Check the URL/credentials; the previous busy times keep "
+"blocking until a sync succeeds."
+msgstr ""
+"Azken errorea: %s. Egiaztatu URL-a/kredentzialak; aurreko ordu okupatuek "
+"blokeatzen jarraitzen dute sinkronizazio batek arrakasta izan arte."
+
+msgid "Booking"
+msgstr "Erreserba"
+
+msgid ""
+"Optional. Use international format with country code (for example +34 612 "
+"345 678) if you want a WhatsApp reminder."
+msgstr ""
+"Aukerakoa. Erabili nazioarteko formatua herrialde-kodearekin (adibidez +34 "
+"612 345 678) WhatsApp-en abisua nahi baduzu."
+
+msgid ""
+"PN Tasks Manager free stays complete: every current feature keeps working "
+"without Pro, with nothing locked, time-limited or quota-limited."
+msgstr ""
+"PN Tasks Manager doako egonaldia osatuta dago: egungo funtzio guztiek Pro "
+"gabe funtzionatzen jarraitzen dute, ezer blokeatuta, denbora mugatuta edo "
+"kuota mugatuta gabe."
+
+msgid ""
+"Sessions this product grants as booking credits when bought (for example 5 "
+"or 10). Leave empty for a normal product. A single-session product needs no "
+"credits: link it in Tasks Manager settings instead."
+msgstr ""
+"Produktu honek erostean erreserba-kreditu gisa ematen dituen saioak "
+"(adibidez, 5 edo 10). Utzi hutsik produktu arrunt baterako. Saio bakarreko "
+"produktu batek ez du krediturik behar: lotu horren ordez Zereginen "
+"kudeatzailearen ezarpenetan."
+
+msgid "Please tick the consent box so we can email you if a slot opens up."
+msgstr ""
+"Mesedez, markatu baimen-laukia, zirrikitua irekitzen bada posta elektronikoz"
+" bidali ahal izateko."
+
+msgid "External calendar sync (read-only)"
+msgstr "Kanpoko egutegiaren sinkronizazioa (irakurtzeko soilik)"
+
+msgid "Disabled"
+msgstr "Ezindua"
+
+msgid "You do not have permission to do this."
+msgstr "Ez duzu hori egiteko baimenik."
+
+msgid ""
+"I agree that my therapist may read these answers to prepare my session. I "
+"understand this does not replace medical care."
+msgstr ""
+"Ados nago nire terapeutak erantzun hauek irakur ditzakeela nire saioa "
+"prestatzeko. Ulertzen dut honek ez duela mediku-laguntza ordezkatzen."
+
+msgid "Join the video call here: %s"
+msgstr "Sartu hemen bideo-deian: %s"
+
+msgid "You do not have permission to add subtasks here."
+msgstr "Ez duzu hemen azpizereginak gehitzeko baimenik."
+
+msgid "Suite Pro"
+msgstr "Suite Pro"
+
+msgid "AI integrations"
+msgstr "AI integrazioak"
+
+msgid "Your booking request was received and is awaiting approval."
+msgstr "Zure erreserba eskaera jaso da eta onarpenaren zain dago."
+
+msgid ""
+"Calendly-style appointment booking interface with availability calendar and "
+"time slots."
+msgstr ""
+"Calendly estiloko hitzorduak erreserbatzeko interfazea erabilgarritasun-"
+"egutegia eta ordu-tarteekin."
+
+msgid "CalDAV calendar URL (optional)"
+msgstr "CalDAV egutegiaren URLa (aukerakoa)"
+
+msgid "Minimum Booking Notice (hours)"
+msgstr "Gutxieneko erreserba-oharra (orduak)"
+
+msgid "Displays the task list."
+msgstr "Zereginen zerrenda bistaratzen du."
+
+msgid "PN Suite"
+msgstr "PN Suite"
+
+msgid "External Calendar Sync & Waitlist"
+msgstr "Kanpoko egutegiaren sinkronizazioa eta itxaron zerrenda"
+
+msgid ""
+"List free appointment slots that can still be booked. Use before offering or"
+" booking a time. Provide either \"date\" for one day or \"start_date\" and "
+"\"end_date\" for a range of up to 31 days. Returns only free slots (date, "
+"start and end time) in the site timezone; it never returns booked "
+"appointments or any personal data. Read-only, no side effects, rate-limited "
+"per IP."
+msgstr ""
+"Zerrendatu oraindik erreserbatu daitezkeen doako hitzorduak. Erabili ordua "
+"eskaini edo erreserbatu aurretik. Eman \"data\" egun baterako edo "
+"\"start_date\" eta \"end_date\" gehienez 31 egunetarako. Doako tarteak "
+"(data, hasiera eta amaiera ordua) soilik itzultzen ditu guneko ordu-eremuan;"
+" ez du inoiz erreserbatutako hitzordurik edo datu pertsonalik itzultzen. "
+"Irakurtzeko soilik, bigarren mailako efekturik gabe, IP bakoitzeko tasa "
+"mugatua."
+
+msgid "Online payment is not available right now. Please try again later."
+msgstr ""
+"Lineako ordainketa ez dago eskuragarri une honetan. Saiatu berriro geroago."
+
+msgid "That time slot is not available for the waitlist."
+msgstr "Ordu-tarte hori ez dago itxaron zerrendarako erabilgarri."
+
+msgid "Pay and book"
+msgstr "Ordaindu eta erreserbatu"
+
+msgid "Price"
+msgstr "Prezioa"
+
+msgid "The waitlist for that slot is full."
+msgstr "Zirrikitu horren itxaron-zerrenda beteta dago."
+
+msgid "Order refunded."
+msgstr "Eskaera itzuli da."
+
+msgid ""
+"You do not have permission to update this appointment. Please use the link "
+"from your email."
+msgstr ""
+"Ez duzu hitzordu hau eguneratzeko baimenik. Mesedez, erabili zure posta "
+"elektronikoko esteka."
+
+msgid "Buffer after appointment (minutes)"
+msgstr "Hitzorduaren ondoren buffer (minutuak)"
+
+msgid "Video call:"
+msgstr "Bideo-deia:"
+
+msgid "Appointment Booking (PN Tasks Manager)"
+msgstr "Hitzorduen erreserba (PN zereginen kudeatzailea)"
+
+msgid ""
+"How long an offered slot is held for the first person on the waitlist before"
+" it is offered to the next (never past the slot start)."
+msgstr ""
+"Itxaron-zerrendako lehen pertsonarentzat eskaintzen den zirrikitua zenbat "
+"denboraz mantentzen den hurrengoari eskaini baino lehen (inoiz ez da tarte "
+"hasieratik igaro)."
+
+msgid "Booking webhook secret"
+msgstr "Erreserbatzeko webhook sekretua"
+
+msgid ""
+"The appointment is confirmed; confirmation and reminder emails follow the "
+"site email settings."
+msgstr ""
+"Hitzordua berresten da; berrespen eta abisu mezu elektronikoek guneko posta "
+"elektronikoaren ezarpenak jarraitzen dituzte."
+
+msgid "The waitlist is not available."
+msgstr "Itxaron-zerrenda ez dago erabilgarri."
+
+msgid "Custom (manual link below)"
+msgstr "Pertsonalizatua (eskuzko esteka behean)"
+
+msgid ""
+"Your appointment on %1$s is held for %2$d minutes while you complete the "
+"payment. If payment is not completed in time, the slot is released."
+msgstr ""
+"%1$s -n zure hitzordua %2$d minutuz mantentzen da ordainketa osatzen duzun "
+"bitartean. Ordainketa garaiz betetzen ez bada, zirrikitua askatu egingo da."
+
+msgid ""
+"This slot is full. Leave your email and we will let you know if it opens up;"
+" the slot will be held for you for a limited time."
+msgstr ""
+"Zirrikitu hau beteta dago. Utzi zure posta elektronikoa eta irekitzen den "
+"ala ez jakinaraziko dizugu; zirrikitua denbora mugatu baterako izango da "
+"zuretzat."
+
+msgid "Your booking is confirmed."
+msgstr "Zure erreserba berretsi da."
+
+msgid "Send WhatsApp reminder now"
+msgstr "Bidali WhatsApp abisua orain"
+
+msgid "Product per booking instance (optional)"
+msgstr "Produktua erreserba-instantzia bakoitzeko (aukerakoa)"
+
+msgid "You are on the waitlist. We will email you if this slot opens up."
+msgstr ""
+"Itxaron zerrendan zaude. Posta elektronikoa bidaliko dizugu zirrikitua "
+"irekitzen bada."
+
+msgid "Video-call provider"
+msgstr "Bideo-deien hornitzailea"
+
+msgid "Due date"
+msgstr "Iraungitze data"
+
+msgid "Invalid date or time."
+msgstr "Data edo ordu baliogabea."
+
+msgid ""
+"Completing a repeating task creates the next occurrence (daily, weekly or "
+"monthly). Stop after this many occurrences in total; the repeat-until date "
+"also applies."
+msgstr ""
+"Ataza errepikatu bat betetzeak hurrengo agerraldia sortzen du (egunero, "
+"astero edo hilero). Gelditu guztira agerraldi askoren ondoren; errepikatu "
+"arte data ere aplikatzen da."
+
+msgid "Public (no login)"
+msgstr "Publikoa (saio-saiorik ez)"
+
+msgid "You do not have permission to update this subtask."
+msgstr "Ez duzu azpizeregin hau eguneratzeko baimenik."
+
+msgid "CalDAV app password"
+msgstr "CalDAV aplikazioaren pasahitza"
+
+msgid ""
+"Abilities provided by the PN suite plugins (CRM, MailPN, UsersPN, Tasks, "
+"Cookies, Learning)."
+msgstr ""
+"PN suiteko pluginek (CRM, MailPN, UsersPN, Tasks, Cookies, Learning) "
+"eskaintzen dituzten gaitasunak."
+
+msgid ""
+"Language code of the approved template, exactly as registered in Meta (e.g. "
+"en_US, es, es_ES)."
+msgstr ""
+"Onartutako txantiloiaren hizkuntza-kodea, Meta-n erregistratutakoa "
+"(adibidez, en_US, es, es_ES)."
+
+msgid "You do not have permission to use this ability."
+msgstr "Ez duzu gaitasun hau erabiltzeko baimenik."
+
+msgid ""
+"Preparation time blocked before each appointment. Slots that would eat into "
+"this buffer are shown as unavailable and rejected on booking. 0 disables it."
+" Each booking instance can override this in its own configuration."
+msgstr ""
+"Hitzordu bakoitzaren aurretik prestatzeko denbora blokeatuta dago. Buffer "
+"honetan sartuko liratekeen zirrikituak erabilgarri ez direla eta baztertzen "
+"dira erreserbatzerakoan. 0-k desgaitu egiten du. Erreserba-instantzia "
+"bakoitzak hau gainidatzi dezake bere konfigurazioan."
+
+msgid "Appointment at %s"
+msgstr "Hitzordua %sn"
+
+msgid ""
+"These answers help your therapist prepare your session. They are private, "
+"are only shared with your therapist and are never used for marketing."
+msgstr ""
+"Erantzun hauek zure terapeutari zure saioa prestatzen laguntzen diote. "
+"Pribatuak dira, zure terapeutarekin soilik partekatzen dira eta ez dira "
+"inoiz marketinerako erabiltzen."
+
+msgid "You do not have permission to assign task categories."
+msgstr "Ez duzu zereginen kategoriak esleitzeko baimenik."
+
+msgid ""
+"If you no longer need it, just ignore this email and the slot will be "
+"offered to the next person."
+msgstr ""
+"Jada behar ez baduzu, ez ikusi mezu elektroniko honi eta zirrikitua hurrengo"
+" pertsonari eskainiko zaio."
+
+msgid ""
+"You have no session credits left. Please pay for this session or buy a pack."
+msgstr ""
+"Ez zaizu saio-krediturik geratzen. Mesedez, ordaindu saio hau edo erosi "
+"pakete bat."
+
+msgid "%1$s role assigned to %2$d user(s) successfully."
+msgstr "%1$s rola behar bezala esleitu zaio %2$d erabiltzaileari."
+
+msgid "disabled."
+msgstr "ezindua."
+
+msgid "sessions"
+msgstr "saioak"
+
+msgid "Join waitlist"
+msgstr "Sartu itxaron-zerrendan"
+
+msgid "The availability range is limited to 31 days."
+msgstr "Erabilgarritasun-tartea 31 egunetara mugatuta dago."
+
+msgid "WhatsApp reminder sent."
+msgstr "WhatsApp-eko abisua bidali da."
+
+msgid "Payment hold expired."
+msgstr "Ordainketa atxikipena iraungi da."
+
+msgid "Payment was not completed, so the held slot was released."
+msgstr ""
+"Ordainketa ez zen amaitu, beraz, gordetako zirrikitua askatu egin zen."
+
+msgid "Task (PN Tasks Manager)"
+msgstr "Zeregin (PN Zereginen kudeatzailea)"
+
+msgid ""
+"Leave a field empty to inherit the global setting, or enter 0 to disable "
+"that rule for this booking instance only."
+msgstr ""
+"Utzi eremu bat hutsik ezarpen globala heredatzeko, edo idatzi 0 arau hori "
+"erreserba-instantzia honetarako soilik desgaitzeko."
+
+msgid "You do not have permission to create bookings."
+msgstr "Ez duzu erreserbak sortzeko baimenik."
+
+msgid "This appointment is already confirmed."
+msgstr "Hitzordu hau dagoeneko baieztatuta dago."
+
+msgid "Public Jitsi server, or your own self-hosted Jitsi domain."
+msgstr ""
+"Jitsi zerbitzari publikoa, edo zeure burua ostatatutako Jitsi domeinua."
+
+msgid "Message us on WhatsApp"
+msgstr "Bidali mezua WhatsApp-en"
+
+msgid "Joined"
+msgstr "Bat eginda"
+
+msgid "Too many attempts. Please try again later."
+msgstr "Saiakera gehiegi. Mesedez, saiatu berriro geroago."
+
+msgid ""
+"Name of your approved template in Meta Business Manager. The template body "
+"must have exactly four variables: {{1}} client name, {{2}} date, {{3}} time,"
+" {{4}} video-call or management link. Example: \"Hello {{1}}, this is a "
+"reminder about your appointment on {{2}} at {{3}}. Join or manage it here: "
+"{{4}}\""
+msgstr ""
+"Meta Business Manager-en onartutako txantiloiaren izena. Txantiloiaren "
+"gorputzak lau aldagai izan behar ditu zehazki: {{1}} bezeroaren izena, {{2}}"
+" data, {{3}} ordua, {{4}} bideo-deia edo kudeaketa-esteka. Adibidea: \"Kaixo"
+" {{1}}, hau {{2}}-n duzun hitzorduari buruzko abisua da {{3}} helbidean. "
+"Sartu edo kudeatu hemen: {{4}}\""
+
+msgid "Authenticated users only"
+msgstr "Autentifikatutako erabiltzaileak soilik"
+
+msgid ""
+"Email me if this slot opens up. My email is only used for this waitlist and "
+"deleted 30 days after the slot."
+msgstr ""
+"Posta elektronikoz bidali zirrikitua irekitzen bada. Nire posta elektronikoa"
+" itxaron-zerrenda honetarako bakarrik erabiltzen da eta zirrikitua igaro eta"
+" 30 egunera ezabatzen da."
+
+msgid "%1$s, %2$s–%3$s"
+msgstr "%1$s, %2$s–%3$s"
+
+msgid "Completed"
+msgstr "Amaitu"
+
+msgid "WhatsApp reminder"
+msgstr "WhatsApp-en abisua"
+
+msgid "Date must be a valid YYYY-MM-DD date."
+msgstr "Datak baliozko data izan behar du AAAA-MM-DD."
+
+msgid "Buffer After Appointment (minutes)"
+msgstr "Hitzorduaren ondoren buffer (minutuak)"
+
+msgid "Payment hold (minutes)"
+msgstr "Ordainketa atxikipena (minutuak)"
+
+msgid ""
+"PN Suite Pro is active on this site, so there is nothing to upgrade here."
+msgstr ""
+"PN Suite Pro aktibo dago gune honetan, beraz, ez dago ezer berritzerik "
+"hemen."
+
+msgid "WhatsApp Reminders & Video Calls"
+msgstr "WhatsApp abisuak eta bideo-deiak"
+
+msgid "Invalid country or year."
+msgstr "Herrialde edo urte baliogabea."
+
+msgid "Your booking for %s is confirmed."
+msgstr "Zure %s erreserba berretsi da."
+
+msgid "Step %1$d of %2$d"
+msgstr "%1$d urratsa %2$d-tik"
+
+msgid ""
+"Payment for your appointment on %s was not completed, so the slot has been "
+"released. You can book again whenever you are ready."
+msgstr ""
+"%s -n zure hitzorduaren ordainketa ez da amaitu, beraz, zirrikitua kaleratu "
+"da. Prest zaudenean berriro erreserba dezakezu."
+
+msgid ""
+"Make this task a subtask of another task you can edit. The parent shows a "
+"checklist with progress."
+msgstr ""
+"Egin zeregin hau edita dezakezun beste zeregin baten azpizeregin bat. "
+"Gurasoak kontrol-zerrenda bat erakusten du aurrerapenarekin."
+
+msgid "there"
+msgstr "han"
+
+msgid ""
+"Pricing placeholder: plans and pricing will be published at "
+"padresenlanube.com."
+msgstr ""
+"Prezioen leku-marka: planak eta prezioak padresenlanube.com helbidean "
+"argitaratuko dira."
+
+msgid "Private iCal URL (Google / Outlook)"
+msgstr "iCal URL pribatua (Google/Outlook)"
+
+msgid "Pending payment"
+msgstr "Ordainketa zain"
+
+msgid ""
+"Automatic WhatsApp reminders use the official WhatsApp Cloud API and an "
+"approved template message; they are off until you save your credentials "
+"below. Without them nothing can be sent automatically: set your business "
+"WhatsApp number and clients get a pre-filled wa.me link in the reminder "
+"email and on their appointment management page instead. Video-call links are"
+" generated when an appointment is confirmed."
+msgstr ""
+"WhatsApp-eko abisu automatikoek WhatsApp Cloud API ofiziala eta onartutako "
+"txantiloi-mezu bat erabiltzen dituzte; desaktibatuta egongo dira zure "
+"kredentzialak behean gorde arte. Horiek gabe ezin da ezer bidali "
+"automatikoki: ezarri zure negozioaren WhatsApp zenbakia eta bezeroek aldez "
+"aurretik betetako wa.me esteka bat jasoko dute abisu elektronikoan eta "
+"hitzorduen kudeaketa orrian. Hitzordu bat berresten denean bideo-deien "
+"estekak sortzen dira."
+
+msgid "Appointments must be booked at least %d hours in advance."
+msgstr "Hitzorduak gutxienez %d ordu lehenago erreserbatu behar dira."
+
+msgid "Hello,"
+msgstr "Kaixo,"
+
+msgid "Booking availability"
+msgstr "Erreserbak erabilgarritasuna"
+
+msgid "Video call & WhatsApp"
+msgstr "Bideo-deia eta WhatsApp"
+
+msgid "Error importing settings. Please check the file and try again."
+msgstr ""
+"Errore bat gertatu da ezarpenak inportatzean. Mesedez, egiaztatu fitxategia "
+"eta saiatu berriro."
+
+msgid ""
+"Good news: the appointment slot you were waitlisted for, %1$s at %2$s, is "
+"now available. We are holding it for you until %3$s."
+msgstr ""
+"Berri onak: itxaron zerrendan zeunden hitzorduen tartea, %1$s %2$shelbidean,"
+" eskuragarri dago jada. %3$sarte eusten dizugu."
+
+msgid "Agency reports and white-label branding across the suite"
+msgstr "Agentziaren txostenak eta marka zuriko marka suite osoan"
+
+msgid ""
+"Send a WhatsApp template reminder before each confirmed appointment. "
+"Requires the Cloud API settings below; clients must opt in on the booking "
+"form and give their number in international format (+country code)."
+msgstr ""
+"Bidali WhatsApp txantiloiaren abisua baieztatutako hitzordu bakoitzaren "
+"aurretik. Beheko Cloud API ezarpenak behar ditu; bezeroek erreserba "
+"formularioan eman beharko dute izena eta bere zenbakia nazioarteko formatuan"
+" eman behar dute (+herrialde kodea)."
+
+msgid ""
+"The phone number ID from your Meta app (WhatsApp > API Setup), not the phone"
+" number itself."
+msgstr ""
+"Zure Meta aplikazioko telefono-zenbakiaren IDa (WhatsApp > APIaren "
+"konfigurazioa), ez telefono-zenbakia bera."
+
+msgid "WhatsApp reminder hours before appointment"
+msgstr "WhatsApp-en abisua hitzordua baino ordu lehenago"
+
+msgid "Your booking for %s was created and is awaiting payment."
+msgstr "Zure %s erreserba sortu da eta ordainketaren zain dago."
+
+msgid "A slot opened up: %1$s at %2$s"
+msgstr "Zirrikitu bat ireki zen: %1$s %2$s-n"
+
+msgid "This appointment cannot be exported."
+msgstr "Hitzordu hau ezin da esportatu."
+
+msgid "Option 1"
+msgstr "1. aukera"
+
+msgid "What would you like to take away from the session?"
+msgstr "Zer kendu nahiko zenuke saiotik?"
+
+msgid "That slot is still available: you can book it directly."
+msgstr "Tarte hori eskuragarri dago oraindik: zuzenean erreserba dezakezu."
+
+msgid "Hello, this is %s. I have an appointment with you."
+msgstr "Kaixo, hau da %s. Hitzordu bat daukat zurekin."
+
+msgid "Video call"
+msgstr "Bideo-deia"
+
+msgid "Overdue"
+msgstr "Atzeratuta"
+
+msgid ""
+"A waitlist slot opened up for you and is being held for a limited time. "
+"Complete your details to book it:"
+msgstr ""
+"Itxaron-zerrendako tarte bat ireki zaizu eta denbora mugatu batean "
+"mantentzen da. Osatu zure datuak erreserbatzeko:"
+
+msgid "Scheduled for %s."
+msgstr "%srako antolatuta."
+
+msgid ""
+"HTTPS link used for every appointment when the provider is Zoom, Google Meet"
+" or custom (for example your Zoom personal meeting room). It is copied onto "
+"each appointment when it is confirmed, so changing it later does not break "
+"links already sent."
+msgstr ""
+"HTTPS esteka hitzordu guztietan erabiltzen da hornitzailea Zoom, Google Meet"
+" edo pertsonalizatua denean (adibidez, zure Zoom bilera gela pertsonala). "
+"Hitzordu bakoitzean kopiatzen da berresten denean; beraz, geroago aldatzeak "
+"ez ditu jada bidalitako estekak hautsi."
+
+msgid "Before your session"
+msgstr "Zure saioaren aurretik"
+
+msgid "See PN Suite Pro at padresenlanube.com"
+msgstr "Ikusi PN Suite Pro padresenlanube.com helbidean"
+
+msgid "Too many availability requests. Please try again later."
+msgstr "Erabilgarritasun eskaera gehiegi. Saiatu berriro geroago."
+
+msgid "You have %d session credit."
+msgid_plural "You have %d session credits."
+msgstr[0] "%d saio-kreditu duzu."
+msgstr[1] "%d saio-kreditu dituzu."
+
+msgid ""
+"Wrap-up time blocked after each appointment. Slots that would eat into this "
+"buffer are shown as unavailable and rejected on booking. 0 disables it. Each"
+" booking instance can override this in its own configuration."
+msgstr ""
+"Hitzordu bakoitzaren ondoren biltzeko denbora blokeatuta dago. Buffer "
+"honetan sartuko liratekeen zirrikituak erabilgarri ez direla eta baztertzen "
+"dira erreserbatzerakoan. 0-k desgaitu egiten du. Erreserba-instantzia "
+"bakoitzak hau gainidatzi dezake bere konfigurazioan."
+
+msgid "not synced yet (runs hourly by WP Cron)."
+msgstr "oraindik sinkronizatu gabe (WP Cron-ek orduro exekutatzen du)."
+
+msgid "Use 1 session credit"
+msgstr "Erabili 1 saio-kreditua"
+
+msgid "The client did not opt in to WhatsApp reminders."
+msgstr "Bezeroak ez zuen WhatsApp-eko abisuetarako aukera eman."
+
+msgid "Name (optional)"
+msgstr "Izena (aukerakoa)"
+
+msgid "Select a full slot above to join its waitlist."
+msgstr "Hautatu goiko zirrikitu osoa bere itxaron-zerrendan sartzeko."
+
+msgid "Your held appointment was released"
+msgstr "Zure hitzordua kaleratu da"
+
+msgid "Disabled (free bookings)"
+msgstr "Desgaituta (doako erreserbak)"
+
+msgid "Session pack products (optional)"
+msgstr "Saio paketearen produktuak (aukerakoa)"
+
+msgid "WhatsApp appointment reminders"
+msgstr "WhatsAppeko hitzorduen abisuak"
+
+msgid "Renders the PN Tasks Manager calendar."
+msgstr "PN Tasks Manager egutegia errendatzen du."
+
+msgid ""
+"Your WhatsApp number in international format, including country code. "
+"Clients get a pre-filled wa.me link to this number in the reminder email and"
+" on their appointment management page. This link works without Cloud API "
+"credentials, but the client has to tap it: it cannot send anything by "
+"itself."
+msgstr ""
+"Zure WhatsApp zenbakia nazioarteko formatuan, herrialde-kodea barne. "
+"Bezeroek aldez aurretik betetako wa.me esteka bat jasotzen dute zenbaki "
+"honetara abisatzeko mezu elektronikoan eta hitzorduak kudeatzeko orrian. "
+"Esteka honek Cloud API kredentzialik gabe funtzionatzen du, baina bezeroak "
+"ukitu egin behar du: ezin du ezer bidali berez."
+
+msgid "Book with session credits"
+msgstr "Erreserbatu saio-kredituekin"
+
+msgid ""
+"When enabled and a session product is set below, every booking must be paid "
+"(single session, pack or credit) before it is confirmed."
+msgstr ""
+"Gaituta dagoenean eta behean saio-produktu bat ezartzen denean, erreserba "
+"bakoitza ordaindu behar da (saio bakarra, paketea edo kreditua) baieztatu "
+"aurretik."
+
+msgid "Too many booking attempts. Please try again later."
+msgstr "Erreserba saiakera gehiegi. Saiatu berriro geroago."
+
+msgid ""
+"Days the granted credits stay valid. Empty or 0 means they never expire."
+msgstr ""
+"Emandako kredituak indarrean dirauten egunak. Hutsik edo 0k esan nahi du "
+"inoiz iraungiko direla."
+
+msgid "Payment"
+msgstr "Ordainketa"
+
+msgid "Your booking was created."
+msgstr "Zure erreserba sortu da."
+
+msgid "Waitlist Entry"
+msgstr "Itxaron zerrendako sarrera"
+
+msgid "Enabled (payment required)"
+msgstr "Gaituta (beharrezkoa da ordainketa)"
+
+msgid "WhatsApp Graph API version"
+msgstr "WhatsApp Graph API bertsioa"
+
+msgid ""
+"One licence for the whole suite (1, 5 or unlimited sites), with signed "
+"updates from padresenlanube.com"
+msgstr ""
+"Suite osorako lizentzia bat (gune 1, 5 edo mugagabea), padresenlanube.com-en"
+" sinatutako eguneratzeekin"
+
+msgid "Buy a session pack"
+msgstr "Erosi saio pakete bat"
+
+msgid "%1$s role removed from %2$d user(s) successfully."
+msgstr "%1$s rola behar bezala kendu da %2$d erabiltzaileari."
+
+msgid "end_date must not be before start_date."
+msgstr "amaiera_data ez da hasiera_data baino lehenagokoa izan behar."
+
+msgid "Displays a single task contextually."
+msgstr "Zeregin bakar bat bistaratzen du testuinguruan."
+
+msgid "Subtasks: %1$d/%2$d (%3$d%%)"
+msgstr "Azpizereginak: %1$d/%2$d (%3$d%%)"
+
+msgid "Add a subtask..."
+msgstr "Gehitu azpizeregin bat..."
+
+msgid ""
+"Appointments can be booked at most this many days ahead. Later dates are "
+"shown as unavailable and rejected on booking. 0 means no limit. Each booking"
+" instance can override this in its own configuration."
+msgstr ""
+"Hitzorduak gehienez ere egun asko lehenago har daitezke. Geroago datak "
+"erabilgarri ez direla eta baztertzen dira erreserba egitean. 0-k mugarik ez "
+"duela esan nahi du. Erreserba-instantzia bakoitzak hau gainidatzi dezake "
+"bere konfigurazioan."
+
+msgid ""
+"Create a PN Tasks Manager task. Use when the user asks to add a task, to-do "
+"or assignment for themselves or their team. Returns the new task id and its "
+"stored fields. Side effects: creates the task and emails the assigned users "
+"(assignment notification). Requires an authenticated user who can create "
+"tasks."
+msgstr ""
+"Sortu PN Tasks Manager ataza. Erabili erabiltzaileak zeregin, egiteko edo "
+"zeregin bat gehitzeko eskatzen dionean bere buruari edo bere taldeari. "
+"Zereginaren ID berria eta gordetako eremuak itzultzen ditu. Bigarren mailako"
+" efektuak: zeregina sortzen du eta esleitutako erabiltzaileei posta "
+"elektroniko bidez bidaltzen die (esleipenaren jakinarazpena). Zereginak sor "
+"ditzakeen erabiltzaile autentifikatu bat behar du."
+
+msgid "Error installing plugin. Please try again."
+msgstr "Errore bat gertatu da plugina instalatzean. Mesedez, saiatu berriro."
+
+msgid "WhatsApp template name"
+msgstr "WhatsApp txantiloiaren izena"
+
+msgid ""
+"One per line: product_id=credits or product_id=credits:expiry_days (for "
+"example 124=5:90 grants 5 credits valid 90 days). Packs are offered in the "
+"booking review step and can also be bought in the shop; credits are granted "
+"when the order is paid. You can also set credits on the product itself under"
+" Products > General > PN session credits."
+msgstr ""
+"Lerro bakoitzeko bat: product_id=credits edo product_id=credits:expiry_days "
+"(adibidez, 124=5:90 5 kreditu ematen ditu 90 egun baliodun). Paketeak "
+"erreserba berrikusteko urratsean eskaintzen dira eta dendan ere eros "
+"daitezke; eskaria ordaintzean kredituak ematen dira. Kredituak produktuan "
+"bertan ere ezar ditzakezu Produktuak > Orokorra > PN saio-kredituak atalean."
+
+msgid ""
+"A video-call link is generated when an appointment is confirmed and included"
+" in the confirmation and reminder emails, the calendar (.ics) file and the "
+"appointment management page. Jitsi creates a unique room per appointment "
+"with no account or keys. Zoom and Google Meet use the single manual link "
+"below for every appointment: creating unique meetings would need OAuth "
+"access to your Zoom/Google account, which this plugin does not collect."
+msgstr ""
+"Bideo-deien esteka bat sortzen da hitzordu bat berresten denean eta "
+"berrespen- eta abisu-mezuetan, egutegiko fitxategian (.ics) fitxategian eta "
+"hitzorduen kudeaketa-orrian sartzen da. Jitsik gela bakarra sortzen du "
+"hitzordu bakoitzeko, konturik edo giltzarik gabe. Zoom-ek eta Google Meet-ek"
+" beheko eskuliburuko esteka bakarra erabiltzen dute hitzordu bakoitzean: "
+"bilera bereziak sortzeko OAuth-ek sarbidea beharko luke zure Zoom/Google "
+"konturako, plugin honek ez du biltzen."
+
+msgid "(error: %s)"
+msgstr "(errorea: %s)"
+
+msgid "The next credits expire on %s."
+msgstr "Hurrengo kredituak %s egunean iraungiko dira."
+
+msgid "credits left"
+msgstr "kredituak geratzen dira"
+
+msgid ""
+"Master switch for abilities, REST endpoints, llms.txt, booking structured "
+"data and the outgoing webhook."
+msgstr ""
+"Gaitasunetarako etengailu nagusia, REST amaierako puntuak, llms.txt, datu "
+"egituratuak erreserbatzeko eta irteerako webhook."
+
+msgid "Booking Rules for This Instance"
+msgstr "Erreserba-arauak kasu honetarako"
+
+msgid "Your booking request for %s was received and is awaiting approval."
+msgstr "Zure %s erreserba eskaera jaso da eta onarpenaren zain dago."
+
+msgid "PN session credits (pack)"
+msgstr "PN saioaren kredituak (pack)"
+
+msgid "Admin-only ranking by completed task hours."
+msgstr "Admin-soilik sailkapena zereginen orduen arabera."
+
+msgid ""
+"Could not join the waitlist. Please check your email and consent, and try "
+"again."
+msgstr ""
+"Ezin izan da itxaron-zerrendan sartu. Mesedez, egiaztatu zure posta "
+"elektronikoa eta baimena, eta saiatu berriro."
+
+msgid "Maximum Booking Advance (days)"
+msgstr "Gehienezko erreserba-aurrerapena (egunak)"
+
+msgid "Phone (WhatsApp)"
+msgstr "Telefonoa (WhatsApp)"
+
+msgid ""
+"Appointments must start at least this many hours from now. Earlier slots are"
+" hidden and rejected on booking. 0 disables it. Each booking instance can "
+"override this in its own configuration."
+msgstr ""
+"Hitzorduek gutxienez ordu horietatik hasi behar dute. Lehengo zirrikituak "
+"ezkutatu eta baztertzen dira erreserbatzerakoan. 0-k desgaitu egiten du. "
+"Erreserba-instantzia bakoitzak hau gainidatzi dezake bere konfigurazioan."
+
+msgid "Send me a WhatsApp reminder about this appointment."
+msgstr "Bidali WhatsApp-eko abisua hitzordu honi buruz."
+
+msgid "Create booking"
+msgstr "Sortu erreserba"
+
+msgid ""
+"Charge for appointments with WooCommerce: the visitor picks date and time in"
+" the calendar, reviews the booking, then pays in the cart/checkout as the "
+"last step. The slot is held while they pay and confirmed when the order is "
+"paid. Session packs grant credits the client spends on later bookings. "
+"Requires WooCommerce; without it bookings stay free as before."
+msgstr ""
+"WooCommerce-rekin hitzorduengatik kobratu: bisitariak data eta ordua "
+"hautatzen ditu egutegian, erreserba berrikusten du eta, ondoren, saskian "
+"ordaintzen du azken urrats gisa. Zirrikitua ordaintzen duten bitartean "
+"mantentzen da eta eskaera ordaintzean berretsi egiten da. Saio-paketeek "
+"bezeroak geroagoko erreserbatan gastatzen dituen kredituak ematen dituzte. "
+"WooCommerce eskatzen du; hura gabe erreserbak doan geratzen dira lehen "
+"bezala."
+
+msgid "This appointment is already pending."
+msgstr "Hitzordu hau dagoeneko zain dago."
+
+msgid "Booking Waitlist"
+msgstr "Erreserbaren Itxaron zerrenda"
+
+msgid ""
+"Block booking slots with the busy times from your own calendar (read-only: "
+"nothing is written back, and only busy start/end times are stored, never "
+"event titles or attendees). Sync runs hourly by WP Cron; the last result and"
+" any error are shown at the top of this screen. The waitlist lets visitors "
+"join a queue for a full slot and emails the first person when a cancellation"
+" frees it, holding the slot until the offer expires."
+msgstr ""
+"Blokeatu erreserba-tarteak zure egutegiko lanpetuta dauden orduekin "
+"(irakurtzeko soilik: ez da ezer idazten, eta lanpetuta dagoen "
+"hasiera/amaiera orduak bakarrik gordetzen dira, inoiz ez gertaeren "
+"izenburuak edo parte-hartzaileak). Sinkronizazioa WP Cron-ek orduro "
+"exekutatzen du; azken emaitza eta edozein errore pantaila honen goialdean "
+"agertzen dira. Itxaron-zerrendak bisitariei zirrikitua betetzeko ilara "
+"batean sartzeko aukera ematen die eta lehen pertsonari mezu elektroniko bat "
+"bidaltzen dio bertan behera uzteak askatzen duenean, zirrikitua mantenduz "
+"eskaintza iraungi arte."
+
+msgid "The link is generated when the appointment is confirmed."
+msgstr "Hitzordua berresten denean sortzen da esteka."
+
+msgid "You do not have permission to assign tasks to other users."
+msgstr "Ez duzu beste erabiltzaileei zereginak esleitzeko baimenik."
+
+msgid "Create task"
+msgstr "Sortu zeregina"
+
+msgid "Waitlist: %1$s at %2$s"
+msgstr "Itxaron-zerrenda: %1$s %2$s-n"
+
+msgid ""
+"Stored encrypted (requires the PHP sodium extension), shown masked, and "
+"never included in settings export/import. Leave the masked value untouched "
+"to keep the current token; clear the field to remove it. Use a permanent "
+"token from a Meta system user, not the temporary 24-hour token."
+msgstr ""
+"Enkriptatutako gordeta (PHP sodio luzapena behar du), maskaratuta erakusten "
+"da eta ez da inoiz sartu ezarpenetan esportazio/inportazioan. Utzi "
+"maskaratutako balioa ukitu gabe uneko tokena mantentzeko; garbitu eremua "
+"kentzeko. Erabili Meta sistemako erabiltzaile baten token iraunkor bat, ez "
+"aldi baterako 24 orduko tokena."
+
+msgid "One or more assignee user IDs do not exist."
+msgstr "Ez dago esleipendun erabiltzaile ID bat edo gehiago."
+
+msgid "Button text"
+msgstr "Botoiaren testua"
+
+msgid ""
+"The client phone is not in international format (+country code), so nothing "
+"will be sent."
+msgstr ""
+"Bezeroaren telefonoa ez dago nazioarteko formatuan (+herrialde kodea), "
+"beraz, ez da ezer bidaliko."
+
+msgid "Last sent %s."
+msgstr "Azken bidalitako %s."
+
+msgid ""
+"Hello %1$s, this is %2$s. This is a reminder about your appointment on %3$s "
+"at %4$s."
+msgstr ""
+"Kaixo %1$s, hau da %2$s. Hau %3$s -n duzun hitzorduari buruzko abisua da "
+"%4$shelbidean."
+
+msgid "No parent task"
+msgstr "Ez dago gurasoen zereginik"
+
+msgid "Time must be HH:MM."
+msgstr "Orduak HH:MM izan behar du."
+
+msgid "WhatsApp template language"
+msgstr "WhatsApp txantiloiaren hizkuntza"
+
+msgid "Calendar (PN Tasks Manager)"
+msgstr "Egutegia (PN zereginen kudeatzailea)"
+
+msgid ""
+"Secret used to sign webhook deliveries. Stored encrypted, shown masked, and "
+"never included in settings export/import. Leave the masked value untouched "
+"to keep the current secret; clear the field to remove it."
+msgstr ""
+"Webhook bidalketak sinatzeko erabiltzen den sekretua. Enkriptatutako "
+"gordeta, maskaratuta erakusten da eta ez da inoiz sartu ezarpenetan "
+"esportazio/inportazioan. Utzi balio maskara ukitu gabe uneko sekretua "
+"mantentzeko; garbitu eremua kentzeko."
+
+msgid "Join video call"
+msgstr "Sartu bideo-deian"
+
+msgid "Permanent access token"
+msgstr "Sarbide-token iraunkorra"
+
+msgid "Occupation"
+msgstr "Okupazioa"
+
+msgid "Message the client on WhatsApp (manual)"
+msgstr "Bidali bezeroari WhatsApp-en (eskuliburua)"
+
+msgid "After adding the session to the cart"
+msgstr "Saioa gurdira gehitu ondoren"
+
+msgid "Task category not found."
+msgstr "Ez da ataza-kategoria aurkitu."
+
+msgid "Leave this field empty"
+msgstr "Utzi eremu hau hutsik"
+
+msgid "Pro active"
+msgstr "Pro aktiboa"
+
+msgid ""
+"Book an appointment in a free slot (check pn/booking-availability first). "
+"Side effects: creates the appointment and sends the confirmation/request "
+"emails and reminder configured on the site; if the booking instance requires"
+" approval, the appointment is created as pending and only the admin is "
+"notified. Approval, notification addresses and schedule are resolved server-"
+"side from the saved booking configuration and cannot be set by the caller. "
+"Requires an authenticated user who can create appointments. Rate-limited "
+"like the public booking form."
+msgstr ""
+"Erreserbatu hitzordua doako zirrikituan (begiratu pn/booking-availability "
+"lehenik). Bigarren mailako efektuak: hitzordua sortzen du eta webgunean "
+"konfiguratutako berrespen/eskaera mezu elektronikoak eta abisua bidaltzen "
+"ditu; Erreserba-instantziak onarpena behar badu, hitzordua pendiente gisa "
+"sortuko da eta administratzaileari bakarrik jakinarazten zaio. Onarpena, "
+"jakinarazpen-helbideak eta ordutegia zerbitzariaren aldetik ebazten dira "
+"gordetako erreserbaren konfiguraziotik eta ezin ditu deitzaileak ezarri. "
+"Hitzorduak sor ditzakeen erabiltzaile autentifikatu bat behar du. Tarifa "
+"mugatua erreserba formulario publikoa bezala."
+
+msgid "Select your age range"
+msgstr "Hautatu zure adin tartea"
+
+msgid ""
+"You do not have permission to publish tasks; create it as a draft instead."
+msgstr ""
+"Ez duzu zereginak argitaratzeko baimenik; sortu ordez zirriborro gisa."
+
+msgid "Maximum booking advance (days)"
+msgstr "Gehienezko erreserba aldez aurretik (egunak)"
+
+msgid "Buffer Before Appointment (minutes)"
+msgstr "Hitzorduaren aurretik buffer (minutuak)"
+
+msgid "Booking created"
+msgstr "Erreserba sortu da"
+
+msgid "WhatsApp access token"
+msgstr "WhatsApp sartzeko tokena"
+
+msgid "Appointment booking"
+msgstr "Hitzorduaren erreserba"
+
+msgid ""
+"Direct URL of one CalDAV calendar collection, with the username and an app "
+"password below (basic auth: Nextcloud, ownCloud, Fastmail, ...). There is no"
+" CalDAV discovery and no OAuth, so Google, Outlook and iCloud calendars must"
+" use the private iCal URL above instead. Stored encrypted and masked like "
+"the iCal URL. HTTPS only, port 443."
+msgstr ""
+"CalDAV egutegi bilduma baten URL zuzena, behean erabiltzaile-izena eta "
+"aplikazioaren pasahitz batekin (oinarrizko autentifikazioa: Nextcloud, "
+"ownCloud, Fastmail, ...). Ez dago CalDAV aurkikuntzarik eta OAuthrik, beraz,"
+" Google, Outlook eta iCloud egutegiek goiko iCal URL pribatua erabili behar "
+"dute horren ordez. Enkriptatutako eta maskaratuta gordetzen da iCal URLa "
+"bezala. HTTPS soilik, 443 ataka."
+
+msgid ""
+"Graph API version used for sending. Leave as is unless Meta tells you to "
+"move to a newer version."
+msgstr ""
+"Bidaltzeko erabilitako Graph API bertsioa. Utzi bere horretan, Metak bertsio"
+" berri batera joateko esaten ez badizu."
+
+msgid "Hello, this is %1$s. I have an appointment on %2$s at %3$s."
+msgstr "Kaixo, hau da %1$s. %2$s n daukat hitzordua %3$sn."
+
+msgid "That session pack is not available. Please choose another option."
+msgstr ""
+"Saio pakete hori ez dago eskuragarri. Mesedez, aukeratu beste aukera bat."
+
+msgid "Over 80"
+msgstr "80 urtetik gora"
+
+msgid "What brings you to Reset & Grow?"
+msgstr "Zerk eramaten zaitu Reset & Grow-ra?"
+
+msgid "Authentication required. Use a WordPress Application Password."
+msgstr "Autentifikazioa behar da. Erabili WordPress aplikazioaren pasahitza."
+
+msgid "Age range"
+msgstr "Adin tartea"
+
+msgid "Displays a list of public tasks users can join."
+msgstr ""
+"Erabiltzaileek sar ditzaketen zeregin publikoen zerrenda bistaratzen du."
+
+msgid "Add to calendar (.ics)"
+msgstr "Gehitu egutegian (.ics)"
+
+msgid "Task List (PN Tasks Manager)"
+msgstr "Zereginen zerrenda (PN Zereginen kudeatzailea)"
+
+msgid "Dates must be valid YYYY-MM-DD dates."
+msgstr "Dateek AAAA-MM-DD datak izan behar dute."
+
+msgid "You do not have permission to download this appointment."
+msgstr "Ez duzu hitzordu hau deskargatzeko baimenik."
+
+msgid "CalDAV username"
+msgstr "CalDAV erabiltzaile-izena"
+
+msgid ""
+"ID of the WooCommerce product that pays for one session (create it under "
+"Products; a virtual product works best). Its price is shown in the booking "
+"calendar and charged in the cart."
+msgstr ""
+"Saio bat ordaintzen duen WooCommerce produktuaren ID (sortu Produktuak "
+"atalean; produktu birtual batek funtzionatzen du onena). Bere prezioa "
+"erreserba-egutegian agertzen da eta saskian kobratzen da."
+
+msgid "PN credit expiry (days)"
+msgstr "PN kredituaren iraungitze (egunak)"
+
+msgid ""
+"Google Calendar: Settings > your calendar > Integrate calendar > \"Secret "
+"address in iCal format\". Outlook: Settings > Calendar > Shared calendars > "
+"Publish a calendar > ICS link. Anyone with this URL can read that calendar, "
+"so it is stored encrypted (requires the PHP sodium extension), shown masked,"
+" and never included in settings export/import. Leave the masked value "
+"untouched to keep it; clear the field to remove it. HTTPS only."
+msgstr ""
+"Google Calendar: Ezarpenak > zure egutegia > Integratu egutegia > \"Helbide "
+"sekretua iCal formatuan\". Outlook: Ezarpenak > Egutegia > Egutegi "
+"partekatuak > Egutegi bat argitaratu > ICS esteka. URL hau duen edonork "
+"irakur dezake egutegi hori, beraz enkriptatuta gordetzen da (PHP sodium "
+"luzapena behar du), maskaratuta erakusten da eta ez da inoiz "
+"esportazio/inportazio ezarpenetan sartzen. Utzi balio maskara ukitu gabe "
+"hura mantentzeko; garbitu eremua kentzeko. HTTPS soilik."
+
+msgid "Join the video call: %s"
+msgstr "Sartu bideo-deian: %s"
+
+msgid "Video calls are disabled in settings."
+msgstr "Bideo-deiak desgaituta daude ezarpenetan."
+
+msgid "Could not send. Check the status and error code, then reload."
+msgstr ""
+"Ezin izan da bidali. Egiaztatu egoera eta errore-kodea, eta kargatu berriro."
+
+msgid "Go to checkout"
+msgstr "Joan kutxara"
+
+msgid "Set Pending"
+msgstr "Ezarri Zain"
+
+msgid ""
+"Use an app password, not your main account password. Stored encrypted, shown"
+" masked, and never included in settings export/import."
+msgstr ""
+"Erabili aplikazioaren pasahitza, ez zure kontu nagusiaren pasahitza. "
+"Enkriptatutako gordeta, maskaratuta erakusten da eta ez da inoiz sartu "
+"ezarpenetan esportazio/inportazioan."
+
+msgid "Manage your appointment: %s"
+msgstr "Kudeatu zure hitzordua: %s"
+
+msgid "You do not have permission to create tasks."
+msgstr "Ez duzu zereginak sortzeko baimenik."
+
+msgid "Jitsi domain"
+msgstr "Jitsi domeinua"
+
+msgid "Zoom (manual link below)"
+msgstr "Zooma (eskuzko esteka behean)"
+
+msgid "Booking confirmed"
+msgstr "Erreserba baieztatu da"
+
+msgid "Public AI read access"
+msgstr "AI publikoa irakurtzeko sarbidea"
+
+msgid "Sync now"
+msgstr "Sinkronizatu orain"
+
+msgid "Google Meet (manual link below)"
+msgstr "Google Meet (eskuzko esteka behean)"
+
+msgid ""
+"Visitors can join the waitlist for a full slot with their email and explicit"
+" consent. When a cancellation frees the slot, the first person is emailed an"
+" offer link and the slot is held for them until the offer expires; then the "
+"next person is offered. Entries are visible under Booking Waitlist and "
+"deleted 30 days after the slot. Offer emails require email notifications to "
+"be enabled."
+msgstr ""
+"Bisitariak itxaron-zerrendan sartu ahal izango dira zirrikitu oso bat "
+"lortzeko, euren posta elektronikoa eta baimen esplizituarekin. Baliogabetze "
+"batek zirrikitua askatzen duenean, lehenengo pertsonari posta elektronikoz "
+"eskaintzaren esteka bat bidaltzen zaio eta zirrikitua atxikitzen zaio "
+"eskaintza iraungi arte; ondoren, hurrengo pertsona eskaintzen da. Sarrerak "
+"Erreserbaren Itxaron Zerrendan ikusgai daude eta zirrikitua igaro eta 30 "
+"egun igaro ondoren ezabatzen dira. Eskaintzen mezu elektronikoak posta "
+"elektroniko bidezko jakinarazpenak gaitu behar dira."
+
+msgid "Paid Bookings (WooCommerce)"
+msgstr "Ordainpeko erreserbak (WooCommerce)"
+
+msgid "Could not create the subtask."
+msgstr "Ezin izan da azpiataza sortu."
+
+msgid "Waitlist offer expiry (hours)"
+msgstr "Itxaron-zerrenda eskaintza iraungi (orduak)"
+
+msgid ""
+"HTTPS endpoint that receives a signed POST when a booking is created (event "
+"booking.created, header X-PN-Signature: sha256=<HMAC of the JSON body>). The"
+" payload contains no personal data. Requires the secret below; leave empty "
+"to disable."
+msgstr ""
+"Erreserba sortzen denean sinatutako POST bat jasotzen duen HTTPS amaierako "
+"puntua (gertaera booking.created, goiburua X-PN-Signature: sha256=<HMAC of "
+"the JSON body>). Kargak ez du datu pertsonalik. Beheko sekretua eskatzen du;"
+" utzi hutsik desgaitzeko."
+
+msgid "Business WhatsApp number (wa.me fallback)"
+msgstr "Enpresa WhatsApp zenbakia (wa.me ordezkoa)"
+
+msgid "Appointment on %1$s at %2$s"
+msgstr "%1$s n hitzordua %2$sn"
+
+msgid "Joinable Tasks (PN Tasks Manager)"
+msgstr "Elkartu daitezkeen zereginak (PN Zereginen kudeatzailea)"
+
+msgid "Where the visitor lands as the last step of the booking flow."
+msgstr "Non bisitaria lurreratzen den erreserba-fluxuaren azken urrats gisa."
+
+msgid ""
+"The appointment is pending approval; the admin has been notified and the "
+"visitor will be emailed once it is decided."
+msgstr ""
+"Izendapena onartu zain dago; administratzaileari jakinarazi zaio eta "
+"bisitariari posta elektronikoz bidaliko zaio erabakitakoan."
+
+msgid "Hello %1$s, this is %2$s."
+msgstr "Kaixo %1$s, hau da %2$s."
+
+msgid "Sending..."
+msgstr "Bidaltzen..."
+
+msgid "Subtasks"
+msgstr "Azpizereginak"
+
+msgid "Join the waitlist"
+msgstr "Sartu itxaron-zerrendan"
+
+msgid "Maximum occurrences (0 = no limit)"
+msgstr "Gehienezko agerraldiak (0 = mugarik gabe)"
+
+msgid "Priority support"
+msgstr "Lehentasunezko laguntza"
+
+msgid "Jitsi (automatic unique room, no keys needed)"
+msgstr "Jitsi (gela bakarra automatikoa, ez da giltzarik behar)"
+
+msgid "Error exporting settings. Please try again."
+msgstr ""
+"Errore bat gertatu da ezarpenak esportatzean. Mesedez, saiatu berriro."
+
+msgid "Pay for this session"
+msgstr "Ordaindu saio hau"
+
+msgid "Booked under the name %s."
+msgstr "%sizenarekin erreserbatua."
+
+msgid ""
+"Busy times from the calendar(s) below block booking availability. Requires "
+"at least one source below and WP Cron running."
+msgstr ""
+"Beheko egutegietatik lanpetuta dagoen uneak blokeatu erreserbaren "
+"erabilgarritasuna. Gutxienez beheko iturri bat eta WP Cron exekutatzen ari "
+"dira."
+
+msgid ""
+"One per line: shortcode_id=product_id, to charge a different product "
+"(service) per booking calendar. Instances not listed use the single-session "
+"product above."
+msgstr ""
+"Lerro bakoitzeko bat: shortcode_id=product_id, erreserba-egutegi bakoitzeko "
+"beste produktu (zerbitzu) bat kobratzeko. Zerrendatzen ez diren instantziek "
+"goiko saio bakarreko produktua erabiltzen dute."
+
+msgid "%1$d/%2$d done (%3$d%%)"
+msgstr "%1$d/%2$d eginda (%3$d%%)"
+
+msgid "Inherit global"
+msgstr "Oinordetzan globala"
+
+msgid "Require WooCommerce payment to book"
+msgstr "Eskatu WooCommerce ordainketa erreserbatzeko"
+
+msgid "You must be logged in."
+msgstr "Konektatuta egon behar duzu."
+
+msgid "Users Ranking (PN Tasks Manager)"
+msgstr "Erabiltzaileen sailkapena (PN zereginen kudeatzailea)"
+
+msgid "Minimum booking notice (hours)"
+msgstr "Gutxieneko erreserba-oharra (orduak)"
+
+msgid "Slot"
+msgstr "Zirrikitua"
+
+msgid "External calendar sync:"
+msgstr "Kanpoko egutegiaren sinkronizazioa:"
+
+msgid "Buffer before appointment (minutes)"
+msgstr "Buffer hitzordu aurretik (minutuak)"
+
+msgid "Default title"
+msgstr "Izenburu lehenetsia"
+
+msgid "A task title is required."
+msgstr "Zereginaren izenburua behar da."
+
+msgid ""
+"Booking availability (free slots only, never personal data), the abilities "
+"index and /llms.txt. Turn off to require authentication for all of them."
+msgstr ""
+"Erreserbak erabilgarritasuna (doako zirrikituak soilik, inoiz ez datu "
+"pertsonalak), gaitasunen indizea eta /llms.txt. Desaktibatu autentifikazioa "
+"eskatzeko."
+
+msgid "Status: %s"
+msgstr "Egoera: %s"
+
+msgid "Straight to checkout"
+msgstr "Zuzenean ordaintzeko"
+
+msgid "Shared secret for signing"
+msgstr "Partekatutako sekretua sinatzeko"
+
+msgid "Single-session WooCommerce product ID"
+msgstr "Saio bakarreko WooCommerce produktuaren IDa"
+
+msgid "This appointment is already cancelled."
+msgstr "Hitzordu hau bertan behera dago jada."
+
+msgid "Error activating plugin. Please try again."
+msgstr "Errore bat gertatu da plugina aktibatzen. Mesedez, saiatu berriro."
+
+msgid "Provide \"date\", or both \"start_date\" and \"end_date\"."
+msgstr "Eman \"data\", edo biak \"hasi_data\" eta \"amaiera_data\"."
+
+msgid "Your booking was created and is awaiting payment."
+msgstr "Zure erreserba sortu da eta ordainketaren zain dago."
+
+msgid "Default content"
+msgstr "Lehenetsitako edukia"
+
+msgid "You do not have permission to modify appointments."
+msgstr "Ez duzu hitzorduak aldatzeko baimenik."
+
+msgid ""
+"Let AI agents and automation tools discover and safely use bookings and "
+"tasks: WordPress Abilities API, REST endpoints under /wp-json/pn/v1 "
+"(discovery at /wp-json/pn/v1/abilities, OpenAPI at /wp-"
+"json/pn/v1/openapi.json), /llms.txt and a signed booking.created webhook. "
+"Write operations always require an authenticated user (Application Password)"
+" with the matching capability. AI crawlers are not blocked by default; to "
+"opt out, disallow them in your robots.txt and switch public read off here."
+msgstr ""
+"Utzi AI-ko agenteei eta automatizazio-tresnei erreserbak eta zereginak "
+"deskubritu eta segurtasunez erabiltzen: WordPress Abilities APIa, REST "
+"amaierako puntuak /wp-json/pn/v1-n (aurkikuntza /wp-json/pn/v1/abilities "
+"helbidean, OpenAPI /wp-json/pn/v1/openapi.json helbidean), /llms signed "
+"booking. Idazketa-eragiketek beti behar dute autentifikatutako erabiltzaile "
+"bat (aplikazioaren pasahitza) bat etortzeko gaitasuna duena. AI "
+"arakatzaileak ez daude lehenespenez blokeatuta; desgaitzeko, debekatu itzazu"
+" zure robots.txt-en eta desaktibatu irakurketa publikoa hemen."
+
+msgid ""
+"Logged-in clients with credits can book spending one credit instead of "
+"paying. Show the balance anywhere with the [pn-tasks-manager-session-"
+"credits] shortcode."
+msgstr ""
+"Kredituekin saioa hasita duten bezeroek kreditu bat ordaindu beharrean "
+"erreserbatu dezakete. Erakutsi saldoa edozein lekutan[pn-tasks-manager-"
+"session-credits]kode laburrarekin."
+
+msgid ""
+"How long the slot is held while the visitor pays. If the order is not paid "
+"in time (or fails/is cancelled), the appointment is released and the slot "
+"opens again."
+msgstr ""
+"Zenbat denbora mantenduko den zirrikitua bisitariak ordaintzen duen "
+"bitartean. Eskaera garaiz ordaintzen ez bada (edo huts egiten "
+"bada/deuseztatzen bada), hitzordua kaleratu egiten da eta zirrikitua berriro"
+" irekiko da."
+
+msgid "Invalid subtask."
+msgstr "Azpizeregin baliogabea."
+
+msgid "We could not add the session to your cart. Please try again."
+msgstr "Ezin izan dugu saioa zure saskian gehitu. Mesedez, saiatu berriro."
+
+msgid "Only confirmed appointments get reminders."
+msgstr "Berretsitako hitzorduek soilik jasotzen dituzte abisuak."
+
+msgid "Log in to see your session credits."
+msgstr "Hasi saioa zure saio-kredituak ikusteko."
+
+msgid ""
+"Send the WhatsApp reminder this many hours before the appointment (default: "
+"24). Appointments booked inside that window are reminded a few minutes after"
+" booking."
+msgstr ""
+"Bidali WhatsApp-eko abisua hitzordua baino ordu asko lehenago (lehenetsia: "
+"24). Leiho horren barruan erreserbatutako hitzorduak gogorarazten dira "
+"erreserba egin eta minutu gutxira."
+
+msgid "Admin Notes"
+msgstr "Administrazio-oharrak"
+
+msgid "Admin mode toggle on the booking calendar"
+msgstr "Administratzaile moduko etengailua erreserba-egutegian"
+
+msgid "Age range:"
+msgstr "Adin-tartea:"
+
+msgid "Appointment Price"
+msgstr "Hitzorduaren prezioa"
+
+msgid ""
+"Appointments booked here belong to this user. Several calendars can run on "
+"the same site, each with its own owner, schedule and notifications; the "
+"owner only sees their own appointments."
+msgstr ""
+"Hemen erreserbatutako hitzorduak erabiltzaile honenak dira. Egutegi bat "
+"baino gehiago egon daitezke gune berean, bakoitza bere jabe, ordutegi eta "
+"abisuekin; jabeak bere hitzorduak baino ez ditu ikusten."
+
+msgid ""
+"Ask age range, occupation, reason for coming and what they would like to "
+"take away, with explicit consent. Answers are private and only visible to "
+"admins and the calendar owner."
+msgstr ""
+"Galdetu adin-tartea, lanbidea, etortzeko arrazoia eta zer eraman nahi "
+"lukeen, berariazko baimenarekin. Erantzunak pribatuak dira eta "
+"administratzaileek eta egutegiaren jabeak baino ez dituzte ikusten."
+
+msgid "Available Slots"
+msgstr "Ordu libre erabilgarriak"
+
+msgid "Calendar Owner (Therapist)"
+msgstr "Egutegiaren jabea (terapeuta)"
+
+msgid "Custom Fields"
+msgstr "Eremu pertsonalizatuak"
+
+msgid "Edit page"
+msgstr "Orria editatu"
+
+msgid "Enable Payment"
+msgstr "Ordainketa aktibatu"
+
+msgid "Global: %s"
+msgstr "Global: %s"
+
+msgid "Global: disabled"
+msgstr "Globala: desgaituta"
+
+msgid "Global: enabled"
+msgstr "Globala: gaituta"
+
+msgid "Invalid date."
+msgstr "Data baliogabea."
+
+msgid "No appointments for this date."
+msgstr "Ez dago hitzordurik data honetarako."
+
+msgid "No appointments to export."
+msgstr "Ez dago esportatzeko hitzordurik."
+
+msgid "No appointments to sync."
+msgstr "Ez dago sinkronizatzeko hitzordurik."
+
+msgid "No available slots for this date."
+msgstr "Ez dago ordu librerik data honetarako."
+
+msgid "No owner (shared calendar)"
+msgstr "Jaberik gabe (egutegi partekatua)"
+
+msgid "Note saved successfully."
+msgstr "Oharra ondo gorde da."
+
+msgid "Occupation:"
+msgstr "Lanbidea:"
+
+msgid ""
+"Optional. If set, this WC product will be added to the order. Leave 0 for a "
+"fee-based order."
+msgstr ""
+"Aukerakoa. Adierazten baduzu, WooCommerce produktu hau eskaerari gehituko "
+"zaio. Utzi 0 zenbateko libreko eskaera baterako."
+
+msgid ""
+"Please complete the pre-session form and accept that your therapist may read"
+" your answers."
+msgstr ""
+"Osatu saioko aurreko inprimakia eta onartu zure terapeutak zure erantzunak "
+"irakur ditzakeela."
+
+msgid "Pre-session Intake"
+msgstr "Saioko aurreko inprimakia"
+
+msgid "Pre-session Intake Form"
+msgstr "Saioko aurreko inprimakia"
+
+msgid "Price for this booking instance. Overrides the global setting."
+msgstr "Erreserba-instantzia honen prezioa. Ezarpen globala ordezkatzen du."
+
+msgid "Require payment via WooCommerce before confirming the appointment."
+msgstr "Eskatu WooCommerce bidezko ordainketa hitzordua baieztatu aurretik."
+
+msgid "Subtasks, recurring tasks and WooCommerce paid bookings"
+msgstr ""
+"Azpizereginak, zeregin errepikakorrak eta WooCommerce bidez ordaindutako "
+"erreserbak"
+
+msgid "Timezone selector with automatic detection"
+msgstr "Ordu-zonaren hautatzailea detekzio automatikoarekin"
+
+msgid "Unlink page"
+msgstr "Orriaren lotura kendu"
+
+msgid "View page"
+msgstr "Orria ikusi"
+
+msgid "WhatsApp reminders, video calls and booking waitlist"
+msgstr ""
+"WhatsApp bidezko oroigarriak, bideo-deiak eta erreserben itxaron-zerrenda"
+
+msgid "WooCommerce Product ID (optional)"
+msgstr "WooCommerce produktuaren IDa (aukerakoa)"
+
+msgid "You do not have permission to create categories."
+msgstr "Ez duzu kategoriarik sortzeko baimenik."
+
+msgid "You do not have permission to duplicate tasks."
+msgstr "Ez duzu zereginak bikoizteko baimenik."
+
+msgid "You do not have permission to edit this task."
+msgstr "Ez duzu zeregin hau editatzeko baimenik."
+
+msgid "You do not have permission to remove tasks."
+msgstr "Ez duzu zereginak ezabatzeko baimenik."
+
+msgid "You do not have permission to share tasks."
+msgstr "Ez duzu zereginak partekatzeko baimenik."
+
+msgid "You do not have permission to view this information."
+msgstr "Ez duzu informazio hau ikusteko baimenik."
+
+msgid "You must be logged in to edit a task."
+msgstr "Saioa hasi behar duzu zeregin bat editatzeko."
+
+msgid "WooCommerce Product"
+msgstr "WooCommerce produktua"
+
+msgid "Inherit global: %s"
+msgstr "Globala heredatu: %s"
+
+msgid "Inherit global (no product set)"
+msgstr "Globala heredatu (produkturik ezarri gabe)"
+
+msgid "No product for this calendar"
+msgstr "Produkturik ez egutegi honetarako"
+
+msgid ""
+"Select a product and its price and ID are taken from WooCommerce "
+"automatically. You do not need to enter an ID or a price."
+msgstr ""
+"Hautatu produktu bat eta prezioa eta IDa WooCommerce-tik hartuko dira "
+"automatikoki. Ez duzu IDrik ez preziorik sartu behar."
+
+msgid "WooCommerce is not active, so there are no products to select."
+msgstr "WooCommerce ez dago aktibo, beraz ez dago hautatzeko produkturik."
+
+msgid "Price from WooCommerce"
+msgstr "WooCommerce-ko prezioa"
+
+msgid "Payment for This Calendar"
+msgstr "Ordainketa egutegi honetarako"
+
+msgid "Inherit global setting"
+msgstr "Ezarpen globala heredatu"
+
+msgid "Require payment"
+msgstr "Ordainketa eskatu"
+
+msgid "Do not require payment"
+msgstr "Ez eskatu ordainketarik"
+
+msgid ""
+"Choose whether this calendar inherits the global payment setting, always "
+"requires payment, or never requires payment."
+msgstr ""
+"Aukeratu egutegi honek ordainketa-ezarpen globala heredatzen duen, beti "
+"ordainketa eskatzen duen edo inoiz eskatzen ez duen."
+
+msgid "Product #%s (unavailable)"
+msgstr "#%s produktua (ez dago eskuragarri)"
+
+msgid "Single-session WooCommerce product"
+msgstr "Saio bakarrerako WooCommerce produktua"
+
+msgid "Select a WooCommerce product"
+msgstr "Hautatu WooCommerce produktu bat"
+
+msgid ""
+"Select the WooCommerce product that pays for one session (create it under "
+"Products; a virtual product works best). Its price is taken from "
+"WooCommerce, shown in the booking calendar and charged in the cart."
+msgstr ""
+"Hautatu saio bat ordaintzen duen WooCommerce produktua (sortu Produktuak "
+"atalean; produktu birtual batek hobeto funtzionatzen du). Prezioa "
+"WooCommerce-tik hartzen da, erreserba-egutegian erakusten da eta saskian "
+"kobratzen da."
+
+msgid ""
+"Option 1\n"
+"Option 2\n"
+"Option 3"
+msgstr ""
+"Aukera 1\n"
+"Aukera 2\n"
+"Aukera 3"
+
+msgid "Approve appointment"
+msgstr "Onartu hitzordua"
+
+msgid "Reject appointment"
+msgstr "Baztertu hitzordua"
+
+msgid "Set appointment as pending"
+msgstr "Markatu hitzordua zain dagoela"
+
+msgid "Delete appointment permanently"
+msgstr "Ezabatu hitzordua betiko"
+
+msgid "Delete this appointment permanently? This cannot be undone."
+msgstr "Betiko ezabatu nahi duzu hitzordu hau? Ezin izango duzu desegin."
+
+msgid "Appointment deleted permanently."
+msgstr "Hitzordua betiko ezabatu da."
+
+msgid "Error deleting appointment. Please try again."
+msgstr "Errorea hitzordua ezabatzean. Saiatu berriro."
+
+msgid "You do not have permission to delete appointments."
+msgstr "Ez duzu hitzorduak ezabatzeko baimenik."
+
+msgid "Payment pending"
+msgstr "Ordainketa zain"
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid ""
+"The value shown in each field is the inherited global value. Leave a field "
+"empty to use it, or enter 0 to disable that rule for this booking instance "
+"only."
+msgstr ""
+"Eremu bakoitzean agertzen den balioa heredatutako balio globala da. Utzi "
+"eremu bat hutsik hura erabiltzeko, edo sartu 0 arau hori erreserba-"
+"instantzia honetan bakarrik desgaitzeko."
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid "Inherit global setting: %s"
+msgstr "Ezarpen globala heredatu: %s"
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid "Each booking instance can override this in its own configuration."
+msgstr ""
+"Erreserba-instantzia bakoitzak hau gainidatz dezake bere konfigurazioan."
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid ""
+"Leave empty to use the global value shown in the field. With \"Days ahead\","
+" enter 1-365 days; with \"Complete months\", enter 1-12 months."
+msgstr ""
+"Utzi hutsik eremuan agertzen den balio globala erabiltzeko. «egunak "
+"aurretik» aukerarekin, sartu 1etik 365 egunera; «Hilabete osoak» "
+"aukerarekin, 1etik 12 hilabetera."
+
+msgid "Configuration"
+msgstr "Konfigurazioa"
+
+msgid "Calendar unit"
+msgstr "Egutegiaren unitatea"
+
+msgid "Choose days or months first; the number below uses that unit."
+msgstr ""
+"Aukeratu lehenik egunak edo hilabeteak; beheko zenbakiak unitate hori "
+"erabiltzen du."
+
+msgid "Number of days to show"
+msgstr "Erakutsi beharreko egun kopurua"
+
+msgid "Number of months to show"
+msgstr "Erakutsi beharreko hilabete kopurua"
+
+msgid ""
+"Leave empty to use the global value shown in the field. Enter 1-365 days."
+msgstr ""
+"Utzi hutsik eremuan erakusten den balio globala erabiltzeko. Sartu 1etik 365"
+" egunera."
+
+msgid ""
+"Leave empty to use the global value shown in the field. Enter 1-12 months."
+msgstr ""
+"Utzi hutsik eremuan erakusten den balio globala erabiltzeko. Sartu 1etik 12 "
+"hilabetera."
+
+msgid "Number to show (in the unit above)"
+msgstr "Erakutsi beharreko kopurua (goiko unitatean)"
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid "Personal calendar sync"
+msgstr "Egutegi pertsonalaren sinkronizazioa"
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid "Personal calendar for this booking calendar"
+msgstr "Erreserba-egutegi honen egutegi pertsonala"
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid "Do not block from an external calendar"
+msgstr "Ez blokeatu kanpoko egutegi batetik"
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid ""
+"Sync a personal calendar (Google, Outlook, iCloud or CalDAV) with this "
+"booking calendar: its busy times block only this calendar, so a collision "
+"cannot be booked. Read-only; only busy start/end times are stored, never "
+"event titles. Sync runs hourly and shortly after saving."
+msgstr ""
+"Sinkronizatu egutegi pertsonal bat (Google, Outlook, iCloud edo CalDAV) "
+"erreserba-egutegi honekin: haren ordu okupatuek egutegi hau bakarrik "
+"blokeatzen dute, beraz talka bat ezin da erreserbatu. Irakurtzeko soilik; "
+"hasiera- eta amaiera-ordu okupatuak bakarrik gordetzen dira, inoiz ez "
+"gertaeren izenburuak. Sinkronizazioa orduro egiten da eta gorde eta gutxira."
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid "Private iCal URL for this calendar (Google / Outlook / iCloud)"
+msgstr "Egutegi honen iCal URL pribatua (Google / Outlook / iCloud)"
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid ""
+"Google Calendar: Settings > your calendar > Integrate calendar > \"Secret "
+"address in iCal format\". Outlook: Settings > Calendar > Shared calendars > "
+"Publish a calendar > ICS link. Stored encrypted and shown masked; leave the "
+"masked value untouched to keep it, clear the field to remove it. HTTPS only."
+msgstr ""
+"Google Calendar: Ezarpenak > zure egutegia > Integratu egutegia > «Helbide "
+"sekretua iCal formatuan». Outlook: Ezarpenak > Egutegia > Partekatutako "
+"egutegiak > Argitaratu egutegi bat > ICS esteka. Enkriptatuta gordetzen da "
+"eta maskaratuta erakusten da; utzi balio maskaratua ukitu gabe gordetzeko, "
+"hustu eremua kentzeko. HTTPS soilik."
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid "CalDAV calendar URL for this calendar (optional)"
+msgstr "Egutegi honen CalDAV URL-a (aukerakoa)"
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid ""
+"Direct URL of one CalDAV calendar collection, with the username and an app "
+"password below (Nextcloud, ownCloud, Fastmail, ...). Google, Outlook and "
+"iCloud must use the private iCal URL above. Stored encrypted and masked. "
+"HTTPS only, port 443."
+msgstr ""
+"CalDAV egutegi-bilduma baten URL zuzena, erabiltzaile-izena eta aplikazio-"
+"pasahitza azpian dituela (Nextcloud, ownCloud, Fastmail...). Google, Outlook"
+" eta iCloud-ek goiko iCal URL pribatua erabili behar dute. Enkriptatuta eta "
+"maskaratuta gordetzen da. HTTPS soilik, 443 ataka."
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid "Personal calendar sync status"
+msgstr "Egutegi pertsonalaren sinkronizazio-egoera"
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid "Not synced yet. Save and the first sync runs within about a minute."
+msgstr ""
+"Oraindik sinkronizatu gabe. Gorde eta lehen sinkronizazioa minutu batean "
+"egingo da gutxi gorabehera."
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid "Last synced %1$s, %2$d busy periods cached for this calendar."
+msgstr ""
+"Azken sinkronizazioa %1$s, %2$d aldi okupatu gordeta egutegi honetarako."
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:0
+msgid ""
+"Busy times from the calendar(s) below block every booking calendar. Each "
+"booking calendar can instead sync its own personal calendar, or opt out, in "
+"its configuration popup. Requires at least one source below and WP Cron "
+"running."
+msgstr ""
+"Beheko egutegietako ordu okupatuek erreserba-egutegi guztiak blokeatzen "
+"dituzte. Erreserba-egutegi bakoitzak bere egutegi pertsonala sinkroniza "
+"dezake horren ordez, edo ez blokeatu, bere konfigurazio-popup-ean. Behean "
+"iturri bat gutxienez eta WP Cron martxan behar ditu."

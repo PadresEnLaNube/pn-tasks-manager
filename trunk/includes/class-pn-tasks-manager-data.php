@@ -70,7 +70,9 @@ class PN_TASKS_MANAGER_Data {
 	public static function pn_tasks_manager_popup_loader() {
 		?>
 			<div class="pn-tasks-manager-popup-content">
+				<div class="pn-tasks-manager-popup-body">
 				<div class="pn-tasks-manager-loader-circle-wrapper"><div class="pn-tasks-manager-text-align-center"><div class="pn-tasks-manager-loader-circle"><div></div><div></div><div></div><div></div></div></div></div>
+				</div>
 			</div>
 		<?php
 	}

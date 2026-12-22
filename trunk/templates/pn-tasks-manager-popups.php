@@ -35,18 +35,18 @@
 
   <div id="pn-tasks-manager-popup-<?php echo esc_attr($pn_tasks_manager_cpt); ?>-remove" class="pn-tasks-manager-popup pn-tasks-manager-popup-size-medium pn-tasks-manager-display-none-soft">
     <div class="pn-tasks-manager-popup-content">
-      <div class="pn-tasks-manager-p-30">
-        <h3 class="pn-tasks-manager-text-align-center pn-tasks-manager-mb-20"><?php echo esc_html($pn_tasks_manager_cpt_name); ?> <?php esc_html_e('removal', 'pn-tasks-manager'); ?></h3>
-        <p class="pn-tasks-manager-text-align-center pn-tasks-manager-mb-20"><?php echo esc_html($pn_tasks_manager_cpt_name); ?> <?php esc_html_e('will be completely deleted. This process cannot be reversed and cannot be recovered.', 'pn-tasks-manager'); ?></p>
-
-        <div class="pn-tasks-manager-display-table pn-tasks-manager-width-100-percent">
-          <div class="pn-tasks-manager-display-inline-table pn-tasks-manager-width-50-percent pn-tasks-manager-text-align-center">
-            <a href="#" class="pn-tasks-manager-popup-close pn-tasks-manager-text-decoration-none pn-tasks-manager-font-size-small"><?php esc_html_e('Cancel', 'pn-tasks-manager'); ?></a>
-          </div>
-          <div class="pn-tasks-manager-display-inline-table pn-tasks-manager-width-50-percent pn-tasks-manager-text-align-center">
-            <a href="#" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-<?php echo esc_attr($pn_tasks_manager_cpt); ?>-remove" data-pn-tasks-manager-post-type="<?php echo esc_attr($pn_tasks_manager_cpt); ?>"><?php esc_html_e('Remove', 'pn-tasks-manager'); ?> <?php echo esc_html($pn_tasks_manager_cpt_name); ?></a>
-          </div>
+      <div class="pn-tasks-manager-popup-header">
+        <div class="pn-tasks-manager-popup-title">
+          <h3><?php echo esc_html($pn_tasks_manager_cpt_name); ?> <?php esc_html_e('removal', 'pn-tasks-manager'); ?></h3>
         </div>
+        <button type="button" class="pn-tasks-manager-popup-close-wrapper" aria-label="<?php esc_attr_e('Close', 'pn-tasks-manager'); ?>" title="<?php esc_attr_e('Close', 'pn-tasks-manager'); ?>"><i class="material-icons-outlined" aria-hidden="true">close</i></button>
+      </div>
+      <div class="pn-tasks-manager-popup-body">
+        <p class="pn-tasks-manager-text-align-center pn-tasks-manager-mb-0"><?php echo esc_html($pn_tasks_manager_cpt_name); ?> <?php esc_html_e('will be completely deleted. This process cannot be reversed and cannot be recovered.', 'pn-tasks-manager'); ?></p>
+      </div>
+      <div class="pn-tasks-manager-popup-footer">
+        <a href="#" class="pn-tasks-manager-popup-close pn-tasks-manager-popup-close-link"><?php esc_html_e('Cancel', 'pn-tasks-manager'); ?></a>
+        <a href="#" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-<?php echo esc_attr($pn_tasks_manager_cpt); ?>-remove" data-pn-tasks-manager-post-type="<?php echo esc_attr($pn_tasks_manager_cpt); ?>"><?php esc_html_e('Remove', 'pn-tasks-manager'); ?> <?php echo esc_html($pn_tasks_manager_cpt_name); ?></a>
       </div>
     </div>
   </div>

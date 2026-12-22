@@ -518,8 +518,7 @@
             }
 
             // Show loading state
-            var loadingText = (typeof pn_tasks_manager_i18n !== 'undefined' && pn_tasks_manager_i18n.loading) ? pn_tasks_manager_i18n.loading : 'Loading...';
-            popupElement.find('.pn-tasks-manager-popup-content').html('<div class="pn-tasks-manager-text-align-center pn-tasks-manager-p-30">' + loadingText + '</div>');
+            popupElement.find('.pn-tasks-manager-popup-content').html('<div class="pn-tasks-manager-loader-circle-wrapper"><div class="pn-tasks-manager-text-align-center"><div class="pn-tasks-manager-loader-circle"><div></div><div></div><div></div><div></div></div></div></div>');
             
             PN_TASKS_MANAGER_Popups.open(popupElement, {
               beforeShow: function() {
@@ -803,8 +802,7 @@
           popupElement = $('#pn-tasks-manager-popup-appointment-view');
         }
 
-        var loadingText = (typeof pn_tasks_manager_i18n !== 'undefined' && pn_tasks_manager_i18n.loading) ? pn_tasks_manager_i18n.loading : 'Loading...';
-        popupElement.find('.pn-tasks-manager-popup-content').html('<div class="pn-tasks-manager-text-align-center pn-tasks-manager-p-30">' + loadingText + '</div>');
+        popupElement.find('.pn-tasks-manager-popup-content').html('<div class="pn-tasks-manager-loader-circle-wrapper"><div class="pn-tasks-manager-text-align-center"><div class="pn-tasks-manager-loader-circle"><div></div><div></div><div></div><div></div></div></div></div>');
 
         // Open popup with appointment details
         if (typeof PN_TASKS_MANAGER_Popups !== 'undefined') {
@@ -887,26 +885,8 @@
                 }
 
                 if (response_json && response_json.html) {
-                  // Create simple overlay and modal
-                  var overlay = $('<div class="pn-tasks-manager-simple-overlay" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 9998;"></div>');
-                  var modal = $('<div class="pn-tasks-manager-simple-modal" style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; border-radius: 8px; max-width: 600px; max-height: 80vh; overflow-y: auto; z-index: 9999; box-shadow: 0 4px 20px rgba(0,0,0,0.3);"></div>');
-
-                  modal.html(response_json.html);
-
-                  // Close on overlay click
-                  overlay.on('click', function() {
-                    overlay.remove();
-                    modal.remove();
-                  });
-
-                  // Close on close button click
-                  modal.on('click', '.pn-tasks-manager-popup-close-wrapper', function() {
-                    overlay.remove();
-                    modal.remove();
-                  });
-
-                  $('body').append(overlay);
-                  $('body').append(modal);
+                  // Plugin popup system: fixed header/footer, scrolling body.
+                  PN_TASKS_MANAGER_Popups.create({ body: response_json.html });
                 } else {
                   alert('Error loading appointment details');
                 }

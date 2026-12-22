@@ -1341,7 +1341,7 @@ class PN_TASKS_MANAGER_Post_Type_Task {
       if ($calendar_url && $calendar_url !== home_url('/')): ?>
         <div class="pn-tasks-manager-task-list-footer pn-tasks-manager-text-align-center pn-tasks-manager-mt-30">
           <a href="<?php echo esc_url($calendar_url); ?>" class="pn-tasks-manager-btn pn-tasks-manager-btn-transparent pn-tasks-manager-btn-mini">
-            <i class="material-icons-outlined pn-tasks-manager-vertical-align-middle pn-tasks-manager-mr-10">calendar_today</i>
+            
             <?php esc_html_e('View Calendar', 'pn-tasks-manager'); ?>
           </a>
         </div>
@@ -1840,7 +1840,13 @@ class PN_TASKS_MANAGER_Post_Type_Task {
    * @return array Array of user ID => display name
    */
   public static function pn_tasks_manager_get_users_for_select() {
+    // Light fields only: the options below use the ID and the email
+    // (the display name is resolved per user by the caller helper).
+    // Full WP_User objects for the whole user base exhausted the
+    // memory limit on large sites (same pattern as the Forms
+    // user_role_selector fix in 1.0.136).
     $users = get_users([
+      'fields' => ['ID', 'user_email'],
       'orderby' => 'display_name',
       'order' => 'ASC',
     ]);

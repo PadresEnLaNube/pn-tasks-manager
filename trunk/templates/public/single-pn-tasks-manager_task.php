@@ -45,11 +45,11 @@
 		<div id="pn-tasks-manager-task-wrapper" class="pn-tasks-manager-wrapper pn-tasks-manager-task-wrapper" data-pn-tasks-manager-ingredients-count="<?php echo intval($pn_tasks_manager_ingredients_count); ?>" data-pn-tasks-manager-steps-count="<?php echo intval($pn_tasks_manager_steps_count); ?>">
 		  <div class="pn-tasks-manager-display-table pn-tasks-manager-width-100-percent">
 		  	<div class="pn-tasks-manager-display-inline-table pn-tasks-manager-width-50-percent pn-tasks-manager-tablet-display-block pn-tasks-manager-tablet-width-100-percent">
-		  		<a href="<?php echo esc_url(get_post_type_archive_link('pn_tasks_manager_task')); ?>"><i class="material-icons-outlined pn-tasks-manager-font-size-30 pn-tasks-manager-vertical-align-middle pn-tasks-manager-mr-10 pn-tasks-manager-color-main-0">keyboard_arrow_left</i> <?php esc_html_e('More tasks', 'pn-tasks-manager'); ?></a>
+		  		<a href="<?php echo esc_url(get_post_type_archive_link('pn_tasks_manager_task')); ?>"> <?php esc_html_e('More tasks', 'pn-tasks-manager'); ?></a>
 		  	</div>
 		  	<div class="pn-tasks-manager-display-inline-table pn-tasks-manager-width-50-percent pn-tasks-manager-tablet-display-block pn-tasks-manager-tablet-width-100-percent pn-tasks-manager-text-align-right">
 		  		<?php if (current_user_can('administrator') || current_user_can('pn_tasks_manager_role_manager')): ?>
-		  			<a href="<?php echo esc_url(admin_url('post.php?post=' . $post_id . '&action=edit')); ?>"><i class="material-icons-outlined pn-tasks-manager-font-size-30 pn-tasks-manager-vertical-align-middle pn-tasks-manager-mr-10 pn-tasks-manager-color-main-0">edit</i> <?php esc_html_e('Edit task', 'pn-tasks-manager'); ?></a>
+		  			<a href="<?php echo esc_url(admin_url('post.php?post=' . $post_id . '&action=edit')); ?>"> <?php esc_html_e('Edit task', 'pn-tasks-manager'); ?></a>
 		  		<?php endif ?>
 		  	</div>
 		  </div>

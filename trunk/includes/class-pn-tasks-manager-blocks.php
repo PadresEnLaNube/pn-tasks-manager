@@ -73,7 +73,9 @@ class PN_TASKS_MANAGER_Blocks {
     // Register and enqueue editor styles
     wp_register_style(
       'pn-tasks-manager-blocks-editor',
-      false // No external file, using inline styles
+      false, // No external file, using inline styles
+      [],
+      PN_TASKS_MANAGER_VERSION
     );
     wp_enqueue_style('pn-tasks-manager-blocks-editor');
 

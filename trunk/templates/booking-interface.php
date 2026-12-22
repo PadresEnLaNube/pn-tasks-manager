@@ -27,7 +27,6 @@ if (!isset($pn_tasks_manager_shortcode_config)) {
 ?>
 
 <div class="pn-tasks-manager-shortcode-wrapper" style="position: relative;">
-	<?php echo wp_kses_post(PN_TASKS_MANAGER_Shortcode_Config::render_edit_button($shortcode_id, 'booking')); ?>
 
 	<?php if (!empty($pn_tasks_manager_shortcode_config['image_url'])): ?>
 		<div class="pn-tasks-manager-shortcode-image pn-tasks-manager-mb-20">
@@ -48,16 +47,16 @@ if (!isset($pn_tasks_manager_shortcode_config)) {
 	<div class="pn-tasks-manager-booking-container" data-booking-instance="<?php echo esc_attr($booking_instance_id); ?>">
 
 	<?php if ($is_admin): ?>
-		<!-- Admin Panel Toggle (Frontend) -->
-		<div class="pn-tasks-manager-booking-admin-panel">
-			<button type="button" id="pn-tasks-manager-config-fields-btn" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-btn-transparent">
-				<i class="material-icons-outlined" style="vertical-align: middle; font-size: 18px;">settings</i>
-				<?php esc_html_e('Configure Custom Fields', 'pn-tasks-manager'); ?>
+		<!-- Admin actions: configuration + custom fields, icon only -->
+		<div class="pn-tasks-manager-booking-admin-buttons">
+			<?php echo wp_kses_post(PN_TASKS_MANAGER_Shortcode_Config::render_edit_button($shortcode_id, 'booking')); ?>
+			<button type="button" id="pn-tasks-manager-config-fields-btn" class="pn-tasks-manager-booking-admin-icon-btn pn-tasks-manager-tooltip" title="<?php esc_attr_e('Configure Custom Fields', 'pn-tasks-manager'); ?>" aria-label="<?php esc_attr_e('Configure Custom Fields', 'pn-tasks-manager'); ?>">
+				<i class="material-icons-outlined" aria-hidden="true">dynamic_form</i>
 			</button>
 		</div>
 	<?php endif; ?>
 
-	<?php if (current_user_can('manage_options')): ?>
+	<?php if (current_user_can('manage_options') || (!empty($pn_tasks_manager_shortcode_config['owner_user_id']) && get_current_user_id() === (int) $pn_tasks_manager_shortcode_config['owner_user_id'])): ?>
 	<!-- Admin Appointment Listing Panel -->
 	<div class="pn-tasks-manager-booking-admin-panel-listing">
 		<div class="pn-tasks-manager-booking-admin-panel-header" id="pn-tasks-manager-booking-admin-toggle">
@@ -85,7 +84,7 @@ if (!isset($pn_tasks_manager_shortcode_config)) {
 						</tr>
 					</thead>
 					<tbody id="pn-tasks-manager-booking-admin-appointments">
-						<tr><td colspan="6" class="pn-tasks-manager-text-align-center"><?php esc_html_e('Loading...', 'pn-tasks-manager'); ?></td></tr>
+						<tr><td colspan="6" class="pn-tasks-manager-text-align-center"><?php PN_TASKS_MANAGER_Data::pn_tasks_manager_loader(true); ?></td></tr>
 					</tbody>
 				</table>
 			</div>
@@ -296,6 +295,38 @@ if (!isset($pn_tasks_manager_shortcode_config)) {
 						<?php esc_html_e('Send me a WhatsApp reminder about this appointment.', 'pn-tasks-manager'); ?>
 					</label>
 				</div>
+
+				<?php if (!empty($pn_tasks_manager_shortcode_config['intake_enabled'])): ?>
+				<fieldset class="pn-tasks-manager-booking-intake" style="border:1px solid #e5e7eb;border-radius:8px;padding:16px;margin:16px 0;">
+					<legend><?php esc_html_e('Before your session', 'pn-tasks-manager'); ?></legend>
+					<p class="pn-tasks-manager-booking-form-note"><?php esc_html_e('These answers help your therapist prepare your session. They are private, are only shared with your therapist and are never used for marketing.', 'pn-tasks-manager'); ?></p>
+					<div class="pn-tasks-manager-booking-form-group">
+						<label for="pn-tasks-manager-intake-age-range" class="pn-tasks-manager-booking-form-label"><?php esc_html_e('Age range', 'pn-tasks-manager'); ?> <span class="pn-tasks-manager-booking-form-required">*</span></label>
+						<select id="pn-tasks-manager-intake-age-range" class="pn-tasks-manager-booking-form-input" required>
+							<option value=""><?php esc_html_e('Select your age range', 'pn-tasks-manager'); ?></option>
+							<?php foreach (['20-30','30-40','40-50','50-60','60-70','70-80','80+'] as $pn_age_range): ?>
+							<option value="<?php echo esc_attr($pn_age_range); ?>"><?php echo esc_html($pn_age_range === '80+' ? __('Over 80', 'pn-tasks-manager') : $pn_age_range); ?></option>
+							<?php endforeach; ?>
+						</select>
+					</div>
+					<div class="pn-tasks-manager-booking-form-group">
+						<label for="pn-tasks-manager-intake-occupation" class="pn-tasks-manager-booking-form-label"><?php esc_html_e('Occupation', 'pn-tasks-manager'); ?> <span class="pn-tasks-manager-booking-form-required">*</span></label>
+						<input type="text" id="pn-tasks-manager-intake-occupation" class="pn-tasks-manager-booking-form-input" maxlength="120" required>
+					</div>
+					<div class="pn-tasks-manager-booking-form-group">
+						<label for="pn-tasks-manager-intake-reason" class="pn-tasks-manager-booking-form-label"><?php esc_html_e('What brings you to Reset & Grow?', 'pn-tasks-manager'); ?> <span class="pn-tasks-manager-booking-form-required">*</span></label>
+						<textarea id="pn-tasks-manager-intake-reason" class="pn-tasks-manager-booking-form-textarea" maxlength="2000" required></textarea>
+					</div>
+					<div class="pn-tasks-manager-booking-form-group">
+						<label for="pn-tasks-manager-intake-goal" class="pn-tasks-manager-booking-form-label"><?php esc_html_e('What would you like to take away from the session?', 'pn-tasks-manager'); ?> <span class="pn-tasks-manager-booking-form-required">*</span></label>
+						<textarea id="pn-tasks-manager-intake-goal" class="pn-tasks-manager-booking-form-textarea" maxlength="2000" required></textarea>
+					</div>
+					<label class="pn-tasks-manager-booking-form-checkbox">
+						<input type="checkbox" id="pn-tasks-manager-intake-consent" value="yes" required>
+						<?php esc_html_e('I agree that my therapist may read these answers to prepare my session. I understand this does not replace medical care.', 'pn-tasks-manager'); ?>
+					</label>
+				</fieldset>
+				<?php endif; ?>
 
 				<!-- Custom Fields Container -->
 				<div id="pn-tasks-manager-booking-custom-fields"></div>

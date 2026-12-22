@@ -62,19 +62,13 @@
   font-size: 20px;
 }
 
-/* Popup Content */
-.pn-tasks-manager-shortcode-config-popup-content {
-  overflow-y: auto;
-  overflow-x: hidden;
-  box-sizing: border-box;
+/* Popup regions come from the plugin popup system (fixed header and
+   footer, scrolling body); only the look is customised here. */
+.pn-tasks-manager-shortcode-config-popup-content .pn-tasks-manager-popup-header {
+  padding: 20px 24px 16px;
 }
 
-.pn-tasks-manager-shortcode-config-popup-header {
-  padding: 24px 24px 16px;
-  border-bottom: 1px solid #e5e7eb;
-}
-
-.pn-tasks-manager-shortcode-config-popup-header h2 {
+.pn-tasks-manager-shortcode-config-popup-content .pn-tasks-manager-popup-header h2 {
   margin: 0 0 8px;
   font-size: 22px;
   font-weight: 600;
@@ -87,7 +81,7 @@
   color: #6b7280;
 }
 
-.pn-tasks-manager-shortcode-config-popup-body {
+.pn-tasks-manager-shortcode-config-popup-content .pn-tasks-manager-popup-body {
   padding: 24px;
 }
 
@@ -185,16 +179,77 @@
   min-height: 36px;
 }
 
-/* Day checkboxes inside the schedule */
+/* Day switches inside the schedule: same small switch as the rest of
+   the popup checks (Forms checkbox), scoped so themes cannot resize it */
 .pn-tasks-manager-shortcode-config-popup-content .pn-tasks-manager-custom-schedule-day-header {
   background-color: #f8f8f8;
 }
 
-.pn-tasks-manager-shortcode-config-popup-content .pn-tasks-manager-custom-schedule-day-header input[type="checkbox"] {
-  width: 16px;
-  height: 16px;
-  accent-color: var(--pn-tasks-manager-color-main, #b84a00);
+.pn-tasks-manager-shortcode-config-popup-content .pn-tasks-manager-custom-schedule-day-toggle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pn-tasks-manager-shortcode-config-popup-content .pn-tasks-manager-custom-schedule-day-toggle > label:last-child {
+  margin: 0;
+  font-weight: 600;
+  font-size: 13px;
   cursor: pointer;
+}
+
+.pn-tasks-manager-shortcode-config-popup-content .pn-tasks-manager-custom-schedule-day-toggle .pn-tasks-manager-switch {
+  position: relative;
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 60px;
+  height: 24px;
+  margin: 0;
+  cursor: pointer;
+}
+
+.pn-tasks-manager-shortcode-config-popup-content .pn-tasks-manager-custom-schedule-day-toggle .pn-tasks-manager-switch input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  margin: 0;
+}
+
+.pn-tasks-manager-shortcode-config-popup-content .pn-tasks-manager-custom-schedule-day-toggle .pn-tasks-manager-slider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 34px;
+  background-color: #cccccc;
+  transition: background-color 0.4s ease;
+}
+
+.pn-tasks-manager-shortcode-config-popup-content .pn-tasks-manager-custom-schedule-day-toggle .pn-tasks-manager-slider:before {
+  position: absolute;
+  content: "";
+  width: 18px;
+  height: 18px;
+  left: 4px;
+  bottom: 3px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  transition: transform 0.4s ease;
+}
+
+.pn-tasks-manager-shortcode-config-popup-content .pn-tasks-manager-custom-schedule-day-toggle input:checked + .pn-tasks-manager-slider {
+  background-color: var(--pn-tasks-manager-bg-color-main, #b84a00);
+}
+
+.pn-tasks-manager-shortcode-config-popup-content .pn-tasks-manager-custom-schedule-day-toggle input:checked + .pn-tasks-manager-slider:before {
+  transform: translateX(33px);
+}
+
+.pn-tasks-manager-shortcode-config-popup-content .pn-tasks-manager-custom-schedule-day-toggle input:focus-visible + .pn-tasks-manager-slider {
+  outline: 2px solid var(--pn-tasks-manager-color-main, #b84a00);
+  outline-offset: 2px;
 }
 
 .pn-tasks-manager-shortcode-config-popup-content .pn-tasks-manager-custom-schedule {
@@ -262,22 +317,20 @@
 }
 
 /* Popup Footer */
-.pn-tasks-manager-shortcode-config-popup-footer {
-  display: flex;
-  justify-content: flex-end;
+.pn-tasks-manager-shortcode-config-popup-content .pn-tasks-manager-popup-footer {
   gap: 12px;
-  padding: 16px 24px;
-  border-top: 1px solid #e5e7eb;
+  padding: 14px 24px calc(14px + env(safe-area-inset-bottom));
   background: #f9fafb;
 }
 
-.pn-tasks-manager-shortcode-config-popup-footer .pn-tasks-manager-btn {
+.pn-tasks-manager-shortcode-config-popup-content .pn-tasks-manager-popup-footer .pn-tasks-manager-btn {
   margin: 0;
 }
 
 /* Message */
 .pn-tasks-manager-shortcode-config-message {
-  margin: 16px 24px;
+  flex: 1 1 100%;
+  margin: 0;
   padding: 12px 16px;
   border-radius: 6px;
   font-size: 14px;
@@ -328,7 +381,7 @@
 }
 
 /* Config popup select sizing */
-.pn-tasks-manager-shortcode-config-popup-body select {
+.pn-tasks-manager-shortcode-config-popup-content .pn-tasks-manager-popup-body select {
   max-width: 100%;
   width: 100%;
   box-sizing: border-box;
@@ -354,7 +407,7 @@
 	background-color: #f8f8f8;
 }
 
-.pn-tasks-manager-custom-schedule-day-header .pn-tasks-manager-form-group-checkbox span {
+.pn-tasks-manager-custom-schedule-day-header .pn-tasks-manager-form-group-checkbox > label:last-child {
 	font-weight: 600;
 	font-size: 13px;
 }
@@ -365,30 +418,25 @@
 
 /* Responsive */
 @media (max-width: 768px) {
-  .pn-tasks-manager-shortcode-config-popup-content {
-    width: 95%;
-    max-height: 95vh;
-  }
-
-  .pn-tasks-manager-shortcode-config-popup-header {
+  .pn-tasks-manager-shortcode-config-popup-content .pn-tasks-manager-popup-header {
     padding: 20px 16px 12px;
   }
 
-  .pn-tasks-manager-shortcode-config-popup-header h2 {
+  .pn-tasks-manager-shortcode-config-popup-content .pn-tasks-manager-popup-header h2 {
     font-size: 18px;
   }
 
-  .pn-tasks-manager-shortcode-config-popup-body {
+  .pn-tasks-manager-shortcode-config-popup-content .pn-tasks-manager-popup-body {
     padding: 20px 16px;
   }
 
-  .pn-tasks-manager-shortcode-config-popup-footer {
-    flex-direction: column-reverse;
-    padding: 12px 16px;
+  .pn-tasks-manager-shortcode-config-popup-content .pn-tasks-manager-popup-footer {
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
   }
 
-  .pn-tasks-manager-shortcode-config-popup-footer .pn-tasks-manager-btn {
-    width: 100%;
+  .pn-tasks-manager-shortcode-config-popup-content .pn-tasks-manager-popup-footer .pn-tasks-manager-btn {
+    flex: 1 1 auto;
+    justify-content: center;
   }
 
   .pn-tasks-manager-shortcode-config-image-actions {
@@ -410,3 +458,168 @@
     max-height: 150px;
   }
 }
+
+/* pn-booking-popup-forms-woo-selector-20261220: popup fields rendered by the Forms class.
+   Same field styles as settings, scoped to the popup so the theme
+   cannot strip them (the old hand-written fields used a class the
+   popup stylesheet did not cover, so they rendered unstyled). */
+.pn-tasks-manager-shortcode-config-popup-content .pn-tasks-manager-input-wrapper {
+  box-sizing: border-box;
+  max-width: 100%;
+  margin-bottom: 14px;
+}
+.pn-tasks-manager-shortcode-config-popup-content .pn-tasks-manager-input-wrapper .pn-tasks-manager-p-10 {
+  padding: 4px 0;
+  box-sizing: border-box;
+}
+.pn-tasks-manager-shortcode-config-popup-content .pn-tasks-manager-input-wrapper label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151;
+}
+.pn-tasks-manager-shortcode-config-popup-content .pn-tasks-manager-field-description-visible small {
+  display: block;
+  color: #6b7280;
+  font-size: 13px;
+  font-weight: 400;
+  margin-top: 4px;
+}
+.pn-tasks-manager-shortcode-config-popup-content input.pn-tasks-manager-field,
+.pn-tasks-manager-shortcode-config-popup-content select.pn-tasks-manager-field,
+.pn-tasks-manager-shortcode-config-popup-content textarea.pn-tasks-manager-field {
+  background-color: #ffffff;
+  border: 1px solid #cccccc;
+  color: #374151;
+  width: 100%;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  font-size: 16px;
+  line-height: 1.42857143;
+  border-radius: 4px;
+  box-shadow: none;
+  box-sizing: border-box;
+  margin: 0;
+}
+.pn-tasks-manager-shortcode-config-popup-content textarea.pn-tasks-manager-field {
+  min-height: 110px;
+  resize: vertical;
+}
+.pn-tasks-manager-shortcode-config-popup-content select.pn-tasks-manager-field {
+  padding-right: 30px;
+  -webkit-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23374151' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  text-overflow: ellipsis;
+}
+.pn-tasks-manager-shortcode-config-popup-content input.pn-tasks-manager-field:focus,
+.pn-tasks-manager-shortcode-config-popup-content select.pn-tasks-manager-field:focus,
+.pn-tasks-manager-shortcode-config-popup-content textarea.pn-tasks-manager-field:focus {
+  border-color: var(--pn-tasks-manager-color-main, #b84a00);
+  box-shadow: 0 0 0 3px rgba(184, 74, 0, 0.18);
+  outline: 0;
+}
+.pn-tasks-manager-shortcode-config-popup-content input.pn-tasks-manager-field[readonly] {
+  background-color: #f9fafb;
+  color: #6b7280;
+}
+/* Switch fields: label and description left, switch right. */
+.pn-tasks-manager-shortcode-config-popup-content .pn-tasks-manager-shortcode-config-switch-field {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.pn-tasks-manager-shortcode-config-popup-content .pn-tasks-manager-shortcode-config-switch-field > div:first-child {
+  flex: 1 1 auto;
+  width: auto;
+}
+.pn-tasks-manager-shortcode-config-popup-content .pn-tasks-manager-shortcode-config-switch-field > div:last-child {
+  flex: 0 0 auto;
+  width: auto;
+  padding-top: 2px;
+}
+.pn-tasks-manager-shortcode-config-popup-content .pn-tasks-manager-shortcode-config-switch-field .pn-tasks-manager-switch {
+  flex-shrink: 0;
+}
+.pn-tasks-manager-shortcode-config-popup-content .pn-tasks-manager-global-hint {
+  display: block;
+  font-size: 12px;
+  font-style: italic;
+  color: #9ca3af;
+  margin-top: 4px;
+}
+@media (max-width: 768px) {
+  .pn-tasks-manager-shortcode-config-popup-content .pn-tasks-manager-popup-body {
+    padding: 16px 14px;
+  }
+  .pn-tasks-manager-shortcode-config-popup-content .pn-tasks-manager-input-wrapper .pn-tasks-manager-display-inline-table {
+    display: block;
+    width: 100%;
+  }
+  .pn-tasks-manager-shortcode-config-popup-content .pn-tasks-manager-shortcode-config-switch-field > div:first-child,
+  .pn-tasks-manager-shortcode-config-popup-content .pn-tasks-manager-shortcode-config-switch-field > div:last-child {
+    width: auto;
+  }
+}
+
+/* pn-booking-admin-icon-row-20261220: configuration + custom-fields
+   icons side by side, minimalist, tooltip only */
+.pn-tasks-manager-booking-admin-buttons {
+  justify-content: flex-end;
+  gap: 2px;
+  margin-bottom: 8px;
+}
+.pn-tasks-manager-booking-admin-buttons .pn-tasks-manager-shortcode-config-edit-btn,
+.pn-tasks-manager-booking-admin-buttons .pn-tasks-manager-booking-admin-icon-btn {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  background: none;
+  border: none;
+  box-shadow: none;
+}
+.pn-tasks-manager-booking-admin-buttons .material-icons-outlined {
+  font-size: 22px;
+}
+
+/* pn-config-popup-scroll-20261220: header/footer fixed, body scrolls */
+#pn-tasks-manager-shortcode-config-popup .pn-tasks-manager-shortcode-config-popup-content {
+  height: 100%;
+  max-height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+#pn-tasks-manager-shortcode-config-popup .pn-tasks-manager-shortcode-config-popup-content .pn-tasks-manager-popup-header {
+  flex: 0 0 auto;
+}
+#pn-tasks-manager-shortcode-config-popup .pn-tasks-manager-shortcode-config-popup-content .pn-tasks-manager-popup-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto !important;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  padding-bottom: 32px;
+}
+#pn-tasks-manager-shortcode-config-popup .pn-tasks-manager-shortcode-config-popup-content .pn-tasks-manager-popup-footer {
+  flex: 0 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* pn-tasks-config-forms-calendar-unit-20261220: day toggles are Forms
+   fields; keep them compact inside the schedule. */
+.pn-tasks-manager-shortcode-config-popup-content .pn-tasks-manager-custom-schedule-day-toggle {
+  margin-bottom: 0;
+}
+.pn-tasks-manager-shortcode-config-popup-content .pn-tasks-manager-custom-schedule-day-toggle .pn-tasks-manager-p-10 {
+  padding: 4px 10px;
+}
+/* pn-suite-slider-align-fix-20261220-daytoggle: knob centred on its track (see
+   pn-suite-slider-align-fix-20261220). */
+.pn-tasks-manager-shortcode-config-popup-content .pn-tasks-manager-custom-schedule-day-toggle .pn-tasks-manager-slider:before { top: 50%; bottom: auto; margin-top: -9px; }

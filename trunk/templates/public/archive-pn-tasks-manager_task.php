@@ -47,7 +47,7 @@
 							<a href="<?php echo esc_url(get_permalink($pn_tasks_manager_task_id)); ?>"><h4 class="pn-tasks-manager-color-main-hover pn-tasks-manager-mb-20"><?php echo esc_html(get_the_title($pn_tasks_manager_task_id)); ?></h4></a>
 
 							<?php if (current_user_can('administrator') || current_user_can('pn_tasks_manager_role_manager')): ?>
-				  			<a href="<?php echo esc_url(admin_url('post.php?post=' . $pn_tasks_manager_task_id . '&action=edit')); ?>"><i class="material-icons-outlined pn-tasks-manager-font-size-30 pn-tasks-manager-vertical-align-middle pn-tasks-manager-mr-10 pn-tasks-manager-color-main-0">edit</i> <?php esc_html_e('Edit task', 'pn-tasks-manager'); ?></a>
+				  			<a href="<?php echo esc_url(admin_url('post.php?post=' . $pn_tasks_manager_task_id . '&action=edit')); ?>"> <?php esc_html_e('Edit task', 'pn-tasks-manager'); ?></a>
 				  		<?php endif ?>
 						</div>
 			  	<?php endforeach ?>
@@ -61,7 +61,7 @@
 							</a>
 						</div>
 
-						<a href="<?php echo esc_url(admin_url('post-new.php?post_type=pn_tasks_manager_task')); ?>"><h4 class="pn-tasks-manager-color-main-hover pn-tasks-manager-mb-20"><i class="material-icons-outlined pn-tasks-manager-vertical-align-middle pn-tasks-manager-mr-10">add</i> <?php esc_html_e('Add task', 'pn-tasks-manager'); ?></h4></a>
+						<a href="<?php echo esc_url(admin_url('post-new.php?post_type=pn_tasks_manager_task')); ?>"><h4 class="pn-tasks-manager-color-main-hover pn-tasks-manager-mb-20"> <?php esc_html_e('Add task', 'pn-tasks-manager'); ?></h4></a>
 					</div>
 				<?php endif ?>
 			</div>

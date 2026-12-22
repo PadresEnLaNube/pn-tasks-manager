@@ -70,10 +70,14 @@
   spinStyle.textContent = '@keyframes pn-tm-save-spin{to{transform:rotate(360deg)}}';
   document.head.appendChild(spinStyle);
 
-  /* Save — dispatch submit on the form */
+  /* Save — dedicated settings endpoint (1.0.125). Posts the form fields
+     straight to pn_tasks_manager_settings_save, which saves field by
+     field; falls back to the legacy form submit only when the request
+     itself fails (transport error or unparseable response). */
   saveBtn.addEventListener('click', function () {
     var form = document.getElementById('pn-tasks-manager-form-setting');
     if (!form) return;
+    if (typeof pnTasksManagerSettingsFooter === 'undefined') { jQuery(form).trigger('submit'); return; }
 
     /* Show loader next to button */
     saveBtn.disabled = true;
@@ -84,13 +88,55 @@
     loader.style.cssText = 'display:inline-block;width:18px;height:18px;margin-left:8px;vertical-align:middle;border:2px solid rgba(0,0,0,.15);border-top-color:currentColor;border-radius:50%;animation:pn-tm-save-spin .6s linear infinite;';
     saveBtn.parentNode.insertBefore(loader, saveBtn.nextSibling);
 
-    /* Hide loader when AJAX completes */
-    jQuery(document).one('ajaxComplete', function () {
+    var done = false;
+    function finish() {
+      if (done) return;
+      done = true;
       saveBtn.disabled = false;
       if (loader.parentNode) loader.remove();
-    });
+    }
+    function legacySubmit() {
+      /* Hide loader when the legacy AJAX completes */
+      jQuery(document).one('ajaxComplete', finish);
+      jQuery(form).trigger('submit');
+      setTimeout(finish, 15000);
+    }
 
-    jQuery(form).trigger('submit');
+    var fd;
+    try {
+      fd = new FormData(form);
+    } catch (err) {
+      legacySubmit();
+      return;
+    }
+    /* Drop the legacy generic-handler keys; the endpoint reads the
+       field names directly. */
+    fd.delete('pn_tasks_manager_ajax_keys');
+    fd.delete('pn_tasks_manager_ajax_nopriv_type');
+    fd.delete('pn_tasks_manager_form_type');
+    fd.delete('pn_tasks_manager_form_subtype');
+    fd.set('action', 'pn_tasks_manager_ajax');
+    fd.set('pn_tasks_manager_ajax_type', 'pn_tasks_manager_settings_save');
+    fd.set('pn_tasks_manager_ajax_nonce', pnTasksManagerSettingsFooter.nonce);
+
+    fetch(pnTasksManagerSettingsFooter.ajaxUrl, { method: 'POST', body: fd })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        finish();
+        var i18n = pnTasksManagerSettingsFooter.i18n;
+        if (res.error_key) {
+          if (typeof pn_tasks_manager_get_main_message === 'function') pn_tasks_manager_get_main_message(res.error_content || i18n.saveError, 'red');
+          return;
+        }
+        var msg = i18n.savedSuccessfully;
+        if (res.skipped && res.skipped.length) {
+          msg += ' (' + res.skipped.join(', ') + ')';
+        }
+        if (typeof pn_tasks_manager_get_main_message === 'function') pn_tasks_manager_get_main_message(msg, 'green');
+      })
+      .catch(function () {
+        legacySubmit();
+      });
   });
 
   exportBtn.addEventListener('click', function () {

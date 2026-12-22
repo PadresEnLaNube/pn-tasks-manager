@@ -85,92 +85,16 @@
 	color: #fff;
 }
 
-/* Modal */
-.pn-tasks-manager-modal-overlay {
-	position: fixed;
-	top: 0;
-	left: 0;
-	right: 0;
-	bottom: 0;
-	background: rgba(0, 0, 0, 0.5);
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	z-index: 100000;
-	animation: fadeIn 0.2s;
-}
-
-@keyframes fadeIn {
-	from { opacity: 0; }
-	to { opacity: 1; }
-}
-
-.pn-tasks-manager-modal {
-	background: #fff;
-	border-radius: 8px;
-	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-	max-width: 600px;
-	width: 90%;
-	max-height: 90vh;
-	display: flex;
-	flex-direction: column;
-	animation: slideIn 0.3s;
-}
-
-@keyframes slideIn {
-	from {
-		transform: translateY(-20px);
-		opacity: 0;
-	}
-	to {
-		transform: translateY(0);
-		opacity: 1;
-	}
-}
-
-.pn-tasks-manager-modal-header {
-	padding: 20px 24px;
-	border-bottom: 1px solid #e0e0e0;
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-}
-
-.pn-tasks-manager-modal-header h2 {
+/* Popups use the plugin popup system (fixed header/footer, scrolling
+   body); only the custom-fields look is defined here. */
+.pn-tasks-manager-custom-fields-popup .pn-tasks-manager-popup-header h2 {
 	margin: 0;
 	font-size: 20px;
 	color: #23282d;
 }
-
-.pn-tasks-manager-modal-close {
-	background: none;
-	border: none;
-	padding: 5px;
-	cursor: pointer;
-	color: #666;
-	transition: color 0.2s;
-}
-
-.pn-tasks-manager-modal-close:hover {
-	color: #333;
-}
-
-.pn-tasks-manager-modal-close .material-icons-outlined {
-	font-size: 24px;
-}
-
-.pn-tasks-manager-modal-body {
-	padding: 24px;
-	overflow-y: auto;
-	flex: 1;
-}
-
-.pn-tasks-manager-modal-footer {
-	padding: 16px 24px;
-	border-top: 1px solid #e0e0e0;
-	display: flex;
-	justify-content: flex-end;
-	gap: 10px;
+.pn-tasks-manager-custom-fields-popup .pn-tasks-manager-popup-body { padding: 24px; }
+.pn-tasks-manager-custom-fields-popup .pn-tasks-manager-popup-footer {
+	padding: 14px 24px calc(14px + env(safe-area-inset-bottom));
 }
 
 /* Form Group */
@@ -322,9 +246,9 @@
 
 /* Responsive */
 @media (max-width: 768px) {
-	.pn-tasks-manager-modal {
-		width: 95%;
-		max-height: 95vh;
+	.pn-tasks-manager-custom-fields-popup .pn-tasks-manager-popup-body { padding: 16px; }
+	.pn-tasks-manager-custom-fields-popup .pn-tasks-manager-popup-footer {
+		padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
 	}
 
 	.pn-tasks-manager-custom-field-row {
@@ -337,4 +261,29 @@
 		width: 100%;
 		justify-content: flex-end;
 	}
+}
+
+/* pn-tasks-custom-fields-footer-20261220 */
+.pn-tasks-manager-custom-fields-popup .pn-tasks-manager-popup-footer .pn-tasks-manager-custom-fields-close,
+.pn-tasks-manager-custom-fields-popup .pn-tasks-manager-popup-footer .pn-tasks-manager-custom-fields-cancel {
+	background: none;
+	border: none;
+	box-shadow: none;
+	padding: 8px 4px;
+	color: var(--pn-tasks-manager-color-main, #b84a00);
+	font: inherit;
+	text-decoration: underline;
+	cursor: pointer;
+}
+.pn-tasks-manager-save-label-short { display: none; }
+@media (max-width: 768px) {
+	.pn-tasks-manager-save-label-full { display: none; }
+	.pn-tasks-manager-save-label-short { display: inline; }
+}
+
+/* Footer buttons stay visible above the keyboard: the popup system
+   sizes the box to the visual viewport and pins header/footer. */
+.pn-tasks-manager-custom-fields-popup .pn-tasks-manager-popup-footer .pn-tasks-manager-btn {
+	line-height: 1.25;
+	white-space: nowrap;
 }

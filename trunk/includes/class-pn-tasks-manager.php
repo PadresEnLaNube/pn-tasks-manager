@@ -295,7 +295,11 @@ class PN_TASKS_MANAGER
 	private function pn_tasks_manager_load_i18n()
 	{
 		$plugin_i18n = new PN_TASKS_MANAGER_i18n();
-		$this->pn_tasks_manager_loader->pn_tasks_manager_add_action('after_setup_theme', $plugin_i18n, 'pn_tasks_manager_load_plugin_textdomain');
+		// Load the text domain directly: this class is constructed
+		// on 'init', after 'after_setup_theme' has already fired,
+		// so a callback hooked there would never run and the
+		// bundled translations would never be registered.
+		$plugin_i18n->pn_tasks_manager_load_plugin_textdomain();
 
 		if (class_exists('Polylang')) {
 			$this->pn_tasks_manager_loader->pn_tasks_manager_add_filter('pll_get_post_types', $plugin_i18n, 'pn_tasks_manager_pll_get_post_types', 10, 2);

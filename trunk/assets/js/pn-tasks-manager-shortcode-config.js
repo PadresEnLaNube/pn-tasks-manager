@@ -23,25 +23,8 @@
     openConfigPopup(shortcodeId, shortcodeType, config);
   });
 
-  // Close popup
-  $(document).on('click', '.pn-tasks-manager-popup-close-wrapper', function(e) {
-    e.preventDefault();
-    closeConfigPopup();
-  });
-
-  // Close on overlay click
-  $(document).on('click', '.pn-tasks-manager-popup-overlay', function(e) {
-    e.preventDefault();
-    closeConfigPopup();
-  });
-
-  // Close with ESC key
-  $(document).on('keydown', function(e) {
-    if (e.key === 'Escape' && $('#pn-tasks-manager-shortcode-config-popup').is(':visible')) {
-      e.preventDefault();
-      closeConfigPopup();
-    }
-  });
+  // Close (header button, overlay, ESC) is handled by the plugin popup
+  // system; resetConfigPopup runs as its afterClose callback.
 
   // Select image button
   $(document).on('click', '.pn-tasks-manager-shortcode-config-select-image', function(e) {
@@ -61,6 +44,29 @@
     saveConfiguration();
   });
 
+  // Calendar forecast: the value cap follows the selected mode
+  // (or the inherited global mode); the placeholder is the inherited
+  // global value, shown only while inheriting.
+  function updateCalendarRangeField() {
+    var gd = (pnTasksManagerShortcodeConfig && pnTasksManagerShortcodeConfig.globalDefaults) || {};
+    var i18n = (pnTasksManagerShortcodeConfig && pnTasksManagerShortcodeConfig.i18n) || {};
+    var selected = $('#pn-tasks-manager-shortcode-config-calendar-range-mode').val();
+    var mode = selected || gd.custom_calendar_range_mode || 'months';
+    var $value = $('#pn-tasks-manager-shortcode-config-calendar-range-value');
+    $value.attr('max', mode === 'months' ? 12 : 365);
+    $value.attr('placeholder', selected
+      ? '' : String(gd.custom_calendar_range_value === undefined ? '' : gd.custom_calendar_range_value));
+    // The number always says its unit: label and help follow the selector.
+    var $wrapper = $value.closest('.pn-tasks-manager-input-wrapper');
+    $wrapper.find('label').first().text(mode === 'days'
+      ? (i18n.numberOfDaysToShow || 'Number of days to show')
+      : (i18n.numberOfMonthsToShow || 'Number of months to show'));
+    $wrapper.find('.pn-tasks-manager-field-description-visible small').first().text(mode === 'days'
+      ? (i18n.rangeDaysHelp || '')
+      : (i18n.rangeMonthsHelp || ''));
+  }
+  $(document).on('change', '#pn-tasks-manager-shortcode-config-calendar-range-mode', updateCalendarRangeField);
+
   // Toggle admin email field visibility
   $(document).on('change', '#pn-tasks-manager-shortcode-config-notify-admin-email', function() {
     if ($(this).is(':checked')) {
@@ -75,7 +81,8 @@
    */
   function setGlobalHint(inputId, text) {
     var $input = $('#' + inputId);
-    var $group = $input.closest('.pn-tasks-manager-form-group');
+    // pn-booking-popup-forms-woo-selector-20261220: fields now come from the Forms class wrapper.
+    var $group = $input.closest('.pn-tasks-manager-input-wrapper, .pn-tasks-manager-form-group');
     var $hint = $group.find('.pn-tasks-manager-global-hint');
     if (!text) {
       $hint.remove();
@@ -83,7 +90,8 @@
     }
     if ($hint.length === 0) {
       $hint = $('<span class="pn-tasks-manager-global-hint"></span>');
-      $group.find('.pn-tasks-manager-form-group-checkbox').after($hint);
+      var $anchor = $group.find('.pn-tasks-manager-input-field, .pn-tasks-manager-form-group-checkbox').first();
+      if ($anchor.length) { $anchor.after($hint); } else { $group.append($hint); }
     }
     $hint.text(text);
   }
@@ -132,16 +140,17 @@
     // Show/hide booking-specific fields
     if (shortcodeType === 'booking') {
       $('.pn-tasks-manager-shortcode-config-booking-field').show();
+      $('.pn-tasks-manager-shortcode-config-switch-field').css('display', 'flex');
 
       // Global defaults for placeholder hints
       var gd = (pnTasksManagerShortcodeConfig && pnTasksManagerShortcodeConfig.globalDefaults) || {};
       var i18n = (pnTasksManagerShortcodeConfig && pnTasksManagerShortcodeConfig.i18n) || {};
 
-      // Helper: returns "Global: <value>" placeholder string
+      // Helper: the placeholder is the inherited global value itself,
+      // shown directly in the empty field.
       function globalPlaceholder(val) {
-        if (!val && val !== 0) return '';
-        var tpl = i18n.globalDefault || 'Global: %s';
-        return tpl.replace('%s', val);
+        if (val === undefined || val === null || val === '') return '';
+        return String(val);
       }
 
       // Helper: check if a value is "truthy enabled"
@@ -164,15 +173,45 @@
       $('#pn-tasks-manager-shortcode-config-require-approval').prop('checked', isEnabled(config.require_approval));
       $('#pn-tasks-manager-shortcode-config-notify-admin-email').prop('checked', isEnabled(config.notify_admin_email));
       $('#pn-tasks-manager-shortcode-config-admin-email').val(config.admin_email || '');
+      $('#pn-tasks-manager-shortcode-config-owner').val(config.owner_user_id || 0);
+      $('#pn-tasks-manager-shortcode-config-intake').prop('checked', isEnabled(config.intake_enabled));
+      // Personal calendar sync: secrets are only ever masked here.
+      var extMask = '\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022';
+      $('#pn-tasks-manager-shortcode-config-external-calendar-mode').val(config.external_calendar_mode || '');
+      $('#pn-tasks-manager-shortcode-config-external-calendar-ical-url').val(isEnabled(config.external_calendar_ical_configured) ? extMask : '');
+      $('#pn-tasks-manager-shortcode-config-external-calendar-caldav-url').val(isEnabled(config.external_calendar_caldav_configured) ? extMask : '');
+      $('#pn-tasks-manager-shortcode-config-external-calendar-caldav-username').val(config.external_calendar_caldav_username || '');
+      $('#pn-tasks-manager-shortcode-config-external-calendar-caldav-password').val(isEnabled(config.external_calendar_password_configured) ? extMask : '');
+      var extStatus = '';
+      if (config.external_calendar_last_success) {
+        extStatus = (i18n.extLastSynced || 'Last synced %1$s, %2$d busy periods cached for this calendar.')
+          .replace('%1$s', new Date(config.external_calendar_last_success * 1000).toLocaleString())
+          .replace('%2$d', config.external_calendar_event_count || 0);
+      } else {
+        extStatus = i18n.extNotSynced || 'Not synced yet. Save and the first sync runs within about a minute.';
+      }
+      if (config.external_calendar_last_error) {
+        extStatus += ' ' + (i18n.extLastError || 'Last error: %s.').replace('%s', config.external_calendar_last_error);
+      }
+      $('#pn-tasks-manager-shortcode-config-external-calendar-status').text(extStatus);
+      toggleExternalCalendarFields();
       // Booking-rule overrides: '' inherits the global setting and
       // '0' is a real override, so do not use || fallbacks here.
       $('#pn-tasks-manager-shortcode-config-buffer-before').val(config.custom_buffer_before === undefined || config.custom_buffer_before === null ? '' : config.custom_buffer_before);
       $('#pn-tasks-manager-shortcode-config-buffer-after').val(config.custom_buffer_after === undefined || config.custom_buffer_after === null ? '' : config.custom_buffer_after);
       $('#pn-tasks-manager-shortcode-config-min-notice').val(config.custom_min_notice_hours === undefined || config.custom_min_notice_hours === null ? '' : config.custom_min_notice_hours);
       $('#pn-tasks-manager-shortcode-config-max-advance').val(config.custom_max_advance_days === undefined || config.custom_max_advance_days === null ? '' : config.custom_max_advance_days);
+      $('#pn-tasks-manager-shortcode-config-calendar-range-mode').val(config.custom_calendar_range_mode || '');
+      $('#pn-tasks-manager-shortcode-config-calendar-range-value').val(config.custom_calendar_range_value === undefined || config.custom_calendar_range_value === null ? '' : config.custom_calendar_range_value);
+      updateCalendarRangeField();
 
-      // Set global placeholders on text/number fields
+      // Set global placeholders on text/number fields: each empty
+      // field shows the inherited global value directly.
       $('#pn-tasks-manager-shortcode-config-admin-email').attr('placeholder', globalPlaceholder(gd.admin_email) || 'admin@example.com');
+      $('#pn-tasks-manager-shortcode-config-buffer-before').attr('placeholder', globalPlaceholder(gd.custom_buffer_before));
+      $('#pn-tasks-manager-shortcode-config-buffer-after').attr('placeholder', globalPlaceholder(gd.custom_buffer_after));
+      $('#pn-tasks-manager-shortcode-config-min-notice').attr('placeholder', globalPlaceholder(gd.custom_min_notice_hours));
+      $('#pn-tasks-manager-shortcode-config-max-advance').attr('placeholder', globalPlaceholder(gd.custom_max_advance_days));
 
       // Show/hide admin email field based on checkbox
       if (isEnabled(config.notify_admin_email)) {
@@ -208,26 +247,26 @@
       }
 
       // Load custom timeslots schedule (per-instance or global fallback)
-      loadCustomSchedule(config.custom_timeslots || gd.custom_timeslots);
+      loadCustomSchedule(config.custom_timeslots, gd.custom_timeslots);
 
-      // Set payment values with global placeholders
-      $('#pn-tasks-manager-shortcode-config-payment-enabled').prop('checked', isEnabled(config.payment_enabled));
-      $('#pn-tasks-manager-shortcode-config-payment-price').val(config.payment_price || '');
-      $('#pn-tasks-manager-shortcode-config-payment-price').attr('placeholder', globalPlaceholder(gd.payment_price) || '0.00');
-      $('#pn-tasks-manager-shortcode-config-payment-product-id').val(config.payment_product_id || '');
-      $('#pn-tasks-manager-shortcode-config-payment-product-id').attr('placeholder', globalPlaceholder(gd.payment_product_id) || '0');
-
-      // Global hint labels on payment/approval checkboxes
+      // Payment: inherit / require / never, product from the
+      // selector, price extracted from the selected option.
+      var paymentValue = (config.payment_enabled === '1' || config.payment_enabled === 1 || config.payment_enabled === true) ? '1'
+        : (config.payment_enabled === '0' || config.payment_enabled === 0 ? '0' : '');
+      $('#pn-tasks-manager-shortcode-config-payment-enabled').val(paymentValue);
+      var productValue = (config.payment_product_id === undefined || config.payment_product_id === null || config.payment_product_id === '')
+        ? '' : String(config.payment_product_id);
+      var $product = $('#pn-tasks-manager-shortcode-config-payment-product-id');
+      if (productValue !== '' && productValue !== '0' && $product.find('option[value="' + productValue + '"]').length === 0) {
+        var unavailable = (i18n.productUnavailable || 'Product #%s (unavailable)').replace('%s', productValue);
+        $product.append($('<option></option>').val(productValue).text(unavailable));
+      }
+      $product.val(productValue);
+      updatePaymentPrice();
       setGlobalHint('pn-tasks-manager-shortcode-config-payment-enabled', globalCheckboxHint(gd.payment_enabled));
       setGlobalHint('pn-tasks-manager-shortcode-config-require-approval', globalCheckboxHint(gd.require_approval));
       setGlobalHint('pn-tasks-manager-shortcode-config-notify-admin-email', globalCheckboxHint(gd.notify_admin_email));
-
-      // Show/hide payment fields
-      if (isEnabled(config.payment_enabled)) {
-        $('.pn-tasks-manager-shortcode-config-payment-fields').show();
-      } else {
-        $('.pn-tasks-manager-shortcode-config-payment-fields').hide();
-      }
+      togglePaymentFields();
     } else {
       $('.pn-tasks-manager-shortcode-config-booking-field').hide();
     }
@@ -239,10 +278,8 @@
       removeImage();
     }
 
-    // Show popup using the global popup system classes
-    $popup.addClass('pn-tasks-manager-popup-active');
-    $popup.find('.pn-tasks-manager-popup-overlay').addClass('pn-tasks-manager-popup-overlay-active');
-    $('body').css('overflow', 'hidden');
+    // Show through the plugin popup system (fixed header/footer).
+    PN_TASKS_MANAGER_Popups.open($popup, { afterClose: resetConfigPopup });
 
     // Hide message
     $('#pn-tasks-manager-shortcode-config-message').hide();
@@ -252,12 +289,10 @@
    * Close configuration popup
    */
   function closeConfigPopup() {
-    const $popup = $('#pn-tasks-manager-shortcode-config-popup');
+    PN_TASKS_MANAGER_Popups.close('#pn-tasks-manager-shortcode-config-popup');
+  }
 
-    // Hide popup using the global popup system classes
-    $popup.removeClass('pn-tasks-manager-popup-active');
-    $popup.find('.pn-tasks-manager-popup-overlay').removeClass('pn-tasks-manager-popup-overlay-active');
-    $('body').css('overflow', '');
+  function resetConfigPopup() {
 
     // Reset form and editors
     setEditorContent('pn-tasks-manager-shortcode-config-description', '');
@@ -279,9 +314,9 @@
     $('#pn-tasks-manager-shortcode-config-custom-timeslots').val('');
 
     // Reset payment fields
-    $('#pn-tasks-manager-shortcode-config-payment-enabled').prop('checked', false);
+    $('#pn-tasks-manager-shortcode-config-payment-enabled').val('');
     $('#pn-tasks-manager-shortcode-config-payment-price').val('');
-    $('#pn-tasks-manager-shortcode-config-payment-product-id').val(0);
+    $('#pn-tasks-manager-shortcode-config-payment-product-id').val('');
     $('.pn-tasks-manager-shortcode-config-payment-fields').hide();
 
     // Remove global hint labels
@@ -394,6 +429,8 @@
       require_approval: $('#pn-tasks-manager-shortcode-config-require-approval').is(':checked') ? '1' : '',
       notify_admin_email: $('#pn-tasks-manager-shortcode-config-notify-admin-email').is(':checked') ? '1' : '',
       admin_email: $('#pn-tasks-manager-shortcode-config-admin-email').val(),
+      owner_user_id: $('#pn-tasks-manager-shortcode-config-owner').val(),
+      intake_enabled: $('#pn-tasks-manager-shortcode-config-intake').is(':checked') ? '1' : '',
       custom_slots_enabled: $('#pn-tasks-manager-shortcode-config-custom-slots').is(':checked') ? '1' : '',
       custom_duration: $('#pn-tasks-manager-shortcode-config-custom-duration').val(),
       custom_breaks_enabled: $('#pn-tasks-manager-shortcode-config-custom-breaks').is(':checked') ? '1' : '',
@@ -402,10 +439,16 @@
       custom_buffer_before: $('#pn-tasks-manager-shortcode-config-buffer-before').val(),
       custom_buffer_after: $('#pn-tasks-manager-shortcode-config-buffer-after').val(),
       custom_min_notice_hours: $('#pn-tasks-manager-shortcode-config-min-notice').val(),
-      custom_max_advance_days: $('#pn-tasks-manager-shortcode-config-max-advance').val()
-    };
-
-    $btn.prop('disabled', true);
+      custom_max_advance_days: $('#pn-tasks-manager-shortcode-config-max-advance').val(),
+      custom_calendar_range_mode: $('#pn-tasks-manager-shortcode-config-calendar-range-mode').val(),
+      custom_calendar_range_value: $('#pn-tasks-manager-shortcode-config-calendar-range-value').val(),
+      external_calendar_mode: $('#pn-tasks-manager-shortcode-config-external-calendar-mode').val(),
+      external_calendar_ical_url: $('#pn-tasks-manager-shortcode-config-external-calendar-ical-url').val(),
+      external_calendar_caldav_url: $('#pn-tasks-manager-shortcode-config-external-calendar-caldav-url').val(),
+      external_calendar_caldav_username: $('#pn-tasks-manager-shortcode-config-external-calendar-caldav-username').val(),
+      external_calendar_caldav_password: $('#pn-tasks-manager-shortcode-config-external-calendar-caldav-password').val(),
+      payment_enabled: $('#pn-tasks-manager-shortcode-config-payment-enabled').val(),
+      payment_product_id: $('#pn-tasks-manager-shortcode-config-payment-product-id').val()
     };
 
     $btn.prop('disabled', true);
@@ -439,6 +482,8 @@
               require_approval: formData.require_approval,
               notify_admin_email: formData.notify_admin_email,
               admin_email: formData.admin_email,
+              owner_user_id: formData.owner_user_id,
+              intake_enabled: formData.intake_enabled,
               custom_slots_enabled: formData.custom_slots_enabled,
               custom_duration: formData.custom_duration,
               custom_breaks_enabled: formData.custom_breaks_enabled,
@@ -447,7 +492,16 @@
               custom_buffer_before: formData.custom_buffer_before,
               custom_buffer_after: formData.custom_buffer_after,
               custom_min_notice_hours: formData.custom_min_notice_hours,
-              custom_max_advance_days: formData.custom_max_advance_days
+              custom_max_advance_days: formData.custom_max_advance_days,
+              custom_calendar_range_mode: formData.custom_calendar_range_mode,
+              custom_calendar_range_value: formData.custom_calendar_range_value,
+              external_calendar_mode: formData.external_calendar_mode,
+              external_calendar_ical_configured: formData.external_calendar_ical_url ? '1' : '',
+              external_calendar_caldav_configured: formData.external_calendar_caldav_url ? '1' : '',
+              external_calendar_caldav_username: formData.external_calendar_caldav_username,
+              external_calendar_password_configured: formData.external_calendar_caldav_password ? '1' : '',
+              payment_enabled: formData.payment_enabled,
+              payment_product_id: formData.payment_product_id
             });
           }
 
@@ -476,14 +530,30 @@
     });
   }
 
-  // Toggle payment fields visibility
-  $(document).on('change', '#pn-tasks-manager-shortcode-config-payment-enabled', function() {
-    if ($(this).is(':checked')) {
-      $('.pn-tasks-manager-shortcode-config-payment-fields').show();
-    } else {
-      $('.pn-tasks-manager-shortcode-config-payment-fields').hide();
-    }
-  });
+  // Payment fields show when payment applies: required here, or
+  // inherited and enabled globally.
+  function togglePaymentFields() {
+    var value = $('#pn-tasks-manager-shortcode-config-payment-enabled').val();
+    var gd = (pnTasksManagerShortcodeConfig && pnTasksManagerShortcodeConfig.globalDefaults) || {};
+    var applies = value === '1' || (value === '' && (gd.payment_enabled === '1' || gd.payment_enabled === 'on'));
+    $('.pn-tasks-manager-shortcode-config-payment-fields').toggle(!!applies);
+  }
+
+  // Price comes from the selected product option (WooCommerce).
+  function updatePaymentPrice() {
+    var $option = $('#pn-tasks-manager-shortcode-config-payment-product-id option:selected');
+    var price = $option.attr('data-price-html') || $option.attr('data-price') || '';
+    $('#pn-tasks-manager-shortcode-config-payment-price').val(price);
+  }
+
+  // Personal calendar fields only apply in personal mode.
+  function toggleExternalCalendarFields() {
+    var personal = $('#pn-tasks-manager-shortcode-config-external-calendar-mode').val() === 'personal';
+    $('.pn-tasks-manager-shortcode-config-external-fields').toggle(!!personal);
+  }
+  $(document).on('change', '#pn-tasks-manager-shortcode-config-external-calendar-mode', toggleExternalCalendarFields);
+  $(document).on('change', '#pn-tasks-manager-shortcode-config-payment-enabled', togglePaymentFields);
+  $(document).on('change', '#pn-tasks-manager-shortcode-config-payment-product-id', updatePaymentPrice);
 
   // Toggle custom slots fields visibility
   $(document).on('change', '#pn-tasks-manager-shortcode-config-custom-slots', function() {
@@ -503,6 +573,30 @@
     }
   });
 
+  // Day key of a schedule element: data-day when present, otherwise
+  // derived from the day checkbox id (...-custom-schedule-day-<day>).
+  // The Forms html field passes through wp_kses, which used to strip
+  // data-day and break loading/toggling/collecting the schedule.
+  var PN_TASKS_MANAGER_DAYS = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
+  function scheduleDayKey($el) {
+    var day = $el.data('day') || $el.closest('.pn-tasks-manager-custom-schedule-day').data('day');
+    if (day) return day;
+    var $check = $el.hasClass('pn-tasks-manager-custom-schedule-day-enabled')
+      ? $el
+      : $el.closest('.pn-tasks-manager-custom-schedule-day').find('.pn-tasks-manager-custom-schedule-day-enabled');
+    var id = $check.attr('id') || '';
+    var match = id.match(/custom-schedule-day-([a-z]+)$/);
+    return match ? match[1] : '';
+  }
+  function scheduleDayContainer(day) {
+    var $day = $('.pn-tasks-manager-custom-schedule-day[data-day="' + day + '"]');
+    if (!$day.length) {
+      $day = $('#pn-tasks-manager-shortcode-config-custom-schedule-day-' + day)
+        .closest('.pn-tasks-manager-custom-schedule-day');
+    }
+    return $day;
+  }
+
   // Toggle day slots visibility
   $(document).on('change', '.pn-tasks-manager-custom-schedule-day-enabled', function() {
     var $day = $(this).closest('.pn-tasks-manager-custom-schedule-day');
@@ -511,7 +605,7 @@
       $slots.show();
       // Add a default slot if empty
       if ($day.find('.pn-tasks-manager-custom-schedule-slot').length === 0) {
-        addScheduleSlot($day.data('day'), '09:00', '17:00');
+        addScheduleSlot(scheduleDayKey($(this)), '09:00', '17:00');
       }
     } else {
       $slots.hide();
@@ -521,7 +615,7 @@
 
   // Add time slot
   $(document).on('click', '.pn-tasks-manager-custom-schedule-add-slot', function() {
-    var day = $(this).data('day');
+    var day = scheduleDayKey($(this));
     addScheduleSlot(day, '09:00', '17:00');
     updateCustomTimeslotsField();
   });
@@ -539,36 +633,51 @@
 
   function addScheduleSlot(day, startTime, endTime) {
     var $slotList = $('.pn-tasks-manager-custom-schedule-slot-list[data-day="' + day + '"]');
+    if (!$slotList.length) {
+      $slotList = scheduleDayContainer(day).find('.pn-tasks-manager-custom-schedule-slot-list');
+    }
     var html = '<div class="pn-tasks-manager-custom-schedule-slot" style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">';
-    html += '<input type="time" class="pn-tasks-manager-custom-schedule-start pn-tasks-manager-input" value="' + startTime + '" style="width: auto;">';
+    html += '<input type="time" class="pn-tasks-manager-custom-schedule-start pn-tasks-manager-field pn-tasks-manager-input" value="' + startTime + '" style="width: auto;">';
     html += '<span>-</span>';
-    html += '<input type="time" class="pn-tasks-manager-custom-schedule-end pn-tasks-manager-input" value="' + endTime + '" style="width: auto;">';
+    html += '<input type="time" class="pn-tasks-manager-custom-schedule-end pn-tasks-manager-field pn-tasks-manager-input" value="' + endTime + '" style="width: auto;">';
     html += '<button type="button" class="pn-tasks-manager-custom-schedule-remove-slot" style="border: none; background: none; cursor: pointer; color: #999; padding: 4px;"><i class="material-icons-outlined" style="font-size: 18px;">close</i></button>';
     html += '</div>';
     $slotList.append(html);
   }
 
-  function loadCustomSchedule(timeslotsJson) {
+  function loadCustomSchedule(timeslotsJson, fallbackJson) {
     // Reset all days
     $('.pn-tasks-manager-custom-schedule-day-enabled').prop('checked', false);
     $('.pn-tasks-manager-custom-schedule-day-slots').hide();
     $('.pn-tasks-manager-custom-schedule-slot-list').empty();
 
-    if (!timeslotsJson) return;
-
-    var timeslots;
-    try {
-      timeslots = typeof timeslotsJson === 'string' ? JSON.parse(timeslotsJson) : timeslotsJson;
-    } catch (e) {
-      return;
+    function parseSchedule(json) {
+      if (!json) return null;
+      try {
+        var parsed = typeof json === 'string' ? JSON.parse(json) : json;
+      } catch (e) {
+        return null;
+      }
+      if (!parsed || typeof parsed !== 'object') return null;
+      // A schedule saved while data-day was stripped has no valid day
+      // keys ({"undefined": ...}); treat it as missing so the global
+      // schedule shows instead of an empty one.
+      var hasValidDay = PN_TASKS_MANAGER_DAYS.some(function(d) {
+        return Object.prototype.hasOwnProperty.call(parsed, d);
+      });
+      return hasValidDay ? parsed : null;
     }
+
+    var timeslots = parseSchedule(timeslotsJson) || parseSchedule(fallbackJson);
+    if (!timeslots) return;
 
     for (var day in timeslots) {
       if (!timeslots.hasOwnProperty(day)) continue;
-      var dayConfig = timeslots[day];
+      if (PN_TASKS_MANAGER_DAYS.indexOf(day) === -1) continue;
+      var dayConfig = timeslots[day] || {};
 
-      if (dayConfig.enabled) {
-        var $day = $('.pn-tasks-manager-custom-schedule-day[data-day="' + day + '"]');
+      if (dayConfig.enabled === true || dayConfig.enabled === 1 || dayConfig.enabled === '1' || dayConfig.enabled === 'on') {
+        var $day = scheduleDayContainer(day);
         $day.find('.pn-tasks-manager-custom-schedule-day-enabled').prop('checked', true);
         $day.find('.pn-tasks-manager-custom-schedule-day-slots').show();
 
@@ -586,7 +695,8 @@
   function collectCustomSchedule() {
     var schedule = {};
     $('.pn-tasks-manager-custom-schedule-day').each(function() {
-      var day = $(this).data('day');
+      var day = scheduleDayKey($(this));
+      if (PN_TASKS_MANAGER_DAYS.indexOf(day) === -1) return;
       var enabled = $(this).find('.pn-tasks-manager-custom-schedule-day-enabled').is(':checked');
       var timeSlots = [];
 

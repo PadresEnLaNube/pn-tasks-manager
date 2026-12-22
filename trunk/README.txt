@@ -4,10 +4,10 @@ Donate link: https://padresenlanube.com/
 Tags: booking, appointments, calendar, to-do list, project management
 Requires at least: 5.9
 Tested up to: 7.2
-Stable tag: 1.0.100
+Stable tag: 1.0.141
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
-Bookings, appointments and tasks for WordPress: online scheduling, calendar sync, reminders and team task management.
+Bookings, appointments and tasks for WordPress: multi-calendar scheduling, external calendar sync, WhatsApp and email reminders, video-call links, WooCommerce paid bookings, pre-session intake forms, AI integrations and team task management with subtasks, recurring tasks and session credits.
 
 == Description ==
 
@@ -112,6 +112,11 @@ PN Tasks Manager adds online booking and appointments to WordPress, together wit
   * Frontend admin appointment management panel with approve/reject/set-pending actions (NEW in 1.0.80)
   * Custom booking fields per instance (text, email, phone, number, date, textarea, select, checkbox) (NEW in 1.0.80)
   * WYSIWYG welcome and success messages per booking instance (NEW in 1.0.80)
+  * Multi-calendar support: assign a different owner (therapist, consultant) to each booking calendar. Each calendar has its own availability, rules, intake form, payment product and personal calendar sync (NEW in 1.0.141)
+  * Personal calendar sync per instance: each booking calendar can inherit the global external sync, sync its own personal Google/Outlook/iCloud calendar, or opt out entirely (NEW in 1.0.118)
+  * Pre-session intake form: enable a per-calendar intake questionnaire (age range, occupation, reason, session goal) with explicit consent, visible only to administrators and the calendar owner (NEW in 1.0.141)
+  * WooCommerce product selector: the settings and booking popup now use a product selector instead of a manual product ID input (NEW in 1.0.103)
+  * Appointment deletion: administrators and calendar owners can permanently delete appointments with session credit restoration (NEW in 1.0.105)
   * WhatsApp appointment reminders via the official WhatsApp Cloud API with an approved template (off by default; needs your Meta credentials), plus a pre-filled wa.me fallback link in the reminder email and management page when no API is configured (NEW in 1.0.84)
   * Automatic video-call link per confirmed appointment: unique Jitsi room with a random token by default (no keys needed), or a manual Zoom / Google Meet / custom link; included in confirmation and reminder emails, the .ics calendar file and the management page (NEW in 1.0.84)
   * Booking rules: buffer before/after each appointment, minimum booking notice (hours) and maximum booking advance (days), globally and per booking instance, enforced in availability and again on the server when booking or rescheduling (NEW in 1.0.84)
@@ -135,6 +140,7 @@ PN Tasks Manager adds online booking and appointments to WordPress, together wit
 * Custom Post Type implementation for tasks
 * Hierarchical taxonomy system for categories
 * REST API integration (with security controls)
+* Lazy settings sections: the settings screen loads each section's fields via AJAX on first open, reducing initial page weight
 * WordPress coding standards compliant
 * Optimized database queries
 * Security-focused with nonce verification and capability checks
@@ -271,6 +277,120 @@ If the administrator enables WhatsApp reminders and saves WhatsApp Cloud API cre
 Video-call links point to the configured provider (meet.jit.si by default, a self-hosted Jitsi domain, or the administrator's manual Zoom/Google Meet/custom link). The plugin itself sends no data to those services; data is only shared when someone opens the link and joins the call, under that provider's terms.
 
 == Changelog ==
+
+= 1.0.141 =
+* Improvement: settings screens now breathe like MailPN's. Its Forms builder prints a 10px bottom margin utility on every field wrapper; this plugin's builder does not, so its settings rows sat 10px tighter. The same 10px row margin now applies to the settings fields in wp-admin. No other screen changes.
+
+= 1.0.140 =
+* Enhancement: the Tasks abilities now declare MCP metadata (meta.mcp.public, type tool), so the official WordPress MCP Adapter exposes them on its default server when AI integrations are enabled. Execution still requires the same capabilities as before.
+
+= 1.0.136 =
+* Fix: memory pattern in user listings. The Forms user role selector no longer loads every user as a full object (with all their usermeta) when rendering Settings: it now requests only ID, display name and email, and resolves role membership with a separate ids-only query. The task "Assigned to" user options use light fields too. On sites with tens of thousands of users the old query could exhaust the PHP memory limit (same pattern fixed in PN Learning Manager 1.0.76 and MailPN 1.0.157). No behaviour changes.
+
+= 1.0.135 =
+* Fix: Plugin Check fixes: the select field options placeholder is now a single string literal instead of a concatenation (the resulting text is identical), and the block editor style registration now passes the plugin version, as the checker requires. No behaviour changes.
+
+= 1.0.134 =
+* Improvement: the suite button classes (.pn-tasks-manager-btn, .pn-tasks-manager-btn-mini, .pn-tasks-manager-btn-transparent) now pin their essential properties (background, color, font, padding, border, radius, height) with !important in the plugin stylesheet, so themes can no longer restyle them, and they never render a text shadow (text-shadow: none !important).
+
+= 1.0.133 =
+* Fix: the plugin text domain is now actually loaded, so the plugin interface is translated again.
+
+
+= 1.0.132 =
+* Fix: Settings checkboxes now store the plugin-wide 'on' value when ticked. The settings save (and import) handlers stored the Forms checkbox value '1', while every reader (booking shortcode, appointment availability, WooCommerce booking and the AI abilities) compares the option against 'on' — so "Enable appointment booking" looked saved as on in Settings but the booking shortcode kept reporting booking as disabled. After updating, save the Settings screen once so any checkbox stored as '1' is rewritten as 'on'.
+
+= 1.0.131 =
+* Improvement: Tutorial navigation buttons (Get Started, Next, Finish Tutorial) are now text-only, with no icons. Icon-only buttons with tooltips are unchanged.
+= 1.0.130 =
+* Improvement: all loading states now use the official PN_TASKS_MANAGER_Data::pn_tasks_manager_loader() loader. The "Loading..." rows in the booking admin table (PHP template and booking.js), the calendar popup loading texts and the custom pn-tasks-manager-spinner in the appointment management view were replaced with the official loader markup, and the orphaned spinner CSS was removed. The booking showLoading() popup loader was already canonical and is unchanged.
+
+= 1.0.129 =
+* Unified all popups on the plugin popup system (PN_TASKS_MANAGER_Popups): removed the legacy modal-* alias classes and CSS from the custom fields manager/editor, removed the legacy region-alias normalisation from the popup JS, dropped the alias classes from the shortcode configuration popup (now hidden-soft until opened) and removed the inline z-index/colour styles from the Recommended Plugins popup in Settings.
+
+= 1.0.127 =
+* Fix: the AI abilities existence check no longer calls wp_get_ability()/wp_get_ability_category() (they trigger a WP_Abilities_Registry::get_registered "Ability not found" _doing_it_wrong notice for abilities that are not registered yet). Only the notice-free wp_has_ability()/wp_has_ability_category() checks are used now.
+
+
+= 1.0.126 =
+* Fix: restored spaces around placeholders in all seven translations. Machine translation had glued words to %s/%d placeholders (e.g. the booking confirmation email read "para2026-12-23 09:00está confirmada" and "nombre de[TEST] Cliente"), in the email/notification strings and across the catalog. Spacing now matches the English source strings; .po, .mo and .l10n.php regenerated.
+
+
+= 1.0.125 =
+* Fix: saving the plugin settings (for example the color options) could fail with the generic "An error has occurred" message and persist nothing. Settings now save through a dedicated endpoint that reads the posted fields directly, allowlists them against the registered options and saves them one by one with each field's own sanitization: a field that cannot be saved (such as an invalid JSON schedule) is reported by name and skipped instead of aborting the whole save.
+* Fix: switch slider knobs are now vertically centred on the track in every variant and switches no longer shrink in flex rows; settings footer icons no longer show a link underline.
+
+= 1.0.124 =
+* Fix: switch slider knobs are now vertically centred on the track in every variant and switches no longer shrink in flex rows; settings footer icons no longer show a link underline.
+
+= 1.0.123 =
+* Fix: the welcome tutorial popup now scrolls internally: the step body scrolls inside the box while the header and footer stay fixed (sticky), so the last options and the Finish button are always reachable, also on mobile.
+
+= 1.0.122 =
+* Fix: booking payment options showed raw HTML entities ("95,00&nbsp;&euro;") in prices. WooCommerce prices are now decoded to plain text ("95,00 €") everywhere they appear as text: payment step, session packs, product selector and the calendar configuration popup.
+
+= 1.0.121 =
+* Hotfix: regenerated the .l10n.php translation files for all seven languages. The personal calendar sync strings added in 1.0.118 had been appended after the messages array, which caused a PHP parse error when WordPress loaded the translations.
+
+
+= 1.0.119 =
+* Fix: day switches in the booking configuration popup work again and show the saved schedule. The available-slots block is rendered through the Forms html field, which passes through wp_kses; data-day was not in the KSES allowlist and was stripped, so the saved schedule never loaded. data-day is now allowed and the popup JS also derives the day from the checkbox id as a fallback.
+
+= 1.0.118 =
+* Personal calendar sync per booking calendar: in the configuration popup each calendar can inherit the global external sync, sync its own personal calendar (private iCal URL for Google/Outlook/iCloud and/or a CalDAV collection; busy times block only that calendar, so collisions cannot be booked), or not block from any external calendar. Secrets are encrypted and masked, never embedded in the page; sync runs hourly and shortly after saving, and the popup shows the last sync result. Also fixed the payment inherit/never choice being lost on save.
+
+  
+= 1.0.117 =
+* Buttons carry text only (no decorative icons); the booking configuration popup is titled Configuration with a plain Save button.
+
+
+= 1.0.116 =
+* Fix: fatal sprintf() error on the booking page in translated locales. Plural entries in the .l10n.php files used a literal \0 separator inside single quotes, so WordPress returned both plural forms together (two %d placeholders) and sprintf() failed with too few arguments. Plural separators are now real NUL bytes in all seven locales.
+
+= 1.0.115 =
+* Fix: buttons can no longer stretch to giant heights in flex column layouts (landscape phones).
+* Suite popups now render above the Cookies Manager floating button and banner (standard suite z-index scale).
+
+= 1.0.112 =
+* Calendar forecast range per booking instance: the configuration popup now has the calendar display mode (days ahead / complete months) and the number of days/months to show, with the inherited global mode and value shown directly. Empty inherits the global setting; values are clamped to 1-365 days or 1-12 months. The global settings note that each instance can override them.
+
+
+= 1.0.111 =
+* Booking step numbers are centred on every screen size and a little bigger (40px desktop, 38px tablet, 36px mobile, 34px small phones), with separators that shrink so the row still fits.
+
+= 1.0.110 =
+* Fixed the popup close (X) button not closing the popup: the popup normaliser kept re-inserting the button, which retriggered itself endlessly and swallowed the click. Affects the configuration popup and every other plugin popup.
+
+= 1.0.109 =
+* Configuration popup: the custom-schedule day checkboxes are now the same small switch as the rest of the popup checks, instead of a native checkbox.
+
+= 1.0.108 =
+* Configuration popup: fields that inherit a global value now show that value directly in the field (booking rules, duration, break, notification email, timezone), and the payment inherit option names the global state. Empty still inherits; 0 still disables a rule for that instance.
+* Booking admin actions are one minimalist icon row: configuration and custom-fields icons side by side, icon only, with tooltips.
+* Configuration popup fills the visible height with fixed header/footer and a scrolling body, so the last fields and the save button are always reachable.
+
+
+= 1.0.107 =
+* One popup system for the whole plugin: header fixed at the top with the close button always visible, body as the only scrolling region, and footer fixed at the bottom with its buttons always visible, including with the mobile keyboard open.
+* Custom-fields and shortcode-configuration popups now use the plugin popup system instead of their own modal markup; popups can stack (add/edit field over the fields manager).
+* Booking step numbers are larger, with reduced spacing around them at every responsive size.
+
+
+= 1.0.106 =
+* Custom-field popup now fits the visual viewport: footer stays visible above the mobile keyboard and safe area, body scrolls internally.
+* Cancel in the add/edit custom-field popup is a plain text link.
+
+= 1.0.105 =
+* Appointment table: permanent delete icon with confirmation, tooltips on every action icon, translated statuses.
+* Custom-fields popup: Close is a text link and Save Changes shortens to Save on mobile.
+
+= 1.0.104 =
+* Translation fixes in all 7 bundled languages: "Close" no longer reads as "near" (es/ca/ast), and the session-credit balance ("You have %d session credit(s).") now translates in singular and plural. The PHP translation files (.l10n.php) also key plural and context entries the way WordPress looks them up, so plural strings no longer fall back to English.
+
+= 1.0.103 =
+* Booking configuration popup fields now render through the Forms class, so they keep the suite field styles on every theme.
+* WooCommerce link in the booking popup and settings is now a product selector: price and ID are taken from WooCommerce, no manual ID or price.
+* Per-calendar payment can inherit the global setting, always require payment, or never require it; the chosen product now really applies to that calendar.
 
 = 1.0.99 =
 * Mobile/tablet usability (360/768/1024px): booking calendar days keep a 44px touch target even at 360px (was 36px) with readable 11px weekday headers, time slots and booking/admin buttons are at least 44-48px, booking form fields use 16px text (no iOS zoom) at 48px height, booking actions stack full-width on phones, the admin appointments table and booking steps scroll sideways with touch momentum, and the task calendar gets 44px nav/view/filter controls, a sideways-scrolling week view instead of crushed columns, a single-column year view on phones and visible keyboard focus. Desktop layout is unchanged.

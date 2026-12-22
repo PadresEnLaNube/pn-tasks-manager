@@ -5,6 +5,9 @@
     $(document).on('submit', '.pn-tasks-manager-form', function(e){
       var pn_tasks_manager_form = $(this);
       var pn_tasks_manager_btn = pn_tasks_manager_form.find('input[type="submit"]');
+      if (!pn_tasks_manager_btn.length && pn_tasks_manager_form.attr('id')) {
+        pn_tasks_manager_btn = $('input[type="submit"][form="' + pn_tasks_manager_form.attr('id') + '"]');
+      }
       pn_tasks_manager_btn.addClass('pn-tasks-manager-link-disabled').siblings('.pn-tasks-manager-waiting').removeClass('pn-tasks-manager-display-none');
 
       var ajax_url = pn_tasks_manager_ajax.ajax_url;

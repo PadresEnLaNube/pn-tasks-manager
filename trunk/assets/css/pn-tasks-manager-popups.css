@@ -1,76 +1,189 @@
+/**
+ * PN Tasks Manager popup system.
+ *
+ * One structure for every popup in the plugin:
+ *   .pn-tasks-manager-popup
+ *     .pn-tasks-manager-popup-overlay
+ *     .pn-tasks-manager-popup-content
+ *       .pn-tasks-manager-popup-header  fixed at the top (title + close)
+ *       .pn-tasks-manager-popup-body    the only scrolling region
+ *       .pn-tasks-manager-popup-footer  fixed at the bottom (buttons)
+ *
+ * The popup box follows the visual viewport (variables set by
+ * pn-tasks-manager-popups.js), so the header and footer stay inside the
+ * visible area when the mobile keyboard opens instead of being cut off.
+ */
+:root {
+    --pn-tasks-manager-vv-height: 100dvh;
+    --pn-tasks-manager-vv-width: 100vw;
+    --pn-tasks-manager-vv-top: 0px;
+    --pn-tasks-manager-vv-left: 0px;
+}
+
 .pn-tasks-manager-popup {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 9999;
+    top: var(--pn-tasks-manager-vv-top, 0px);
+    left: var(--pn-tasks-manager-vv-left, 0px);
+    width: var(--pn-tasks-manager-vv-width, 100vw);
+    height: var(--pn-tasks-manager-vv-height, 100dvh);
+    z-index: 100000;
     display: none !important;
     box-sizing: border-box;
     background: transparent;
+    padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+        max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
 }
-.pn-tasks-manager-popup-content {
-    position: relative;
-    box-sizing: border-box;
-    width: 100%;
-    max-height: 90vh;
-    margin: auto;
-    background-color: #ffffff;
-    border-radius: 8px;
-    padding-top: 30px;
-    padding-bottom: 30px;
-    z-index: 1;
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch; /* Better iOS scroll */
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-}
-.pn-tasks-manager-popup-active{
+.pn-tasks-manager-popup-active {
     display: flex !important;
     align-items: center;
     justify-content: center;
 }
-.pn-tasks-manager-popup.pn-tasks-manager-popup-size-small .pn-tasks-manager-popup-content{
-    max-width: 300px;
-}
-.pn-tasks-manager-popup.pn-tasks-manager-popup-size-medium .pn-tasks-manager-popup-content{
-    max-width: 750px;
-}
-.pn-tasks-manager-popup.pn-tasks-manager-popup-size-large .pn-tasks-manager-popup-content{
-    max-width: 1000px;
-}
-.pn-tasks-manager-popup.pn-tasks-manager-popup-size-full-size .pn-tasks-manager-popup-content{
-    max-width: 100%;
-}
 .pn-tasks-manager-popup-overlay {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.4);
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.45);
     z-index: 0;
     display: none !important;
 }
-.pn-tasks-manager-popup-overlay-active {
-    display: block !important;
+.pn-tasks-manager-popup-overlay-active { display: block !important; }
+/* Standalone overlay printed next to the popups (no popup parent). */
+body > .pn-tasks-manager-popup-overlay,
+.pn-tasks-manager-popup-overlay:not(.pn-tasks-manager-popup .pn-tasks-manager-popup-overlay) {
+    position: fixed;
+    top: var(--pn-tasks-manager-vv-top, 0px);
+    left: var(--pn-tasks-manager-vv-left, 0px);
+    width: var(--pn-tasks-manager-vv-width, 100vw);
+    height: var(--pn-tasks-manager-vv-height, 100dvh);
+    z-index: 99999;
 }
+
+.pn-tasks-manager-popup-content {
+    position: relative;
+    z-index: 1;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 750px;
+    max-height: 100%;
+    min-height: 0;
+    margin: auto;
+    padding: 0;
+    overflow: hidden;
+    background-color: #ffffff;
+    color: #1f2937;
+    border-radius: 12px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+}
+.pn-tasks-manager-popup.pn-tasks-manager-popup-size-small .pn-tasks-manager-popup-content { max-width: 380px; }
+.pn-tasks-manager-popup.pn-tasks-manager-popup-size-medium .pn-tasks-manager-popup-content { max-width: 750px; }
+.pn-tasks-manager-popup.pn-tasks-manager-popup-size-large .pn-tasks-manager-popup-content { max-width: 1000px; }
+.pn-tasks-manager-popup.pn-tasks-manager-popup-size-full-size .pn-tasks-manager-popup-content { max-width: 100%; }
+
+/* Header: never scrolls away, close button always reachable. */
+.pn-tasks-manager-popup-header {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    box-sizing: border-box;
+    padding: 16px 20px;
+    background: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+    border-radius: 12px 12px 0 0;
+}
+.pn-tasks-manager-popup-title {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+.pn-tasks-manager-popup-title h2,
+.pn-tasks-manager-popup-title h3,
+.pn-tasks-manager-popup-title h4,
+.pn-tasks-manager-popup-header > h2,
+.pn-tasks-manager-popup-header > h3,
+.pn-tasks-manager-popup-header > h4 {
+    margin: 0;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+.pn-tasks-manager-popup-title p { margin: 4px 0 0; }
 .pn-tasks-manager-popup-close-wrapper {
-    position: absolute;
-    top: 10px;
-    right: 10px;
+    position: relative;
+    z-index: 2;
+    pointer-events: auto;
+    touch-action: manipulation;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin: -8px -10px -8px auto;
+    padding: 0;
     background: none;
     border: none;
+    box-shadow: none;
+    border-radius: 50%;
+    color: #4b5563;
     font-size: 24px;
-    cursor: pointer;
-    color: #666;
-    padding: 5px;
     line-height: 1;
-    z-index: 1000;
-    transition: color 0.3s ease;
+    cursor: pointer;
+    transition: color 0.2s ease, background-color 0.2s ease;
 }
-.pn-tasks-manager-popup-close-wrapper:hover {
-    color: #000;
+.pn-tasks-manager-popup-close-wrapper:hover,
+.pn-tasks-manager-popup-close-wrapper:focus-visible {
+    color: #000000;
+    background-color: #f3f4f6;
 }
+.pn-tasks-manager-popup-close-wrapper .material-icons-outlined { font-size: 24px; }
+
+/* Body: the only part that scrolls. */
+.pn-tasks-manager-popup-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    box-sizing: border-box;
+    padding: 20px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    scroll-padding: 16px 0;
+}
+.pn-tasks-manager-popup-body > .pn-tasks-manager-p-30 { padding: 0; }
+
+/* Footer: fixed at the bottom, action buttons always visible. */
+.pn-tasks-manager-popup-footer {
+    flex: 0 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px 16px;
+    box-sizing: border-box;
+    padding: 14px 20px calc(14px + env(safe-area-inset-bottom));
+    background: #ffffff;
+    border-top: 1px solid #e5e7eb;
+    border-radius: 0 0 12px 12px;
+}
+.pn-tasks-manager-popup-footer .pn-tasks-manager-btn {
+    min-height: 44px;
+    line-height: 1.25;
+    white-space: nowrap;
+}
+.pn-tasks-manager-popup-footer .pn-tasks-manager-popup-close-link,
+.pn-tasks-manager-popup-footer a.pn-tasks-manager-popup-close {
+    background: none;
+    border: none;
+    box-shadow: none;
+    padding: 10px 4px;
+    color: var(--pn-tasks-manager-color-main, #b84a00);
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+}
+.pn-tasks-manager-popup-footer:empty { display: none; }
+
+body.pn-tasks-manager-popup-open { overflow: hidden; }
 
 /* Gallery styles */
 .pn-tasks-manager-gallery {
@@ -91,14 +204,12 @@
     display: block;
     transition: transform 0.3s ease;
 }
-.pn-tasks-manager-gallery-item:hover img {
-    transform: scale(1.05);
-}
+.pn-tasks-manager-gallery-item:hover img { transform: scale(1.05); }
 
 /* Video player styles */
 .pn-tasks-manager-video-player {
     position: relative;
-    padding-bottom: 56.25%; /* 16:9 */
+    padding-bottom: 56.25%;
     height: 0;
     overflow: hidden;
 }
@@ -110,23 +221,50 @@
     width: 100%;
     height: 100%;
     border: none;
-} 
-#pn-tasks-manager-profile-popup{
-    max-width:600px;
 }
+#pn-tasks-manager-profile-popup { max-width: 600px; }
 
 @media (max-width: 768px) {
-    .pn-tasks-manager-popup-content {
-        max-height: 100%;
-        max-width: 100% !important;
-        border-radius: 0;
-        box-shadow: none;
-        min-height: 100%;
+    .pn-tasks-manager-popup {
+        padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right))
+            max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
     }
+    .pn-tasks-manager-popup-content,
     .pn-tasks-manager-popup.pn-tasks-manager-popup-size-small .pn-tasks-manager-popup-content,
     .pn-tasks-manager-popup.pn-tasks-manager-popup-size-medium .pn-tasks-manager-popup-content,
     .pn-tasks-manager-popup.pn-tasks-manager-popup-size-large .pn-tasks-manager-popup-content,
     .pn-tasks-manager-popup.pn-tasks-manager-popup-size-full-size .pn-tasks-manager-popup-content {
+        width: 100%;
         max-width: 100%;
+        max-height: 100%;
     }
+    .pn-tasks-manager-popup-header { padding: 12px 16px; }
+    .pn-tasks-manager-popup-body { padding: 16px; }
+    .pn-tasks-manager-popup-footer {
+        padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    }
+    /* 16px inputs stop mobile browsers zooming/shifting on focus. */
+    .pn-tasks-manager-popup-body input:not([type="checkbox"]):not([type="radio"]),
+    .pn-tasks-manager-popup-body select,
+    .pn-tasks-manager-popup-body textarea { font-size: 16px; }
 }
+
+/* Short visual viewport (keyboard open): keep header/footer compact. */
+@media (max-height: 520px) {
+    .pn-tasks-manager-popup-header { padding-top: 8px; padding-bottom: 8px; }
+    .pn-tasks-manager-popup-title h2,
+    .pn-tasks-manager-popup-title h3,
+    .pn-tasks-manager-popup-title h4 { font-size: 18px; }
+    .pn-tasks-manager-popup-title p { display: none; }
+    .pn-tasks-manager-popup-footer { padding-top: 8px; }
+}
+
+/* pn-suite-popup-zindex-20261220: suite popups above cookies button/banner (999900-999930) */
+.pn-tasks-manager-popup-overlay{z-index:1000000!important}
+.pn-tasks-manager-popup{z-index:1000010!important}
+.pn-tasks-manager-popup-content{z-index:1000020!important}
+.pn-tasks-manager-tooltip-box,.hostpn-tooltip-box{z-index:1000100!important}
+.pn-tasks-manager-tutorial-overlay{z-index:1000200!important}
+.pn-tasks-manager-tutorial-spotlight{z-index:1000210!important}
+.pn-tasks-manager-tutorial-box{z-index:1000220!important}
+.pn-tasks-manager-main-message{z-index:1000300!important}

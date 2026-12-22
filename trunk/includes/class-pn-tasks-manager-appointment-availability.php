@@ -138,7 +138,9 @@ class PN_TASKS_MANAGER_Appointment_Availability {
 
 		// Booked appointment intervals around this date (the day
 		// before/after too, so buffers crossing midnight count).
-		$booked_intervals = self::pn_tasks_manager_get_booked_intervals($date, $exclude_appointment_id);
+		$owner_user_id = 0;
+		if (!empty($shortcode_id)) { $owner_config = PN_TASKS_MANAGER_Shortcode_Config::get_config($shortcode_id); $owner_user_id = absint($owner_config['owner_user_id'] ?? 0); }
+		$booked_intervals = self::pn_tasks_manager_get_booked_intervals($date, $exclude_appointment_id, $owner_user_id, $shortcode_id);
 
 		// External calendar busy times (read-only sync, timestamps
 		// only) and active waitlist offers block slots exactly
@@ -147,7 +149,7 @@ class PN_TASKS_MANAGER_Appointment_Availability {
 		if (class_exists('PN_TASKS_MANAGER_Phase2')) {
 			$booked_intervals = array_merge(
 				$booked_intervals,
-				PN_TASKS_MANAGER_Phase2::external_busy_intervals($date),
+				PN_TASKS_MANAGER_Phase2::external_busy_intervals($date, $shortcode_id),
 				PN_TASKS_MANAGER_Phase2::waitlist_hold_intervals($date, $exclude_waitlist_id)
 			);
 		}
@@ -285,7 +287,7 @@ class PN_TASKS_MANAGER_Appointment_Availability {
 	 *                                    rescheduling it).
 	 * @return array List of ['expanded_start' => int, 'expanded_end' => int].
 	 */
-	private static function pn_tasks_manager_get_booked_intervals($date, $exclude_appointment_id = 0) {
+	private static function pn_tasks_manager_get_booked_intervals($date, $exclude_appointment_id = 0, $owner_user_id = 0, $shortcode_id = '') {
 		$from = gmdate('Y-m-d', strtotime($date . ' -1 day'));
 		$to = gmdate('Y-m-d', strtotime($date . ' +1 day'));
 
@@ -314,6 +316,15 @@ class PN_TASKS_MANAGER_Appointment_Availability {
 		foreach (get_posts($args) as $appointment_id) {
 			if ((int) $appointment_id === (int) $exclude_appointment_id) {
 				continue;
+			}
+			// Multi-calendar: another therapist's appointments do not
+			// block this calendar. Legacy appointments without an
+			// owner still block their own instance.
+			if ($owner_user_id > 0) {
+				$appt_owner = (int) get_post_meta($appointment_id, 'pn_tasks_manager_appointment_owner_user_id', true);
+				$appt_instance = (string) get_post_meta($appointment_id, 'pn_tasks_manager_appointment_shortcode_id', true);
+				if ($appt_owner > 0 && $appt_owner !== $owner_user_id) { continue; }
+				if ($appt_owner === 0 && $appt_instance !== '' && $appt_instance !== $shortcode_id) { continue; }
 			}
 			// An expired payment hold no longer blocks the slot,
 			// even before the hourly release cron runs.

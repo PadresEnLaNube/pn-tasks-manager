@@ -203,7 +203,7 @@
 		const endDate = new Date();
 
 		const rangeMode = pnTasksManagerBooking.rangeMode || 'months';
-		const rangeValue = pnTasksManagerBooking.rangeValue || 3;
+		const rangeValue = parseInt(pnTasksManagerBooking.rangeValue, 10) || 3;
 
 		if (rangeMode === 'months') {
 			// Show complete months
@@ -265,7 +265,7 @@
 		today.setHours(0, 0, 0, 0);
 
 		const rangeMode = pnTasksManagerBooking.rangeMode || 'months';
-		const rangeValue = pnTasksManagerBooking.rangeValue || 3;
+		const rangeValue = parseInt(pnTasksManagerBooking.rangeValue, 10) || 3;
 
 		let monthsToRender;
 
@@ -273,8 +273,11 @@
 			// Show exact number of complete months
 			monthsToRender = rangeValue;
 		} else {
-			// Calculate months needed to cover the days
-			monthsToRender = Math.ceil(rangeValue / 30);
+			// Months touched by today + rangeValue days, inclusive.
+			const rangeEnd = new Date(today);
+			rangeEnd.setDate(rangeEnd.getDate() + rangeValue);
+			monthsToRender = (rangeEnd.getFullYear() - today.getFullYear()) * 12
+				+ (rangeEnd.getMonth() - today.getMonth()) + 1;
 		}
 
 		// Render calculated months
@@ -365,9 +368,11 @@
 				}
 			}
 
+			// pn-booking-selected-contrast-20261220
+			if (dateStr === formatDate(today)) { dayElement.addClass('today'); dayElement.attr('aria-current','date'); }
 			// Check if selected
 			if (bookingState.selectedDate === dateStr) {
-				dayElement.addClass('selected');
+				dayElement.addClass('selected'); dayElement.attr('aria-pressed','true');
 			}
 
 			monthGrid.append(dayElement);
@@ -641,7 +646,14 @@
 			email: $('#pn-tasks-manager-booking-email').val(),
 			phone: $('#pn-tasks-manager-booking-phone').val(),
 			whatsappOptIn: $('#pn-tasks-manager-booking-whatsapp-opt-in').is(':checked') ? 'yes' : '',
-			notes: $('#pn-tasks-manager-booking-notes').val()
+			notes: $('#pn-tasks-manager-booking-notes').val(),
+			intake: {
+				age_range: $('#pn-tasks-manager-intake-age-range').val() || '',
+				occupation: $('#pn-tasks-manager-intake-occupation').val() || '',
+				reason: $('#pn-tasks-manager-intake-reason').val() || '',
+				goal: $('#pn-tasks-manager-intake-goal').val() || '',
+				consent: $('#pn-tasks-manager-intake-consent').is(':checked') ? 'yes' : ''
+			}
 		};
 
 
@@ -739,7 +751,12 @@
 			pn_tasks_website: $('#pn-tasks-manager-booking-website').val() || '',
 			waitlist_token: bookingState.waitlistToken || '',
 			page_url: window.location.href,
-			payment_choice: $('input[name="pn_tasks_payment_choice"]:checked').val() || 'session'
+			payment_choice: $('input[name="pn_tasks_payment_choice"]:checked').val() || 'session',
+			intake_age_range: bookingState.formData.intake ? bookingState.formData.intake.age_range : '',
+			intake_occupation: bookingState.formData.intake ? bookingState.formData.intake.occupation : '',
+			intake_reason: bookingState.formData.intake ? bookingState.formData.intake.reason : '',
+			intake_goal: bookingState.formData.intake ? bookingState.formData.intake.goal : '',
+			intake_consent: bookingState.formData.intake ? bookingState.formData.intake.consent : ''
 		};
 
 		// Collect custom field values
@@ -1034,7 +1051,7 @@
 
 		// Show loading
 		const container = $('.pn-tasks-manager-booking-container');
-		container.prepend('<div class="pn-tasks-manager-booking-loading"><div class="pn-tasks-manager-spinner"></div></div>');
+		container.prepend('<div class="pn-tasks-manager-booking-loading"><div class="pn-tasks-manager-loader-circle-wrapper"><div class="pn-tasks-manager-text-align-center"><div class="pn-tasks-manager-loader-circle"><div></div><div></div><div></div><div></div></div></div></div></div>');
 
 		// Load appointment data
 		$.ajax({
@@ -1472,7 +1489,7 @@
 		$(document).on('click', '.pn-tasks-manager-booking-admin-approve', function() {
 			var appointmentId = $(this).data('appointment-id');
 			var $btn = $(this);
-			$btn.prop('disabled', true).text(pnTasksManagerBooking.i18n.processing || 'Processing...');
+			$btn.prop('disabled', true).attr('aria-busy', 'true');
 
 			$.ajax({
 				url: pnTasksManagerBooking.ajaxUrl,
@@ -1491,12 +1508,12 @@
 						loadAdminAppointments(activeFilter);
 					} else {
 						alert(response.message || pnTasksManagerBooking.i18n.error);
-						$btn.prop('disabled', false).text(pnTasksManagerBooking.i18n.confirm || 'Approve');
+						$btn.prop('disabled', false).removeAttr('aria-busy');
 					}
 				},
 				error: function() {
 					alert(pnTasksManagerBooking.i18n.error);
-					$btn.prop('disabled', false).text(pnTasksManagerBooking.i18n.confirm || 'Approve');
+					$btn.prop('disabled', false).removeAttr('aria-busy');
 				}
 			});
 		});
@@ -1508,7 +1525,7 @@
 			}
 			var appointmentId = $(this).data('appointment-id');
 			var $btn = $(this);
-			$btn.prop('disabled', true).text(pnTasksManagerBooking.i18n.processing || 'Processing...');
+			$btn.prop('disabled', true).attr('aria-busy', 'true');
 
 			$.ajax({
 				url: pnTasksManagerBooking.ajaxUrl,
@@ -1526,12 +1543,12 @@
 						loadAdminAppointments(activeFilter);
 					} else {
 						alert(response.message || pnTasksManagerBooking.i18n.error);
-						$btn.prop('disabled', false).text(pnTasksManagerBooking.i18n.cancelAppointment || 'Reject');
+						$btn.prop('disabled', false).removeAttr('aria-busy');
 					}
 				},
 				error: function() {
 					alert(pnTasksManagerBooking.i18n.error);
-					$btn.prop('disabled', false).text(pnTasksManagerBooking.i18n.cancelAppointment || 'Reject');
+					$btn.prop('disabled', false).removeAttr('aria-busy');
 				}
 			});
 		});
@@ -1540,7 +1557,7 @@
 		$(document).on('click', '.pn-tasks-manager-booking-admin-set-pending', function() {
 			var appointmentId = $(this).data('appointment-id');
 			var $btn = $(this);
-			$btn.prop('disabled', true).text(pnTasksManagerBooking.i18n.processing || 'Processing...');
+			$btn.prop('disabled', true).attr('aria-busy', 'true');
 
 			$.ajax({
 				url: pnTasksManagerBooking.ajaxUrl,
@@ -1558,12 +1575,46 @@
 						loadAdminAppointments(activeFilter);
 					} else {
 						alert(response.message || pnTasksManagerBooking.i18n.error);
-						$btn.prop('disabled', false).text(pnTasksManagerBooking.i18n.setPending || 'Set Pending');
+						$btn.prop('disabled', false).removeAttr('aria-busy');
 					}
 				},
 				error: function() {
 					alert(pnTasksManagerBooking.i18n.error);
-					$btn.prop('disabled', false).text(pnTasksManagerBooking.i18n.setPending || 'Set Pending');
+					$btn.prop('disabled', false).removeAttr('aria-busy');
+				}
+			});
+		});
+
+		// Delete appointment permanently (with confirmation)
+		$(document).on('click', '.pn-tasks-manager-booking-admin-delete', function() {
+			if (!confirm(pnTasksManagerBooking.i18n.deleteAppointmentWarning || 'Delete this appointment permanently? This cannot be undone.')) {
+				return;
+			}
+			var appointmentId = $(this).data('appointment-id');
+			var $btn = $(this);
+			$btn.prop('disabled', true).attr('aria-busy', 'true');
+			$.ajax({
+				url: pnTasksManagerBooking.ajaxUrl,
+				type: 'POST',
+				data: {
+					action: 'pn_tasks_manager_ajax',
+					pn_tasks_manager_ajax_type: 'delete_appointment',
+					pn_tasks_manager_ajax_nonce: pnTasksManagerBooking.nonce,
+					appointment_id: appointmentId
+				},
+				dataType: 'json',
+				success: function(response) {
+					if (response && response.success) {
+						var activeFilter = $('.pn-tasks-manager-booking-admin-filter.active').data('filter');
+						loadAdminAppointments(activeFilter);
+					} else {
+						alert((response && response.message) || pnTasksManagerBooking.i18n.errorDeletingAppointment || pnTasksManagerBooking.i18n.error);
+						$btn.prop('disabled', false).removeAttr('aria-busy');
+					}
+				},
+				error: function() {
+					alert(pnTasksManagerBooking.i18n.errorDeletingAppointment || pnTasksManagerBooking.i18n.error);
+					$btn.prop('disabled', false).removeAttr('aria-busy');
 				}
 			});
 		});
@@ -1571,7 +1622,7 @@
 
 	function loadAdminAppointments(filter) {
 		var $tbody = $('#pn-tasks-manager-booking-admin-appointments');
-		$tbody.html('<tr><td colspan="6" class="pn-tasks-manager-text-align-center">' + (pnTasksManagerBooking.i18n.loading || 'Loading...') + '</td></tr>');
+		$tbody.html('<tr><td colspan="6" class="pn-tasks-manager-text-align-center"><div class="pn-tasks-manager-waiting pn-tasks-manager-display-block"><div class="pn-tasks-manager-loader-circle-waiting"><div></div><div></div><div></div><div></div></div></div></td></tr>');
 
 		$.ajax({
 			url: pnTasksManagerBooking.ajaxUrl,
@@ -1609,26 +1660,38 @@
 		for (var i = 0; i < appointments.length; i++) {
 			var apt = appointments[i];
 			var statusClass = 'pn-tasks-manager-booking-admin-status-' + apt.status;
-			var statusLabel = apt.status.charAt(0).toUpperCase() + apt.status.slice(1);
+			var statusLabels = {
+				pending: pnTasksManagerBooking.i18n.statusPending,
+				confirmed: pnTasksManagerBooking.i18n.statusConfirmed,
+				cancelled: pnTasksManagerBooking.i18n.statusCancelled,
+				payment_pending: pnTasksManagerBooking.i18n.statusPaymentPending
+			};
+			var statusLabel = statusLabels[apt.status] || (apt.status.charAt(0).toUpperCase() + apt.status.slice(1).replace(/_/g, ' '));
+			// Every action icon: plugin tooltip class + title + aria-label.
+			var iconBtn = function(actionClass, label, icon, danger) {
+				var safeLabel = escapeHtml(label).replace(/"/g, '&quot;');
+				return '<button type="button" class="pn-tasks-manager-booking-admin-icon-btn' + (danger ? ' pn-tasks-manager-booking-admin-icon-btn-danger' : '') + ' pn-tasks-manager-tooltip ' + actionClass + '" data-appointment-id="' + apt.id + '" title="' + safeLabel + '" aria-label="' + safeLabel + '"><i class="material-icons-outlined" aria-hidden="true">' + icon + '</i></button>';
+			};
 
 			html += '<tr>';
 			html += '<td>' + escapeHtml(apt.date) + '</td>';
 			html += '<td>' + escapeHtml(apt.start_time) + ' - ' + escapeHtml(apt.end_time) + '</td>';
 			html += '<td>' + escapeHtml(apt.user_name) + '</td>';
 			html += '<td>' + escapeHtml(apt.user_email) + '</td>';
-			html += '<td><span class="pn-tasks-manager-booking-admin-status ' + statusClass + '">' + statusLabel + '</span></td>';
+			html += '<td><span class="pn-tasks-manager-booking-admin-status ' + statusClass + '">' + escapeHtml(statusLabel) + '</span></td>';
 			html += '<td class="pn-tasks-manager-booking-admin-actions">';
 
 			if (apt.status === 'pending') {
-				html += '<button type="button" class="pn-tasks-manager-booking-admin-icon-btn pn-tasks-manager-booking-admin-approve" data-appointment-id="' + apt.id + '" title="' + (pnTasksManagerBooking.i18n.approve || 'Approve') + '"><i class="material-icons-outlined">check_circle</i></button>';
-				html += '<button type="button" class="pn-tasks-manager-booking-admin-icon-btn pn-tasks-manager-booking-admin-icon-btn-danger pn-tasks-manager-booking-admin-reject" data-appointment-id="' + apt.id + '" title="' + (pnTasksManagerBooking.i18n.reject || 'Reject') + '"><i class="material-icons-outlined">cancel</i></button>';
+				html += iconBtn('pn-tasks-manager-booking-admin-approve', pnTasksManagerBooking.i18n.approve || 'Approve appointment', 'check_circle', false);
+				html += iconBtn('pn-tasks-manager-booking-admin-reject', pnTasksManagerBooking.i18n.reject || 'Reject appointment', 'cancel', true);
 			} else if (apt.status === 'confirmed') {
-				html += '<button type="button" class="pn-tasks-manager-booking-admin-icon-btn pn-tasks-manager-booking-admin-set-pending" data-appointment-id="' + apt.id + '" title="' + (pnTasksManagerBooking.i18n.setPending || 'Set Pending') + '"><i class="material-icons-outlined">hourglass_top</i></button>';
-				html += '<button type="button" class="pn-tasks-manager-booking-admin-icon-btn pn-tasks-manager-booking-admin-icon-btn-danger pn-tasks-manager-booking-admin-reject" data-appointment-id="' + apt.id + '" title="' + (pnTasksManagerBooking.i18n.cancel || 'Cancel') + '"><i class="material-icons-outlined">cancel</i></button>';
+				html += iconBtn('pn-tasks-manager-booking-admin-set-pending', pnTasksManagerBooking.i18n.setPending || 'Set appointment as pending', 'hourglass_top', false);
+				html += iconBtn('pn-tasks-manager-booking-admin-reject', pnTasksManagerBooking.i18n.cancel || 'Cancel Appointment', 'cancel', true);
 			} else if (apt.status === 'cancelled') {
-				html += '<button type="button" class="pn-tasks-manager-booking-admin-icon-btn pn-tasks-manager-booking-admin-approve" data-appointment-id="' + apt.id + '" title="' + (pnTasksManagerBooking.i18n.approve || 'Approve') + '"><i class="material-icons-outlined">check_circle</i></button>';
-				html += '<button type="button" class="pn-tasks-manager-booking-admin-icon-btn pn-tasks-manager-booking-admin-set-pending" data-appointment-id="' + apt.id + '" title="' + (pnTasksManagerBooking.i18n.setPending || 'Set Pending') + '"><i class="material-icons-outlined">hourglass_top</i></button>';
+				html += iconBtn('pn-tasks-manager-booking-admin-approve', pnTasksManagerBooking.i18n.approve || 'Approve appointment', 'check_circle', false);
+				html += iconBtn('pn-tasks-manager-booking-admin-set-pending', pnTasksManagerBooking.i18n.setPending || 'Set appointment as pending', 'hourglass_top', false);
 			}
+			html += iconBtn('pn-tasks-manager-booking-admin-delete', pnTasksManagerBooking.i18n.deleteAppointment || 'Delete appointment permanently', 'delete_forever', true);
 
 			html += '</td>';
 			html += '</tr>';

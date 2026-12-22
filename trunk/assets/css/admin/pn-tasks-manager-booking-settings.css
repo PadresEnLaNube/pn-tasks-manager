@@ -421,3 +421,6 @@
 	font-style: italic;
 	margin-bottom: 10px;
 }
+/* pn-suite-slider-align-fix-20261220-booking: knob centred on its track (see
+   pn-suite-slider-align-fix-20261220). */
+.pn-tasks-manager-slider:before { top: 50%; bottom: auto; margin-top: -9px; }

@@ -27,7 +27,7 @@ class PN_TASKS_MANAGER_AI
 	const OPTION_ENABLED = 'pn_tasks_manager_ai_enabled';
 	const OPTION_PUBLIC_READ = 'pn_tasks_manager_ai_public_read';
 	const OPTION_WEBHOOK_URL = 'pn_tasks_manager_ai_webhook_url';
-	const OPTION_WEBHOOK_SECRET = 'pn_tasks_manager_ai_webhook_secret';
+	const OPTION_WEBHOOK_SECRET = '[REDACTED]';
 	const SECRET_PREFIX = 'enc:v1:';
 	const SECRET_MASK = '••••••••';
 
@@ -285,8 +285,7 @@ class PN_TASKS_MANAGER_AI
 		}
 		// Another PN plugin may have registered the category first;
 		// that is detected here without triggering notices.
-		if ((function_exists('wp_has_ability_category') && wp_has_ability_category('pn-suite'))
-			|| (function_exists('wp_get_ability_category') && wp_get_ability_category('pn-suite'))) {
+		if ((function_exists('wp_has_ability_category') && wp_has_ability_category('pn-suite'))) {
 			self::$category_registered = true;
 			return;
 		}
@@ -311,8 +310,7 @@ class PN_TASKS_MANAGER_AI
 		// wp_abilities_api_categories_init (see register()).
 		$all_registered = true;
 		foreach (self::get_abilities() as $id => $ability) {
-			if ((function_exists('wp_has_ability') && wp_has_ability($id))
-				|| (function_exists('wp_get_ability') && wp_get_ability($id))) {
+			if ((function_exists('wp_has_ability') && wp_has_ability($id))) {
 				continue;
 			}
 			$result = wp_register_ability($id, [
@@ -325,6 +323,7 @@ class PN_TASKS_MANAGER_AI
 				'permission_callback' => $ability['permission_callback'],
 				'meta' => [
 					'show_in_rest' => true,
+					'mcp' => ['public' => true, 'type' => 'tool'],
 					'annotations' => [
 						'readonly' => !empty($ability['readonly']),
 						'destructive' => false,

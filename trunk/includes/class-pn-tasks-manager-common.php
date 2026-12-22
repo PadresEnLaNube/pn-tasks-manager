@@ -59,11 +59,11 @@ class PN_TASKS_MANAGER_Common {
 		}
 
 		if (!wp_style_is($this->plugin_name . '-popups', 'enqueued')) {
-			wp_enqueue_style($this->plugin_name . '-popups', PN_TASKS_MANAGER_URL . 'assets/css/pn-tasks-manager-popups.css', [], $this->version, 'all');
+			wp_enqueue_style($this->plugin_name . '-popups', PN_TASKS_MANAGER_URL . 'assets/css/pn-tasks-manager-popups.css', [], (defined('PN_TASKS_MANAGER_DIR') && file_exists(PN_TASKS_MANAGER_DIR . 'assets/css/pn-tasks-manager-popups.css') ? filemtime(PN_TASKS_MANAGER_DIR . 'assets/css/pn-tasks-manager-popups.css') : $this->version), 'all');
 		}
 
 		if (!wp_style_is($this->plugin_name . '-selector', 'enqueued')) {
-			wp_enqueue_style($this->plugin_name . '-selector', PN_TASKS_MANAGER_URL . 'assets/css/pn-tasks-manager-selector.css', [], $this->version, 'all');
+			wp_enqueue_style($this->plugin_name . '-selector', PN_TASKS_MANAGER_URL . 'assets/css/pn-tasks-manager-selector.css', [], ( defined( 'PN_TASKS_MANAGER_DIR' ) && file_exists( PN_TASKS_MANAGER_DIR . 'assets/css/pn-tasks-manager-selector.css' ) ? filemtime( PN_TASKS_MANAGER_DIR . 'assets/css/pn-tasks-manager-selector.css' ) : ( $this->version ) ), 'all');
 		}
 
 		if (!wp_style_is($this->plugin_name . '-trumbowyg', 'enqueued')) {
@@ -78,7 +78,7 @@ class PN_TASKS_MANAGER_Common {
 			wp_enqueue_style($this->plugin_name . '-owl', PN_TASKS_MANAGER_URL . 'assets/css/owl.min.css', [], $this->version, 'all');
 		}
 
-		wp_enqueue_style($this->plugin_name, PN_TASKS_MANAGER_URL . 'assets/css/pn-tasks-manager.css', [], $this->version, 'all');
+		wp_enqueue_style($this->plugin_name, PN_TASKS_MANAGER_URL . 'assets/css/pn-tasks-manager.css', [], ( defined( 'PN_TASKS_MANAGER_DIR' ) && file_exists( PN_TASKS_MANAGER_DIR . 'assets/css/pn-tasks-manager.css' ) ? filemtime( PN_TASKS_MANAGER_DIR . 'assets/css/pn-tasks-manager.css' ) : ( $this->version ) ), 'all');
 
 		// Inject dynamic color variables from options into :root
 		$colors_map = [
@@ -127,7 +127,8 @@ class PN_TASKS_MANAGER_Common {
 		]);
 
     if(!wp_script_is($this->plugin_name . '-popups', 'enqueued')) {
-      wp_enqueue_script($this->plugin_name . '-popups', PN_TASKS_MANAGER_URL . 'assets/js/pn-tasks-manager-popups.js', ['jquery'], $this->version, false, ['in_footer' => true, 'strategy' => 'defer']);
+      wp_enqueue_script($this->plugin_name . '-popups', PN_TASKS_MANAGER_URL . 'assets/js/pn-tasks-manager-popups.js', ['jquery'], (defined('PN_TASKS_MANAGER_DIR') && file_exists(PN_TASKS_MANAGER_DIR . 'assets/js/pn-tasks-manager-popups.js') ? filemtime(PN_TASKS_MANAGER_DIR . 'assets/js/pn-tasks-manager-popups.js') : $this->version), false, ['in_footer' => true, 'strategy' => 'defer']);
+      wp_localize_script($this->plugin_name . '-popups', 'pnTasksManagerPopups', ['close' => __('Close', 'pn-tasks-manager')]);
     }
 
     if(!wp_script_is($this->plugin_name . '-selector', 'enqueued')) {

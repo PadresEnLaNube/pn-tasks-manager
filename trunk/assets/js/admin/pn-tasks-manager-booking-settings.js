@@ -113,7 +113,7 @@
 
 			html += '</div>';
 			html += '<button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-btn-transparent add-timeslot" data-day="' + dayKey + '" ' + (!isEnabled ? 'disabled' : '') + '>';
-			html += '<i class="material-icons-outlined">add</i> ' + pnTasksManagerBookingSettings.i18n.addTimeSlot;
+			html += ' ' + pnTasksManagerBookingSettings.i18n.addTimeSlot;
 			html += '</button>';
 			html += '</div>';
 
@@ -137,7 +137,7 @@
 		html += '<span class="pn-tasks-manager-schedule-separator">—</span>';
 		html += '<input type="time" class="timeslot-end" value="' + (timeSlot.end || '17:00') + '" ' + (disabled ? 'disabled' : '') + '>';
 		html += '<button type="button" class="pn-tasks-manager-delete-btn remove-timeslot" ' + (disabled ? 'disabled' : '') + '>';
-		html += '<i class="material-icons-outlined">delete</i>';
+		html += '';
 		html += '</button>';
 		html += '</div>';
 		return html;
@@ -332,7 +332,7 @@
 		html += '</div>';
 		html += '<div class="pn-tasks-manager-holiday-actions">';
 		html += '<button type="button" class="pn-tasks-manager-delete-btn remove-holiday">';
-		html += '<i class="material-icons-outlined">delete</i>';
+		html += '';
 		html += '</button>';
 		html += '</div>';
 		html += '</div>';
