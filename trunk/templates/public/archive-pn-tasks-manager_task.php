@@ -39,7 +39,7 @@
 									<?php if (has_post_thumbnail($pn_tasks_manager_task_id)): ?>
 								    <?php echo get_the_post_thumbnail($pn_tasks_manager_task_id, 'full', ['class' => 'pn-tasks-manager-border-radius-20 pn-tasks-manager-width-100-percent']); ?>
 								  <?php else: ?>
-								  	<img src="<?php echo esc_url(PN_TASKS_MANAGER_URL . 'assets/media/pn-tasks-manager-image.jpg'); ?>" class="pn-tasks-manager-border-radius-20 pn-tasks-manager-width-100-percent">
+								  	<img src="<?php echo esc_url(PN_TASKS_MANAGER_URL . 'assets/media/pn-tasks-manager-image.jpg'); ?>" class="pn-tasks-manager-border-radius-20 pn-tasks-manager-width-100-percent" alt="">
 								  <?php endif ?>
 								</a>
 							</div>
@@ -57,7 +57,7 @@
 					<div class="pn-tasks-manager-display-inline-table pn-tasks-manager-width-33-percent pn-tasks-manager-tablet-display-block pn-tasks-manager-tablet-width-100-percent pn-tasks-manager-p-20 pn-tasks-manager-text-align-center pn-tasks-manager-vertical-align-top">
 						<div class="pn-tasks-manager-mb-30">
 							<a href="<?php echo esc_url(admin_url('post-new.php?post_type=pn_tasks_manager_task')); ?>">
-								<img src="<?php echo esc_url(PN_TASKS_MANAGER_URL . 'assets/media/pn-tasks-manager-image.jpg'); ?>" class="pn-tasks-manager-border-radius-20 pn-tasks-manager-width-100-percent pn-tasks-manager-filter-grayscale">
+								<img src="<?php echo esc_url(PN_TASKS_MANAGER_URL . 'assets/media/pn-tasks-manager-image.jpg'); ?>" class="pn-tasks-manager-border-radius-20 pn-tasks-manager-width-100-percent pn-tasks-manager-filter-grayscale" alt="">
 							</a>
 						</div>
 

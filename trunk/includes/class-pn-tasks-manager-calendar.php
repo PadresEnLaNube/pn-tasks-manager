@@ -664,11 +664,11 @@ class PN_TASKS_MANAGER_Calendar {
     ?>
     <div class="pn-tasks-manager-calendar-month">
       <div class="pn-tasks-manager-calendar-month-header">
-        <button class="pn-tasks-manager-calendar-nav-btn pn-tasks-manager-calendar-prev" data-action="prev-month">
+        <button class="pn-tasks-manager-calendar-nav-btn pn-tasks-manager-calendar-prev" data-action="prev-month" aria-label="<?php esc_attr_e( 'Previous month', 'pn-tasks-manager' ); ?>">
           <i class="material-icons-outlined">chevron_left</i>
         </button>
         <h3 class="pn-tasks-manager-calendar-month-title"><?php echo esc_html($month_name); ?></h3>
-        <button class="pn-tasks-manager-calendar-nav-btn pn-tasks-manager-calendar-next" data-action="next-month">
+        <button class="pn-tasks-manager-calendar-nav-btn pn-tasks-manager-calendar-next" data-action="next-month" aria-label="<?php esc_attr_e( 'Next month', 'pn-tasks-manager' ); ?>">
           <i class="material-icons-outlined">chevron_right</i>
         </button>
       </div>
@@ -787,13 +787,13 @@ class PN_TASKS_MANAGER_Calendar {
     ?>
     <div class="pn-tasks-manager-calendar-week">
       <div class="pn-tasks-manager-calendar-week-header">
-        <button class="pn-tasks-manager-calendar-nav-btn pn-tasks-manager-calendar-prev" data-action="prev-week">
+        <button class="pn-tasks-manager-calendar-nav-btn pn-tasks-manager-calendar-prev" data-action="prev-week" aria-label="<?php esc_attr_e( 'Previous week', 'pn-tasks-manager' ); ?>">
           <i class="material-icons-outlined">chevron_left</i>
         </button>
         <h3 class="pn-tasks-manager-calendar-week-title">
           <?php echo esc_html(date_i18n(get_option('date_format'), $monday_timestamp)); ?> - <?php echo esc_html(date_i18n(get_option('date_format'), $sunday_timestamp)); ?>
         </h3>
-        <button class="pn-tasks-manager-calendar-nav-btn pn-tasks-manager-calendar-next" data-action="next-week">
+        <button class="pn-tasks-manager-calendar-nav-btn pn-tasks-manager-calendar-next" data-action="next-week" aria-label="<?php esc_attr_e( 'Next week', 'pn-tasks-manager' ); ?>">
           <i class="material-icons-outlined">chevron_right</i>
         </button>
       </div>
@@ -858,11 +858,11 @@ class PN_TASKS_MANAGER_Calendar {
     ?>
     <div class="pn-tasks-manager-calendar-day-view">
       <div class="pn-tasks-manager-calendar-day-header">
-        <button class="pn-tasks-manager-calendar-nav-btn pn-tasks-manager-calendar-prev" data-action="prev-day">
+        <button class="pn-tasks-manager-calendar-nav-btn pn-tasks-manager-calendar-prev" data-action="prev-day" aria-label="<?php esc_attr_e( 'Previous day', 'pn-tasks-manager' ); ?>">
           <i class="material-icons-outlined">chevron_left</i>
         </button>
         <h3 class="pn-tasks-manager-calendar-day-title"><?php echo esc_html($day_name); ?></h3>
-        <button class="pn-tasks-manager-calendar-nav-btn pn-tasks-manager-calendar-next" data-action="next-day">
+        <button class="pn-tasks-manager-calendar-nav-btn pn-tasks-manager-calendar-next" data-action="next-day" aria-label="<?php esc_attr_e( 'Next day', 'pn-tasks-manager' ); ?>">
           <i class="material-icons-outlined">chevron_right</i>
         </button>
       </div>
@@ -922,11 +922,11 @@ class PN_TASKS_MANAGER_Calendar {
     ?>
     <div class="pn-tasks-manager-calendar-year">
       <div class="pn-tasks-manager-calendar-year-header">
-        <button class="pn-tasks-manager-calendar-nav-btn pn-tasks-manager-calendar-prev" data-action="prev-year">
+        <button class="pn-tasks-manager-calendar-nav-btn pn-tasks-manager-calendar-prev" data-action="prev-year" aria-label="<?php esc_attr_e( 'Previous year', 'pn-tasks-manager' ); ?>">
           <i class="material-icons-outlined">chevron_left</i>
         </button>
         <h3 class="pn-tasks-manager-calendar-year-title"><?php echo esc_html($year); ?></h3>
-        <button class="pn-tasks-manager-calendar-nav-btn pn-tasks-manager-calendar-next" data-action="next-year">
+        <button class="pn-tasks-manager-calendar-nav-btn pn-tasks-manager-calendar-next" data-action="next-year" aria-label="<?php esc_attr_e( 'Next year', 'pn-tasks-manager' ); ?>">
           <i class="material-icons-outlined">chevron_right</i>
         </button>
       </div>

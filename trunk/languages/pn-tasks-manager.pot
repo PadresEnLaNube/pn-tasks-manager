@@ -3794,3 +3794,1908 @@ msgid ""
 "its configuration popup. Requires at least one source below and WP Cron "
 "running."
 msgstr ""
+
+#: includes/class-pn-tasks-manager-phase2.php:2008
+msgid "%1$d/%2$d done (%3$d%%)"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ajax.php:212
+msgid "%1$s role assigned to %2$d user(s) successfully."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ajax.php:215
+msgid "%1$s role removed from %2$d user(s) successfully."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-woocommerce.php:852
+msgid "%1$s, %2$s–%3$s"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-seasonal.php:138
+msgid "%s decoration"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-features.php:1243
+msgid "(error: %s)"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-phase2.php:1553
+msgid "A slot opened up: %1$s at %2$s"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ai.php:394
+msgid "A task title is required."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:563
+msgid ""
+"A video-call link is generated when an appointment is confirmed and included"
+" in the confirmation and reminder emails, the calendar (.ics) file and the "
+"appointment management page. Jitsi creates a unique room per appointment "
+"with no account or keys. Zoom and Google Meet use the single manual link "
+"below for every appointment: creating unique meetings would need OAuth "
+"access to your Zoom/Google account, which this plugin does not collect."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcodes.php:364
+msgid ""
+"A waitlist slot opened up for you and is being held for a limited time. "
+"Complete your details to book it:"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:833
+#: includes/class-pn-tasks-manager-settings.php:846
+msgid "AI integrations"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ai.php:294
+msgid ""
+"Abilities provided by the PN suite plugins (CRM, MailPN, UsersPN, Tasks, "
+"Cookies, Learning)."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-phase2.php:2032
+msgid "Add a subtask..."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcodes.php:447
+#: includes/class-pn-tasks-manager-features.php:975
+msgid "Add to calendar (.ics)"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ajax.php:835
+msgid "Admin Notes"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-tutorial.php:176
+msgid "Admin mode toggle on the booking calendar"
+msgstr ""
+
+#: assets/js/pn-tasks-manager-blocks.js:31
+msgid "Admin-only ranking by completed task hours."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:804
+msgid "After adding the session to the cart"
+msgstr ""
+
+#: templates/booking-interface.php:304
+msgid "Age range"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ajax.php:820
+msgid "Age range:"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:1133
+msgid "Agency reports and white-label branding across the suite"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-seasonal.php:143
+msgid "Always on"
+msgstr ""
+
+#: assets/js/pn-tasks-manager-blocks.js:35
+msgid "Appointment Booking (PN Tasks Manager)"
+msgstr ""
+
+msgid "Appointment Price"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-features.php:1083
+msgid "Appointment at %s"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ai.php:1272
+msgid "Appointment booking"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-woocommerce.php:564
+msgid "Appointment on %1$s at %2$s"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ajax.php:1553
+msgid "Appointment set to pending."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:455
+msgid ""
+"Appointments booked here belong to this user. Several calendars can run on "
+"the same site, each with its own owner, schedule and notifications; the "
+"owner only sees their own appointments."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-appointment-manager.php:271
+#: includes/class-pn-tasks-manager-appointment-availability.php:452
+msgid "Appointments can be booked at most %d days in advance."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:236
+msgid ""
+"Appointments can be booked at most this many days ahead. Later dates are "
+"shown as unavailable and rejected on booking. 0 means no limit. Each booking"
+" instance can override this in its own configuration."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-appointment-manager.php:262
+#: includes/class-pn-tasks-manager-appointment-availability.php:442
+msgid "Appointments must be booked at least %d hours in advance."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:222
+msgid ""
+"Appointments must start at least this many hours from now. Earlier slots are"
+" hidden and rejected on booking. 0 disables it. Each booking instance can "
+"override this in its own configuration."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:462
+msgid ""
+"Ask age range, occupation, reason for coming and what they would like to "
+"take away, with explicit consent. Answers are private and only visible to "
+"admins and the calendar owner."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:858
+msgid "Authenticated users only"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ai.php:754
+#: includes/class-pn-tasks-manager-ai.php:780
+msgid "Authentication required. Use a WordPress Application Password."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-seasonal.php:142
+msgid "Automatic (in season)"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:441
+msgid ""
+"Automatic WhatsApp reminders use the official WhatsApp Cloud API and an "
+"approved template message; they are off until you save your credentials "
+"below. Without them nothing can be sent automatically: set your business "
+"WhatsApp number and clients get a pre-filled wa.me link in the reminder "
+"email and on their appointment management page instead. Video-call links are"
+" generated when an appointment is confirmed."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-features.php:1214
+msgid ""
+"Automatic sending is off: enable WhatsApp and save the Cloud API credentials"
+" and an approved template in settings. Without them, use the manual link "
+"below."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-seasonal.php:140
+msgid ""
+"Automatic shows it from %1$s to %2$s. Always on shows it all year. Off never"
+" shows it."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ajax.php:1956
+msgid "Available Slots"
+msgstr ""
+
+#: templates/booking-interface.php:301
+msgid "Before your session"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:605
+msgid ""
+"Block booking slots with the busy times from your own calendar (read-only: "
+"nothing is written back, and only busy start/end times are stored, never "
+"event titles or attendees). Sync runs hourly by WP Cron; the last result and"
+" any error are shown at the top of this screen. The waitlist lets visitors "
+"join a queue for a full slot and emails the first person when a cancellation"
+" frees it, holding the slot until the offer expires."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ai.php:204
+msgid ""
+"Book an appointment in a free slot (check pn/booking-availability first). "
+"Side effects: creates the appointment and sends the confirmation/request "
+"emails and reminder configured on the site; if the booking instance requires"
+" approval, the appointment is created as pending and only the admin is "
+"notified. Approval, notification addresses and schedule are resolved server-"
+"side from the saved booking configuration and cannot be set by the caller. "
+"Requires an authenticated user who can create appointments. Rate-limited "
+"like the public booking form."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-phase2.php:1571
+msgid "Book this slot"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:774
+msgid "Book with session credits"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-notifications.php:179
+msgid "Booked under the name %s."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-woocommerce.php:593
+#: includes/class-pn-tasks-manager-woocommerce.php:612
+msgid "Booking"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:552
+msgid "Booking Rules for This Instance"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-phase2.php:1185
+msgid "Booking Waitlist"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ai.php:161
+msgid "Booking availability"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:861
+msgid ""
+"Booking availability (free slots only, never personal data), the abilities "
+"index and /llms.txt. Turn off to require authentication for all of them."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ai.php:498
+msgid "Booking availability is not public on this site; authenticate first."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-notifications.php:68
+#: includes/class-pn-tasks-manager-notifications.php:140
+msgid "Booking confirmed"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-notifications.php:64
+#: includes/class-pn-tasks-manager-notifications.php:141
+msgid "Booking created"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:679
+msgid "Booking waitlist"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:871
+msgid "Booking webhook URL"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:883
+msgid "Booking webhook secret"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:558
+msgid "Buffer After Appointment (minutes)"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:557
+msgid "Buffer Before Appointment (minutes)"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:206
+msgid "Buffer after appointment (minutes)"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:192
+msgid "Buffer before appointment (minutes)"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:543
+msgid "Business WhatsApp number (wa.me fallback)"
+msgstr ""
+
+msgid ""
+"Busy times from the calendar(s) below block booking availability. Requires "
+"at least one source below and WP Cron running."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcodes.php:41
+msgid "Button text"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcodes.php:374
+msgid "Buy a session pack"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:510
+#: includes/class-pn-tasks-manager-settings.php:664
+msgid "CalDAV app password"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:642
+msgid "CalDAV calendar URL (optional)"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:504
+#: includes/class-pn-tasks-manager-settings.php:654
+msgid "CalDAV username"
+msgstr ""
+
+#: assets/js/pn-tasks-manager-blocks.js:32
+msgid "Calendar (PN Tasks Manager)"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:454
+msgid "Calendar Owner (Therapist)"
+msgstr ""
+
+#: assets/js/pn-tasks-manager-blocks.js:35
+msgid ""
+"Calendly-style appointment booking interface with availability calendar and "
+"time slots."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:705
+msgid ""
+"Charge for appointments with WooCommerce: the visitor picks date and time in"
+" the calendar, reviews the booking, then pays in the cart/checkout as the "
+"last step. The slot is held while they pay and confirmed when the order is "
+"paid. Session packs grant credits the client spends on later bookings. "
+"Requires WooCommerce; without it bookings stay free as before."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:672
+msgid ""
+"Choose whether this calendar inherits the global payment setting, always "
+"requires payment, or never requires payment."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-seasonal.php:80
+msgid "Christmas"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-forms.php:253
+#: includes/class-pn-tasks-manager-forms.php:300
+msgid "Click to choose or drag and drop the file here"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-forms.php:253
+msgid "Click to choose or drag and drop the files here"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-woocommerce.php:866
+msgid "Complete your payment to confirm your appointment"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-post-type-task.php:534
+msgid "Completed"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-post-type-task.php:248
+msgid ""
+"Completing a repeating task creates the next occurrence (daily, weekly or "
+"monthly). Stop after this many occurrences in total; the repeat-until date "
+"also applies."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:1132
+msgid ""
+"Conditional CRM automations (conditions and trigger-wide gates) across the "
+"suite"
+msgstr ""
+
+msgid "Cookies Manager"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-phase2.php:2095
+msgid "Could not create the subtask."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcodes.php:363
+msgid ""
+"Could not join the waitlist. Please check your email and consent, and try "
+"again."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-phase2.php:1318
+msgid "Could not join the waitlist. Please try again."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-features.php:1293
+msgid "Could not send. Check the status and error code, then reload."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ai.php:118
+msgid ""
+"Create a PN Tasks Manager task. Use when the user asks to add a task, to-do "
+"or assignment for themselves or their team. Returns the new task id and its "
+"stored fields. Side effects: creates the task and emails the assigned users "
+"(assignment notification). Requires an authenticated user who can create "
+"tasks."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ai.php:203
+msgid "Create booking"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ai.php:117
+msgid "Create task"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:559
+msgid "Custom (manual link below)"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ajax.php:806
+msgid "Custom Fields"
+msgstr ""
+
+msgid "Customers Manager"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ai.php:407
+msgid "Date must be a valid YYYY-MM-DD date."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ai.php:519
+msgid "Dates must be valid YYYY-MM-DD dates."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-woocommerce.php:911
+msgid ""
+"Days the granted credits stay valid. Empty or 0 means they never expire."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-seasonal.php:120
+msgid "Decoration scope"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcodes.php:41
+msgid "Default content"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcodes.php:41
+msgid "Default title"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:644
+msgid ""
+"Direct URL of one CalDAV calendar collection, with the username and an app "
+"password below (basic auth: Nextcloud, ownCloud, Fastmail, ...). There is no"
+" CalDAV discovery and no OAuth, so Google, Outlook and iCloud calendars must"
+" use the private iCal URL above instead. Stored encrypted and masked like "
+"the iCal URL. HTTPS only, port 443."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:476
+#: includes/class-pn-tasks-manager-settings.php:452
+#: includes/class-pn-tasks-manager-settings.php:560
+msgid "Disabled"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:716
+msgid "Disabled (free bookings)"
+msgstr ""
+
+#: assets/js/pn-tasks-manager-blocks.js:30
+msgid "Displays a list of public tasks users can join."
+msgstr ""
+
+#: assets/js/pn-tasks-manager-blocks.js:33
+msgid "Displays a single task contextually."
+msgstr ""
+
+#: assets/js/pn-tasks-manager-blocks.js:34
+msgid "Displays the task list."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:666
+#: includes/class-pn-tasks-manager-shortcode-config.php:669
+msgid "Do not require payment"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-post-type-task.php:495
+#: includes/class-pn-tasks-manager-post-type-task.php:500
+msgid "Due date"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-forms.php:931
+msgid "Edit page"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcodes.php:360
+msgid ""
+"Email me if this slot opens up. My email is only used for this waitlist and "
+"deleted 30 days after the slot."
+msgstr ""
+
+msgid "Enable Payment"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:717
+msgid "Enabled (payment required)"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:1368
+msgid "Error activating plugin. Please try again."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:1362
+msgid "Error exporting settings. Please try again."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:1360
+msgid "Error importing settings. Please check the file and try again."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:1367
+msgid "Error installing plugin. Please try again."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:604
+msgid "External Calendar Sync & Waitlist"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:619
+msgid "External calendar sync (read-only)"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-phase2.php:580
+msgid "External calendar sync:"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-post-type-appointment.php:504
+msgid "Filter by appointment date"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-post-type-appointment.php:493
+msgid "Filter by appointment status"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-post-type-task.php:1098
+msgid "Filter tasks"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:779
+msgid "Global: %s"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:781
+msgid "Global: disabled"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:780
+msgid "Global: enabled"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-woocommerce.php:872
+msgid "Go to checkout"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-phase2.php:1566
+msgid ""
+"Good news: the appointment slot you were waitlisted for, %1$s at %2$s, is "
+"now available. We are holding it for you until %3$s."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:632
+msgid ""
+"Google Calendar: Settings > your calendar > Integrate calendar > \"Secret "
+"address in iCal format\". Outlook: Settings > Calendar > Shared calendars > "
+"Publish a calendar > ICS link. Anyone with this URL can read that calendar, "
+"so it is stored encrypted (requires the PHP sodium extension), shown masked,"
+" and never included in settings export/import. Leave the masked value "
+"untouched to keep it; clear the field to remove it. HTTPS only."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:558
+msgid "Google Meet (manual link below)"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:533
+msgid ""
+"Graph API version used for sending. Leave as is unless Meta tells you to "
+"move to a newer version."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:873
+msgid ""
+"HTTPS endpoint that receives a signed POST when a booking is created (event "
+"booking.created, header X-PN-Signature: sha256=<HMAC of the JSON body>). The"
+" payload contains no personal data. Requires the secret below; leave empty "
+"to disable."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:588
+msgid ""
+"HTTPS link used for every appointment when the provider is Zoom, Google Meet"
+" or custom (for example your Zoom personal meeting room). It is copied onto "
+"each appointment when it is confirmed, so changing it later does not break "
+"links already sent."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-seasonal.php:86
+msgid "Halloween"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-features.php:924
+msgid "Hello %1$s, this is %2$s."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-features.php:915
+msgid ""
+"Hello %1$s, this is %2$s. This is a reminder about your appointment on %3$s "
+"at %4$s."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-phase2.php:1563
+msgid "Hello,"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-features.php:882
+msgid "Hello, this is %1$s. I have an appointment on %2$s at %3$s."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-features.php:890
+msgid "Hello, this is %s. I have an appointment with you."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:695
+msgid ""
+"How long an offered slot is held for the first person on the waitlist before"
+" it is offered to the next (never past the slot start)."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:790
+msgid ""
+"How long the slot is held while the visitor pays. If the order is not paid "
+"in time (or fails/is cancelled), the appointment is released and the slot "
+"opens again."
+msgstr ""
+
+#: templates/booking-interface.php:326
+msgid ""
+"I agree that my therapist may read these answers to prepare my session. I "
+"understand this does not replace medical care."
+msgstr ""
+
+msgid ""
+"ID of the WooCommerce product that pays for one session (create it under "
+"Products; a virtual product works best). Its price is shown in the booking "
+"calendar and charged in the cart."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-phase2.php:1572
+msgid ""
+"If you no longer need it, just ignore this email and the slot will be "
+"offered to the next person."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:1259
+msgid "Import settings file"
+msgstr ""
+
+msgid "Inherit global"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:318
+msgid "Inherit global (no product set)"
+msgstr ""
+
+msgid "Inherit global setting"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:316
+msgid "Inherit global: %s"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ajax.php:2178
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:999
+msgid "Invalid country or year."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-appointment-manager.php:256
+msgid "Invalid date or time."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ajax.php:1894
+msgid "Invalid date."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-phase2.php:2058
+#: includes/class-pn-tasks-manager-phase2.php:2082
+msgid "Invalid subtask."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:556
+msgid "Jitsi (automatic unique room, no keys needed)"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:574
+msgid "Jitsi domain"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-features.php:933
+msgid "Join the video call here: %s"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-features.php:1090
+#: includes/class-pn-tasks-manager-calendar.php:1128
+msgid "Join the video call: %s"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcodes.php:355
+msgid "Join the waitlist"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcodes.php:445
+#: includes/class-pn-tasks-manager-features.php:952
+#: includes/class-pn-tasks-manager-features.php:1201
+msgid "Join video call"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcodes.php:361
+msgid "Join waitlist"
+msgstr ""
+
+#: assets/js/pn-tasks-manager-blocks.js:30
+msgid "Joinable Tasks (PN Tasks Manager)"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-phase2.php:1217
+msgid "Joined"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:505
+msgid ""
+"Language code of the approved template, exactly as registered in Meta (e.g. "
+"en_US, es, es_ES)."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-features.php:1230
+msgid "Last sent %s."
+msgstr ""
+
+msgid "Learning Manager"
+msgstr ""
+
+msgid ""
+"Leave a field empty to inherit the global setting, or enter 0 to disable "
+"that rule for this booking instance only."
+msgstr ""
+
+#: templates/booking-interface.php:265
+msgid "Leave this field empty"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:834
+msgid ""
+"Let AI agents and automation tools discover and safely use bookings and "
+"tasks: WordPress Abilities API, REST endpoints under /wp-json/pn/v1 "
+"(discovery at /wp-json/pn/v1/abilities, OpenAPI at /wp-"
+"json/pn/v1/openapi.json), /llms.txt and a signed booking.created webhook. "
+"Write operations always require an authenticated user (Application Password)"
+" with the matching capability. AI crawlers are not blocked by default; to "
+"opt out, disallow them in your robots.txt and switch public read off here."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ai.php:162
+msgid ""
+"List free appointment slots that can still be booked. Use before offering or"
+" booking a time. Provide either \"date\" for one day or \"start_date\" and "
+"\"end_date\" for a range of up to 31 days. Returns only free slots (date, "
+"start and end time) in the site timezone; it never returns booked "
+"appointments or any personal data. Read-only, no side effects, rate-limited "
+"per IP."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-woocommerce.php:939
+msgid "Log in to see your session credits."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:775
+msgid ""
+"Logged-in clients with credits can book spending one credit instead of "
+"paying. Show the balance anywhere with the [pn-tasks-manager-session-"
+"credits] shortcode."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-post-type-task.php:255
+msgid ""
+"Make this task a subtask of another task you can edit. The parent shows a "
+"checklist with progress."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-features.php:1097
+msgid "Manage your appointment: %s"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:586
+msgid "Manual video-call link (Zoom / Meet / custom)"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:848
+msgid ""
+"Master switch for abilities, REST endpoints, llms.txt, booking structured "
+"data and the outgoing webhook."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-seasonal.php:113
+msgid ""
+"Master switch for this plugin's seasonal decorations. When it is on, the "
+"decoration of the current period is applied automatically on its dates. "
+"Below you can also force one decoration all year or turn a period off."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:560
+msgid "Maximum Booking Advance (days)"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:234
+msgid "Maximum booking advance (days)"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-post-type-task.php:246
+msgid "Maximum occurrences (0 = no limit)"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-features.php:1268
+msgid "Message the client on WhatsApp (manual)"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcodes.php:446
+#: includes/class-pn-tasks-manager-features.php:965
+msgid "Message us on WhatsApp"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:559
+msgid "Minimum Booking Notice (hours)"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:220
+msgid "Minimum booking notice (hours)"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcodes.php:358
+msgid "Name (optional)"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:492
+msgid ""
+"Name of your approved template in Meta Business Manager. The template body "
+"must have exactly four variables: {{1}} client name, {{2}} date, {{3}} time,"
+" {{4}} video-call or management link. Example: \"Hello {{1}}, this is a "
+"reminder about your appointment on {{2}} at {{3}}. Join or manage it here: "
+"{{4}}\""
+msgstr ""
+
+#: includes/class-pn-tasks-manager-calendar.php:865
+msgid "Next day"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-calendar.php:671
+msgid "Next month"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-calendar.php:796
+msgid "Next week"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-calendar.php:929
+msgid "Next year"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ajax.php:1930
+msgid "No appointments for this date."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ajax.php:2021
+msgid "No appointments to export."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ajax.php:2108
+msgid "No appointments to sync."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ajax.php:1958
+msgid "No available slots for this date."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-features.php:1208
+msgid "No link yet. For Zoom/Meet/custom, check the manual link in settings."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:328
+msgid "No owner (shared calendar)"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-post-type-task.php:256
+#: includes/class-pn-tasks-manager-phase2.php:1886
+msgid "No parent task"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:322
+msgid "No product for this calendar"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ajax.php:1874
+msgid "Note saved successfully."
+msgstr ""
+
+#: templates/booking-interface.php:313
+msgid "Occupation"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ajax.php:821
+msgid "Occupation:"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-seasonal.php:144
+msgid "Off"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:1134
+msgid ""
+"One licence for the whole suite (1, 5 or unlimited sites), with signed "
+"updates from padresenlanube.com"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ai.php:424
+msgid "One or more assignee user IDs do not exist."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:760
+msgid ""
+"One per line: product_id=credits or product_id=credits:expiry_days (for "
+"example 124=5:90 grants 5 credits valid 90 days). Packs are offered in the "
+"booking review step and can also be bought in the shop; credits are granted "
+"when the order is paid. You can also set credits on the product itself under"
+" Products > General > PN session credits."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:748
+msgid ""
+"One per line: shortcode_id=product_id, to charge a different product "
+"(service) per booking calendar. Instances not listed use the single-session "
+"product above."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-woocommerce.php:555
+msgid "Online payment is not available right now. Please try again later."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-features.php:1260
+msgid "Only confirmed appointments get reminders."
+msgstr ""
+
+msgid "Option 1"
+msgstr ""
+
+msgid ""
+"Optional. If set, this WC product will be added to the order. Leave 0 for a "
+"fee-based order."
+msgstr ""
+
+#: templates/booking-interface.php:291
+msgid ""
+"Optional. Use international format with country code (for example +34 612 "
+"345 678) if you want a WhatsApp reminder."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-woocommerce.php:781
+msgid "Order refunded."
+msgstr ""
+
+#: templates/booking-interface.php:308
+msgid "Over 80"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-post-type-task.php:537
+msgid "Overdue"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ai.php:293
+msgid "PN Suite"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:1130
+msgid ""
+"PN Suite Pro is a separate add-on for the whole PN suite, sold and installed"
+" outside WordPress.org. For PN Tasks Manager it adds:"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:1128
+msgid ""
+"PN Suite Pro is active on this site, so there is nothing to upgrade here."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:1140
+msgid ""
+"PN Tasks Manager free stays complete: every current feature keeps working "
+"without Pro, with nothing locked, time-limited or quota-limited."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-woocommerce.php:910
+msgid "PN credit expiry (days)"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-woocommerce.php:901
+msgid "PN session credits (pack)"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:704
+msgid "Paid Bookings (WooCommerce)"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-post-type-task.php:254
+msgid "Parent task (subtask of)"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcodes.php:369
+msgid "Pay and book"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcodes.php:371
+msgid "Pay for this session"
+msgstr ""
+
+#: templates/booking-interface.php:387
+#: includes/class-pn-tasks-manager-shortcodes.php:370
+msgid "Payment"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:671
+msgid "Payment for This Calendar"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-woocommerce.php:885
+msgid ""
+"Payment for your appointment on %s was not completed, so the slot has been "
+"released. You can book again whenever you are ready."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:788
+msgid "Payment hold (minutes)"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-woocommerce.php:839
+msgid "Payment hold expired."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-woocommerce.php:764
+msgid "Payment was not completed, so the held slot was released."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-post-type-appointment.php:161
+#: includes/class-pn-tasks-manager-post-type-appointment.php:415
+msgid "Pending payment"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:479
+msgid "Permanent access token"
+msgstr ""
+
+#: templates/booking-interface.php:287
+msgid "Phone (WhatsApp)"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-appointment-manager.php:46
+msgid ""
+"Please complete the pre-session form and accept that your therapist may read"
+" your answers."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-phase2.php:1272
+msgid "Please tick the consent box so we can email you if a slot opens up."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ajax.php:818
+msgid "Pre-session Intake"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:461
+msgid "Pre-session Intake Form"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:194
+msgid ""
+"Preparation time blocked before each appointment. Slots that would eat into "
+"this buffer are shown as unavailable and rejected on booking. 0 disables it."
+" Each booking instance can override this in its own configuration."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-calendar.php:861
+msgid "Previous day"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-calendar.php:667
+msgid "Previous month"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-calendar.php:790
+msgid "Previous week"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-calendar.php:925
+msgid "Previous year"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcodes.php:377
+msgid "Price"
+msgstr ""
+
+msgid "Price for this booking instance. Overrides the global setting."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:687
+msgid "Price from WooCommerce"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:1138
+msgid ""
+"Pricing placeholder: plans and pricing will be published at "
+"padresenlanube.com."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:1135
+msgid "Priority support"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:630
+msgid "Private iCal URL (Google / Outlook)"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:1127
+msgid "Pro active"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:787
+msgid "Product #%s (unavailable)"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:746
+msgid "Product per booking instance (optional)"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ai.php:516
+msgid "Provide \"date\", or both \"start_date\" and \"end_date\"."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:857
+msgid "Public (no login)"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:860
+msgid "Public AI read access"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:576
+msgid "Public Jitsi server, or your own self-hosted Jitsi domain."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-forms.php:204
+msgid "Remove %s"
+msgstr ""
+
+#: assets/js/pn-tasks-manager-blocks.js:32
+msgid "Renders the PN Tasks Manager calendar."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-forms.php:297
+msgid "Replace file"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:719
+msgid "Require WooCommerce payment to book"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:666
+#: includes/class-pn-tasks-manager-shortcode-config.php:668
+msgid "Require payment"
+msgstr ""
+
+msgid "Require payment via WooCommerce before confirming the appointment."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-features.php:1223
+msgid "Scheduled for %s."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-seasonal.php:112
+msgid "Seasonal decorations"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:885
+msgid ""
+"Secret used to sign webhook deliveries. Stored encrypted, shown masked, and "
+"never included in settings export/import. Leave the masked value untouched "
+"to keep the current secret; clear the field to remove it."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:1137
+msgid "See PN Suite Pro at padresenlanube.com"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:726
+msgid "Select a WooCommerce product"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcodes.php:357
+msgid "Select a full slot above to join its waitlist."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:680
+msgid ""
+"Select a product and its price and ID are taken from WooCommerce "
+"automatically. You do not need to enter an ID or a price."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:736
+msgid ""
+"Select the WooCommerce product that pays for one session (create it under "
+"Products; a virtual product works best). Its price is taken from "
+"WooCommerce, shown in the booking calendar and charged in the cart."
+msgstr ""
+
+#: templates/booking-interface.php:306
+msgid "Select your age range"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-features.php:1253
+msgid "Send WhatsApp reminder now"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:456
+msgid ""
+"Send a WhatsApp template reminder before each confirmed appointment. "
+"Requires the Cloud API settings below; clients must opt in on the booking "
+"form and give their number in international format (+country code)."
+msgstr ""
+
+#: templates/booking-interface.php:295
+msgid "Send me a WhatsApp reminder about this appointment."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:520
+msgid ""
+"Send the WhatsApp reminder this many hours before the appointment (default: "
+"24). Appointments booked inside that window are reminded a few minutes after"
+" booking."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-features.php:1291
+msgid "Sending..."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-woocommerce.php:527
+msgid ""
+"Session credits are only available when you are logged in. Please pay for "
+"this session instead."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:758
+msgid "Session pack products (optional)"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-woocommerce.php:902
+msgid ""
+"Sessions this product grants as booking credits when bought (for example 5 "
+"or 10). Leave empty for a normal product. A single-session product needs no "
+"credits: link it in Tasks Manager settings instead."
+msgstr ""
+
+msgid "Set Pending"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:884
+msgid "Shared secret for signing"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:735
+msgid "Single-session WooCommerce product"
+msgstr ""
+
+msgid "Single-session WooCommerce product ID"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-phase2.php:1214
+msgid "Slot"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ai.php:399
+msgid "Status must be \"publish\" or \"draft\"."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-features.php:1237
+msgid "Status: %s"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-tutorial.php:274
+msgid "Step %1$d of %2$d"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:480
+msgid ""
+"Stored encrypted (requires the PHP sodium extension), shown masked, and "
+"never included in settings export/import. Leave the masked value untouched "
+"to keep the current token; clear the field to remove it. Use a permanent "
+"token from a Meta system user, not the temporary 24-hour token."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:801
+msgid "Straight to checkout"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-phase2.php:2031
+msgid "Subtask title"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-phase2.php:2004
+msgid "Subtasks"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-tutorial.php:114
+msgid "Subtasks, recurring tasks and WooCommerce paid bookings"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-post-type-task.php:1215
+msgid "Subtasks: %1$d/%2$d (%3$d%%)"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:1125
+msgid "Suite Pro"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-seasonal.php:123
+msgid "Suite pages only"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-seasonal.php:121
+msgid ""
+"Suite pages only applies the decorations where this suite shows its own "
+"interface. Whole platform applies them on every front-end and administration"
+" page of the site, theme buttons included. Turning it on in any one suite "
+"plugin turns it on for the whole platform."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-phase2.php:600
+msgid "Sync now"
+msgstr ""
+
+#: assets/js/pn-tasks-manager-blocks.js:33
+msgid "Task (PN Tasks Manager)"
+msgstr ""
+
+#: assets/js/pn-tasks-manager-blocks.js:34
+msgid "Task List (PN Tasks Manager)"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ai.php:439
+msgid "Task category not found."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:1082
+#: includes/class-pn-tasks-manager-settings.php:1083
+#: includes/class-pn-tasks-manager-notifications.php:61
+msgid "Tasks Manager"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:1154
+msgid "Tasks Manager Settings"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-woocommerce.php:541
+msgid "That session pack is not available. Please choose another option."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-phase2.php:1293
+msgid "That slot is still available: you can book it directly."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-phase2.php:1276
+#: includes/class-pn-tasks-manager-phase2.php:1290
+msgid "That time slot is not available for the waitlist."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ai.php:617
+msgid ""
+"The appointment is confirmed; confirmation and reminder emails follow the "
+"site email settings."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ai.php:616
+msgid ""
+"The appointment is pending approval; the admin has been notified and the "
+"visitor will be emailed once it is decided."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ai.php:527
+msgid "The availability range is limited to 31 days."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-features.php:1256
+msgid "The client did not opt in to WhatsApp reminders."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-features.php:1258
+msgid ""
+"The client phone is not in international format (+country code), so nothing "
+"will be sent."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-features.php:1206
+msgid "The link is generated when the appointment is confirmed."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-woocommerce.php:952
+msgid "The next credits expire on %s."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:468
+msgid ""
+"The phone number ID from your Meta app (WhatsApp > API Setup), not the phone"
+" number itself."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ajax.php:150
+msgid "The requested settings section could not be found."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-phase2.php:1304
+msgid "The waitlist for that slot is full."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-phase2.php:1255
+msgid "The waitlist is not available."
+msgstr ""
+
+#: templates/booking-interface.php:302
+msgid ""
+"These answers help your therapist prepare your session. They are private, "
+"are only shared with your therapist and are never used for marketing."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-features.php:1034
+msgid "This appointment cannot be exported."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ajax.php:1492
+msgid "This appointment is already cancelled."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ajax.php:1445
+msgid "This appointment is already confirmed."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ajax.php:1539
+msgid "This appointment is already pending."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcodes.php:356
+msgid ""
+"This slot is full. Leave your email and we will let you know if it opens up;"
+" the slot will be held for you for a limited time."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ai.php:411
+msgid "Time must be HH:MM."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-tutorial.php:175
+msgid "Timezone selector with automatic detection"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:675
+msgid ""
+"To check your appointments, please use the management link from your "
+"confirmation email."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:802
+msgid "To the cart first"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:657
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:883
+msgid "Too many attempts. Please try again later."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ai.php:661
+msgid "Too many availability requests. Please try again later."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:778
+#: includes/class-pn-tasks-manager-ai.php:589
+msgid "Too many booking attempts. Please try again later."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-forms.php:932
+msgid "Unlink page"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-forms.php:235
+#: includes/class-pn-tasks-manager-forms.php:282
+msgid "Upload a file"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-forms.php:233
+#: includes/class-pn-tasks-manager-forms.php:285
+msgid "Upload a video"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-forms.php:234
+#: includes/class-pn-tasks-manager-forms.php:288
+msgid "Upload an audio file"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-forms.php:232
+#: includes/class-pn-tasks-manager-forms.php:291
+msgid "Upload an image"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-forms.php:234
+msgid "Upload audio files"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-forms.php:235
+msgid "Upload files"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-forms.php:232
+msgid "Upload images"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-forms.php:233
+msgid "Upload videos"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcodes.php:372
+msgid "Use 1 session credit"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:511
+#: includes/class-pn-tasks-manager-settings.php:665
+msgid ""
+"Use an app password, not your main account password. Stored encrypted, shown"
+" masked, and never included in settings export/import."
+msgstr ""
+
+#: assets/js/pn-tasks-manager-blocks.js:31
+msgid "Users Ranking (PN Tasks Manager)"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-features.php:1198
+msgid "Video call"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-features.php:1181
+msgid "Video call & WhatsApp"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-features.php:951
+msgid "Video call:"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-features.php:1204
+msgid "Video calls are disabled in settings."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:562
+msgid "Video-call provider"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-forms.php:930
+msgid "View page"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:680
+msgid ""
+"Visitors can join the waitlist for a full slot with their email and explicit"
+" consent. When a cancellation frees the slot, the first person is emailed an"
+" offer link and the slot is held for them until the offer expires; then the "
+"next person is offered. Entries are visible under Booking Waitlist and "
+"deleted 30 days after the slot. Offer emails require email notifications to "
+"be enabled."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-phase2.php:1186
+msgid "Waitlist Entry"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:693
+msgid "Waitlist offer expiry (hours)"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-phase2.php:1312
+msgid "Waitlist: %1$s at %2$s"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-woocommerce.php:576
+msgid "We could not add the session to your cart. Please try again."
+msgstr ""
+
+#: templates/booking-interface.php:317
+#: includes/class-pn-tasks-manager-ajax.php:822
+msgid "What brings you to Reset & Grow?"
+msgstr ""
+
+#: templates/booking-interface.php:321
+#: includes/class-pn-tasks-manager-ajax.php:823
+msgid "What would you like to take away from the session?"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:531
+msgid "WhatsApp Graph API version"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:440
+msgid "WhatsApp Reminders & Video Calls"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:478
+msgid "WhatsApp access token"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:455
+msgid "WhatsApp appointment reminders"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:466
+msgid "WhatsApp phone number ID"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-features.php:1212
+msgid "WhatsApp reminder"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:518
+msgid "WhatsApp reminder hours before appointment"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-features.php:1292
+msgid "WhatsApp reminder sent."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-tutorial.php:113
+msgid "WhatsApp reminders, video calls and booking waitlist"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:503
+msgid "WhatsApp template language"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:490
+msgid "WhatsApp template name"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:720
+msgid ""
+"When enabled and a session product is set below, every booking must be paid "
+"(single session, pack or credit) before it is confirmed."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:805
+msgid "Where the visitor lands as the last step of the booking flow."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-seasonal.php:124
+msgid "Whole platform"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:678
+msgid "WooCommerce Product"
+msgstr ""
+
+msgid "WooCommerce Product ID (optional)"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcode-config.php:681
+msgid "WooCommerce is not active, so there are no products to select."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:208
+msgid ""
+"Wrap-up time blocked after each appointment. Slots that would eat into this "
+"buffer are shown as unavailable and rejected on booking. 0 disables it. Each"
+" booking instance can override this in its own configuration."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcodes.php:362
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:900
+msgid "You are on the waitlist. We will email you if this slot opens up."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-phase2.php:2085
+msgid "You do not have permission to add subtasks here."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ai.php:442
+msgid "You do not have permission to assign task categories."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ai.php:432
+msgid "You do not have permission to assign tasks to other users."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ai.php:570
+msgid "You do not have permission to create bookings."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ajax.php:868
+#: includes/class-pn-tasks-manager-ajax.php:2267
+msgid "You do not have permission to create categories."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ai.php:389
+msgid "You do not have permission to create tasks."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-phase2.php:547
+msgid "You do not have permission to do this."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-features.php:1029
+msgid "You do not have permission to download this appointment."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ajax.php:584
+msgid "You do not have permission to duplicate tasks."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ajax.php:475
+msgid "You do not have permission to edit this task."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ajax.php:1519
+msgid "You do not have permission to modify appointments."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ai.php:402
+msgid ""
+"You do not have permission to publish tasks; create it as a draft instead."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ajax.php:613
+msgid "You do not have permission to remove tasks."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ajax.php:1211
+msgid "You do not have permission to save settings."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ajax.php:651
+msgid "You do not have permission to share tasks."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:918
+msgid ""
+"You do not have permission to update this appointment. Please use the link "
+"from your email."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-phase2.php:2062
+msgid "You do not have permission to update this subtask."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ai.php:753
+msgid "You do not have permission to use this ability."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ajax.php:1883
+msgid "You do not have permission to view this information."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-woocommerce.php:465
+#: includes/class-pn-tasks-manager-woocommerce.php:530
+msgid ""
+"You have no session credits left. Please pay for this session or buy a pack."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ajax.php:463
+msgid "You must be logged in to edit a task."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-phase2.php:2045
+msgid "You must be logged in."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:545
+msgid ""
+"Your WhatsApp number in international format, including country code. "
+"Clients get a pre-filled wa.me link to this number in the reminder email and"
+" on their appointment management page. This link works without Cloud API "
+"credentials, but the client has to tap it: it cannot send anything by "
+"itself."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-woocommerce.php:869
+msgid ""
+"Your appointment on %1$s is held for %2$d minutes while you complete the "
+"payment. If payment is not completed in time, the slot is released."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-notifications.php:147
+msgid "Your booking for %s is confirmed."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-notifications.php:163
+msgid "Your booking for %s was created and is awaiting payment."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-notifications.php:171
+msgid "Your booking for %s was created."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-notifications.php:150
+msgid "Your booking is confirmed."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-notifications.php:155
+msgid "Your booking request for %s was received and is awaiting approval."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-notifications.php:158
+msgid "Your booking request was received and is awaiting approval."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-notifications.php:166
+msgid "Your booking was created and is awaiting payment."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-notifications.php:174
+msgid "Your booking was created."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-woocommerce.php:882
+msgid "Your held appointment was released"
+msgstr ""
+
+#: templates/booking-interface.php:389
+#: includes/class-pn-tasks-manager-shortcodes.php:376
+msgid ""
+"Your slot is held while you pay. You will be taken to the cart to complete "
+"the payment; the appointment is confirmed once the order is paid."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-settings.php:557
+msgid "Zoom (manual link below)"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcodes.php:373
+msgid "credits left"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-phase2.php:582
+msgid "disabled."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-ai.php:524
+msgid "end_date must not be before start_date."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-phase2.php:586
+msgid ""
+"last synced %1$s, %2$d busy periods cached. Only busy times are stored, "
+"never event titles."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-phase2.php:591
+msgid "not synced yet (runs hourly by WP Cron)."
+msgstr ""
+
+#: includes/class-pn-tasks-manager-shortcodes.php:375
+msgid "sessions"
+msgstr ""
+
+#: includes/class-pn-tasks-manager-features.php:600
+msgid "there"
+msgstr ""

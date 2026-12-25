@@ -17,10 +17,12 @@ class PN_TASKS_MANAGER_Shortcodes {
 	 * @since    1.0.0
 	 */
 	public function pn_tasks_manager_test($atts) {
-    $a = extract(shortcode_atts([
+    $a = shortcode_atts([
       'user_id' => 0,
       'post_id' => 0,
-    ], $atts));
+    ], $atts);
+    $user_id = $a['user_id'];
+    $post_id = $a['post_id'];
 
     ob_start();
     ?>
@@ -37,7 +39,7 @@ class PN_TASKS_MANAGER_Shortcodes {
 
   public function pn_tasks_manager_call_to_action($atts) {
     // echo do_shortcode('[pn-tasks-manager-call-to-action pn_tasks_manager_call_to_action_icon="error_outline" pn_tasks_manager_call_to_action_title="' . esc_html(__('Default title', 'pn-tasks-manager')) . '" pn_tasks_manager_call_to_action_content="' . esc_html(__('Default content', 'pn-tasks-manager')) . '" pn_tasks_manager_call_to_action_button_link="#" pn_tasks_manager_call_to_action_button_text="' . esc_html(__('Button text', 'pn-tasks-manager')) . '" pn_tasks_manager_call_to_action_button_class="pn-tasks-manager-class"]');
-    $a = extract(shortcode_atts(array(
+    $a = shortcode_atts(array(
       'pn_tasks_manager_call_to_action_class' => '',
       'pn_tasks_manager_call_to_action_icon' => '',
       'pn_tasks_manager_call_to_action_title' => '',
@@ -48,7 +50,17 @@ class PN_TASKS_MANAGER_Shortcodes {
       'pn_tasks_manager_call_to_action_button_data_key' => '',
       'pn_tasks_manager_call_to_action_button_data_value' => '',
       'pn_tasks_manager_call_to_action_button_blank' => 0,
-    ), $atts));
+    ), $atts);
+    $pn_tasks_manager_call_to_action_class = $a['pn_tasks_manager_call_to_action_class'];
+    $pn_tasks_manager_call_to_action_icon = $a['pn_tasks_manager_call_to_action_icon'];
+    $pn_tasks_manager_call_to_action_title = $a['pn_tasks_manager_call_to_action_title'];
+    $pn_tasks_manager_call_to_action_content = $a['pn_tasks_manager_call_to_action_content'];
+    $pn_tasks_manager_call_to_action_button_link = $a['pn_tasks_manager_call_to_action_button_link'];
+    $pn_tasks_manager_call_to_action_button_text = $a['pn_tasks_manager_call_to_action_button_text'];
+    $pn_tasks_manager_call_to_action_button_class = $a['pn_tasks_manager_call_to_action_button_class'];
+    $pn_tasks_manager_call_to_action_button_data_key = $a['pn_tasks_manager_call_to_action_button_data_key'];
+    $pn_tasks_manager_call_to_action_button_data_value = $a['pn_tasks_manager_call_to_action_button_data_value'];
+    $pn_tasks_manager_call_to_action_button_blank = $a['pn_tasks_manager_call_to_action_button_blank'];
 
     ob_start();
     ?>

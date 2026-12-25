@@ -1095,7 +1095,7 @@ class PN_TASKS_MANAGER_Post_Type_Task {
         <?php else: ?>
           <div class="pn-tasks-manager-cpt-search-container pn-tasks-manager-mb-20 pn-tasks-manager-text-align-right">
             <div class="pn-tasks-manager-cpt-search-wrapper pn-tasks-manager-pn_tasks_task-search-wrapper">
-              <input type="text" class="pn-tasks-manager-cpt-search-input pn-tasks-manager-pn_tasks_task-search-input pn-tasks-manager-input pn-tasks-manager-display-none" placeholder="<?php esc_attr_e('Filter...', 'pn-tasks-manager'); ?>" />
+              <input type="text" class="pn-tasks-manager-cpt-search-input pn-tasks-manager-pn_tasks_task-search-input pn-tasks-manager-input pn-tasks-manager-display-none" placeholder="<?php esc_attr_e('Filter...', 'pn-tasks-manager'); ?>" aria-label="<?php esc_attr_e('Filter tasks', 'pn-tasks-manager'); ?>" />
               <?php
               // Get calendar page URL
               $calendar_url = self::pn_tasks_manager_get_calendar_url();
@@ -1294,7 +1294,7 @@ class PN_TASKS_MANAGER_Post_Type_Task {
                               <p><?php esc_html_e('Duplicate Task', 'pn-tasks-manager'); ?></p>
                             </div>
                             <div class="pn-tasks-manager-display-inline-table pn-tasks-manager-width-20-percent pn-tasks-manager-text-align-right">
-                              <i class="material-icons-outlined pn-tasks-manager-vertical-align-middle pn-tasks-manager-font-size-30 pn-tasks-manager-ml-30">copy</i>
+                              <i class="material-icons-outlined pn-tasks-manager-vertical-align-middle pn-tasks-manager-font-size-30 pn-tasks-manager-ml-30">content_copy</i>
                             </div>
                           </div>
                         </a>

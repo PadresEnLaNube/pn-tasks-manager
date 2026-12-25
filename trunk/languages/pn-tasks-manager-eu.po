@@ -5585,3 +5585,195 @@ msgstr ""
 "dituzte. Erreserba-egutegi bakoitzak bere egutegi pertsonala sinkroniza "
 "dezake horren ordez, edo ez blokeatu, bere konfigurazio-popup-ean. Behean "
 "iturri bat gutxienez eta WP Cron martxan behar ditu."
+
+#: includes/class-pn-tasks-manager-seasonal.php:138
+msgid "%s decoration"
+msgstr "%s dekorazioa"
+
+#: includes/class-pn-tasks-manager-seasonal.php:143
+msgid "Always on"
+msgstr "Beti aktibatuta"
+
+#: includes/class-pn-tasks-manager-seasonal.php:142
+msgid "Automatic (in season)"
+msgstr "Automatikoa (denboraldian)"
+
+#: includes/class-pn-tasks-manager-seasonal.php:140
+msgid ""
+"Automatic shows it from %1$s to %2$s. Always on shows it all year. Off never"
+" shows it."
+msgstr ""
+"Automatikoak %1$s-tik %2$s-ra erakusten du. Beti aktibatuta aukerak urte "
+"osoan erakusten du. Desaktibatuta aukerak ez du inoiz erakusten."
+
+#: includes/class-pn-tasks-manager-seasonal.php:80
+msgid "Christmas"
+msgstr "Gabonak"
+
+#: includes/class-pn-tasks-manager-forms.php:253
+#: includes/class-pn-tasks-manager-forms.php:300
+msgid "Click to choose or drag and drop the file here"
+msgstr "Egin klik aukeratzeko edo arrastatu eta jaregin fitxategia hemen"
+
+#: includes/class-pn-tasks-manager-forms.php:253
+msgid "Click to choose or drag and drop the files here"
+msgstr "Egin klik aukeratzeko edo arrastatu eta jaregin fitxategiak hemen"
+
+#: includes/class-pn-tasks-manager-seasonal.php:120
+msgid "Decoration scope"
+msgstr "Dekorazioaren esparrua"
+
+#: includes/class-pn-tasks-manager-post-type-appointment.php:504
+msgid "Filter by appointment date"
+msgstr "Iragazi hitzorduaren dataren arabera"
+
+#: includes/class-pn-tasks-manager-post-type-appointment.php:493
+msgid "Filter by appointment status"
+msgstr "Iragazi hitzorduaren egoeraren arabera"
+
+#: includes/class-pn-tasks-manager-post-type-task.php:1098
+msgid "Filter tasks"
+msgstr "Iragazi zereginak"
+
+#: includes/class-pn-tasks-manager-seasonal.php:86
+msgid "Halloween"
+msgstr "Halloween"
+
+#: includes/class-pn-tasks-manager-settings.php:1259
+msgid "Import settings file"
+msgstr "Inportatu ezarpenen fitxategia"
+
+#: includes/class-pn-tasks-manager-seasonal.php:113
+msgid ""
+"Master switch for this plugin's seasonal decorations. When it is on, the "
+"decoration of the current period is applied automatically on its dates. "
+"Below you can also force one decoration all year or turn a period off."
+msgstr ""
+"Plugin honen sasoiko dekorazioetarako etengailu nagusia. Aktibatuta "
+"dagoenean, uneko aldiaren dekorazioa automatikoki aplikatzen da bere "
+"datetan. Behean dekorazio bat urte osoan behartu edo aldi bat itzali ere "
+"egin dezakezu."
+
+#: includes/class-pn-tasks-manager-calendar.php:865
+msgid "Next day"
+msgstr "Hurrengo eguna"
+
+#: includes/class-pn-tasks-manager-calendar.php:671
+msgid "Next month"
+msgstr "datorren hilabetean"
+
+#: includes/class-pn-tasks-manager-calendar.php:796
+msgid "Next week"
+msgstr "Hurrengo astea"
+
+#: includes/class-pn-tasks-manager-calendar.php:929
+msgid "Next year"
+msgstr "Hurrengo urtea"
+
+#: includes/class-pn-tasks-manager-seasonal.php:144
+msgid "Off"
+msgstr "Desaktibatuta"
+
+#: includes/class-pn-tasks-manager-calendar.php:861
+msgid "Previous day"
+msgstr "Aurreko eguna"
+
+#: includes/class-pn-tasks-manager-calendar.php:667
+msgid "Previous month"
+msgstr "Aurreko hilabetea"
+
+#: includes/class-pn-tasks-manager-calendar.php:790
+msgid "Previous week"
+msgstr "Aurreko astea"
+
+#: includes/class-pn-tasks-manager-calendar.php:925
+msgid "Previous year"
+msgstr "Aurreko urtea"
+
+#: includes/class-pn-tasks-manager-forms.php:204
+msgid "Remove %s"
+msgstr "Kendu %s"
+
+#: includes/class-pn-tasks-manager-forms.php:297
+msgid "Replace file"
+msgstr "Ordeztu fitxategia"
+
+#: includes/class-pn-tasks-manager-seasonal.php:112
+msgid "Seasonal decorations"
+msgstr "Sasoiko dekorazioak"
+
+#: includes/class-pn-tasks-manager-phase2.php:2031
+msgid "Subtask title"
+msgstr "Azpizereginaren izenburua"
+
+#: includes/class-pn-tasks-manager-seasonal.php:123
+msgid "Suite pages only"
+msgstr "Suiteko orriak soilik"
+
+#: includes/class-pn-tasks-manager-seasonal.php:121
+msgid ""
+"Suite pages only applies the decorations where this suite shows its own "
+"interface. Whole platform applies them on every front-end and administration"
+" page of the site, theme buttons included. Turning it on in any one suite "
+"plugin turns it on for the whole platform."
+msgstr ""
+"Suiteko orriak soilik aukerak dekorazioak aplikatzen ditu suite honek bere "
+"interfazea erakusten duen lekuetan. Plataforma osoa aukerak guneko front-end"
+" eta administrazio-orri guztietan aplikatzen ditu, gaiaren botoiak barne. "
+"Suiteko edozein pluginetan aktibatzeak plataforma osorako aktibatzen du."
+
+#: includes/class-pn-tasks-manager-ajax.php:150
+msgid "The requested settings section could not be found."
+msgstr "Eskatutako ezarpen-atala ezin izan da aurkitu."
+
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:675
+msgid ""
+"To check your appointments, please use the management link from your "
+"confirmation email."
+msgstr ""
+"Zure hitzorduak egiaztatzeko, erabili baieztapen-mezuko kudeaketa-esteka, "
+"mesedez."
+
+#: includes/class-pn-tasks-manager-forms.php:235
+#: includes/class-pn-tasks-manager-forms.php:282
+msgid "Upload a file"
+msgstr "Kargatu fitxategi bat"
+
+#: includes/class-pn-tasks-manager-forms.php:233
+#: includes/class-pn-tasks-manager-forms.php:285
+msgid "Upload a video"
+msgstr "Kargatu bideo bat"
+
+#: includes/class-pn-tasks-manager-forms.php:234
+#: includes/class-pn-tasks-manager-forms.php:288
+msgid "Upload an audio file"
+msgstr "Kargatu audio-fitxategi bat"
+
+#: includes/class-pn-tasks-manager-forms.php:232
+#: includes/class-pn-tasks-manager-forms.php:291
+msgid "Upload an image"
+msgstr "Kargatu irudi bat"
+
+#: includes/class-pn-tasks-manager-forms.php:234
+msgid "Upload audio files"
+msgstr "Kargatu audio-fitxategiak"
+
+#: includes/class-pn-tasks-manager-forms.php:235
+msgid "Upload files"
+msgstr "Kargatu fitxategiak"
+
+#: includes/class-pn-tasks-manager-forms.php:232
+msgid "Upload images"
+msgstr "Kargatu irudiak"
+
+#: includes/class-pn-tasks-manager-forms.php:233
+msgid "Upload videos"
+msgstr "Kargatu bideoak"
+
+#: includes/class-pn-tasks-manager-seasonal.php:124
+msgid "Whole platform"
+msgstr "Plataforma osoa"
+
+#: includes/class-pn-tasks-manager-ajax.php:1211
+msgid "You do not have permission to save settings."
+msgstr "Ez duzu ezarpenak gordetzeko baimenik."

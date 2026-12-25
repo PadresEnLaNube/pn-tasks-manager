@@ -223,6 +223,7 @@ class PN_TASKS_MANAGER_Common {
 			'edit_files' => esc_html(__('Edit files', 'pn-tasks-manager')),
 			'select_file' => esc_html(__('Select file', 'pn-tasks-manager')),
 			'select_files' => esc_html(__('Select files', 'pn-tasks-manager')),
+			'upload_remove' => esc_html(__('Remove', 'pn-tasks-manager')),
 			'ordered_element' => esc_html(__('Ordered element', 'pn-tasks-manager')),
 			'select_option' => esc_html(__('Select option', 'pn-tasks-manager')),
 			'select_options' => esc_html(__('Select options', 'pn-tasks-manager')),
@@ -258,6 +259,11 @@ class PN_TASKS_MANAGER_Common {
 
 		// Initialize selectors
 		PN_TASKS_MANAGER_Selector::instance();
+		// Seasonal is instantiated while the enqueue hook is already
+		// running, so the callback it registers for that hook would
+		// never fire in this request; enqueue its stylesheet
+		// directly, the same way Common attaches the selector assets.
+		PN_TASKS_MANAGER_Seasonal::instance()->enqueue_scripts();
 	}
 
 	/**

@@ -17,27 +17,27 @@
 <div class="pn-tasks-manager-menu-more-overlay pn-tasks-manager-display-none-soft"></div>
 
 <?php foreach (PN_TASKS_MANAGER_CPTS as $pn_tasks_manager_cpt => $pn_tasks_manager_cpt_name) : ?>
-  <div id="pn-tasks-manager-popup-<?php echo esc_attr($pn_tasks_manager_cpt); ?>-add" class="pn-tasks-manager-popup pn-tasks-manager-popup-size-medium pn-tasks-manager-display-none-soft">
+  <div id="pn-tasks-manager-popup-<?php echo esc_attr($pn_tasks_manager_cpt); ?>-add" class="pn-tasks-manager-popup pn-tasks-manager-popup-size-medium pn-tasks-manager-display-none-soft" role="dialog" aria-modal="true">
     <?php PN_TASKS_MANAGER_Data::pn_tasks_manager_popup_loader(); ?>
   </div>
 
-  <div id="pn-tasks-manager-popup-<?php echo esc_attr($pn_tasks_manager_cpt); ?>-check" class="pn-tasks-manager-popup pn-tasks-manager-popup-size-medium pn-tasks-manager-display-none-soft">
+  <div id="pn-tasks-manager-popup-<?php echo esc_attr($pn_tasks_manager_cpt); ?>-check" class="pn-tasks-manager-popup pn-tasks-manager-popup-size-medium pn-tasks-manager-display-none-soft" role="dialog" aria-modal="true">
     <?php PN_TASKS_MANAGER_Data::pn_tasks_manager_popup_loader(); ?>
   </div>
 
-  <div id="pn-tasks-manager-popup-<?php echo esc_attr($pn_tasks_manager_cpt); ?>-view" class="pn-tasks-manager-popup pn-tasks-manager-popup-size-medium pn-tasks-manager-display-none-soft">
+  <div id="pn-tasks-manager-popup-<?php echo esc_attr($pn_tasks_manager_cpt); ?>-view" class="pn-tasks-manager-popup pn-tasks-manager-popup-size-medium pn-tasks-manager-display-none-soft" role="dialog" aria-modal="true">
     <?php PN_TASKS_MANAGER_Data::pn_tasks_manager_popup_loader(); ?>
   </div>
 
-  <div id="pn-tasks-manager-popup-<?php echo esc_attr($pn_tasks_manager_cpt); ?>-edit" class="pn-tasks-manager-popup pn-tasks-manager-popup-size-medium pn-tasks-manager-display-none-soft">
+  <div id="pn-tasks-manager-popup-<?php echo esc_attr($pn_tasks_manager_cpt); ?>-edit" class="pn-tasks-manager-popup pn-tasks-manager-popup-size-medium pn-tasks-manager-display-none-soft" role="dialog" aria-modal="true">
     <?php PN_TASKS_MANAGER_Data::pn_tasks_manager_popup_loader(); ?>
   </div>
 
   <div id="pn-tasks-manager-popup-<?php echo esc_attr($pn_tasks_manager_cpt); ?>-remove" class="pn-tasks-manager-popup pn-tasks-manager-popup-size-medium pn-tasks-manager-display-none-soft">
-    <div class="pn-tasks-manager-popup-content">
+    <div class="pn-tasks-manager-popup-content" role="dialog" aria-modal="true" aria-labelledby="pn-tasks-manager-popup-remove-title">
       <div class="pn-tasks-manager-popup-header">
         <div class="pn-tasks-manager-popup-title">
-          <h3><?php echo esc_html($pn_tasks_manager_cpt_name); ?> <?php esc_html_e('removal', 'pn-tasks-manager'); ?></h3>
+          <h3 id="pn-tasks-manager-popup-remove-title"><?php echo esc_html($pn_tasks_manager_cpt_name); ?> <?php esc_html_e('removal', 'pn-tasks-manager'); ?></h3>
         </div>
         <button type="button" class="pn-tasks-manager-popup-close-wrapper" aria-label="<?php esc_attr_e('Close', 'pn-tasks-manager'); ?>" title="<?php esc_attr_e('Close', 'pn-tasks-manager'); ?>"><i class="material-icons-outlined" aria-hidden="true">close</i></button>
       </div>

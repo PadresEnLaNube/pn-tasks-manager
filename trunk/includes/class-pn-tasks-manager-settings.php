@@ -1052,6 +1052,9 @@ class PN_TASKS_MANAGER_Settings
       'section' => 'end',
     ];
 
+    // Seasonal decorations (shared component): master switch and per-period modes.
+    $pn_tasks_manager_options = array_merge($pn_tasks_manager_options, PN_TASKS_MANAGER_Seasonal::settings_fields());
+
     $pn_tasks_manager_options['pn_tasks_manager_system_section_end'] = [
       'id' => 'pn_tasks_manager_system_section_end',
       'section' => 'end',
@@ -1246,13 +1249,14 @@ class PN_TASKS_MANAGER_Settings
           <button type="button" id="pn-tasks-manager-settings-recommended"
             class="pn-tasks-manager-settings-footer-icon-btn pn-tasks-manager-rp-btn pn-tasks-manager-tooltip"
             title="<?php esc_attr_e('Recommended plugins', 'pn-tasks-manager'); ?>" aria-label="<?php esc_attr_e('Recommended plugins', 'pn-tasks-manager'); ?>">
+            <span class="material-icons-outlined">extension</span>
             
             <?php if ($pn_rp_badge > 0): ?>
               <span class="pn-tasks-manager-rp-badge"><?php echo (int) $pn_rp_badge; ?></span>
             <?php endif; ?>
           </button>
           <input type="file" id="pn-tasks-manager-settings-import-file" class="pn-tasks-manager-settings-hidden-input"
-            accept=".json">
+            accept=".json" aria-label="<?php esc_attr_e('Import settings file', 'pn-tasks-manager'); ?>">
           <button type="button" id="pn-tasks-manager-settings-import"
             class="pn-tasks-manager-settings-footer-icon-btn pn-tasks-manager-tooltip"
             title="<?php esc_attr_e('Import settings', 'pn-tasks-manager'); ?>" aria-label="<?php esc_attr_e('Import settings', 'pn-tasks-manager'); ?>">
@@ -1263,6 +1267,7 @@ class PN_TASKS_MANAGER_Settings
             title="<?php esc_attr_e('Export settings', 'pn-tasks-manager'); ?>" aria-label="<?php esc_attr_e('Export settings', 'pn-tasks-manager'); ?>">
             <span class="material-icons-outlined">file_download</span>
           </button>
+          <?php PN_TASKS_MANAGER_Data::pn_tasks_manager_loader(); ?>
           <button type="button" id="pn-tasks-manager-settings-save" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini">
             <?php esc_html_e('Save', 'pn-tasks-manager'); ?>
           </button>
@@ -1274,10 +1279,10 @@ class PN_TASKS_MANAGER_Settings
     <div class="pn-tasks-manager-popup-overlay pn-tasks-manager-display-none-soft"></div>
     <div id="pn-tasks-manager-recommended-plugins"
       class="pn-tasks-manager-popup pn-tasks-manager-popup-size-medium pn-tasks-manager-display-none-soft">
-      <div class="pn-tasks-manager-popup-content">
+      <div class="pn-tasks-manager-popup-content" role="dialog" aria-modal="true" aria-labelledby="pn-tasks-manager-recommended-plugins-title">
         <div class="pn-tasks-manager-popup-header">
           <div class="pn-tasks-manager-popup-title">
-            <h3><?php esc_html_e('Recommended Plugins', 'pn-tasks-manager'); ?></h3>
+            <h3 id="pn-tasks-manager-recommended-plugins-title"><?php esc_html_e('Recommended Plugins', 'pn-tasks-manager'); ?></h3>
             <p><?php esc_html_e('Enhance your workflow with these companion plugins.', 'pn-tasks-manager'); ?></p>
           </div>
           <button type="button" class="pn-tasks-manager-popup-close-wrapper" aria-label="<?php esc_attr_e('Close', 'pn-tasks-manager'); ?>" title="<?php esc_attr_e('Close', 'pn-tasks-manager'); ?>"><i class="material-icons-outlined" aria-hidden="true">close</i></button>

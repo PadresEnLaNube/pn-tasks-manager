@@ -2028,7 +2028,7 @@ class PN_TASKS_MANAGER_Phase2
 				<?php endforeach; ?>
 			</ul>
 			<div class="pn-tasks-manager-subtasks-add">
-				<input type="text" class="pn-tasks-manager-subtask-title pn-tasks-manager-input" maxlength="200"
+				<input type="text" class="pn-tasks-manager-subtask-title pn-tasks-manager-input" maxlength="200" aria-label="<?php esc_attr_e('Subtask title', 'pn-tasks-manager'); ?>"
 					placeholder="<?php esc_attr_e('Add a subtask...', 'pn-tasks-manager'); ?>">
 				<button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-mini pn-tasks-manager-subtask-add-btn">
 					<?php esc_html_e('Add', 'pn-tasks-manager'); ?>

@@ -490,7 +490,7 @@ class PN_TASKS_MANAGER_Post_Type_Appointment {
 		// Status filter
 		$status = isset($_GET['appointment_status']) ? sanitize_text_field(wp_unslash($_GET['appointment_status'])) : '';
 		?>
-		<select name="appointment_status">
+		<select name="appointment_status" aria-label="<?php esc_attr_e('Filter by appointment status', 'pn-tasks-manager'); ?>">
 			<option value=""><?php esc_html_e('All Statuses', 'pn-tasks-manager'); ?></option>
 			<option value="pending" <?php selected($status, 'pending'); ?>><?php esc_html_e('Pending', 'pn-tasks-manager'); ?></option>
 			<option value="confirmed" <?php selected($status, 'confirmed'); ?>><?php esc_html_e('Confirmed', 'pn-tasks-manager'); ?></option>
@@ -501,7 +501,7 @@ class PN_TASKS_MANAGER_Post_Type_Appointment {
 		// Date filter
 		$date_filter = isset($_GET['appointment_date_filter']) ? sanitize_text_field(wp_unslash($_GET['appointment_date_filter'])) : '';
 		?>
-		<select name="appointment_date_filter">
+		<select name="appointment_date_filter" aria-label="<?php esc_attr_e('Filter by appointment date', 'pn-tasks-manager'); ?>">
 			<option value=""><?php esc_html_e('All Dates', 'pn-tasks-manager'); ?></option>
 			<option value="today" <?php selected($date_filter, 'today'); ?>><?php esc_html_e('Today', 'pn-tasks-manager'); ?></option>
 			<option value="tomorrow" <?php selected($date_filter, 'tomorrow'); ?>><?php esc_html_e('Tomorrow', 'pn-tasks-manager'); ?></option>

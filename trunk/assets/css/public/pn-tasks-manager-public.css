@@ -18,3 +18,9 @@
     font-size:225px!important;
     padding:50px 0;
 }
+
+/* PN responsive layer (360/768/1024) — a11y remediation 2026-12-24: fixed 800px player overflowed small screens. */
+@media (max-width: 1024px) {
+  #pn-tasks-manager-popup-player { width: 100%; max-width: 800px; }
+  .pn-tasks-manager-carousel { width: 100%; }
+}

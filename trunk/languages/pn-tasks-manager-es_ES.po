@@ -3260,7 +3260,7 @@ msgstr "Título"
 #: includes/admin/class-pn-tasks-manager-admin.php:99
 msgid "To send task assignment emails, please install and activate"
 msgstr ""
-"Para enviar correos electrónicos de asignación de tareas, instale y activa"
+"Para enviar correos electrónicos de asignación de tareas, instala y activa"
 
 #: templates/emails/appointment-modified.php:41
 #: templates/emails/appointment-modified.php:47
@@ -4044,9 +4044,9 @@ msgid ""
 " and an approved template in settings. Without them, use the manual link "
 "below."
 msgstr ""
-"El envío automático está desactivado: habilite WhatsApp y guarde las "
+"El envío automático está desactivado: habilita WhatsApp y guarda las "
 "credenciales de la API de la nube y una plantilla aprobada en la "
-"configuración. Sin ellos, utilice el enlace del manual a continuación."
+"configuración. Sin ellos, utiliza el enlace del manual a continuación."
 
 msgid "Booking webhook URL"
 msgstr "URL del webhook de reserva"
@@ -4082,7 +4082,7 @@ msgstr "Su reserva para %s fue creada."
 
 msgid "No link yet. For Zoom/Meet/custom, check the manual link in settings."
 msgstr ""
-"Aún no hay enlace. Para Zoom/Meet/custom, consulte el enlace del manual en "
+"Aún no hay enlace. Para Zoom/Meet/custom, consulta el enlace del manual en "
 "la configuración."
 
 msgid "Appointment set to pending."
@@ -4200,8 +4200,8 @@ msgid ""
 "appointments or any personal data. Read-only, no side effects, rate-limited "
 "per IP."
 msgstr ""
-"Enumere los espacios para citas libres que aún se pueden reservar. Úselo "
-"antes de ofrecer o reservar una hora. Proporcione \"fecha\" para un día o "
+"Enumera los espacios para citas libres que aún se pueden reservar. Úsalo "
+"antes de ofrecer o reservar una hora. Proporciona \"fecha\" para un día o "
 "\"fecha_inicio\" y \"fecha_finalización\" para un rango de hasta 31 días. "
 "Devuelve solo espacios libres (fecha, hora de inicio y finalización) en la "
 "zona horaria del sitio; nunca devuelve citas reservadas ni ningún dato "
@@ -4258,7 +4258,7 @@ msgid ""
 " the slot will be held for you for a limited time."
 msgstr ""
 "Este espacio está lleno. Deja tu correo electrónico y te avisaremos si se "
-"abre; el espacio se reservará para usted por un tiempo limitado."
+"abre; el espacio se reservará para ti por un tiempo limitado."
 
 msgid "Your booking is confirmed."
 msgstr "Su reserva está confirmada."
@@ -4476,8 +4476,8 @@ msgid ""
 msgstr ""
 "Los recordatorios automáticos de WhatsApp utilizan la API oficial de "
 "WhatsApp Cloud y una plantilla de mensaje aprobada; estarán desactivados "
-"hasta que guarde sus credenciales a continuación. Sin ellos, no se puedes "
-"enviar nada automáticamente: configure el número de WhatsApp de tu empresa y"
+"hasta que guardes tus credenciales a continuación. Sin ellos, no se puede "
+"enviar nada automáticamente: configura el número de WhatsApp de tu empresa y"
 " los clientes recibirán un enlace wa.me precargado en el correo electrónico "
 "de recordatorio y en tu página de gestión de citas. Los enlaces de "
 "videollamada se generan cuando se confirma una cita."
@@ -4496,15 +4496,15 @@ msgstr "Videollamada y WhatsApp"
 
 msgid "Error importing settings. Please check the file and try again."
 msgstr ""
-"Error al importar la configuración. Por favor revise el archivo e inténtelo "
-"nuevamente."
+"Error al importar la configuración. Por favor revisa el archivo e inténtalo "
+"de nuevo."
 
 msgid ""
 "Good news: the appointment slot you were waitlisted for, %1$s at %2$s, is "
 "now available. We are holding it for you until %3$s."
 msgstr ""
 "Buenas noticias: la cita para la que estaba en la lista de espera, %1$s en "
-"%2$s, ya está disponible. Lo guardamos para usted hasta %3$s."
+"%2$s, ya está disponible. Lo guardamos para ti hasta %3$s."
 
 msgid "Agency reports and white-label branding across the suite"
 msgstr "Informes de agencia y marca blanca en toda la suite"
@@ -4560,8 +4560,8 @@ msgid ""
 "A waitlist slot opened up for you and is being held for a limited time. "
 "Complete your details to book it:"
 msgstr ""
-"Se abrió un espacio en la lista de espera para usted y se mantendrá por "
-"tiempo limitado. Completa tus datos para reservarlo:"
+"Se abrió un espacio en la lista de espera para ti y se mantendrá por tiempo "
+"limitado. Completa tus datos para reservarlo:"
 
 msgid "Scheduled for %s."
 msgstr "Programado para %s."
@@ -4802,8 +4802,8 @@ msgid ""
 msgstr ""
 "Se almacena cifrado (requiere la extensión PHP de sodio), se muestra "
 "enmascarado y nunca se incluye en la configuración de "
-"exportación/importación. Deje intacto el valor enmascarado para conservar el"
-" token actual; borre el campo para eliminarlo. Utilice un token permanente "
+"exportación/importación. Deja intacto el valor enmascarado para conservar el"
+" token actual; borra el campo para eliminarlo. Utiliza un token permanente "
 "de un usuario del sistema Meta, no el token temporal de 24 horas."
 
 msgid "One or more assignee user IDs do not exist."
@@ -4847,8 +4847,8 @@ msgid ""
 msgstr ""
 "Secreto utilizado para firmar entregas de webhooks. Se almacena cifrado, se "
 "muestra enmascarado y nunca se incluye en la configuración de "
-"exportación/importación. Deje intacto el valor enmascarado para mantener el "
-"secreto actual; borre el campo para eliminarlo."
+"exportación/importación. Deja intacto el valor enmascarado para mantener el "
+"secreto actual; borra el campo para eliminarlo."
 
 msgid "Join video call"
 msgstr "Unirse a videollamada"
@@ -4881,7 +4881,7 @@ msgid ""
 "Requires an authenticated user who can create appointments. Rate-limited "
 "like the public booking form."
 msgstr ""
-"Reserve una cita en un espacio libre (consulte primero la disponibilidad de "
+"Reserva una cita en un espacio libre (consulta primero la disponibilidad de "
 "reserva/pn). Efectos secundarios: crea la cita y envía los correos "
 "electrónicos de confirmación/solicitud y el recordatorio configurado en el "
 "sitio; Si la instancia de reserva requiere aprobación, la cita se crea como "
@@ -4933,8 +4933,8 @@ msgid ""
 "Graph API version used for sending. Leave as is unless Meta tells you to "
 "move to a newer version."
 msgstr ""
-"Versión de Graph API utilizada para el envío. Déjelo como está a menos que "
-"Meta le indique que pase a una versión más nueva."
+"Versión de Graph API utilizada para el envío. Déjalo como está a menos que "
+"Meta te indique que pase a una versión más nueva."
 
 msgid "Hello, this is %1$s. I have an appointment on %2$s at %3$s."
 msgstr "Hola, soy %1$s. Tengo una cita en %2$s en %3$s."
@@ -4947,7 +4947,7 @@ msgstr "¿Qué te trae a Reset & Grow?"
 
 msgid "Authentication required. Use a WordPress Application Password."
 msgstr ""
-"Se requiere autenticación. Utilice una contraseña de aplicación de "
+"Se requiere autenticación. Utiliza una contraseña de aplicación de "
 "WordPress."
 
 msgid "Age range"
@@ -4985,8 +4985,8 @@ msgstr ""
 "Calendarios compartidos > Publicar un calendario > Enlace ICS. Cualquier "
 "persona con esta URL puedes leer ese calendario, por lo que se almacena "
 "cifrado (requiere la extensión PHP de sodio), se muestra enmascarado y nunca"
-" se incluye en la configuración de exportación/importación. Deje el valor "
-"enmascarado intacto para conservarlo; borre el campo para eliminarlo. Solo "
+" se incluye en la configuración de exportación/importación. Deja el valor "
+"enmascarado intacto para conservarlo; borra el campo para eliminarlo. Solo "
 "HTTPS."
 
 msgid "Join the video call: %s"
@@ -4997,7 +4997,7 @@ msgstr "Las videollamadas están deshabilitadas en la configuración."
 
 msgid "Could not send. Check the status and error code, then reload."
 msgstr ""
-"No se pudo enviar. Verifique el estado y el código de error, luego vuelva a "
+"No se pudo enviar. Verifica el estado y el código de error, luego vuelve a "
 "cargar."
 
 msgid "Set Pending"
@@ -5168,7 +5168,7 @@ msgid "Error activating plugin. Please try again."
 msgstr "Error al activar el complemento. Por favor inténtalo de nuevo."
 
 msgid "Provide \"date\", or both \"start_date\" and \"end_date\"."
-msgstr "Proporcione \"fecha\", o ambas \"fecha_inicial\" y \"fecha_finalización\"."
+msgstr "Proporciona \"fecha\", o ambas \"fecha_inicial\" y \"fecha_finalización\"."
 
 msgid "Your booking was created and is awaiting payment."
 msgstr "Su reserva fue creada y está pendiente de pago."
@@ -5196,7 +5196,7 @@ msgstr ""
 "booking.created. Las operaciones de escritura siempre requieren un usuario "
 "autenticado (contraseña de aplicación) con capacidad de coincidencia. Los "
 "rastreadores de IA no están bloqueados de forma predeterminada; Para optar "
-"por no participar, no los permita en tu archivo robots.txt y desactive la "
+"por no participar, no los permitas en tu archivo robots.txt y desactiva la "
 "lectura pública aquí."
 
 msgid "Invalid subtask."
@@ -5601,3 +5601,195 @@ msgstr ""
 "calendarios de reservas. Cada calendario de reservas puede sincronizar en su"
 " lugar su propio calendario personal, o no bloquear, en su popup de "
 "configuración. Necesita al menos una fuente abajo y WP Cron en marcha."
+
+#: includes/class-pn-tasks-manager-seasonal.php:138
+msgid "%s decoration"
+msgstr "Decoración de %s"
+
+#: includes/class-pn-tasks-manager-seasonal.php:143
+msgid "Always on"
+msgstr "Siempre activado"
+
+#: includes/class-pn-tasks-manager-seasonal.php:142
+msgid "Automatic (in season)"
+msgstr "Automático (en temporada)"
+
+#: includes/class-pn-tasks-manager-seasonal.php:140
+msgid ""
+"Automatic shows it from %1$s to %2$s. Always on shows it all year. Off never"
+" shows it."
+msgstr ""
+"Automático lo muestra del %1$s al %2$s. Siempre activado lo muestra todo el "
+"año. Desactivado no lo muestra nunca."
+
+#: includes/class-pn-tasks-manager-seasonal.php:80
+msgid "Christmas"
+msgstr "Navidad"
+
+#: includes/class-pn-tasks-manager-forms.php:253
+#: includes/class-pn-tasks-manager-forms.php:300
+msgid "Click to choose or drag and drop the file here"
+msgstr "Haz clic para elegir o arrastra y suelta el archivo aquí"
+
+#: includes/class-pn-tasks-manager-forms.php:253
+msgid "Click to choose or drag and drop the files here"
+msgstr "Haz clic para elegir o arrastra y suelta los archivos aquí"
+
+#: includes/class-pn-tasks-manager-seasonal.php:120
+msgid "Decoration scope"
+msgstr "Alcance de la decoración"
+
+#: includes/class-pn-tasks-manager-post-type-appointment.php:504
+msgid "Filter by appointment date"
+msgstr "Filtrar por fecha de cita"
+
+#: includes/class-pn-tasks-manager-post-type-appointment.php:493
+msgid "Filter by appointment status"
+msgstr "Filtrar por estado de cita"
+
+#: includes/class-pn-tasks-manager-post-type-task.php:1098
+msgid "Filter tasks"
+msgstr "Filtrar tareas"
+
+#: includes/class-pn-tasks-manager-seasonal.php:86
+msgid "Halloween"
+msgstr "Halloween"
+
+#: includes/class-pn-tasks-manager-settings.php:1259
+msgid "Import settings file"
+msgstr "Importar archivo de ajustes"
+
+#: includes/class-pn-tasks-manager-seasonal.php:113
+msgid ""
+"Master switch for this plugin's seasonal decorations. When it is on, the "
+"decoration of the current period is applied automatically on its dates. "
+"Below you can also force one decoration all year or turn a period off."
+msgstr ""
+"Interruptor maestro de las decoraciones de temporada de este plugin. Cuando "
+"está encendido, la decoración del periodo actual se aplica automáticamente "
+"en sus fechas. Abajo también puedes forzar una decoración todo el año o "
+"desactivar un periodo."
+
+#: includes/class-pn-tasks-manager-calendar.php:865
+msgid "Next day"
+msgstr "Día siguiente"
+
+#: includes/class-pn-tasks-manager-calendar.php:671
+msgid "Next month"
+msgstr "Mes próximo"
+
+#: includes/class-pn-tasks-manager-calendar.php:796
+msgid "Next week"
+msgstr "Semana siguiente"
+
+#: includes/class-pn-tasks-manager-calendar.php:929
+msgid "Next year"
+msgstr "Año siguiente"
+
+#: includes/class-pn-tasks-manager-seasonal.php:144
+msgid "Off"
+msgstr "Desactivado"
+
+#: includes/class-pn-tasks-manager-calendar.php:861
+msgid "Previous day"
+msgstr "Día anterior"
+
+#: includes/class-pn-tasks-manager-calendar.php:667
+msgid "Previous month"
+msgstr "Mes anterior"
+
+#: includes/class-pn-tasks-manager-calendar.php:790
+msgid "Previous week"
+msgstr "Semana anterior"
+
+#: includes/class-pn-tasks-manager-calendar.php:925
+msgid "Previous year"
+msgstr "Año anterior"
+
+#: includes/class-pn-tasks-manager-forms.php:204
+msgid "Remove %s"
+msgstr "Quitar %s"
+
+#: includes/class-pn-tasks-manager-forms.php:297
+msgid "Replace file"
+msgstr "Sustituir archivo"
+
+#: includes/class-pn-tasks-manager-seasonal.php:112
+msgid "Seasonal decorations"
+msgstr "Decoraciones de temporada"
+
+#: includes/class-pn-tasks-manager-phase2.php:2031
+msgid "Subtask title"
+msgstr "Título de la subtarea"
+
+#: includes/class-pn-tasks-manager-seasonal.php:123
+msgid "Suite pages only"
+msgstr "Solo páginas de la suite"
+
+#: includes/class-pn-tasks-manager-seasonal.php:121
+msgid ""
+"Suite pages only applies the decorations where this suite shows its own "
+"interface. Whole platform applies them on every front-end and administration"
+" page of the site, theme buttons included. Turning it on in any one suite "
+"plugin turns it on for the whole platform."
+msgstr ""
+"Solo páginas de la suite aplica las decoraciones donde esta suite muestra su"
+" propia interfaz. Toda la plataforma las aplica en cada página pública y de "
+"administración del sitio, botones del tema incluidos. Activarlo en cualquier"
+" plugin de la suite lo activa para toda la plataforma."
+
+#: includes/class-pn-tasks-manager-ajax.php:150
+msgid "The requested settings section could not be found."
+msgstr "La sección de ajustes solicitada no se pudo encontrar."
+
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:675
+msgid ""
+"To check your appointments, please use the management link from your "
+"confirmation email."
+msgstr ""
+"Para consultar tus citas, usa el enlace de gestión de tu correo de "
+"confirmación."
+
+#: includes/class-pn-tasks-manager-forms.php:235
+#: includes/class-pn-tasks-manager-forms.php:282
+msgid "Upload a file"
+msgstr "Subir un archivo"
+
+#: includes/class-pn-tasks-manager-forms.php:233
+#: includes/class-pn-tasks-manager-forms.php:285
+msgid "Upload a video"
+msgstr "Subir un vídeo"
+
+#: includes/class-pn-tasks-manager-forms.php:234
+#: includes/class-pn-tasks-manager-forms.php:288
+msgid "Upload an audio file"
+msgstr "Subir un archivo de audio"
+
+#: includes/class-pn-tasks-manager-forms.php:232
+#: includes/class-pn-tasks-manager-forms.php:291
+msgid "Upload an image"
+msgstr "Subir una imagen"
+
+#: includes/class-pn-tasks-manager-forms.php:234
+msgid "Upload audio files"
+msgstr "Subir archivos de audio"
+
+#: includes/class-pn-tasks-manager-forms.php:235
+msgid "Upload files"
+msgstr "Subir archivos"
+
+#: includes/class-pn-tasks-manager-forms.php:232
+msgid "Upload images"
+msgstr "Subir imágenes"
+
+#: includes/class-pn-tasks-manager-forms.php:233
+msgid "Upload videos"
+msgstr "Subir vídeos"
+
+#: includes/class-pn-tasks-manager-seasonal.php:124
+msgid "Whole platform"
+msgstr "Toda la plataforma"
+
+#: includes/class-pn-tasks-manager-ajax.php:1211
+msgid "You do not have permission to save settings."
+msgstr "No tienes permiso para guardar los ajustes."

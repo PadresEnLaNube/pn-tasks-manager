@@ -333,7 +333,7 @@
     var $fileInput = $('#pn-tasks-manager-shortcode-config-file-input');
 
     if (!$fileInput.length) {
-      $fileInput = $('<input type="file" id="pn-tasks-manager-shortcode-config-file-input" accept="image/*" style="display:none;">');
+      $fileInput = $('<input type="file" id="pn-tasks-manager-shortcode-config-file-input" accept="image/*" style="display:none;" aria-label="Upload image">');
       $('body').append($fileInput);
 
       $fileInput.on('change', function() {
@@ -637,10 +637,10 @@
       $slotList = scheduleDayContainer(day).find('.pn-tasks-manager-custom-schedule-slot-list');
     }
     var html = '<div class="pn-tasks-manager-custom-schedule-slot" style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">';
-    html += '<input type="time" class="pn-tasks-manager-custom-schedule-start pn-tasks-manager-field pn-tasks-manager-input" value="' + startTime + '" style="width: auto;">';
+    html += '<input type="time" aria-label="Start time" class="pn-tasks-manager-custom-schedule-start pn-tasks-manager-field pn-tasks-manager-input" value="' + startTime + '" style="width: auto;">';
     html += '<span>-</span>';
-    html += '<input type="time" class="pn-tasks-manager-custom-schedule-end pn-tasks-manager-field pn-tasks-manager-input" value="' + endTime + '" style="width: auto;">';
-    html += '<button type="button" class="pn-tasks-manager-custom-schedule-remove-slot" style="border: none; background: none; cursor: pointer; color: #999; padding: 4px;"><i class="material-icons-outlined" style="font-size: 18px;">close</i></button>';
+    html += '<input type="time" aria-label="End time" class="pn-tasks-manager-custom-schedule-end pn-tasks-manager-field pn-tasks-manager-input" value="' + endTime + '" style="width: auto;">';
+    html += '<button type="button" aria-label="Remove time slot" class="pn-tasks-manager-custom-schedule-remove-slot" style="border: none; background: none; cursor: pointer; color: #999; padding: 4px;"><i class="material-icons-outlined" style="font-size: 18px;">close</i></button>';
     html += '</div>';
     $slotList.append(html);
   }

@@ -548,16 +548,23 @@ class PN_TASKS_MANAGER_Appointment_Manager {
 			return '';
 		}
 
-		// Create token using appointment ID, email, and date
+		// Create token using appointment ID, email, date and start time.
+		// The start time joined the signed payload in 1.0.155, so
+		// rescheduling only the time now invalidates previously sent
+		// management links — and, as a one-off consequence of the
+		// payload change, management links sent before 1.0.155 no
+		// longer verify; affected clients receive a fresh link with
+		// their next appointment email.
 		$user_email = get_post_meta($appointment_id, 'pn_tasks_manager_appointment_user_email', true);
 		$date = get_post_meta($appointment_id, 'pn_tasks_manager_appointment_date', true);
+		$start_time = get_post_meta($appointment_id, 'pn_tasks_manager_appointment_start_time', true);
 
 		// Validate required data exists
-		if (empty($user_email) || empty($date)) {
+		if (empty($user_email) || empty($date) || empty($start_time)) {
 			return '';
 		}
 
-		return hash_hmac('sha256', $appointment_id . '|' . $user_email . '|' . $date, $secret);
+		return hash_hmac('sha256', $appointment_id . '|' . $user_email . '|' . $date . '|' . $start_time, $secret);
 	}
 
 	/**

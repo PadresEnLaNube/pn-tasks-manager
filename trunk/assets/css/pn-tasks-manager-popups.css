@@ -120,9 +120,9 @@ body > .pn-tasks-manager-popup-overlay,
     height: 44px;
     margin: -8px -10px -8px auto;
     padding: 0;
-    background: none;
-    border: none;
-    box-shadow: none;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
     border-radius: 50%;
     color: #4b5563;
     font-size: 24px;
@@ -133,7 +133,7 @@ body > .pn-tasks-manager-popup-overlay,
 .pn-tasks-manager-popup-close-wrapper:hover,
 .pn-tasks-manager-popup-close-wrapper:focus-visible {
     color: #000000;
-    background-color: #f3f4f6;
+    background-color: rgba(0, 0, 0, 0.06) !important;
 }
 .pn-tasks-manager-popup-close-wrapper .material-icons-outlined { font-size: 24px; }
 

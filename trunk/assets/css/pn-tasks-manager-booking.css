@@ -58,7 +58,7 @@
 	height: 28px;
 	border-radius: 50%;
 	background-color: #f3f4f6;
-	color: #9ca3af;
+	color: #636c7b;
 	font-size: 13px;
 	font-weight: 600;
 	transition: all 0.2s;
@@ -78,7 +78,7 @@
 }
 
 .pn-tasks-manager-booking-step.completed .pn-tasks-manager-booking-step-number {
-	background-color: #10b981;
+	background-color: #0c835c;
 	color: #ffffff;
 }
 
@@ -217,7 +217,7 @@
 .pn-tasks-manager-booking-calendar-day.fully-booked {
 	background-color: #f9fafb;
 	border-color: #e5e7eb;
-	color: #d1d5db;
+	color: #637080;
 	cursor: not-allowed;
 }
 
@@ -227,7 +227,7 @@
 	cursor: not-allowed;
 	background-color: #f9fafb;
 	border-color: #e5e7eb;
-	color: #d1d5db;
+	color: #637080;
 }
 
 /* === Time Slots === */
@@ -275,7 +275,7 @@
 .pn-tasks-manager-booking-timeslot.booked {
 	background-color: #f9fafb;
 	border-color: #e5e7eb;
-	color: #d1d5db;
+	color: #637080;
 	cursor: not-allowed;
 }
 
@@ -1151,7 +1151,7 @@
 .pn-tasks-manager-booking-calendar-day.today::after{content:"";position:absolute;bottom:6px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#111827}
 .pn-tasks-manager-booking-calendar-day.selected,.pn-tasks-manager-booking-calendar-day.available.selected,.pn-tasks-manager-booking-calendar-day.available.selected:hover,.pn-tasks-manager-booking-calendar-day.selected:hover{background:var(--pn-tasks-manager-color-main,#b84a00)!important;border:3px solid #111827!important;color:#fff!important;font-weight:800;box-shadow:0 0 0 3px #fff,0 0 0 6px var(--pn-tasks-manager-color-main,#b84a00),0 6px 16px rgba(0,0,0,.28);transform:none}
 .pn-tasks-manager-booking-calendar-day.selected.today::after{background:#fff}
-.pn-tasks-manager-booking-calendar-day.unavailable,.pn-tasks-manager-booking-calendar-day.past,.pn-tasks-manager-booking-calendar-day.disabled{background:#f3f4f6;color:#9ca3af;border-color:#e5e7eb}
+.pn-tasks-manager-booking-calendar-day.unavailable,.pn-tasks-manager-booking-calendar-day.past,.pn-tasks-manager-booking-calendar-day.disabled{background:#f3f4f6;color:#636c7b;border-color:#e5e7eb}
 .pn-tasks-manager-booking-timeslot.selected,.pn-tasks-manager-booking-timeslot.available.selected:hover{background:var(--pn-tasks-manager-color-main,#b84a00)!important;border:3px solid #111827!important;color:#fff!important;font-weight:800}
 
 

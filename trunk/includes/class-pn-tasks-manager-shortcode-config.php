@@ -342,9 +342,9 @@ class PN_TASKS_MANAGER_Shortcode_Config
     ?>
     <div id="pn-tasks-manager-shortcode-config-popup" class="pn-tasks-manager-popup pn-tasks-manager-popup-size-large pn-tasks-manager-display-none-soft">
       <div class="pn-tasks-manager-popup-overlay"></div>
-      <div class="pn-tasks-manager-popup-content pn-tasks-manager-shortcode-config-popup-content">
+      <div class="pn-tasks-manager-popup-content pn-tasks-manager-shortcode-config-popup-content" role="dialog" aria-modal="true" aria-labelledby="pn-tasks-manager-shortcode-config-title">
         <div class="pn-tasks-manager-popup-header">
-          <h2><?php esc_html_e('Configuration', 'pn-tasks-manager'); ?></h2>
+          <h2 id="pn-tasks-manager-shortcode-config-title"><?php esc_html_e('Configuration', 'pn-tasks-manager'); ?></h2>
           <button type="button" class="pn-tasks-manager-popup-close-wrapper" aria-label="<?php esc_attr_e('Close', 'pn-tasks-manager'); ?>" title="<?php esc_attr_e('Close', 'pn-tasks-manager'); ?>">
             <i class="material-icons-outlined" aria-hidden="true">close</i>
           </button>

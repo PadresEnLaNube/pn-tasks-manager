@@ -62,7 +62,7 @@
 						<?php if (has_post_thumbnail($post_id)): ?>
 					    <?php echo get_the_post_thumbnail($post_id, 'full', ['class' => 'pn-tasks-manager-border-radius-20']); ?>
 					  <?php else: ?>
-							<img src="<?php echo esc_url(PN_TASKS_MANAGER_URL . 'assets/media/pn-tasks-manager-image.jpg'); ?>" class="pn-tasks-manager-border-radius-20 pn-tasks-manager-width-100-percent">
+							<img src="<?php echo esc_url(PN_TASKS_MANAGER_URL . 'assets/media/pn-tasks-manager-image.jpg'); ?>" class="pn-tasks-manager-border-radius-20 pn-tasks-manager-width-100-percent" alt="">
 					  <?php endif ?>
 					</div>
 

@@ -5576,3 +5576,195 @@ msgstr ""
 "de reservas. Cada calendário de reservas pode, em alternativa, sincronizar o"
 " seu próprio calendário pessoal, ou não bloquear, no seu popup de "
 "configuração. Requer pelo menos uma fonte abaixo e WP Cron em execução."
+
+#: includes/class-pn-tasks-manager-seasonal.php:138
+msgid "%s decoration"
+msgstr "Decoração %s"
+
+#: includes/class-pn-tasks-manager-seasonal.php:143
+msgid "Always on"
+msgstr "Sempre ativo"
+
+#: includes/class-pn-tasks-manager-seasonal.php:142
+msgid "Automatic (in season)"
+msgstr "Automático (na época)"
+
+#: includes/class-pn-tasks-manager-seasonal.php:140
+msgid ""
+"Automatic shows it from %1$s to %2$s. Always on shows it all year. Off never"
+" shows it."
+msgstr ""
+"O Automático mostra-a de %1$s a %2$s. Sempre ativo mostra-a durante todo o "
+"ano. Desativado nunca a mostra."
+
+#: includes/class-pn-tasks-manager-seasonal.php:80
+msgid "Christmas"
+msgstr "Natal"
+
+#: includes/class-pn-tasks-manager-forms.php:253
+#: includes/class-pn-tasks-manager-forms.php:300
+msgid "Click to choose or drag and drop the file here"
+msgstr "Clica para escolher ou arrasta e larga o ficheiro aqui"
+
+#: includes/class-pn-tasks-manager-forms.php:253
+msgid "Click to choose or drag and drop the files here"
+msgstr "Clica para escolher ou arrasta e larga os ficheiros aqui"
+
+#: includes/class-pn-tasks-manager-seasonal.php:120
+msgid "Decoration scope"
+msgstr "Âmbito da decoração"
+
+#: includes/class-pn-tasks-manager-post-type-appointment.php:504
+msgid "Filter by appointment date"
+msgstr "Filtrar por data da citação"
+
+#: includes/class-pn-tasks-manager-post-type-appointment.php:493
+msgid "Filter by appointment status"
+msgstr "Filtrar por estado da citação"
+
+#: includes/class-pn-tasks-manager-post-type-task.php:1098
+msgid "Filter tasks"
+msgstr "Filtrar tarefas"
+
+#: includes/class-pn-tasks-manager-seasonal.php:86
+msgid "Halloween"
+msgstr "Halloween"
+
+#: includes/class-pn-tasks-manager-settings.php:1259
+msgid "Import settings file"
+msgstr "Importar ficheiro de definições"
+
+#: includes/class-pn-tasks-manager-seasonal.php:113
+msgid ""
+"Master switch for this plugin's seasonal decorations. When it is on, the "
+"decoration of the current period is applied automatically on its dates. "
+"Below you can also force one decoration all year or turn a period off."
+msgstr ""
+"Interruptor principal das decorações sazonais deste plugin. Quando está "
+"ligado, a decoração do período atual é aplicada automaticamente nas suas "
+"datas. Abaixo, também podes forçar uma decoração durante todo o ano ou "
+"desativar um período."
+
+#: includes/class-pn-tasks-manager-calendar.php:865
+msgid "Next day"
+msgstr "Dia seguinte"
+
+#: includes/class-pn-tasks-manager-calendar.php:671
+msgid "Next month"
+msgstr "próximo mês"
+
+#: includes/class-pn-tasks-manager-calendar.php:796
+msgid "Next week"
+msgstr "Próxima semana"
+
+#: includes/class-pn-tasks-manager-calendar.php:929
+msgid "Next year"
+msgstr "Próximo ano"
+
+#: includes/class-pn-tasks-manager-seasonal.php:144
+msgid "Off"
+msgstr "Desativado"
+
+#: includes/class-pn-tasks-manager-calendar.php:861
+msgid "Previous day"
+msgstr "Dia anterior"
+
+#: includes/class-pn-tasks-manager-calendar.php:667
+msgid "Previous month"
+msgstr "Mês anterior"
+
+#: includes/class-pn-tasks-manager-calendar.php:790
+msgid "Previous week"
+msgstr "Semana anterior"
+
+#: includes/class-pn-tasks-manager-calendar.php:925
+msgid "Previous year"
+msgstr "Ano anterior"
+
+#: includes/class-pn-tasks-manager-forms.php:204
+msgid "Remove %s"
+msgstr "Remover %s"
+
+#: includes/class-pn-tasks-manager-forms.php:297
+msgid "Replace file"
+msgstr "Substituir ficheiro"
+
+#: includes/class-pn-tasks-manager-seasonal.php:112
+msgid "Seasonal decorations"
+msgstr "Decorações sazonais"
+
+#: includes/class-pn-tasks-manager-phase2.php:2031
+msgid "Subtask title"
+msgstr "Título da subtarefa"
+
+#: includes/class-pn-tasks-manager-seasonal.php:123
+msgid "Suite pages only"
+msgstr "Apenas páginas da suite"
+
+#: includes/class-pn-tasks-manager-seasonal.php:121
+msgid ""
+"Suite pages only applies the decorations where this suite shows its own "
+"interface. Whole platform applies them on every front-end and administration"
+" page of the site, theme buttons included. Turning it on in any one suite "
+"plugin turns it on for the whole platform."
+msgstr ""
+"A opção Apenas páginas da suite aplica as decorações onde esta suite mostra "
+"a sua própria interface. A opção Plataforma inteira aplica-as em todas as "
+"páginas de front-end e de administração do site, botões do tema incluídos. "
+"Ativá-la em qualquer plugin da suite ativa-a para toda a plataforma."
+
+#: includes/class-pn-tasks-manager-ajax.php:150
+msgid "The requested settings section could not be found."
+msgstr "Não foi possível encontrar a secção de definições pedida."
+
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:675
+msgid ""
+"To check your appointments, please use the management link from your "
+"confirmation email."
+msgstr ""
+"Para consultares as tuas citações, usa a ligação de gestão do teu email de "
+"confirmação."
+
+#: includes/class-pn-tasks-manager-forms.php:235
+#: includes/class-pn-tasks-manager-forms.php:282
+msgid "Upload a file"
+msgstr "Carregar um ficheiro"
+
+#: includes/class-pn-tasks-manager-forms.php:233
+#: includes/class-pn-tasks-manager-forms.php:285
+msgid "Upload a video"
+msgstr "Carregar um vídeo"
+
+#: includes/class-pn-tasks-manager-forms.php:234
+#: includes/class-pn-tasks-manager-forms.php:288
+msgid "Upload an audio file"
+msgstr "Carregar um ficheiro de áudio"
+
+#: includes/class-pn-tasks-manager-forms.php:232
+#: includes/class-pn-tasks-manager-forms.php:291
+msgid "Upload an image"
+msgstr "Carregar uma imagem"
+
+#: includes/class-pn-tasks-manager-forms.php:234
+msgid "Upload audio files"
+msgstr "Carregar ficheiros de áudio"
+
+#: includes/class-pn-tasks-manager-forms.php:235
+msgid "Upload files"
+msgstr "Carregar ficheiros"
+
+#: includes/class-pn-tasks-manager-forms.php:232
+msgid "Upload images"
+msgstr "Carregar imagens"
+
+#: includes/class-pn-tasks-manager-forms.php:233
+msgid "Upload videos"
+msgstr "Carregar vídeos"
+
+#: includes/class-pn-tasks-manager-seasonal.php:124
+msgid "Whole platform"
+msgstr "Plataforma inteira"
+
+#: includes/class-pn-tasks-manager-ajax.php:1211
+msgid "You do not have permission to save settings."
+msgstr "Não tens permissão para guardar as definições."

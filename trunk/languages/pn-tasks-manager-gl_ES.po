@@ -613,7 +613,7 @@ msgid ""
 "Check our documentation or use the tooltips throughout the interface for "
 "guidance."
 msgstr ""
-"Consulte a nosa documentación ou use as suxestións dispoñibles na interface "
+"Consulta a nosa documentación ou use as suxestións dispoñibles na interface "
 "para obter axuda."
 
 #: includes/class-pn-tasks-manager-shortcodes.php:286
@@ -738,7 +738,7 @@ msgstr "Configurar"
 msgid ""
 "Configure appointment booking settings, availability hours, and holidays."
 msgstr ""
-"Configure a configuración de reserva de citas, os horarios de "
+"Configura a configuración de reserva de citas, os horarios de "
 "dispoñibilidade e os festivos."
 
 #: includes/class-pn-tasks-manager-tutorial.php:157
@@ -751,7 +751,7 @@ msgid ""
 "add multiple time slots per day (e.g., morning 9:00-13:00 and afternoon "
 "15:00-19:00)."
 msgstr ""
-"Configure os días e as franxas horarias dispoñibles para programar citas. "
+"Configura os días e as franxas horarias dispoñibles para programar citas. "
 "Podes engadir varias franxas horarias ao día (por exemplo, pola mañá de 9:00"
 " a.m. a 1:00 p.m. e pola tarde de 15:00 p.m. a 7:00 p.m.)."
 
@@ -773,7 +773,7 @@ msgid ""
 "Configure general appointment settings including duration, breaks, calendar "
 "display, and welcome screen."
 msgstr ""
-"Configure os axustes xerais das citas, incluíndo a duración, as pausas, a "
+"Configura os axustes xerais das citas, incluíndo a duración, as pausas, a "
 "visualización do calendario e a pantalla de benvida."
 
 #: includes/class-pn-tasks-manager-shortcode-config.php:175
@@ -1171,28 +1171,28 @@ msgstr "Introduce un título personalizado"
 
 #: includes/class-pn-tasks-manager-shortcodes.php:262
 msgid "Enter field label"
-msgstr "Introduza a etiqueta do campo"
+msgstr "Introduce a etiqueta do campo"
 
 #: includes/class-pn-tasks-manager-shortcodes.php:274
 msgid "Enter one option per line for select dropdowns."
 msgstr ""
-"Introduza unha opción por liña para os menús despregables seleccionados."
+"Introduce unha opción por liña para os menús despregables seleccionados."
 
 #: includes/class-pn-tasks-manager-shortcodes.php:276
 msgid "Enter option label:"
-msgstr "Introduza a etiqueta de opción:"
+msgstr "Introduce a etiqueta de opción:"
 
 #: includes/class-pn-tasks-manager-shortcodes.php:270
 msgid "Enter placeholder text"
-msgstr "Introduza o texto do marcador de posición"
+msgstr "Introduce o texto do marcador de posición"
 
 #: includes/class-pn-tasks-manager-shortcode-config.php:257
 msgid "Enter success message for final step"
-msgstr "Introduza a mensaxe de éxito para o paso final."
+msgstr "Introduce a mensaxe de éxito para o paso final."
 
 #: includes/class-pn-tasks-manager-shortcode-config.php:245
 msgid "Enter welcome message for step 1"
-msgstr "Introduza a mensaxe de benvida para o paso 1."
+msgstr "Introduce a mensaxe de benvida para o paso 1."
 
 #: includes/class-pn-tasks-manager-shortcodes.php:358
 #: includes/class-pn-tasks-manager-post-type-task.php:293
@@ -1485,8 +1485,8 @@ msgid ""
 "(1-12). The calendar will show complete months starting from the current "
 "month."
 msgstr ""
-"Se selecciona \"Días por diante\": introduza os días (1-365). Se selecciona "
-"\"Meses completos\": introduza os meses (1-12). O calendario mostrará meses "
+"Se selecciona \"Días por diante\": introduce os días (1-365). Se selecciona "
+"\"Meses completos\": introduce os meses (1-12). O calendario mostrará meses "
 "completos a partir do mes actual."
 
 #: includes/class-pn-tasks-manager-settings.php:522
@@ -2300,7 +2300,7 @@ msgstr "Crea un novo usuario ou inicia sesión para gardar a información."
 
 #: includes/class-pn-tasks-manager-common.php:247
 msgid "Please enter a category name"
-msgstr "Introduza un nome de categoría"
+msgstr "Introduce un nome de categoría"
 
 #: includes/class-pn-tasks-manager-validation.php:139
 msgid "Please enter a valid date."
@@ -2328,11 +2328,11 @@ msgstr ""
 
 #: templates/booking-interface.php:243
 msgid "Please provide your contact details."
-msgstr "Por favor, proporcione a súa información de contacto."
+msgstr "Por favor, proporciona a túa información de contacto."
 
 #: templates/booking-interface.php:289
 msgid "Please review the details before confirming."
-msgstr "Comprobe os detalles antes de confirmar."
+msgstr "Comproba os detalles antes de confirmar."
 
 #: includes/class-pn-tasks-manager-shortcodes.php:325
 msgid "Please select a date."
@@ -2344,7 +2344,7 @@ msgstr "Selecciona unha franxa horaria."
 
 #: includes/class-pn-tasks-manager-validation.php:148
 msgid "Please select a valid option."
-msgstr "Seleccione unha opción válida."
+msgstr "Selecciona unha opción válida."
 
 #: includes/class-pn-tasks-manager-validation.php:165
 msgid "Please select valid options."
@@ -2654,14 +2654,14 @@ msgstr "Fallou a comprobación de seguranza: é necesario un nonce."
 
 #: includes/class-pn-tasks-manager-post-type-task.php:371
 msgid "Select a category"
-msgstr "Seleccione unha categoría"
+msgstr "Selecciona unha categoría"
 
 #: includes/class-pn-tasks-manager-post-type-task.php:372
 msgid ""
 "Select a category for this task. Categories help organize and color-code "
 "tasks in the calendar."
 msgstr ""
-"Seleccione unha categoría para esta tarefa. As categorías axudan a organizar"
+"Selecciona unha categoría para esta tarefa. As categorías axudan a organizar"
 " e colorear as tarefas do calendario."
 
 #: templates/booking-interface.php:206
@@ -2673,20 +2673,20 @@ msgid ""
 "Select a Material Icons icon to display in the calendar view. Leave empty to"
 " use default."
 msgstr ""
-"Seleccione unha icona de Iconas de materiais para mostrar na vista do "
+"Selecciona unha icona de Iconas de materiais para mostrar na vista do "
 "calendario. Deixa en branco para usar o valor predeterminado."
 
 #: templates/booking-interface.php:223
 msgid "Select a Time"
-msgstr "Seleccione unha hora"
+msgstr "Selecciona unha hora"
 
 #: includes/class-pn-tasks-manager-post-type-task.php:260
 msgid "Select an icon"
-msgstr "Seleccione unha icona"
+msgstr "Selecciona unha icona"
 
 #: includes/class-pn-tasks-manager-common.php:237
 msgid "Select audio"
-msgstr "Seleccione audio"
+msgstr "Selecciona audio"
 
 #: includes/class-pn-tasks-manager-common.php:238
 msgid "Select audios"
@@ -2694,19 +2694,19 @@ msgstr "Selecciona audios"
 
 #: includes/class-pn-tasks-manager-settings.php:265
 msgid "Select country to import public holidays from Nager.Date API."
-msgstr "Seleccione o país para importar festivos desde a API Nager.Date."
+msgstr "Selecciona o país para importar festivos desde a API Nager.Date."
 
 #: includes/class-pn-tasks-manager-post-type-appointment.php:255
 msgid "Select date"
-msgstr "Seleccione a data"
+msgstr "Selecciona a data"
 
 #: includes/class-pn-tasks-manager-shortcodes.php:285
 msgid "Select Dropdown"
-msgstr "Seleccione o menú despregable"
+msgstr "Selecciona o menú despregable"
 
 #: includes/class-pn-tasks-manager-common.php:241
 msgid "Select file"
-msgstr "Seleccione o ficheiro"
+msgstr "Selecciona o ficheiro"
 
 #: includes/class-pn-tasks-manager-common.php:242
 msgid "Select files"
@@ -2727,23 +2727,23 @@ msgstr "Selecciona imaxes"
 
 #: includes/class-pn-tasks-manager-common.php:244
 msgid "Select option"
-msgstr "Seleccione opción"
+msgstr "Selecciona opción"
 
 #: includes/class-pn-tasks-manager-common.php:245
 msgid "Select options"
-msgstr "Seleccione opcións"
+msgstr "Selecciona opcións"
 
 #: includes/class-pn-tasks-manager-post-type-task.php:219
 msgid "Select period"
-msgstr "Seleccione período"
+msgstr "Selecciona período"
 
 #: includes/class-pn-tasks-manager-post-type-appointment.php:265
 msgid "Select time"
-msgstr "Seleccione a hora"
+msgstr "Selecciona a hora"
 
 #: includes/class-pn-tasks-manager-shortcode-config.php:268
 msgid "Select timezone"
-msgstr "Seleccione o fuso horario"
+msgstr "Selecciona o fuso horario"
 
 #: includes/class-pn-tasks-manager-forms.php:838
 msgid "Select Users"
@@ -3245,7 +3245,7 @@ msgstr "Título"
 #: includes/admin/class-pn-tasks-manager-admin.php:99
 msgid "To send task assignment emails, please install and activate"
 msgstr ""
-"Para enviar correos electrónicos de asignación de tarefas, instale e actívao"
+"Para enviar correos electrónicos de asignación de tarefas, instala e actívao"
 
 #: templates/emails/appointment-modified.php:41
 #: templates/emails/appointment-modified.php:47
@@ -3915,7 +3915,7 @@ msgstr ""
 
 msgid "Please tick the consent box so we can email you if a slot opens up."
 msgstr ""
-"Marque a caixa de consentimento para que poidamos enviarche un correo "
+"Marca a caixa de consentimento para que poidamos enviarche un correo "
 "electrónico se se abre un espazo."
 
 msgid "External calendar sync (read-only)"
@@ -3979,8 +3979,8 @@ msgid ""
 "appointments or any personal data. Read-only, no side effects, rate-limited "
 "per IP."
 msgstr ""
-"Lista de prazas para citas gratuítas que aínda se poden reservar. Use antes "
-"de ofrecer ou reservar unha hora. Indique \"data\" para un día ou "
+"Lista de prazas para citas gratuítas que aínda se poden reservar. Usa antes "
+"de ofrecer ou reservar unha hora. Indica \"data\" para un día ou "
 "\"start_date\" e \"end_date\" durante un intervalo de ata 31 días. Devolve "
 "só os espazos libres (data, hora de inicio e finalización) na zona horaria "
 "do sitio; nunca devolve as citas reservadas nin ningún dato persoal. Só "
@@ -4408,7 +4408,7 @@ msgid "Before your session"
 msgstr "Antes da súa sesión"
 
 msgid "See PN Suite Pro at padresenlanube.com"
-msgstr "Consulte PN Suite Pro en padresenlanube.com"
+msgstr "Consulta PN Suite Pro en padresenlanube.com"
 
 msgid "Too many availability requests. Please try again later."
 msgstr "Demasiadas solicitudes de dispoñibilidade. Téntao de novo máis tarde."
@@ -4749,7 +4749,7 @@ msgid ""
 msgstr ""
 "Segredo usado para asinar entregas de webhook. Almacenado cifrado, mostrado "
 "enmascarado e nunca incluído na configuración de exportación/importación. "
-"Deixe o valor enmascarado intacto para manter o segredo actual; limpar o "
+"Deixa o valor enmascarado intacto para manter o segredo actual; limpar o "
 "campo para eliminalo."
 
 msgid "Join video call"
@@ -4902,7 +4902,7 @@ msgstr ""
 "Calendario > Calendarios compartidos > Publicar un calendario > ligazón ICS."
 " Calquera persoa con este URL pode ler ese calendario, polo que se almacena "
 "cifrado (require a extensión PHP sodium), móstrase enmascarado e nunca se "
-"inclúe na configuración de exportación/importación. Deixe o valor "
+"inclúe na configuración de exportación/importación. Deixa o valor "
 "enmascarado intacto para mantelo; limpar o campo para eliminalo. Só HTTPS."
 
 msgid "Join the video call: %s"
@@ -5116,7 +5116,7 @@ msgid "Error activating plugin. Please try again."
 msgstr "Produciuse un erro ao activar o complemento. Téntao de novo."
 
 msgid "Provide \"date\", or both \"start_date\" and \"end_date\"."
-msgstr "Indique \"data\" ou ambas \"data_inicio\" e \"data_final\"."
+msgstr "Indica \"data\" ou ambas \"data_inicio\" e \"data_final\"."
 
 msgid "Your booking was created and is awaiting payment."
 msgstr "Creouse a túa reserva e está pendente de pago."
@@ -5571,3 +5571,195 @@ msgstr ""
 " reservas. Cada calendario de reservas pode sincronizar no seu lugar o seu "
 "propio calendario persoal, ou non bloquear, no seu popup de configuración. "
 "Necesita polo menos unha fonte abaixo e WP Cron en marcha."
+
+#: includes/class-pn-tasks-manager-seasonal.php:138
+msgid "%s decoration"
+msgstr "Decoración de %s"
+
+#: includes/class-pn-tasks-manager-seasonal.php:143
+msgid "Always on"
+msgstr "Sempre activado"
+
+#: includes/class-pn-tasks-manager-seasonal.php:142
+msgid "Automatic (in season)"
+msgstr "Automático (na tempada)"
+
+#: includes/class-pn-tasks-manager-seasonal.php:140
+msgid ""
+"Automatic shows it from %1$s to %2$s. Always on shows it all year. Off never"
+" shows it."
+msgstr ""
+"Automático móstrao do %1$s ao %2$s. Sempre activado móstrao todo o ano. "
+"Desactivado nunca o mostra."
+
+#: includes/class-pn-tasks-manager-seasonal.php:80
+msgid "Christmas"
+msgstr "Nadal"
+
+#: includes/class-pn-tasks-manager-forms.php:253
+#: includes/class-pn-tasks-manager-forms.php:300
+msgid "Click to choose or drag and drop the file here"
+msgstr "Fai clic para escoller ou arrastra e solta o ficheiro aquí"
+
+#: includes/class-pn-tasks-manager-forms.php:253
+msgid "Click to choose or drag and drop the files here"
+msgstr "Fai clic para escoller ou arrastra e solta os ficheiros aquí"
+
+#: includes/class-pn-tasks-manager-seasonal.php:120
+msgid "Decoration scope"
+msgstr "Alcance da decoración"
+
+#: includes/class-pn-tasks-manager-post-type-appointment.php:504
+msgid "Filter by appointment date"
+msgstr "Filtrar por data da cita"
+
+#: includes/class-pn-tasks-manager-post-type-appointment.php:493
+msgid "Filter by appointment status"
+msgstr "Filtrar por estado da cita"
+
+#: includes/class-pn-tasks-manager-post-type-task.php:1098
+msgid "Filter tasks"
+msgstr "Filtrar tarefas"
+
+#: includes/class-pn-tasks-manager-seasonal.php:86
+msgid "Halloween"
+msgstr "Halloween"
+
+#: includes/class-pn-tasks-manager-settings.php:1259
+msgid "Import settings file"
+msgstr "Importar o ficheiro de configuración"
+
+#: includes/class-pn-tasks-manager-seasonal.php:113
+msgid ""
+"Master switch for this plugin's seasonal decorations. When it is on, the "
+"decoration of the current period is applied automatically on its dates. "
+"Below you can also force one decoration all year or turn a period off."
+msgstr ""
+"Interruptor principal das decoracións estacionais deste complemento. Cando "
+"está activado, a decoración do período actual aplícase automaticamente nas "
+"súas datas. Abaixo tamén podes forzar unha decoración todo o ano ou "
+"desactivar un período."
+
+#: includes/class-pn-tasks-manager-calendar.php:865
+msgid "Next day"
+msgstr "Día seguinte"
+
+#: includes/class-pn-tasks-manager-calendar.php:671
+msgid "Next month"
+msgstr "o próximo mes"
+
+#: includes/class-pn-tasks-manager-calendar.php:796
+msgid "Next week"
+msgstr "Semana seguinte"
+
+#: includes/class-pn-tasks-manager-calendar.php:929
+msgid "Next year"
+msgstr "Ano seguinte"
+
+#: includes/class-pn-tasks-manager-seasonal.php:144
+msgid "Off"
+msgstr "Desactivado"
+
+#: includes/class-pn-tasks-manager-calendar.php:861
+msgid "Previous day"
+msgstr "Día anterior"
+
+#: includes/class-pn-tasks-manager-calendar.php:667
+msgid "Previous month"
+msgstr "Mes anterior"
+
+#: includes/class-pn-tasks-manager-calendar.php:790
+msgid "Previous week"
+msgstr "Semana anterior"
+
+#: includes/class-pn-tasks-manager-calendar.php:925
+msgid "Previous year"
+msgstr "Ano anterior"
+
+#: includes/class-pn-tasks-manager-forms.php:204
+msgid "Remove %s"
+msgstr "Quitar %s"
+
+#: includes/class-pn-tasks-manager-forms.php:297
+msgid "Replace file"
+msgstr "Substituír o ficheiro"
+
+#: includes/class-pn-tasks-manager-seasonal.php:112
+msgid "Seasonal decorations"
+msgstr "Decoracións estacionais"
+
+#: includes/class-pn-tasks-manager-phase2.php:2031
+msgid "Subtask title"
+msgstr "Título da subtarefa"
+
+#: includes/class-pn-tasks-manager-seasonal.php:123
+msgid "Suite pages only"
+msgstr "Só páxinas da suite"
+
+#: includes/class-pn-tasks-manager-seasonal.php:121
+msgid ""
+"Suite pages only applies the decorations where this suite shows its own "
+"interface. Whole platform applies them on every front-end and administration"
+" page of the site, theme buttons included. Turning it on in any one suite "
+"plugin turns it on for the whole platform."
+msgstr ""
+"Só páxinas da suite aplica as decoracións onde esta suite mostra a súa "
+"propia interface. Toda a plataforma aplícaas en cada páxina pública e de "
+"administración do sitio, incluídos os botóns do tema. Activalo en calquera "
+"complemento da suite actívao para toda a plataforma."
+
+#: includes/class-pn-tasks-manager-ajax.php:150
+msgid "The requested settings section could not be found."
+msgstr "Non se puido atopar a sección de configuración solicitada."
+
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:675
+msgid ""
+"To check your appointments, please use the management link from your "
+"confirmation email."
+msgstr ""
+"Para consultar as túas citas, usa a ligazón de xestión do teu correo de "
+"confirmación."
+
+#: includes/class-pn-tasks-manager-forms.php:235
+#: includes/class-pn-tasks-manager-forms.php:282
+msgid "Upload a file"
+msgstr "Subir un ficheiro"
+
+#: includes/class-pn-tasks-manager-forms.php:233
+#: includes/class-pn-tasks-manager-forms.php:285
+msgid "Upload a video"
+msgstr "Subir un vídeo"
+
+#: includes/class-pn-tasks-manager-forms.php:234
+#: includes/class-pn-tasks-manager-forms.php:288
+msgid "Upload an audio file"
+msgstr "Subir un ficheiro de audio"
+
+#: includes/class-pn-tasks-manager-forms.php:232
+#: includes/class-pn-tasks-manager-forms.php:291
+msgid "Upload an image"
+msgstr "Subir unha imaxe"
+
+#: includes/class-pn-tasks-manager-forms.php:234
+msgid "Upload audio files"
+msgstr "Subir ficheiros de audio"
+
+#: includes/class-pn-tasks-manager-forms.php:235
+msgid "Upload files"
+msgstr "Cargar ficheiros"
+
+#: includes/class-pn-tasks-manager-forms.php:232
+msgid "Upload images"
+msgstr "Subir imaxes"
+
+#: includes/class-pn-tasks-manager-forms.php:233
+msgid "Upload videos"
+msgstr "Subir vídeos"
+
+#: includes/class-pn-tasks-manager-seasonal.php:124
+msgid "Whole platform"
+msgstr "Toda a plataforma"
+
+#: includes/class-pn-tasks-manager-ajax.php:1211
+msgid "You do not have permission to save settings."
+msgstr "Non tes permiso para gardar a configuración."

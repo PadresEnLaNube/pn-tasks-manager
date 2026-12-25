@@ -244,6 +244,7 @@ class PN_TASKS_MANAGER
 		 * The class managing the custom selector component.
 		 */
 		require_once PN_TASKS_MANAGER_DIR . 'includes/class-pn-tasks-manager-selector.php';
+		require_once PN_TASKS_MANAGER_DIR . 'includes/class-pn-tasks-manager-seasonal.php';
 
 		/**
 		 * The class managing calendar functionality.

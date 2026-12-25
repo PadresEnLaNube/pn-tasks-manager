@@ -505,9 +505,9 @@
 		honeypot.append($('<input type="text" id="pn-tasks-manager-waitlist-website" name="pn_tasks_website" value="" tabindex="-1" autocomplete="off">'));
 		box.append(honeypot);
 		box.append($('<input type="text" id="pn-tasks-manager-waitlist-name" class="pn-tasks-manager-booking-form-input" autocomplete="name">')
-			.attr('placeholder', i18n.waitlistName || 'Name (optional)'));
+			.attr('placeholder', i18n.waitlistName || 'Name (optional)').attr('aria-label', i18n.waitlistName || 'Name (optional)'));
 		box.append($('<input type="email" id="pn-tasks-manager-waitlist-email" class="pn-tasks-manager-booking-form-input" autocomplete="email" required>')
-			.attr('placeholder', i18n.waitlistEmail || 'Email'));
+			.attr('placeholder', i18n.waitlistEmail || 'Email').attr('aria-label', i18n.waitlistEmail || 'Email'));
 		const consentLabel = $('<label class="pn-tasks-manager-booking-form-checkbox"></label>');
 		consentLabel.append($('<input type="checkbox" id="pn-tasks-manager-waitlist-consent" value="yes">'));
 		consentLabel.append(document.createTextNode(' ' + (i18n.waitlistConsent || '')));
@@ -838,6 +838,21 @@
 			pn_tasks_manager_ajax_nopriv_type: 'pn_tasks_manager_booking_check_existing',
 			email: email
 		};
+
+		// Since 1.0.155 the server only answers this check to whoever
+		// holds a management link for that email (appointment_id +
+		// token, as carried by this page's URL when the visitor
+		// arrived from their confirmation email). Without the pair the
+		// server declines and nothing is shown, so an email address
+		// alone no longer reveals whether it has appointments.
+		const checkUrlParams = new URLSearchParams(window.location.search);
+		const checkAppointmentId = checkUrlParams.get('appointment_id');
+		const checkToken = checkUrlParams.get('token')
+			|| (bookingState ? bookingState.editingAppointmentToken : '');
+		if (checkAppointmentId && checkToken) {
+			data.appointment_id = checkAppointmentId;
+			data.token = checkToken;
+		}
 
 		$.ajax({
 			url: pnTasksManagerBooking.ajaxUrl,

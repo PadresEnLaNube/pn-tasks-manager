@@ -52,7 +52,7 @@
   }
 
   function closeButton() {
-    return $('<button type="button" class="pn-tasks-manager-popup-close-wrapper"></button>')
+    return $('<button type="button" class="pn-tasks-manager-popup-close-wrapper" aria-label="Close"></button>')
       .attr('aria-label', closeLabel)
       .attr('title', closeLabel)
       .html('<i class="material-icons-outlined" aria-hidden="true">close</i>');
@@ -227,6 +227,12 @@
         .addClass('pn-tasks-manager-popup-active').css('display', '');
       syncVisualViewport();
       updateChrome();
+      var $pnA11yFirst = $popup.find('a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])').filter(':visible').first();
+      if ($pnA11yFirst.length) {
+        $pnA11yFirst.focus();
+      } else {
+        $popup.children('.pn-tasks-manager-popup-content').attr('tabindex', '-1').focus();
+      }
       if (typeof options.afterShow === 'function') options.afterShow(Popups, $popup);
       return $popup;
     },
@@ -350,6 +356,24 @@
     });
 
     $(document).on('keydown', function(e) {
+      if (e.key === 'Tab' && stack.length) {
+        var $pnA11yTop = $(stack[stack.length - 1]);
+        var $pnA11yItems = $pnA11yTop.find('a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])').filter(':visible');
+        if (!$pnA11yItems.length) {
+          e.preventDefault();
+          return;
+        }
+        var pnA11yFirstEl = $pnA11yItems.first()[0];
+        var pnA11yLastEl = $pnA11yItems.last()[0];
+        if (e.shiftKey && document.activeElement === pnA11yFirstEl) {
+          e.preventDefault();
+          pnA11yLastEl.focus();
+        } else if (!e.shiftKey && document.activeElement === pnA11yLastEl) {
+          e.preventDefault();
+          pnA11yFirstEl.focus();
+        }
+        return;
+      }
       if ((e.key === 'Escape' || e.keyCode === 27) && stack.length) {
         e.preventDefault();
         Popups.close();

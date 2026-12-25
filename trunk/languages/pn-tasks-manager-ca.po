@@ -2107,7 +2107,7 @@ msgstr "Notificar a l'administrador quan es reservi una cita nova."
 
 #: includes/class-pn-tasks-manager-settings.php:340
 msgid "Notify user and admin when appointment is cancelled."
-msgstr "Notificar a l'usuari ia l'administrador quan es cancel·li la cita."
+msgstr "Notificar a l'usuari i a l'administrador quan es cancel·li la cita."
 
 #: includes/class-pn-tasks-manager-shortcodes.php:373
 msgid "November"
@@ -5608,3 +5608,196 @@ msgstr ""
 "reserves. Cada calendari de reserves pot sincronitzar en el seu lloc el seu "
 "propi calendari personal, o no bloquejar, al seu popup de configuració. "
 "Necessita almenys una font a sota i WP Cron en marxa."
+
+#: includes/class-pn-tasks-manager-seasonal.php:138
+msgid "%s decoration"
+msgstr "Decoració de %s"
+
+#: includes/class-pn-tasks-manager-seasonal.php:143
+msgid "Always on"
+msgstr "Sempre activat"
+
+#: includes/class-pn-tasks-manager-seasonal.php:142
+msgid "Automatic (in season)"
+msgstr "Automàtic (en temporada)"
+
+#: includes/class-pn-tasks-manager-seasonal.php:140
+msgid ""
+"Automatic shows it from %1$s to %2$s. Always on shows it all year. Off never"
+" shows it."
+msgstr ""
+"Automàtic el mostra de %1$s a %2$s. Sempre activat el mostra tot l'any. "
+"Desactivat no el mostra mai."
+
+#: includes/class-pn-tasks-manager-seasonal.php:80
+msgid "Christmas"
+msgstr "Nadal"
+
+#: includes/class-pn-tasks-manager-forms.php:253
+#: includes/class-pn-tasks-manager-forms.php:300
+msgid "Click to choose or drag and drop the file here"
+msgstr "Fes clic per triar o arrossega i deixa anar el fitxer aquí"
+
+#: includes/class-pn-tasks-manager-forms.php:253
+msgid "Click to choose or drag and drop the files here"
+msgstr "Fes clic per triar o arrossega i deixa anar els fitxers aquí"
+
+#: includes/class-pn-tasks-manager-seasonal.php:120
+msgid "Decoration scope"
+msgstr "Àmbit de la decoració"
+
+#: includes/class-pn-tasks-manager-post-type-appointment.php:504
+msgid "Filter by appointment date"
+msgstr "Filtra per data de la cita"
+
+#: includes/class-pn-tasks-manager-post-type-appointment.php:493
+msgid "Filter by appointment status"
+msgstr "Filtra per estat de la cita"
+
+#: includes/class-pn-tasks-manager-post-type-task.php:1098
+msgid "Filter tasks"
+msgstr "Filtra les tasques"
+
+#: includes/class-pn-tasks-manager-seasonal.php:86
+msgid "Halloween"
+msgstr "Halloween"
+
+#: includes/class-pn-tasks-manager-settings.php:1259
+msgid "Import settings file"
+msgstr "Importa el fitxer d'ajustaments"
+
+#: includes/class-pn-tasks-manager-seasonal.php:113
+msgid ""
+"Master switch for this plugin's seasonal decorations. When it is on, the "
+"decoration of the current period is applied automatically on its dates. "
+"Below you can also force one decoration all year or turn a period off."
+msgstr ""
+"Interruptor principal de les decoracions de temporada d'aquest connector. "
+"Quan està activat, la decoració del període actual s'aplica automàticament "
+"en les seves dates. A sota també pots forçar una decoració tot l'any o "
+"desactivar un període."
+
+#: includes/class-pn-tasks-manager-calendar.php:865
+msgid "Next day"
+msgstr "Dia següent"
+
+#: includes/class-pn-tasks-manager-calendar.php:671
+msgid "Next month"
+msgstr "Mes proper"
+
+#: includes/class-pn-tasks-manager-calendar.php:796
+msgid "Next week"
+msgstr "Setmana següent"
+
+#: includes/class-pn-tasks-manager-calendar.php:929
+msgid "Next year"
+msgstr "Any següent"
+
+#: includes/class-pn-tasks-manager-seasonal.php:144
+msgid "Off"
+msgstr "Desactivat"
+
+#: includes/class-pn-tasks-manager-calendar.php:861
+msgid "Previous day"
+msgstr "Dia anterior"
+
+#: includes/class-pn-tasks-manager-calendar.php:667
+msgid "Previous month"
+msgstr "Mes anterior"
+
+#: includes/class-pn-tasks-manager-calendar.php:790
+msgid "Previous week"
+msgstr "Setmana anterior"
+
+#: includes/class-pn-tasks-manager-calendar.php:925
+msgid "Previous year"
+msgstr "Any anterior"
+
+#: includes/class-pn-tasks-manager-forms.php:204
+msgid "Remove %s"
+msgstr "Treu %s"
+
+#: includes/class-pn-tasks-manager-forms.php:297
+msgid "Replace file"
+msgstr "Substitueix el fitxer"
+
+#: includes/class-pn-tasks-manager-seasonal.php:112
+msgid "Seasonal decorations"
+msgstr "Decoracions de temporada"
+
+#: includes/class-pn-tasks-manager-phase2.php:2031
+msgid "Subtask title"
+msgstr "Títol de la subtasca"
+
+#: includes/class-pn-tasks-manager-seasonal.php:123
+msgid "Suite pages only"
+msgstr "Només les pàgines de la suite"
+
+#: includes/class-pn-tasks-manager-seasonal.php:121
+msgid ""
+"Suite pages only applies the decorations where this suite shows its own "
+"interface. Whole platform applies them on every front-end and administration"
+" page of the site, theme buttons included. Turning it on in any one suite "
+"plugin turns it on for the whole platform."
+msgstr ""
+"«Només les pàgines de la suite» aplica les decoracions on aquesta suite "
+"mostra la seva pròpia interfície. «Tota la plataforma» les aplica a totes "
+"les pàgines públiques i d'administració del lloc, botons del tema inclosos. "
+"Activar-ho en qualsevol connector de la suite ho activa per a tota la "
+"plataforma."
+
+#: includes/class-pn-tasks-manager-ajax.php:150
+msgid "The requested settings section could not be found."
+msgstr "La secció d'ajustaments sol·licitada no s'ha pogut trobar."
+
+#: includes/class-pn-tasks-manager-ajax-nopriv.php:675
+msgid ""
+"To check your appointments, please use the management link from your "
+"confirmation email."
+msgstr ""
+"Per consultar les teves cites, fes servir l'enllaç de gestió del teu correu "
+"electrònic de confirmació."
+
+#: includes/class-pn-tasks-manager-forms.php:235
+#: includes/class-pn-tasks-manager-forms.php:282
+msgid "Upload a file"
+msgstr "Puja un fitxer"
+
+#: includes/class-pn-tasks-manager-forms.php:233
+#: includes/class-pn-tasks-manager-forms.php:285
+msgid "Upload a video"
+msgstr "Puja un vídeo"
+
+#: includes/class-pn-tasks-manager-forms.php:234
+#: includes/class-pn-tasks-manager-forms.php:288
+msgid "Upload an audio file"
+msgstr "Puja un fitxer d'àudio"
+
+#: includes/class-pn-tasks-manager-forms.php:232
+#: includes/class-pn-tasks-manager-forms.php:291
+msgid "Upload an image"
+msgstr "Puja una imatge"
+
+#: includes/class-pn-tasks-manager-forms.php:234
+msgid "Upload audio files"
+msgstr "Puja fitxers d'àudio"
+
+#: includes/class-pn-tasks-manager-forms.php:235
+msgid "Upload files"
+msgstr "Pujar fitxers"
+
+#: includes/class-pn-tasks-manager-forms.php:232
+msgid "Upload images"
+msgstr "Puja imatges"
+
+#: includes/class-pn-tasks-manager-forms.php:233
+msgid "Upload videos"
+msgstr "Puja vídeos"
+
+#: includes/class-pn-tasks-manager-seasonal.php:124
+msgid "Whole platform"
+msgstr "Tota la plataforma"
+
+#: includes/class-pn-tasks-manager-ajax.php:1211
+msgid "You do not have permission to save settings."
+msgstr "No tens permís per desar els ajustaments."

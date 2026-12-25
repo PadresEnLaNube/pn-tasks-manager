@@ -194,7 +194,7 @@
 						</button>
 					</div>
 					<div class="pn-tasks-manager-popup-footer">
-						<button type="button" class="pn-tasks-manager-custom-fields-close pn-tasks-manager-popup-close pn-tasks-manager-popup-close-link">
+						<button type="button" class="pn-tasks-manager-custom-fields-close pn-tasks-manager-popup-close pn-tasks-manager-popup-close-link" aria-label="Close">
 							${pnTasksManagerCustomFields.i18n.close || 'Close'}
 						</button>
 						<button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-primary pn-tasks-manager-save-all-fields-btn">
@@ -389,7 +389,7 @@
 						</div>
 					</div>
 					<div class="pn-tasks-manager-popup-footer">
-						<button type="button" class="pn-tasks-manager-custom-fields-cancel pn-tasks-manager-popup-close pn-tasks-manager-popup-close-link">
+						<button type="button" class="pn-tasks-manager-custom-fields-cancel pn-tasks-manager-popup-close pn-tasks-manager-popup-close-link" aria-label="Close">
 							${pnTasksManagerCustomFields.i18n.cancel}
 						</button>
 						<button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-primary pn-tasks-manager-save-field-btn">

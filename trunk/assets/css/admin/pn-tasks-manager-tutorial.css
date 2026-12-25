@@ -275,7 +275,7 @@
 }
 
 /* Small screens (mobile) */
-@media screen and (max-width: 782px) {
+@media screen and (max-width: 768px) {
   .pn-tasks-manager-tutorial-box {
     max-width: calc(100% - 32px);
     max-height: 75vh;
@@ -349,4 +349,4 @@
 .pn-tasks-manager-tutorial-header { position: sticky; top: 0; z-index: 3; background: #ffffff; flex-shrink: 0; }
 .pn-tasks-manager-tutorial-footer { position: sticky; bottom: 0; z-index: 3; background: #ffffff; flex-shrink: 0; }
 .pn-tasks-manager-tutorial-content { overflow: visible; flex: none; min-height: 0; }
-@media screen and (max-width: 782px) { .pn-tasks-manager-tutorial-box { max-height: calc(100dvh - 24px); } }
+@media screen and (max-width: 768px) { .pn-tasks-manager-tutorial-box { max-height: calc(100dvh - 24px); } }

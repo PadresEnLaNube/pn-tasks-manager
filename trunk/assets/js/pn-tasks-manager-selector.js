@@ -33,7 +33,7 @@
             const wrapper = $('<div class="pn-tasks-manager-selector"></div>');
             const control = $('<div class="pn-tasks-manager-selector__control"></div>');
             const valueContainer = $('<div class="pn-tasks-manager-selector__value-container"></div>');
-            const input = $('<input type="text" class="pn-tasks-manager-selector__input" />');
+            const input = $('<input type="text" class="pn-tasks-manager-selector__input" aria-label="Select an option" />');
             const indicator = $('<span class="pn-tasks-manager-selector__indicator"><i class="material-icons-outlined pn-tasks-manager-selector__indicator-icon">keyboard_arrow_down</i></span>');
             
             valueContainer.append(input);
@@ -44,7 +44,7 @@
             
             if (this.options.searchable) {
                 const searchContainer = $('<div class="pn-tasks-manager-selector__search"></div>');
-                const searchInput = $('<input type="text" placeholder="Search..." />');
+                const searchInput = $('<input type="text" placeholder="Search..." aria-label="Search options" />');
                 searchContainer.append(searchInput);
                 this.menu.append(searchContainer);
                 this.searchInput = searchInput;

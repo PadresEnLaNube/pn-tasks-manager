@@ -133,9 +133,9 @@
 	 */
 	function renderTimeSlot(timeSlot, index, disabled) {
 		let html = '<div class="pn-tasks-manager-time-slot">';
-		html += '<input type="time" class="timeslot-start" value="' + (timeSlot.start || '09:00') + '" ' + (disabled ? 'disabled' : '') + '>';
+		html += '<input type="time" aria-label="Start time" class="timeslot-start" value="' + (timeSlot.start || '09:00') + '" ' + (disabled ? 'disabled' : '') + '>';
 		html += '<span class="pn-tasks-manager-schedule-separator">—</span>';
-		html += '<input type="time" class="timeslot-end" value="' + (timeSlot.end || '17:00') + '" ' + (disabled ? 'disabled' : '') + '>';
+		html += '<input type="time" aria-label="End time" class="timeslot-end" value="' + (timeSlot.end || '17:00') + '" ' + (disabled ? 'disabled' : '') + '>';
 		html += '<button type="button" class="pn-tasks-manager-delete-btn remove-timeslot" ' + (disabled ? 'disabled' : '') + '>';
 		html += '';
 		html += '</button>';
@@ -303,18 +303,18 @@
 
 		// Date input (full date) - shown when NOT recurring
 		html += '<div class="pn-tasks-manager-holiday-date pn-tasks-manager-holiday-date-full" style="' + (isRecurring ? 'display:none' : '') + '">';
-		html += '<input type="date" class="holiday-date-full" value="' + (isRecurring ? '' : fullDate) + '">';
+		html += '<input type="date" aria-label="Holiday date" class="holiday-date-full" value="' + (isRecurring ? '' : fullDate) + '">';
 		html += '</div>';
 
 		// Month + Day selectors - shown when recurring
 		html += '<div class="pn-tasks-manager-holiday-date pn-tasks-manager-holiday-date-recurring" style="' + (isRecurring ? '' : 'display:none') + '">';
-		html += '<select class="holiday-month">';
+		html += '<select aria-label="Holiday month" class="holiday-month">';
 		for (let m = 1; m <= 12; m++) {
 			const mStr = String(m).padStart(2, '0');
 			html += '<option value="' + mStr + '" ' + (mStr === monthVal ? 'selected' : '') + '>' + pnTasksManagerBookingSettings.i18n.monthNames[m - 1] + '</option>';
 		}
 		html += '</select>';
-		html += '<select class="holiday-day">';
+		html += '<select aria-label="Holiday day" class="holiday-day">';
 		for (let d = 1; d <= 31; d++) {
 			const dStr = String(d).padStart(2, '0');
 			html += '<option value="' + dStr + '" ' + (dStr === dayVal ? 'selected' : '') + '>' + d + '</option>';
@@ -323,7 +323,7 @@
 		html += '</div>';
 
 		html += '<div class="pn-tasks-manager-holiday-name">';
-		html += '<input type="text" class="holiday-name" value="' + (holiday.name || '') + '" placeholder="' + pnTasksManagerBookingSettings.i18n.holidayName + '">';
+		html += '<input type="text" aria-label="Holiday name" class="holiday-name" value="' + (holiday.name || '') + '" placeholder="' + pnTasksManagerBookingSettings.i18n.holidayName + '">';
 		html += '</div>';
 		html += '<div class="pn-tasks-manager-holiday-type">';
 		if (!holiday.custom) {

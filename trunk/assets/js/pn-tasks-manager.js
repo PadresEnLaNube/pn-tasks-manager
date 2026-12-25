@@ -618,7 +618,7 @@
 
     // Fallback function for older browsers
     function fallback_copy_text_to_clipboard(text) {
-      var pn_tasks_manager_temp = $('<textarea>');
+      var pn_tasks_manager_temp = $('<textarea aria-hidden="true" tabindex="-1">');
       $('body').append(pn_tasks_manager_temp);
       pn_tasks_manager_temp.val(text).select();
       try {

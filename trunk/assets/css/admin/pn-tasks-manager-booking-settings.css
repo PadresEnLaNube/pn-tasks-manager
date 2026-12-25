@@ -133,7 +133,7 @@
 
 .pn-tasks-manager-time-slot input[type="time"]:disabled {
 	background: #f5f5f5;
-	color: #999;
+	color: #6f6f6f;
 }
 
 .pn-tasks-manager-schedule-separator {

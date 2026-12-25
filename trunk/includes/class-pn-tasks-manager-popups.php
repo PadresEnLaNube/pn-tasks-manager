@@ -53,11 +53,11 @@ class PN_TASKS_MANAGER_Popups {
              class="pn-tasks-manager-popup pn-tasks-manager-popup-size-<?php echo esc_attr($size); ?> pn-tasks-manager-display-none-soft <?php echo esc_attr($options['class']); ?>"
              <?php if (!$options['closeButton']) : ?>data-pn-tasks-manager-close-button="false"<?php endif; ?>>
             <div class="pn-tasks-manager-popup-overlay"></div>
-            <div class="pn-tasks-manager-popup-content" role="dialog" aria-modal="true">
+            <div class="pn-tasks-manager-popup-content" role="dialog" aria-modal="true"<?php if ($options['title'] !== '') : ?> aria-labelledby="<?php echo esc_attr($options['id']); ?>-title"<?php endif; ?>>
                 <div class="pn-tasks-manager-popup-header">
                     <div class="pn-tasks-manager-popup-title">
                         <?php if ($options['title'] !== '') : ?>
-                            <h2><?php echo esc_html($options['title']); ?></h2>
+                            <h2 id="<?php echo esc_attr($options['id']); ?>-title"><?php echo esc_html($options['title']); ?></h2>
                         <?php endif; ?>
                         <?php if ($options['subtitle'] !== '') : ?>
                             <p><?php echo esc_html($options['subtitle']); ?></p>

@@ -724,7 +724,7 @@ class PN_TASKS_MANAGER_Ajax
             ob_start();
             ?>
             <div class="pn-tasks-manager-appointment-details">
-              <button class="pn-tasks-manager-popup-close-wrapper"><i class="material-icons-outlined">close</i></button>
+              <button class="pn-tasks-manager-popup-close-wrapper" aria-label="<?php esc_attr_e( 'Close', 'pn-tasks-manager' ); ?>"><i class="material-icons-outlined">close</i></button>
               <div class="pn-tasks-manager-p-30">
                 <h3><?php esc_html_e('Appointment Details', 'pn-tasks-manager'); ?></h3>
                 <div class="pn-tasks-manager-appointment-info">
@@ -1921,7 +1921,7 @@ class PN_TASKS_MANAGER_Ajax
           ob_start();
           ?>
           <div class="pn-tasks-manager-admin-date-details">
-            <button class="pn-tasks-manager-popup-close-wrapper"><i class="material-icons-outlined">close</i></button>
+            <button class="pn-tasks-manager-popup-close-wrapper" aria-label="<?php esc_attr_e( 'Close', 'pn-tasks-manager' ); ?>"><i class="material-icons-outlined">close</i></button>
             <div class="pn-tasks-manager-p-30">
               <h3><?php echo esc_html(date_i18n(get_option('date_format'), strtotime($date))); ?></h3>
 
@@ -1929,7 +1929,7 @@ class PN_TASKS_MANAGER_Ajax
               <?php if (empty($appointments)): ?>
                 <p class="pn-tasks-manager-booking-message info" style="margin-bottom: 20px;"><?php esc_html_e('No appointments for this date.', 'pn-tasks-manager'); ?></p>
               <?php else: ?>
-                <table class="pn-tasks-manager-booking-admin-table" style="margin-bottom: 20px;">
+                <div class="pn-tasks-manager-booking-admin-table-wrapper"><table class="pn-tasks-manager-booking-admin-table" style="margin-bottom: 20px;">
                   <thead>
                     <tr>
                       <th><?php esc_html_e('Time', 'pn-tasks-manager'); ?></th>
@@ -1950,7 +1950,7 @@ class PN_TASKS_MANAGER_Ajax
                       </tr>
                     <?php endforeach; ?>
                   </tbody>
-                </table>
+                </table></div>
               <?php endif; ?>
 
               <h4 class="pn-tasks-manager-mb-10"><?php esc_html_e('Available Slots', 'pn-tasks-manager'); ?></h4>

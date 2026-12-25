@@ -207,7 +207,7 @@ class PN_TASKS_MANAGER_Ajax_Nopriv {
 
           if ($is_multiple_field) {
             $pn_tasks_manager_clear_key = $clear_key;
-            ${$pn_tasks_manager_clear_key} = $pn_tasks_manager_key_value[$pn_tasks_manager_clear_key] = [];
+            $pn_tasks_manager_key_value[$pn_tasks_manager_clear_key] = [];
 
             if (!empty($posted_value)) {
               $unslashed_array = $posted_value;
@@ -246,10 +246,9 @@ class PN_TASKS_MANAGER_Ajax_Nopriv {
               }
               $sanitized_array = array_values(array_unique($sanitized_array));
 
-              ${$pn_tasks_manager_clear_key} = $pn_tasks_manager_key_value[$pn_tasks_manager_clear_key] = $sanitized_array;
+              $pn_tasks_manager_key_value[$pn_tasks_manager_clear_key] = $sanitized_array;
             } else {
               // Explicitly store empty array for multiple fields with no selection
-              ${$pn_tasks_manager_clear_key} = [];
               $pn_tasks_manager_key_value[$pn_tasks_manager_clear_key] = [];
             }
           } else {
@@ -269,7 +268,7 @@ class PN_TASKS_MANAGER_Ajax_Nopriv {
                 $pn_tasks_manager_key['field_config'] ?? [],
               ) : '';
             
-              ${$pn_tasks_manager_key['id']} = $pn_tasks_manager_key_value[$pn_tasks_manager_key['id']] = $pn_tasks_manager_key_id;
+              $pn_tasks_manager_key_value[$pn_tasks_manager_key['id']] = $pn_tasks_manager_key_id;
           }
         }
       }
@@ -412,6 +411,25 @@ class PN_TASKS_MANAGER_Ajax_Nopriv {
                         exit;
                       }
 
+                      // Allowlist of the user meta keys the plugin's own
+                      // front-end user forms legitimately write (the
+                      // child birthdate used for age checks, plus the
+                      // login stamps, mirroring MailPN's list). Booking
+                      // schedules live in options and shortcode configs,
+                      // never in user meta, so staff calendar screens
+                      // are unaffected. Everything else in the
+                      // pn_tasks_manager_ namespace is server-side only
+                      // state — above all the WooCommerce session
+                      // credit batches and ledger — and can no longer
+                      // be written from a form submission. Sites with
+                      // custom user-form fields can extend the list
+                      // deliberately, in code, via this filter.
+                      $pn_tasks_manager_allowed_user_meta_keys = apply_filters('pn_tasks_manager_allowed_user_meta_keys', [
+                        'pn_tasks_manager_child_birthdate',
+                        'pn_tasks_manager_user_current_login',
+                        'pn_tasks_manager_user_last_login',
+                      ]);
+
                       foreach ($pn_tasks_manager_key_value as $pn_tasks_manager_key => $pn_tasks_manager_value) {
                         // Skip action and ajax type keys
                         if (in_array($pn_tasks_manager_key, ['action', 'pn_tasks_manager_ajax_nopriv_type'])) {
@@ -424,6 +442,10 @@ class PN_TASKS_MANAGER_Ajax_Nopriv {
                           $pn_tasks_manager_key = 'pn_tasks_manager_' . $pn_tasks_manager_key;
                         } else {
                           // Key already has correct prefix
+                        }
+
+                        if (!in_array($pn_tasks_manager_key, $pn_tasks_manager_allowed_user_meta_keys, true)) {
+                          continue;
                         }
 
                         update_user_meta($user_id, $pn_tasks_manager_key, $pn_tasks_manager_value);
@@ -620,12 +642,14 @@ class PN_TASKS_MANAGER_Ajax_Nopriv {
           // Get appointments for this email
           if (class_exists('PN_TASKS_MANAGER_Appointment_Manager')) {
             $appointment_manager = new PN_TASKS_MANAGER_Appointment_Manager();
-            $appointments = $appointment_manager->pn_tasks_manager_get_appointments_by_email($email);
 
-            // Privacy: this public check (any visitor can submit an
-            // email) must never return appointment details - name,
-            // notes or times of another person. Only whether a future
-            // confirmed appointment exists, plus a count.
+            // Privacy: this check must never reveal whether an email
+            // has appointments to anyone who merely knows the address
+            // (that boolean alone enables enumeration). Since 1.0.155
+            // the caller must prove they hold the management link of
+            // one of that email's appointments: the appointment_id +
+            // token pair from the confirmation email. The per-IP rate
+            // limit below applies to every attempt, proven or not.
             $pn_tasks_check_ip = isset($_SERVER['REMOTE_ADDR']) ? sanitize_text_field(wp_unslash($_SERVER['REMOTE_ADDR'])) : '';
             $pn_tasks_check_key = 'pn_tasks_check_' . hash('sha256', $pn_tasks_check_ip . wp_salt());
             $pn_tasks_check_count = (int) get_transient($pn_tasks_check_key);
@@ -635,12 +659,42 @@ class PN_TASKS_MANAGER_Ajax_Nopriv {
             }
             set_transient($pn_tasks_check_key, $pn_tasks_check_count + 1, HOUR_IN_SECONDS);
 
+            $check_appointment_id = isset($_POST['appointment_id']) ? absint(wp_unslash($_POST['appointment_id'])) : 0;
+            $check_token = isset($_POST['token']) ? sanitize_text_field(wp_unslash($_POST['token'])) : '';
+            $check_authorized = false;
+            if ($check_appointment_id > 0 && $check_token !== '') {
+              $check_appointment = $appointment_manager->pn_tasks_manager_get_appointment($check_appointment_id);
+              if (!is_wp_error($check_appointment)
+                && !empty($check_appointment['user_email'])
+                && strcasecmp($check_appointment['user_email'], $email) === 0
+                && PN_TASKS_MANAGER_Appointment_Manager::pn_tasks_manager_verify_appointment_token($check_appointment_id, $check_token)) {
+                $check_authorized = true;
+              }
+            }
+            if (!$check_authorized) {
+              echo wp_json_encode(['success' => false, 'message' => __('To check your appointments, please use the management link from your confirmation email.', 'pn-tasks-manager')]);
+              exit;
+            }
+
+            $appointments = $appointment_manager->pn_tasks_manager_get_appointments_by_email($email);
+
             $active_count = 0;
-            $current_time = current_time('timestamp');
+            $now_timestamp = time();
+            $site_timezone = wp_timezone();
             foreach ($appointments as $appointment_id) {
               $appointment = $appointment_manager->pn_tasks_manager_get_appointment($appointment_id);
-              if (!is_wp_error($appointment) && $appointment['status'] === 'confirmed'
-                && strtotime($appointment['date'] . ' ' . $appointment['start_time']) >= $current_time) {
+              if (is_wp_error($appointment) || $appointment['status'] !== 'confirmed') {
+                continue;
+              }
+              // Appointment dates and times are stored as site-local
+              // wall time: parse them in the site timezone and compare
+              // against the real current timestamp. Mixing
+              // current_time('timestamp') (a local pseudo-timestamp)
+              // with strtotime() (which follows the PHP default
+              // timezone, UTC under WordPress) mixed two frames and
+              // could shift this cutoff by the site offset.
+              $appointment_start = date_create_immutable($appointment['date'] . ' ' . $appointment['start_time'], $site_timezone);
+              if ($appointment_start !== false && $appointment_start->getTimestamp() >= $now_timestamp) {
                 $active_count++;
               }
             }

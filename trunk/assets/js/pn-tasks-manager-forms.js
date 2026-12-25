@@ -93,7 +93,7 @@
 
     $(document).on('mouseout', '.pn-tasks-manager-input-stars', function(e){
       if (!$(this).hasClass('clicked')) {
-        $(this).find('.pn-tasks-manager-input-star').text('star_outlined');
+        $(this).find('.pn-tasks-manager-input-star').text('star_border');
       }
     });
 
@@ -103,14 +103,14 @@
       e.stopImmediatePropagation();
 
       $(this).closest('.pn-tasks-manager-input-stars').addClass('clicked');
-      $(this).closest('.pn-tasks-manager-input-stars').find('.pn-tasks-manager-input-star').text('star_outlined');
+      $(this).closest('.pn-tasks-manager-input-stars').find('.pn-tasks-manager-input-star').text('star_border');
       $(this).text('star');
       $(this).prevAll('.pn-tasks-manager-input-star').text('star');
       $(this).closest('.pn-tasks-manager-input-stars').siblings('.pn-tasks-manager-input-hidden-stars').val($(this).prevAll('.pn-tasks-manager-input-star').length + 1);
     });
 
     $(document).on('change', '.pn-tasks-manager-input-hidden-stars', function(e){
-      $(this).siblings('.pn-tasks-manager-input-stars').find('.pn-tasks-manager-input-star').text('star_outlined');
+      $(this).siblings('.pn-tasks-manager-input-stars').find('.pn-tasks-manager-input-star').text('star_border');
       $(this).siblings('.pn-tasks-manager-input-stars').find('.pn-tasks-manager-input-star').slice(0, $(this).val()).text('star');
     });
 
@@ -167,250 +167,322 @@
       });
     }
 
+    // Upload fields (Forms media fields and raw file inputs): intuitive drop
+    // zone, drag and drop, and per-file rows with minimalist icon actions.
     {
-      var image_frame;
+      var pn_tasks_manager_upload_types = {
+        image: {btn: 'pn-tasks-manager-image-btn', library: 'image', select: 'select_image', select_multiple: 'select_images'},
+        video: {btn: 'pn-tasks-manager-video-btn', library: 'video', select: 'select_video', select_multiple: 'select_videos'},
+        audio: {btn: 'pn-tasks-manager-audio-btn', library: 'audio', select: 'select_audio', select_multiple: 'select_audios'},
+        file: {btn: 'pn-tasks-manager-file-btn', library: null, select: 'select_file', select_multiple: 'select_files'}
+      };
 
-      $(document).on('click', '.pn-tasks-manager-image-btn', function(e){
-        e.preventDefault();
-        e.stopPropagation();
-        e.stopImmediatePropagation();
+      function pn_tasks_manager_upload_escape_html(text) {
+        return $('<div>').text(text == null ? '' : String(text)).html();
+      }
 
-        if (image_frame){
-          image_frame.open();
+      function pn_tasks_manager_upload_escape_attr(text) {
+        return pn_tasks_manager_upload_escape_html(text).replace(/"/g, '&quot;');
+      }
+
+      function pn_tasks_manager_upload_format_size(bytes) {
+        if (bytes === null || bytes === undefined || bytes === '' || isNaN(bytes)) {
+          return '';
+        }
+        var units = ['B', 'KB', 'MB', 'GB', 'TB'];
+        var i = 0;
+        bytes = parseFloat(bytes);
+        while (bytes >= 1024 && i < units.length - 1) {
+          bytes = bytes / 1024;
+          i++;
+        }
+        return (i === 0 ? bytes : bytes.toFixed(1)) + ' ' + units[i];
+      }
+
+      function pn_tasks_manager_upload_icon(mime, type) {
+        if (mime) {
+          if (mime.indexOf('video/') === 0) { return 'movie'; }
+          if (mime.indexOf('audio/') === 0) { return 'audiotrack'; }
+          if (mime.indexOf('image/') === 0) { return 'image'; }
+          if (mime === 'application/pdf') { return 'picture_as_pdf'; }
+        }
+        if (type === 'video') { return 'movie'; }
+        if (type === 'audio') { return 'audiotrack'; }
+        if (type === 'image') { return 'image'; }
+        return 'insert_drive_file';
+      }
+
+      function pn_tasks_manager_upload_row(block, attachment) {
+        var type = block.attr('data-pn-tasks-manager-upload-type');
+        var icon_html;
+        if (type === 'image' && attachment.thumb) {
+          icon_html = '<img class="pn-tasks-manager-upload-item-thumb" src="' + pn_tasks_manager_upload_escape_attr(attachment.thumb) + '" alt="">';
+        } else {
+          icon_html = '<i class="material-icons-outlined" aria-hidden="true">' + pn_tasks_manager_upload_icon(attachment.mime, type) + '</i>';
+        }
+        var remove_label = (pn_tasks_manager_i18n.upload_remove || 'Remove') + (attachment.name ? ': ' + attachment.name : '');
+        return '<div class="pn-tasks-manager-upload-item" data-pn-tasks-manager-upload-id="' + pn_tasks_manager_upload_escape_attr(attachment.id) + '">' +
+          '<span class="pn-tasks-manager-upload-item-icon">' + icon_html + '</span>' +
+          '<span class="pn-tasks-manager-upload-item-meta">' +
+            '<span class="pn-tasks-manager-upload-item-name">' + pn_tasks_manager_upload_escape_html(attachment.name) + '</span>' +
+            (attachment.size ? '<span class="pn-tasks-manager-upload-item-size">' + pn_tasks_manager_upload_escape_html(attachment.size) + '</span>' : '') +
+          '</span>' +
+          '<button type="button" class="pn-tasks-manager-upload-remove pn-tasks-manager-tooltip" data-pn-tasks-manager-upload-remove title="' + pn_tasks_manager_upload_escape_attr(remove_label) + '" aria-label="' + pn_tasks_manager_upload_escape_attr(remove_label) + '"><i class="material-icons-outlined" aria-hidden="true">close</i></button>' +
+        '</div>';
+      }
+
+      function pn_tasks_manager_upload_tooltips(block) {
+        if ($.fn.tooltipster) {
+          block.find('.pn-tasks-manager-tooltip').tooltipster({maxWidth: 300, delayTouch: [0, 4000], customClass: 'pn-tasks-manager-tooltip'});
+        }
+      }
+
+      function pn_tasks_manager_upload_zone_label(block, has_files) {
+        var zone = block.find('.pn-tasks-manager-upload-zone');
+        var label = has_files ? zone.attr('data-pn-tasks-manager-upload-edit') : zone.attr('data-pn-tasks-manager-upload-add');
+        zone.find('.pn-tasks-manager-upload-zone-label').text(label);
+        zone.attr('aria-label', label);
+      }
+
+      function pn_tasks_manager_upload_sync(block) {
+        var ids = [];
+        block.find('.pn-tasks-manager-upload-item').each(function() {
+          var id = $(this).attr('data-pn-tasks-manager-upload-id');
+          if (id) {
+            ids.push(id);
+          }
+        });
+        block.find('.pn-tasks-manager-upload-value').val(ids.join(',')).trigger('change');
+        pn_tasks_manager_upload_zone_label(block, ids.length > 0);
+      }
+
+      function pn_tasks_manager_upload_open_frame(block) {
+        var type = block.attr('data-pn-tasks-manager-upload-type');
+        var config = pn_tasks_manager_upload_types[type];
+        if (!config || typeof wp === 'undefined' || !wp.media) {
           return;
         }
-
-        var pn_tasks_manager_input_btn = $(this);
-        var pn_tasks_manager_images_block = pn_tasks_manager_input_btn.closest('.pn-tasks-manager-images-block').find('.pn-tasks-manager-images');
-        var pn_tasks_manager_images_input = pn_tasks_manager_input_btn.closest('.pn-tasks-manager-images-block').find('.pn-tasks-manager-image-input');
-
-        var image_frame = wp.media({
-          title: (pn_tasks_manager_images_block.attr('data-pn-tasks-manager-multiple') == 'true') ? pn_tasks_manager_i18n.select_images : pn_tasks_manager_i18n.select_image,
-          library: {
-            type: 'image'
-          },
-          multiple: (pn_tasks_manager_images_block.attr('data-pn-tasks-manager-multiple') == 'true') ? 'true' : 'false',
-        });
-
-        image_frame.states.add([
+        var multiple = block.attr('data-pn-tasks-manager-upload-multiple') === 'true';
+        var frame_config = {
+          title: multiple ? pn_tasks_manager_i18n[config.select_multiple] : pn_tasks_manager_i18n[config.select],
+          multiple: multiple
+        };
+        if (config.library) {
+          frame_config.library = {type: config.library};
+        }
+        var upload_frame = wp.media(frame_config);
+        upload_frame.states.add([
           new wp.media.controller.Library({
             id: 'post-gallery',
-            title: (pn_tasks_manager_images_block.attr('data-pn-tasks-manager-multiple') == 'true') ? pn_tasks_manager_i18n.edit_images : pn_tasks_manager_i18n.edit_image,
+            title: multiple ? pn_tasks_manager_i18n[config.select_multiple] : pn_tasks_manager_i18n[config.select],
             priority: 20,
             toolbar: 'main-gallery',
             filterable: 'uploaded',
-            library: wp.media.query(image_frame.options.library),
-            multiple: (pn_tasks_manager_images_block.attr('data-pn-tasks-manager-multiple') == 'true') ? 'true' : 'false',
+            library: wp.media.query(frame_config.library),
+            multiple: multiple ? 'reset' : 'false',
             editable: true,
             allowLocalEdits: true,
             displaySettings: true,
             displayUserSettings: true
           })
         ]);
-
-        image_frame.open();
-
-        image_frame.on('select', function() {
-          var ids = [];
-          var attachments_arr = [];
-
-          attachments_arr = image_frame.state().get('selection').toJSON();
-          pn_tasks_manager_images_block.html('');
-
-          $(attachments_arr).each(function(e){
-            var sep = (e != (attachments_arr.length - 1))  ? ',' : '';
-            ids += $(this)[0].id + sep;
-            pn_tasks_manager_images_block.append('<img src="' + $(this)[0].url + '" class="">');
+        upload_frame.on('select', function() {
+          var attachments = upload_frame.state().get('selection').toJSON();
+          var list = block.find('.pn-tasks-manager-upload-list');
+          list.html('');
+          $.each(attachments, function(index, attachment) {
+            var thumb = '';
+            if (attachment.sizes && attachment.sizes.thumbnail) {
+              thumb = attachment.sizes.thumbnail.url;
+            } else if (attachment.sizes && attachment.sizes.medium) {
+              thumb = attachment.sizes.medium.url;
+            }
+            list.append(pn_tasks_manager_upload_row(block, {
+              id: attachment.id,
+              name: attachment.title || attachment.filename || '',
+              mime: attachment.mime || '',
+              size: attachment.filesizeHumanReadable || pn_tasks_manager_upload_format_size(attachment.filesize),
+              thumb: thumb
+            }));
           });
-
-          pn_tasks_manager_input_btn.text((pn_tasks_manager_images_block.attr('data-pn-tasks-manager-multiple') == 'true') ? pn_tasks_manager_i18n.select_images : pn_tasks_manager_i18n.select_image);
-          pn_tasks_manager_images_input.val(ids);
+          pn_tasks_manager_upload_sync(block);
+          pn_tasks_manager_upload_tooltips(block);
         });
-      });
-    }
+        upload_frame.open();
+      }
 
-    {
-      var audio_frame;
+      function pn_tasks_manager_upload_set_waiting(block, waiting) {
+        var loader = block.find('.pn-tasks-manager-waiting');
+        if (waiting) {
+          loader.removeClass('pn-tasks-manager-display-none').addClass('pn-tasks-manager-display-block');
+          block.addClass('pn-tasks-manager-upload-uploading');
+        } else {
+          loader.addClass('pn-tasks-manager-display-none').removeClass('pn-tasks-manager-display-block');
+          block.removeClass('pn-tasks-manager-upload-uploading');
+        }
+      }
 
-      $(document).on('click', '.pn-tasks-manager-audio-btn', function(e){
+      function pn_tasks_manager_upload_send(block, files) {
+        if (typeof wpApiSettings === 'undefined' || !wpApiSettings.nonce || !wpApiSettings.root) {
+          // No REST credentials on this screen: fall back to the media frame,
+          // which has its own drag and drop uploader.
+          pn_tasks_manager_upload_open_frame(block);
+          return;
+        }
+        var multiple = block.attr('data-pn-tasks-manager-upload-multiple') === 'true';
+        var list = block.find('.pn-tasks-manager-upload-list');
+        var queue = Array.prototype.slice.call(files);
+        if (!multiple) {
+          queue = queue.slice(0, 1);
+          list.html('');
+        }
+        pn_tasks_manager_upload_set_waiting(block, true);
+        var upload_next = function() {
+          if (!queue.length) {
+            pn_tasks_manager_upload_set_waiting(block, false);
+            pn_tasks_manager_upload_sync(block);
+            pn_tasks_manager_upload_tooltips(block);
+            return;
+          }
+          var file = queue.shift();
+          var form_data = new FormData();
+          form_data.append('file', file, file.name);
+          $.ajax({
+            url: wpApiSettings.root + 'wp/v2/media',
+            method: 'POST',
+            data: form_data,
+            processData: false,
+            contentType: false,
+            beforeSend: function(xhr) {
+              xhr.setRequestHeader('X-WP-Nonce', wpApiSettings.nonce);
+            }
+          }).done(function(response) {
+            var thumb = '';
+            if (response.media_details && response.media_details.sizes && response.media_details.sizes.thumbnail) {
+              thumb = response.media_details.sizes.thumbnail.source_url;
+            }
+            list.append(pn_tasks_manager_upload_row(block, {
+              id: response.id,
+              name: (response.title && response.title.rendered) || response.slug || file.name,
+              mime: response.mime_type || file.type || '',
+              size: pn_tasks_manager_upload_format_size(response.media_details ? response.media_details.filesize : file.size),
+              thumb: thumb
+            }));
+            upload_next();
+          }).fail(function() {
+            pn_tasks_manager_upload_set_waiting(block, false);
+            pn_tasks_manager_upload_sync(block);
+            if (typeof pn_tasks_manager_get_main_message === 'function') {
+              pn_tasks_manager_get_main_message(pn_tasks_manager_i18n.an_error_has_occurred);
+            }
+          });
+        };
+        upload_next();
+      }
+
+      function pn_tasks_manager_upload_raw_render(block) {
+        var input = block.find('.pn-tasks-manager-upload-native').get(0);
+        var list = block.find('.pn-tasks-manager-upload-list');
+        list.html('');
+        if (input && input.files && input.files.length) {
+          var file = input.files[0];
+          list.append(pn_tasks_manager_upload_row(block, {
+            id: '',
+            name: file.name,
+            mime: file.type || '',
+            size: pn_tasks_manager_upload_format_size(file.size),
+            thumb: ''
+          }));
+          pn_tasks_manager_upload_tooltips(block);
+        }
+        pn_tasks_manager_upload_zone_label(block, list.find('.pn-tasks-manager-upload-item').length > 0);
+      }
+
+      $(document).on('click', '.pn-tasks-manager-image-btn, .pn-tasks-manager-video-btn, .pn-tasks-manager-audio-btn, .pn-tasks-manager-file-btn', function(e) {
         e.preventDefault();
         e.stopPropagation();
         e.stopImmediatePropagation();
-
-        if (audio_frame){
-          audio_frame.open();
+        var block = $(this).closest('.pn-tasks-manager-upload');
+        if (!block.length || block.hasClass('pn-tasks-manager-upload-disabled')) {
           return;
         }
-
-        var pn_tasks_manager_input_btn = $(this);
-        var pn_tasks_manager_audios_block = pn_tasks_manager_input_btn.closest('.pn-tasks-manager-audios-block').find('.pn-tasks-manager-audios');
-        var pn_tasks_manager_audios_input = pn_tasks_manager_input_btn.closest('.pn-tasks-manager-audios-block').find('.pn-tasks-manager-audio-input');
-
-        var audio_frame = wp.media({
-          title: (pn_tasks_manager_audios_block.attr('data-pn-tasks-manager-multiple') == 'true') ? pn_tasks_manager_i18n.select_audios : pn_tasks_manager_i18n.select_audio,
-          library : {
-            type : 'audio'
-          },
-          multiple: (pn_tasks_manager_audios_block.attr('data-pn-tasks-manager-multiple') == 'true') ? 'true' : 'false',
-        });
-
-        audio_frame.states.add([
-          new wp.media.controller.Library({
-            id: 'post-gallery',
-            title: (pn_tasks_manager_audios_block.attr('data-pn-tasks-manager-multiple') == 'true') ? pn_tasks_manager_i18n.select_audios : pn_tasks_manager_i18n.select_audio,
-            priority: 20,
-            toolbar: 'main-gallery',
-            filterable: 'uploaded',
-            library: wp.media.query(audio_frame.options.library),
-            multiple: (pn_tasks_manager_audios_block.attr('data-pn-tasks-manager-multiple') == 'true') ? 'true' : 'false',
-            editable: true,
-            allowLocalEdits: true,
-            displaySettings: true,
-            displayUserSettings: true
-          })
-        ]);
-
-        audio_frame.open();
-
-        audio_frame.on('select', function() {
-          var ids = [];
-          var attachments_arr = [];
-
-          attachments_arr = audio_frame.state().get('selection').toJSON();
-          pn_tasks_manager_audios_block.html('');
-
-          $(attachments_arr).each(function(e){
-            var sep = (e != (attachments_arr.length - 1))  ? ',' : '';
-            ids += $(this)[0].id + sep;
-            pn_tasks_manager_audios_block.append('<div class="pn-tasks-manager-audio pn-tasks-manager-tooltip" title="' + $(this)[0].title + '"><i class="dashicons dashicons-media-audio"></i></div>');
-          });
-
-          pn_tasks_manager_input_btn.text((pn_tasks_manager_audios_block.attr('data-pn-tasks-manager-multiple') == 'true') ? pn_tasks_manager_i18n.select_audios : pn_tasks_manager_i18n.select_audio);
-          pn_tasks_manager_audios_input.val(ids);
-        });
+        pn_tasks_manager_upload_open_frame(block);
       });
-    }
 
-    {
-      var video_frame;
+      $(document).on('click', '.pn-tasks-manager-upload-raw-zone', function() {
+        var block = $(this).closest('.pn-tasks-manager-upload');
+        if (block.hasClass('pn-tasks-manager-upload-disabled')) {
+          return;
+        }
+        block.find('.pn-tasks-manager-upload-native').trigger('click');
+      });
 
-      $(document).on('click', '.pn-tasks-manager-video-btn', function(e){
+      $(document).on('change', '.pn-tasks-manager-upload-native', function() {
+        pn_tasks_manager_upload_raw_render($(this).closest('.pn-tasks-manager-upload'));
+      });
+
+      $(document).on('click', '[data-pn-tasks-manager-upload-remove]', function(e) {
         e.preventDefault();
         e.stopPropagation();
-        e.stopImmediatePropagation();
-
-        if (video_frame){
-          video_frame.open();
-          return;
+        var block = $(this).closest('.pn-tasks-manager-upload');
+        var item = $(this).closest('.pn-tasks-manager-upload-item');
+        if (block.hasClass('pn-tasks-manager-upload-raw')) {
+          block.find('.pn-tasks-manager-upload-native').val('');
+          item.remove();
+          pn_tasks_manager_upload_zone_label(block, false);
+        } else {
+          item.remove();
+          pn_tasks_manager_upload_sync(block);
         }
-
-        var pn_tasks_manager_input_btn = $(this);
-        var pn_tasks_manager_videos_block = pn_tasks_manager_input_btn.closest('.pn-tasks-manager-videos-block').find('.pn-tasks-manager-videos');
-        var pn_tasks_manager_videos_input = pn_tasks_manager_input_btn.closest('.pn-tasks-manager-videos-block').find('.pn-tasks-manager-video-input');
-
-        var video_frame = wp.media({
-          title: (pn_tasks_manager_videos_block.attr('data-pn-tasks-manager-multiple') == 'true') ? pn_tasks_manager_i18n.select_videos : pn_tasks_manager_i18n.select_video,
-          library : {
-            type : 'video'
-          },
-          multiple: (pn_tasks_manager_videos_block.attr('data-pn-tasks-manager-multiple') == 'true') ? 'true' : 'false',
-        });
-
-        video_frame.states.add([
-          new wp.media.controller.Library({
-            id: 'post-gallery',
-            title: (pn_tasks_manager_videos_block.attr('data-pn-tasks-manager-multiple') == 'true') ? pn_tasks_manager_i18n.select_videos : pn_tasks_manager_i18n.select_video,
-            priority: 20,
-            toolbar: 'main-gallery',
-            filterable: 'uploaded',
-            library: wp.media.query(video_frame.options.library),
-            multiple: (pn_tasks_manager_videos_block.attr('data-pn-tasks-manager-multiple') == 'true') ? 'true' : 'false',
-            editable: true,
-            allowLocalEdits: true,
-            displaySettings: true,
-            displayUserSettings: true
-          })
-        ]);
-
-        video_frame.open();
-
-        video_frame.on('select', function() {
-          var ids = [];
-          var attachments_arr = [];
-
-          attachments_arr = video_frame.state().get('selection').toJSON();
-          pn_tasks_manager_videos_block.html('');
-
-          $(attachments_arr).each(function(e){
-            var sep = (e != (attachments_arr.length - 1))  ? ',' : '';
-            ids += $(this)[0].id + sep;
-            pn_tasks_manager_videos_block.append('<div class="pn-tasks-manager-video pn-tasks-manager-tooltip" title="' + $(this)[0].title + '"><i class="dashicons dashicons-media-video"></i></div>');
-          });
-
-          pn_tasks_manager_input_btn.text((pn_tasks_manager_videos_block.attr('data-pn-tasks-manager-multiple') == 'true') ? pn_tasks_manager_i18n.select_videos : pn_tasks_manager_i18n.select_video);
-          pn_tasks_manager_videos_input.val(ids);
-        });
       });
-    }
 
-    {
-      var file_frame;
+      $(document).on('keydown', '.pn-tasks-manager-upload-zone', function(e) {
+        if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+          e.preventDefault();
+          $(this).trigger('click');
+        }
+      });
 
-      $(document).on('click', '.pn-tasks-manager-file-btn', function(e){
+      $(document).on('dragenter dragover', '.pn-tasks-manager-upload-zone', function(e) {
         e.preventDefault();
         e.stopPropagation();
-        e.stopImmediatePropagation();
+        $(this).addClass('pn-tasks-manager-upload-dragover');
+      });
 
-        if (file_frame){
-          file_frame.open();
+      $(document).on('dragleave', '.pn-tasks-manager-upload-zone', function(e) {
+        if (e.relatedTarget && $.contains(this, e.relatedTarget)) {
           return;
         }
+        $(this).removeClass('pn-tasks-manager-upload-dragover');
+      });
 
-        var pn_tasks_manager_input_btn = $(this);
-        var pn_tasks_manager_files_block = pn_tasks_manager_input_btn.closest('.pn-tasks-manager-files-block').find('.pn-tasks-manager-files');
-        var pn_tasks_manager_files_input = pn_tasks_manager_input_btn.closest('.pn-tasks-manager-files-block').find('.pn-tasks-manager-file-input');
-
-        var file_frame = wp.media({
-          title: (pn_tasks_manager_files_block.attr('data-pn-tasks-manager-multiple') == 'true') ? pn_tasks_manager_i18n.select_files : pn_tasks_manager_i18n.select_file,
-          multiple: (pn_tasks_manager_files_block.attr('data-pn-tasks-manager-multiple') == 'true') ? 'true' : 'false',
-        });
-
-        file_frame.states.add([
-          new wp.media.controller.Library({
-            id: 'post-gallery',
-            title: (pn_tasks_manager_files_block.attr('data-pn-tasks-manager-multiple') == 'true') ? pn_tasks_manager_i18n.select_files : pn_tasks_manager_i18n.select_file,
-            priority: 20,
-            toolbar: 'main-gallery',
-            filterable: 'uploaded',
-            library: wp.media.query(file_frame.options.library),
-            multiple: (pn_tasks_manager_files_block.attr('data-pn-tasks-manager-multiple') == 'true') ? 'true' : 'false',
-            editable: true,
-            allowLocalEdits: true,
-            displaySettings: true,
-            displayUserSettings: true
-          })
-        ]);
-
-        file_frame.open();
-
-        file_frame.on('select', function() {
-          var ids = [];
-          var attachments_arr = [];
-
-          attachments_arr = file_frame.state().get('selection').toJSON();
-          pn_tasks_manager_files_block.html('');
-
-          $(attachments_arr).each(function(e){
-            var sep = (e != (attachments_arr.length - 1))  ? ',' : '';
-            ids += $(this)[0].id + sep;
-            pn_tasks_manager_files_block.append('<embed src="' + $(this)[0].url + '" type="application/pdf" class="pn-tasks-manager-embed-file"/>');
-          });
-
-          pn_tasks_manager_input_btn.text((pn_tasks_manager_files_block.attr('data-pn-tasks-manager-multiple') == 'true') ? pn_tasks_manager_i18n.edit_files : pn_tasks_manager_i18n.edit_file);
-          pn_tasks_manager_files_input.val(ids);
-        });
+      $(document).on('drop', '.pn-tasks-manager-upload-zone', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var zone = $(this);
+        zone.removeClass('pn-tasks-manager-upload-dragover');
+        var block = zone.closest('.pn-tasks-manager-upload');
+        if (block.hasClass('pn-tasks-manager-upload-disabled')) {
+          return;
+        }
+        var transfer = e.originalEvent ? e.originalEvent.dataTransfer : null;
+        if (!transfer || !transfer.files || !transfer.files.length) {
+          return;
+        }
+        if (block.hasClass('pn-tasks-manager-upload-raw')) {
+          var input = block.find('.pn-tasks-manager-upload-native').get(0);
+          try {
+            input.files = transfer.files;
+          } catch (err) {}
+          pn_tasks_manager_upload_raw_render(block);
+        } else {
+          pn_tasks_manager_upload_send(block, transfer.files);
+        }
       });
     }
+
+
+
 
     // CPT SEARCH FUNCTIONALITY
     if (typeof pn_tasks_manager_cpts !== 'undefined') {
@@ -980,7 +1052,7 @@
             $wrapper.find('.pn-tasks-manager-page-manager-info').replaceWith(
               '<div class="pn-tasks-manager-page-manager-create">' +
                 '<div class="pn-tasks-manager-page-manager-create-form pn-tasks-manager-display-flex pn-tasks-manager-gap-10" style="position:relative;">' +
-                  '<input type="text" class="pn-tasks-manager-input pn-tasks-manager-page-manager-title-input pn-tasks-manager-flex-1" placeholder="' + ((typeof pn_tasks_manager_i18n !== 'undefined' && pn_tasks_manager_i18n.page_title) ? pn_tasks_manager_i18n.page_title : 'Page title') + '" value="' + label + '" autocomplete="off">' +
+                  '<input type="text" aria-label="Page title" class="pn-tasks-manager-input pn-tasks-manager-page-manager-title-input pn-tasks-manager-flex-1" placeholder="' + ((typeof pn_tasks_manager_i18n !== 'undefined' && pn_tasks_manager_i18n.page_title) ? pn_tasks_manager_i18n.page_title : 'Page title') + '" value="' + label + '" autocomplete="off">' +
                   '<div class="pn-tasks-manager-page-manager-suggestions" style="display:none;"></div>' +
                   '<button type="button" class="pn-tasks-manager-btn pn-tasks-manager-btn-transparent pn-tasks-manager-page-manager-create-btn">' + ((typeof pn_tasks_manager_i18n !== 'undefined' && pn_tasks_manager_i18n.create_page) ? pn_tasks_manager_i18n.create_page : 'Create page') + '</button>' +
                 '</div>' +

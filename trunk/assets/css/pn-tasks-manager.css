@@ -1445,7 +1445,7 @@ textarea {
   padding: 10px 40px;
   border: none;
   border-radius: 5px;
-  background-color: #699801;
+  background-color: #587f01;
   color: #ffffff;
   margin: 30px auto;
 }
@@ -1454,7 +1454,7 @@ textarea {
   padding: 10px 40px;
   border: none;
   border-radius: 5px;
-  background-color: #b6821d;
+  background-color: #8d6517;
   color: #ffffff;
   margin: 30px auto;
 }
@@ -2531,7 +2531,7 @@ input:checked+.pn-tasks-manager-slider:before {
 
 .pn-tasks-manager-checkbox-status.unchecked {
   background-color: var(--pn-tasks-manager-color-main-grey);
-  color: #757575;
+  color: #6c6c6c;
 }
 
 /* Radio Display */
@@ -2976,7 +2976,7 @@ input:checked+.pn-tasks-manager-slider:before {
 [class*="-selector__menu"]{left:0;right:auto;width:100%;overflow-x:hidden}
 [class*="-selector__option"]{box-sizing:border-box;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 [class*="-selector__search"] input{box-sizing:border-box;width:100%;max-width:100%;min-width:0}
-@media (max-width:782px){[class*="-input-wrapper"] select,[class*="-input-wrapper"] textarea,[class*="-input-wrapper"] input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]){font-size:16px}}
+@media (max-width: 768px){[class*="-input-wrapper"] select,[class*="-input-wrapper"] textarea,[class*="-input-wrapper"] input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]){font-size:16px}}
 
 /* pn-suite-popup-zindex-20261220: suite popups above cookies button/banner (999900-999930) */
 .pn-tasks-manager-popup-overlay{z-index:1000000!important}
@@ -3006,3 +3006,158 @@ a[class*="-btn"]:not([aria-label]):not([title]) > .material-icons:not(:only-chil
    height; switches never shrink inside flex rows. */
 .pn-tasks-manager-switch { box-sizing: border-box; flex-shrink: 0; }
 .pn-tasks-manager-slider:before { top: 50%; bottom: auto; margin-top: -9px; }
+
+/* a11y-focus-net: Accessibility remediation 2026-12-24 (WCAG 2.4.7 / 2.3.3):
+   visible-focus safety net and reduced-motion coverage for every
+   pn-tasks-manager control, including rules that remove the outline. */
+[class*="pn-tasks-manager-"]:focus-visible { outline: 2px solid var(--pn-tasks-manager-color-main, #2271b1) !important; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  [class*="pn-tasks-manager-"], [class*="pn-tasks-manager-"]::before, [class*="pn-tasks-manager-"]::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+  .pn-tasks-manager-upload{
+    position:relative;
+    text-align:left;
+  }
+  .pn-tasks-manager-upload-list{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    margin-bottom:10px;
+  }
+  .pn-tasks-manager-upload-list:empty{
+    margin-bottom:0;
+  }
+  .pn-tasks-manager-upload-item{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    border:1px solid #dcdcde;
+    border-radius:8px;
+    padding:8px 10px;
+    background:#ffffff;
+  }
+  .pn-tasks-manager-upload-item-icon{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:40px;
+    height:40px;
+    flex:0 0 40px;
+    border-radius:6px;
+    background:#f0f0f1;
+    color:color-mix(in srgb, var(--pn-tasks-manager-color-main) 55%, #000000);
+    overflow:hidden;
+  }
+  .pn-tasks-manager-upload-item-icon i{
+    font-size:24px;
+  }
+  .pn-tasks-manager-upload-item-thumb{
+    width:40px;
+    height:40px;
+    object-fit:cover;
+    display:block;
+  }
+  .pn-tasks-manager-upload-item-meta{
+    display:flex;
+    flex-direction:column;
+    flex:1;
+    min-width:0;
+  }
+  .pn-tasks-manager-upload-item-name{
+    font-weight:600;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .pn-tasks-manager-upload-item-size{
+    font-size:12px;
+    opacity:0.7;
+  }
+  .pn-tasks-manager-upload-remove{
+    background:transparent;
+    border:0;
+    cursor:pointer;
+    padding:6px;
+    margin:0;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:inherit;
+    flex:0 0 auto;
+  }
+  .pn-tasks-manager-upload-remove:hover{
+    background:rgba(0,0,0,0.06);
+  }
+  .pn-tasks-manager-upload-remove i{
+    font-size:20px;
+  }
+  .pn-tasks-manager-upload-zone{
+    border:2px dashed #c3c4c7;
+    border-radius:8px;
+    padding:18px 12px;
+    text-align:center;
+    cursor:pointer;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:4px;
+    background:#fafafa;
+    transition:border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .pn-tasks-manager-upload-zone:hover{
+    border-color:var(--pn-tasks-manager-color-main);
+  }
+  .pn-tasks-manager-upload-zone.pn-tasks-manager-upload-dragover{
+    border-color:var(--pn-tasks-manager-color-main);
+    background:rgba(0,0,0,0.04);
+  }
+  .pn-tasks-manager-upload-zone-icon{
+    font-size:38px;
+    color:var(--pn-tasks-manager-color-main);
+  }
+  .pn-tasks-manager-upload-zone-label{
+    font-weight:600;
+  }
+  .pn-tasks-manager-upload-zone-hint{
+    font-size:12px;
+    opacity:0.7;
+  }
+  .pn-tasks-manager-upload-remove:focus-visible,
+  .pn-tasks-manager-upload-zone:focus-visible{
+    outline:2px solid var(--pn-tasks-manager-color-main);
+    outline-offset:2px;
+  }
+  .pn-tasks-manager-upload-disabled .pn-tasks-manager-upload-zone{
+    opacity:0.5;
+    cursor:not-allowed;
+  }
+  .pn-tasks-manager-upload-native{
+    position:absolute !important;
+    width:1px !important;
+    height:1px !important;
+    opacity:0;
+    overflow:hidden;
+    clip:rect(0 0 0 0);
+    clip-path:inset(50%);
+    white-space:nowrap;
+  }
+  .pn-tasks-manager-upload .pn-tasks-manager-waiting{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(255,255,255,0.75);
+    z-index:6;
+  }
+  .pn-tasks-manager-upload .pn-tasks-manager-waiting.pn-tasks-manager-display-block{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
